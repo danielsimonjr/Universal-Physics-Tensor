@@ -11,6 +11,7 @@
  * are what fail.
  */
 import { readFileSync } from 'node:fs';
+import { win32 } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { namedReExports } from '../api/_public-surface-parse.js';
 import {
@@ -20,6 +21,7 @@ import {
   publicTsdocReport,
   resolvePublicSitesForTest,
   setSourceReaderForTest,
+  srcRelative,
 } from '../../scripts/public-tsdoc-gaps.js';
 
 const SRC = new URL('../../src/', import.meta.url);
@@ -327,5 +329,21 @@ describe('public-tsdoc-gaps', () => {
       expect(gaps.every((gap) => gap.via === 'root' && gap.file === 'dimensional/types.ts')).toBe(true);
     });
     expect(publicTsdocGaps()).toEqual([]);
+  });
+});
+
+describe('srcRelative', () => {
+  const src = String.raw`C:\r\src`;
+  it('reads a file under src as a slash path, with either separator style', () => {
+    expect(srcRelative(src, String.raw`C:\r\src\a\b.ts`, win32)).toBe('a/b.ts');
+    expect(srcRelative('/r/src', '/r/src/a/b.ts')).toBe('a/b.ts');
+  });
+
+  it('CONTROL: a path above src, or on another drive, is returned unchanged', () => {
+    const above = String.raw`C:\r\x.ts`;
+    const other = String.raw`D:\x\y.ts`;
+    expect(srcRelative(src, above, win32)).toBe(above);
+    expect(win32.isAbsolute(win32.relative(src, other))).toBe(true);
+    expect(srcRelative(src, other, win32)).toBe(other);
   });
 });

@@ -15,6 +15,7 @@ from v0.1.0 onward.
 ### Fixed
 
 - Windows path handling in `scripts/public-tsdoc-gaps.ts` and the help fast-path import walker. Both compared resolved paths against `/`, so three test files failed on Windows. Behaviour on POSIX is unchanged.
+- `public-tsdoc-gaps` keeps a path on another Windows drive unchanged instead of treating the absolute `relative` result as under `src`.
 
 ## [18.2.1] - 2026-11-24
 
