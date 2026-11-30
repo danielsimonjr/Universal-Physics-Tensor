@@ -8,6 +8,10 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Changed
+
+- Bump the MathTS packages: autograd 0.7.1, core 0.30.3, functions 0.89.22, matrix 0.13.2. MathTS now defines Bq, Gy, Sv and kat with the SI dimension and scale UPT holds, so the gap test became an agreement test. UPT keeps its rows for their `kind` flag.
+
 ## [18.2.1] - 2026-11-24
 
 The dependency audit found zero vulnerabilities across 139 packages. This release retains the lockfile. In-range updates were available for MathTS autograd, expression and tensor, and fast-check.

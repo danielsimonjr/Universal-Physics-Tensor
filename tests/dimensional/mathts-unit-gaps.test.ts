@@ -167,6 +167,30 @@ describe('Unit.readings agrees with the local splitter on °R, pc and the micro 
   });
 });
 
+describe('MathTS and UPT agree on the radiological and catalytic SI units', () => {
+  it('Bq, Gy, Sv and kat are defined by MathTS with the SI vector and scale UPT holds (closed by core 0.30.3)', () => {
+    // Evidence: Bq s^-1, Gy and Sv m^2 s^-2 (J/kg), kat mol s^-1, each scale 1 and SI-prefixable.
+    // UPT keeps its own rows because they carry `kind: true` (a name for one kind of quantity),
+    // which MathTS does not record: Bq and Hz, Gy and Sv share a dimension.
+    const expected = {
+      Bq: { T: -1 },
+      Gy: { L: 2, T: -2 },
+      Sv: { L: 2, T: -2 },
+      kat: { N: 1, T: -1 },
+    } as const;
+    for (const [s, dim] of Object.entries(expected)) {
+      expect(getUnitRow(s), s).toBeDefined();
+      expect(() => Unit.parse(s), s).not.toThrow();
+      expect(exactScaleToNumber(Unit.exactScale(s)!), s).toBe(1);
+      const local = parseUnit(s);
+      expect(local.scale, s).toBe(1);
+      for (const [axis, power] of Object.entries(dim)) expect(local.dim[axis as 'T'], `${s} ${axis}`).toBe(power);
+      expect(parseUnit(`k${s}`).scale, `k${s}`).toBe(1e3);
+      expect(exactScaleToNumber(Unit.exactScale(`k${s}`)!), `k${s}`).toBe(1e3);
+    }
+  });
+});
+
 describe('MathTS gaps the UPT wrapper must keep', () => {
   const gapRows: { readonly id: string; readonly check: () => void }[] = [
     {
@@ -249,21 +273,6 @@ describe('MathTS gaps the UPT wrapper must keep', () => {
         expect(dBW).toBeCloseTo(10 ** 0.1, 12);
         const np = (Unit.parse('1 Np') as { toSI(): { value: unknown } }).toSI().value;
         expect(np).toBeCloseTo(Math.E, 12);
-      },
-    },
-    {
-      id: 'Bq/Gy/Sv/kat absent from the MathTS table, present in UPT',
-      check: () => {
-        for (const s of ['Bq', 'Gy', 'Sv', 'kat']) {
-          expect(getUnitRow(s), s).toBeUndefined();
-          expect(() => Unit.parse(s), s).toThrow(UnitParseError);
-          // Absent, not merely ambiguous (`AmbiguousUnitError extends
-          // UnitParseError`). `not.toBeInstanceOf` on the thunk is vacuous —
-          // a function is never an error instance. `not.toThrow` matches
-          // the thrown value's class.
-          expect(() => Unit.parse(s), s).not.toThrow(MathTSAmbiguousUnitError);
-          expect(parseUnit(s).scale, s).toBe(1);
-        }
       },
     },
     {
