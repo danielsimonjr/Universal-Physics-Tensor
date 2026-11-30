@@ -14,7 +14,7 @@ import '../helpers/dist.js';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { tempDir } from '../helpers/tmp.js';
 
@@ -69,14 +69,14 @@ function chainsTo(start: string, target: string): string[] {
         found.push(
           path
             .concat(spec)
-            .map((x) => (x.startsWith('/') ? x.replace(`${root}/`, '') : x))
+            .map((x) => (isAbsolute(x) ? relative(root, x).split(sep).join('/') : x))
             .join(' -> '),
         );
         continue;
       }
       // Resolved file targets are absolute paths; bare package specifiers are
       // not followed (only the target package is matched).
-      if (spec.startsWith('/') && !path.includes(spec)) queue.push([...path, spec]);
+      if (isAbsolute(spec) && !path.includes(spec)) queue.push([...path, spec]);
     }
   }
   return found;

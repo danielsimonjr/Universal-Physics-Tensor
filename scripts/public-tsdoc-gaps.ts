@@ -17,7 +17,7 @@
  * @module scripts/public-tsdoc-gaps
  */
 import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fileDocs, type SymbolDoc } from '../tools/code-docs-ratchet/check.js';
 
@@ -43,7 +43,8 @@ export function setSourceReaderForTest(reader: (rel: string) => string): () => v
 /** `./x/y.js` relative to a module in `src/` → `src/x/y.ts`. */
 function targetFile(fromRel: string, spec: string): string {
   const base = resolve(dirname(resolve(SRC, fromRel)), spec.replace(/\.js$/, '.ts'));
-  return base.startsWith(SRC + '/') ? base.slice(SRC.length + 1) : base;
+  const rel = relative(SRC, base).split(sep).join('/');
+  return rel.startsWith('..') ? base : rel;
 }
 
 /** One name in an `export { … }` clause, with per-specifier kind. */
