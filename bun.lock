@@ -5,11 +5,11 @@
     "": {
       "name": "universal-physics-tensor",
       "dependencies": {
-        "@danielsimonjr/mathts-autograd": "^0.6.0",
-        "@danielsimonjr/mathts-core": "^0.29.0",
+        "@danielsimonjr/mathts-autograd": "^0.7.1",
+        "@danielsimonjr/mathts-core": "^0.30.3",
         "@danielsimonjr/mathts-expression": "^0.14.0",
-        "@danielsimonjr/mathts-functions": "^0.87.0",
-        "@danielsimonjr/mathts-matrix": "^0.12.0",
+        "@danielsimonjr/mathts-functions": "^0.89.22",
+        "@danielsimonjr/mathts-matrix": "^0.13.2",
         "@danielsimonjr/mathts-tensor": "^0.5.0",
       },
       "devDependencies": {
@@ -44,23 +44,23 @@
 
     "@bcoe/v8-coverage": ["@bcoe/v8-coverage@1.0.2", "", {}, "sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA=="],
 
-    "@danielsimonjr/mathts-autograd": ["@danielsimonjr/mathts-autograd@0.6.1", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.29.0", "@danielsimonjr/mathts-tensor": "^0.5.1" } }, "sha512-Vbp2d3T7Tgl90GgCh8m8DRrfsDsI7+bXAwv5uqb6LYeyL41QX4btY6ytY+zqNEEGTkhDK6aN9wL09dKkLkOdig=="],
+    "@danielsimonjr/mathts-autograd": ["@danielsimonjr/mathts-autograd@0.7.1", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.1", "@danielsimonjr/mathts-tensor": "^0.5.3" } }, "sha512-IEIXiVv3Si0kzCtoGIcGkxyJtXmoOKFVl/ZwKKtMWqpEsBvcZlxMELmx4UWZcLvgkNJDZxyG0pEMdpz8hjWzVQ=="],
 
-    "@danielsimonjr/mathts-core": ["@danielsimonjr/mathts-core@0.29.0", "", { "dependencies": { "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4" } }, "sha512-ZheTEm+w2BtKY6OzaTo3omm60jLRB5kLqJ1wsa3Gj+Jg6nR76ty0rflp7IqkoTKIeo5+Gl5nI4uLApqW5Rawkw=="],
+    "@danielsimonjr/mathts-core": ["@danielsimonjr/mathts-core@0.30.3", "", { "dependencies": { "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4" } }, "sha512-hwolkCEDHt+V0bJdTzroOVP0FvtUbPfhT72hjLkq57ATiCcg7knBSkTnyb/l5ZEf3CcitqMs0lTsTOPhERGbzA=="],
 
-    "@danielsimonjr/mathts-expression": ["@danielsimonjr/mathts-expression@0.14.1", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.29.0" } }, "sha512-x76hhaPQwucDKdHKOwgZCjss+mT6PDsx00j+/AIfKR7w8AMn7hi97/YnouAQ91jnCEXwAvpjRJw3+MoNM5J19Q=="],
+    "@danielsimonjr/mathts-expression": ["@danielsimonjr/mathts-expression@0.14.5", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.1" } }, "sha512-s5XpNEmUaoXMa3rMaFCmvOt0rB/eE4WNwqorXX84CJQe87Rqh6EDMG93g5+77XZMFlZI+WOx9KFgVPE0pPnogg=="],
 
-    "@danielsimonjr/mathts-functions": ["@danielsimonjr/mathts-functions@0.87.0", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.29.0", "@danielsimonjr/mathts-expression": "^0.14.1", "@danielsimonjr/mathts-gpu": "^0.4.0", "@danielsimonjr/mathts-matrix": "^0.12.0", "@danielsimonjr/mathts-parallel": "^0.12.0", "bignumber.js": "^11.1.5", "complex.js": "^2.2.5", "decimal.js": "^10.4.3", "escape-latex": "^1.2.0", "fraction.js": "^5.2.1", "seedrandom": "^3.0.5", "tiny-emitter": "^2.1.0", "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4" } }, "sha512-hmeEkXLxkfR/c854DjoNa80s4Gv/rwThcdRKuyded+xfXLBtmOJJuyZJqZqtjMzapMWDOV8Z/Moc/QcPm0TYKg=="],
+    "@danielsimonjr/mathts-functions": ["@danielsimonjr/mathts-functions@0.89.22", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.3", "@danielsimonjr/mathts-expression": "^0.14.5", "@danielsimonjr/mathts-gpu": "^0.4.1", "@danielsimonjr/mathts-matrix": "^0.13.1", "@danielsimonjr/mathts-parallel": "^0.12.2", "bignumber.js": "^11.1.5", "complex.js": "^2.2.5", "decimal.js": "^10.4.3", "escape-latex": "^1.2.0", "fraction.js": "^5.2.1", "seedrandom": "^3.0.5", "tiny-emitter": "^2.1.0", "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4" } }, "sha512-32cH8lsJX7EP64nOb/YTxo1dtIBdPvS/L4MVg3pvDakZKXfzHeGPI6rgcHGplQhNcUvahqdJf8Aqe72GlNdyAA=="],
 
-    "@danielsimonjr/mathts-gpu": ["@danielsimonjr/mathts-gpu@0.4.0", "", {}, "sha512-vCs1XFPN4ydVC8oB45Ms1Zd+yPVUK/YLogJSRGiUrmqgOAICHyNQ1qF0qJWLL1MrI7chYD6eibiWuMmniSA9Qw=="],
+    "@danielsimonjr/mathts-gpu": ["@danielsimonjr/mathts-gpu@0.4.1", "", {}, "sha512-nsSyaz7uJC91UvAmPLBK6RQw1ViD52H2PB3b6QLoHS9oOhDJJuUWBF1iO2VZt4mBksFlImZv/Tw3X5Te7alskw=="],
 
-    "@danielsimonjr/mathts-matrix": ["@danielsimonjr/mathts-matrix@0.12.0", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.29.0", "@danielsimonjr/mathts-gpu": "^0.4.0", "@danielsimonjr/mathts-parallel": "^0.12.0" } }, "sha512-RyFMkjDpCZJ1F4wXx6+biB0oWu4MOdjn4Qj1nkLGdVOPgUXZjyQvZ+M18l/+UC9EdMr/elm1THejxmfUkVpgJg=="],
+    "@danielsimonjr/mathts-matrix": ["@danielsimonjr/mathts-matrix@0.13.2", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.1", "@danielsimonjr/mathts-gpu": "^0.4.1", "@danielsimonjr/mathts-parallel": "^0.12.1" } }, "sha512-uSKyYnqv2VfcNt9d+4z+f0VBGCznM5DtQvd9azfqIkE+jBBpfx8W0UXUSvvBxBJ4zvUkb4m2Ybtgr0GVLNdRvw=="],
 
-    "@danielsimonjr/mathts-parallel": ["@danielsimonjr/mathts-parallel@0.12.1", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.0", "@danielsimonjr/mathts-workerpool": "^0.5.2" } }, "sha512-nfTT76LLpixE8TxmeNJtoVlNxwNjuPtqdUhVEZ03HSxw8JwLwR/cpCqZ+TOfss1sUNLNj3tgGzj5xd5IC1xwsw=="],
+    "@danielsimonjr/mathts-parallel": ["@danielsimonjr/mathts-parallel@0.12.2", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.0", "@danielsimonjr/mathts-workerpool": "^0.6.0" } }, "sha512-hHXLeBkHbsMszo2EPSuotQXzWNMIOTC/LKdN1VntD3hU7QnbDkjWEZq6dRdbs6cDRc9kyAeOMzqArPHShJgnDQ=="],
 
-    "@danielsimonjr/mathts-tensor": ["@danielsimonjr/mathts-tensor@0.5.1", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.29.0", "@danielsimonjr/mathts-matrix": "^0.12.0" } }, "sha512-DorBCm9pxuGUvL6SZkaAPqA8OQsXK6duoJ7ZaZFpeuhsZ5L77tZV/bzwL7L72H31hnJ2bEknJoFr5g8MyWSSCw=="],
+    "@danielsimonjr/mathts-tensor": ["@danielsimonjr/mathts-tensor@0.5.3", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.1", "@danielsimonjr/mathts-matrix": "^0.13.1" } }, "sha512-5u99yid4CJnP5hgfjucCEk2W/npQLkN09YtG9zgjX8i80zOT2k4bi5qH3LbPHy+WIkJOE5g9iyqyrRvHBhnLMg=="],
 
-    "@danielsimonjr/mathts-workerpool": ["@danielsimonjr/mathts-workerpool@0.5.2", "", { "dependencies": { "workerpool": "npm:@danielsimonjr/workerpool@10.2.2" } }, "sha512-1TUcJrZkWKTWkTBjRKQdvUy7vfBxprNyoEtPXXyJi1OJrHCsdn13BJtIPNqZPoV3i/2WgSCxEORd3yrr3ZsEzA=="],
+    "@danielsimonjr/mathts-workerpool": ["@danielsimonjr/mathts-workerpool@0.6.0", "", { "dependencies": { "workerpool": "npm:@danielsimonjr/workerpool@10.2.2" } }, "sha512-hd3ApbnvXWPeId89bgo/gb7B8ZD/dh6wpYTO+u5bT3Embx4zgAGxZ2mL0N+VST65ywsGw08eOI4nLmZjyiAe1w=="],
 
     "@jridgewell/resolve-uri": ["@jridgewell/resolve-uri@3.1.2", "", {}, "sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw=="],
 
@@ -312,16 +312,8 @@
 
     "workerpool": ["@danielsimonjr/workerpool@10.2.2", "", {}, "sha512-2ku3pC7MzMWuAbLuS5AxUE3Dh2P75gf891Hi4RPoSkGtgo6ta7XlhOra19wtCea1ci6vcBx7MiMCt6oc9V2gBQ=="],
 
-    "@danielsimonjr/mathts-autograd/@danielsimonjr/mathts-tensor": ["@danielsimonjr/mathts-tensor@0.5.2", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.0", "@danielsimonjr/mathts-matrix": "^0.13.0" } }, "sha512-FAhObT7WIyOORAHIPaHxW8VHKPw8aVfMPh1lb4QSB6cpm/HZHktvaiPgJLVijiBLgrucNn0UUYt1JyA4IfUWCQ=="],
+    "@danielsimonjr/mathts-matrix/@danielsimonjr/mathts-parallel": ["@danielsimonjr/mathts-parallel@0.12.1", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.0", "@danielsimonjr/mathts-workerpool": "^0.5.2" } }, "sha512-nfTT76LLpixE8TxmeNJtoVlNxwNjuPtqdUhVEZ03HSxw8JwLwR/cpCqZ+TOfss1sUNLNj3tgGzj5xd5IC1xwsw=="],
 
-    "@danielsimonjr/mathts-functions/@danielsimonjr/mathts-expression": ["@danielsimonjr/mathts-expression@0.14.2", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.0" } }, "sha512-Vicrpt9D4Fw+2Rmwjh9VJdprGYTm55IqNEk6/Ul0qY83EMUO23OCwQExRj7JfoHxm5KG3YpwPWRxqBsWkXR7xQ=="],
-
-    "@danielsimonjr/mathts-parallel/@danielsimonjr/mathts-core": ["@danielsimonjr/mathts-core@0.30.0", "", { "dependencies": { "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4" } }, "sha512-FjI8eYZFzCV4A4Eu3+CVuuklQ7JjkLm32a42W9FiOuOxjoNtst7ytK0oadm3r0he4Co5G6zdZUX809qXe/pirA=="],
-
-    "@danielsimonjr/mathts-autograd/@danielsimonjr/mathts-tensor/@danielsimonjr/mathts-core": ["@danielsimonjr/mathts-core@0.30.0", "", { "dependencies": { "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4" } }, "sha512-FjI8eYZFzCV4A4Eu3+CVuuklQ7JjkLm32a42W9FiOuOxjoNtst7ytK0oadm3r0he4Co5G6zdZUX809qXe/pirA=="],
-
-    "@danielsimonjr/mathts-autograd/@danielsimonjr/mathts-tensor/@danielsimonjr/mathts-matrix": ["@danielsimonjr/mathts-matrix@0.13.0", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.0", "@danielsimonjr/mathts-gpu": "^0.4.0", "@danielsimonjr/mathts-parallel": "^0.12.1" } }, "sha512-jSieAtwwDa8m+7beIUssq730iCC/5h+uu7Sg+G69H2bVhH3wRaPlB50Q9g7ryHF5W30WvJckYqyPgvKCXN7pzg=="],
-
-    "@danielsimonjr/mathts-functions/@danielsimonjr/mathts-expression/@danielsimonjr/mathts-core": ["@danielsimonjr/mathts-core@0.30.0", "", { "dependencies": { "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4" } }, "sha512-FjI8eYZFzCV4A4Eu3+CVuuklQ7JjkLm32a42W9FiOuOxjoNtst7ytK0oadm3r0he4Co5G6zdZUX809qXe/pirA=="],
+    "@danielsimonjr/mathts-matrix/@danielsimonjr/mathts-parallel/@danielsimonjr/mathts-workerpool": ["@danielsimonjr/mathts-workerpool@0.5.2", "", { "dependencies": { "workerpool": "npm:@danielsimonjr/workerpool@10.2.2" } }, "sha512-1TUcJrZkWKTWkTBjRKQdvUy7vfBxprNyoEtPXXyJi1OJrHCsdn13BJtIPNqZPoV3i/2WgSCxEORd3yrr3ZsEzA=="],
   }
 }

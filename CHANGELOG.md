@@ -8,6 +8,10 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Changed
+
+- Bump the MathTS packages: autograd 0.7.1, core 0.30.3, functions 0.89.22, matrix 0.13.2. MathTS now defines Bq, Gy, Sv and kat with the SI dimension and scale UPT holds, so the gap test became an agreement test. UPT keeps its rows for their `kind` flag.
+
 ### Fixed
 
 - Windows path handling in `scripts/public-tsdoc-gaps.ts` and the help fast-path import walker. Both compared resolved paths against `/`, so three test files failed on Windows. Behaviour on POSIX is unchanged.
