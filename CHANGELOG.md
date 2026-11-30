@@ -8,6 +8,10 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Fixed
+
+- Windows path handling in `scripts/public-tsdoc-gaps.ts` and the help fast-path import walker. Both compared resolved paths against `/`, so three test files failed on Windows. Behaviour on POSIX is unchanged.
+
 ## [18.2.1] - 2026-11-24
 
 The dependency audit found zero vulnerabilities across 139 packages. This release retains the lockfile. In-range updates were available for MathTS autograd, expression and tensor, and fast-check.
