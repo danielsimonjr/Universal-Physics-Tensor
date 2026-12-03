@@ -22,8 +22,8 @@ export default defineConfig({
         branches: 85,
       },
     },
-  },
-  benchmark: {
-    include: ['bench/**/*.bench.ts'],
+    benchmark: {
+      include: ['bench/**/*.bench.ts'],
+    },
   },
 });

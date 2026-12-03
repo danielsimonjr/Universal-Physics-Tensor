@@ -15,17 +15,6 @@ updates:
       mathts:
         patterns:
           - "@danielsimonjr/mathts-*"
-    ignore:
-      # vitest 5 is an API migration for this repo, not a bump. `bench` is no longer a top-level
-      # export; it is a test-context fixture, so every bench() call in the 14 files under bench/
-      # must move inside a test() and await .run(). PR #177 was closed for this reason.
-      # Remove this rule once the benches are migrated.
-      - dependency-name: vitest
-        update-types: [version-update:semver-major]
-      # @vitest/* packages (coverage-v8 and the rest) peer-require the matching vitest major, so
-      # their major bump cannot install until vitest moves too.
-      - dependency-name: "@vitest/*"
-        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /

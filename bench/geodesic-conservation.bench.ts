@@ -100,9 +100,8 @@ const Q_PHI_0 = evaluateConservedCharge(XI_PHI_FN, P0 as [number, number, number
 // ---------------------------------------------------------------------------
 
 describe('PC-1.5: Mercury 100-orbit conservation diagnostic', () => {
-  test(`GL4 ${ORBITS} orbits × ${STEPS_PER_ORBIT} steps/orbit — max|ΔE/E| + max|ΔL/L|`, async ({ bench }) => {
-    // benchmarkTimeout (10 min cap) dropped — removed in vitest 4; tinybench
-    // `time`/`iterations` govern run length instead.
+  // The test timeout stops the run. GL4_BENCH_ORBITS scales the run length, so the cap is 10 min.
+  test(`GL4 ${ORBITS} orbits × ${STEPS_PER_ORBIT} steps/orbit — max|ΔE/E| + max|ΔL/L|`, { timeout: 600_000 }, async ({ bench }) => {
     await bench(`GL4 ${ORBITS} orbits × ${STEPS_PER_ORBIT} steps/orbit — max|ΔE/E| + max|ΔL/L|`, () => {
         const snapshots = integrateGeodesicGL4(INITIAL_STATE, {
           steps: STEPS,

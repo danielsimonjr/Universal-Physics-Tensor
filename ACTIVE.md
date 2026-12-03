@@ -20,6 +20,8 @@ Code review is a standing gate. ~~The owner's rule (2026-10-06): Tom deep-review
 
 ## Open tasks, easiest first
 
+- [x] Vitest 5: move the benchmarks in `bench/` to the `bench` fixture, and keep `npm run bench:ci` passing under the test timeout.
+  Done: vitest and `@vitest/coverage-v8` are 5.1.2. The two forward-mode `[100×100]` benchmarks timed out at 60 s on the first run of `bench:ci`; `bench/ad.bench.ts` and `bench/geodesic-conservation.bench.ts` now set a 10 min timeout. The Dependabot vitest-major ignore rule is removed.
 - [x] F15: read standard unit names, fractional unit powers and temperature intervals through the shared unit grammar (#740, #765–#767, #769).
 - [x] F23: account for catalog projection, route triage, candidate evidence, and dimensional audit coverage (#773, #785, #787, #788, #790).
 - [x] Kerr: distinguish the time coordinate, initialize circular and spherical turning points, report exact curvature and characteristic radii, and index supported metrics (#781, #782, #784, #825, #829).
