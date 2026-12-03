@@ -30,7 +30,7 @@
  * @see tests/fixtures/schwarzschild.ts  (fixture API)
  * @see docs/architecture/archive/pc-1.5-shapiro-residual-floor.md
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import {
   schwarzschildGInverseFn,
   schwarzschildDgInverseFn,
@@ -100,47 +100,45 @@ const Q_PHI_0 = evaluateConservedCharge(XI_PHI_FN, P0 as [number, number, number
 // ---------------------------------------------------------------------------
 
 describe('PC-1.5: Mercury 100-orbit conservation diagnostic', () => {
-  bench(
-    `GL4 ${ORBITS} orbits × ${STEPS_PER_ORBIT} steps/orbit — max|ΔE/E| + max|ΔL/L|`,
-    () => {
-      const snapshots = integrateGeodesicGL4(INITIAL_STATE, {
-        steps: STEPS,
-        tauMax: TAU_MAX,
-        gInverseFn: G_INV_FN,
-        dgInverseFn: DG_INV_FN,
-        domainMinRadius: 1.5 * r_s,
-      });
-
-      // Walk snapshots and accumulate max relative drift.
-      let maxDeltaE_over_E = 0;
-      let maxDeltaL_over_L = 0;
-
-      for (const snap of snapshots) {
-        const x = snap.x as [number, number, number, number];
-        const p = snap.p as [number, number, number, number];
-
-        const Q_T = evaluateConservedCharge(XI_T_FN, p, x);
-        const Q_PHI = evaluateConservedCharge(XI_PHI_FN, p, x);
-
-        const dE = Math.abs((Q_T - Q_T_0) / Q_T_0);
-        const dL = Math.abs((Q_PHI - Q_PHI_0) / Q_PHI_0);
-
-        if (dE > maxDeltaE_over_E) maxDeltaE_over_E = dE;
-        if (dL > maxDeltaL_over_L) maxDeltaL_over_L = dL;
-      }
-
-      // Emit the PC-1.5 diagnostic values to stdout during bench run.
-      // These are NOT assertions — the bench records the floor for the
-      // pc-1.5-shapiro-residual-floor.md write-up.
-      if (process.env.PC15_VERBOSE === '1') {
-        console.log(
-          `[PC-1.5 conservation] max|ΔE/E|=${maxDeltaE_over_E.toExponential(3)}` +
-          `  max|ΔL/L|=${maxDeltaL_over_L.toExponential(3)}` +
-          `  steps=${STEPS}  orbits=${ORBITS}`,
-        );
-      }
-    },
-    // benchmarkTimeout (10 min cap) dropped — removed in vitest 4; tinybench
-    // `time`/`iterations` govern run length instead.
-  );
+  // The test timeout stops the run. GL4_BENCH_ORBITS scales the run length, so the cap is 10 min.
+  test(`GL4 ${ORBITS} orbits × ${STEPS_PER_ORBIT} steps/orbit — max|ΔE/E| + max|ΔL/L|`, { timeout: 600_000 }, async ({ bench }) => {
+    await bench(`GL4 ${ORBITS} orbits × ${STEPS_PER_ORBIT} steps/orbit — max|ΔE/E| + max|ΔL/L|`, () => {
+        const snapshots = integrateGeodesicGL4(INITIAL_STATE, {
+          steps: STEPS,
+          tauMax: TAU_MAX,
+          gInverseFn: G_INV_FN,
+          dgInverseFn: DG_INV_FN,
+          domainMinRadius: 1.5 * r_s,
+        });
+  
+        // Walk snapshots and accumulate max relative drift.
+        let maxDeltaE_over_E = 0;
+        let maxDeltaL_over_L = 0;
+  
+        for (const snap of snapshots) {
+          const x = snap.x as [number, number, number, number];
+          const p = snap.p as [number, number, number, number];
+  
+          const Q_T = evaluateConservedCharge(XI_T_FN, p, x);
+          const Q_PHI = evaluateConservedCharge(XI_PHI_FN, p, x);
+  
+          const dE = Math.abs((Q_T - Q_T_0) / Q_T_0);
+          const dL = Math.abs((Q_PHI - Q_PHI_0) / Q_PHI_0);
+  
+          if (dE > maxDeltaE_over_E) maxDeltaE_over_E = dE;
+          if (dL > maxDeltaL_over_L) maxDeltaL_over_L = dL;
+        }
+  
+        // Emit the PC-1.5 diagnostic values to stdout during bench run.
+        // These are NOT assertions — the bench records the floor for the
+        // pc-1.5-shapiro-residual-floor.md write-up.
+        if (process.env.PC15_VERBOSE === '1') {
+          console.log(
+            `[PC-1.5 conservation] max|ΔE/E|=${maxDeltaE_over_E.toExponential(3)}` +
+            `  max|ΔL/L|=${maxDeltaL_over_L.toExponential(3)}` +
+            `  steps=${STEPS}  orbits=${ORBITS}`,
+          );
+        }
+      }).run();
+  });
 });

@@ -1,6 +1,6 @@
 # UPT Benchmarks
 
-Benchmark suite for `universal-physics-tensor`. Uses [Vitest bench](https://vitest.dev/guide/features.html#benchmarking) (tinybench under the hood, already bundled with Vitest — no extra install).
+Benchmark suite for `universal-physics-tensor`. Uses [Vitest benchmarking](https://vitest.dev/guide/benchmarking) (tinybench under the hood, already bundled with Vitest — no extra install). Each benchmark is a `test()` that calls `await bench(name, fn).run(options)` with the `bench` fixture.
 
 ## Requirements
 
@@ -12,7 +12,9 @@ Benchmark suite for `universal-physics-tensor`. Uses [Vitest bench](https://vite
 # Interactive benchmark run (human-readable output)
 npm run bench
 
-# One pass, written to bench/results.json (gitignored) for a side-by-side with an earlier run
+# One pass, written to bench/results.json (gitignored, JSON reporter) for a side-by-side with an earlier run.
+# The file is the vitest 5 JSON test report: each benchmark holds latency and throughput.
+# A results.json from vitest 4 has another shape and is not comparable field by field.
 npm run bench:ci
 ```
 

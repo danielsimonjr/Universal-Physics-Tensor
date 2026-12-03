@@ -21,7 +21,7 @@
  * @see src/numerical/gl4-integrator.ts  (gl4Step internals)
  * @see bench/geodesic-conservation.bench.ts  (IC reference)
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import {
   schwarzschildGInverseFn,
   schwarzschildDgInverseFn,
@@ -65,37 +65,33 @@ const DG_INV_FN = schwarzschildDgInverseFn(M_KG);
 const PICARD_OPTS = { picardTol: 1e-12, picardMaxIter: 50 };
 
 describe('PO-1: gl4Step allocation diagnostic (Mercury perihelion)', () => {
-  bench(
-    'gl4Step — one step at Mercury perihelion',
-    () => {
-      // One step per invocation. Picard inner-loop allocates per
-      // iteration; the bench accumulates allocator pressure across
-      // iterations because each call's Picard solver may run 1-3 iters.
-      gl4Step(
-        { x: X0 as readonly number[], p: P0 as readonly number[] },
-        H_STEP,
-        G_INV_FN,
-        DG_INV_FN,
-        PICARD_OPTS,
-      );
-    },
-    { iterations: 200, time: 5_000 },
-  );
+  test('gl4Step — one step at Mercury perihelion', async ({ bench }) => {
+    await bench('gl4Step — one step at Mercury perihelion', () => {
+        // One step per invocation. Picard inner-loop allocates per
+        // iteration; the bench accumulates allocator pressure across
+        // iterations because each call's Picard solver may run 1-3 iters.
+        gl4Step(
+          { x: X0 as readonly number[], p: P0 as readonly number[] },
+          H_STEP,
+          G_INV_FN,
+          DG_INV_FN,
+          PICARD_OPTS,
+        );
+      }).run({ iterations: 200, time: 5_000 });
+  });
 
-  bench(
-    'gl4Step — 100-step batch (amortize bench overhead)',
-    () => {
-      // Batched form: 100 sequential steps with state-advance.
-      // Lets the bench measure steady-state allocator cost rather than
-      // per-call setup overhead.
-      let state = { x: X0 as readonly number[], p: P0 as readonly number[] };
-      for (let i = 0; i < 100; i++) {
-        const result = gl4Step(state, H_STEP, G_INV_FN, DG_INV_FN, PICARD_OPTS);
-        // Use the advanced state as the new starting point.
-        // (Not a physically meaningful trajectory — bench-only.)
-        state = { x: result.x, p: result.p };
-      }
-    },
-    { iterations: 50, time: 10_000 },
-  );
+  test('gl4Step — 100-step batch (amortize bench overhead)', async ({ bench }) => {
+    await bench('gl4Step — 100-step batch (amortize bench overhead)', () => {
+        // Batched form: 100 sequential steps with state-advance.
+        // Lets the bench measure steady-state allocator cost rather than
+        // per-call setup overhead.
+        let state = { x: X0 as readonly number[], p: P0 as readonly number[] };
+        for (let i = 0; i < 100; i++) {
+          const result = gl4Step(state, H_STEP, G_INV_FN, DG_INV_FN, PICARD_OPTS);
+          // Use the advanced state as the new starting point.
+          // (Not a physically meaningful trajectory — bench-only.)
+          state = { x: result.x, p: result.p };
+        }
+      }).run({ iterations: 50, time: 10_000 });
+  });
 });

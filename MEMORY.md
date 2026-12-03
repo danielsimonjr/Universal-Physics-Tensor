@@ -34,8 +34,8 @@ read it.
   start without them.
   `@viz-js/viz` (SVG map rendering) stays an optional peer and must degrade when absent.
 - The lockfile is **`bun.lock` only** (no `package-lock.json`). **The repository root runs
-  `package-ecosystem: bun` in `.github/dependabot.yml`**, with the vitest semver-major ignore rule
-  (vitest 5 moves `bench` off the top-level export; the benches in `bench/` must migrate first). Do
+  `package-ecosystem: bun` in `.github/dependabot.yml`**. Each benchmark in `bench/` is a `test()`
+  that runs the `bench` fixture, so the test timeout also stops a benchmark. Do
   NOT add an `npm` entry: its job aborts at file fetching on a `bun.lock` root and proposes nothing.
   Check any change to that file by watching ONE Dependabot run; a parser failure is immediate. A
   manual bump is `bun outdated`, `bun update <pkg>`, then commit the regenerated `bun.lock`.

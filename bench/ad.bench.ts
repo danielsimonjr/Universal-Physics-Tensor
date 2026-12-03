@@ -25,7 +25,7 @@
  * Skipping MathTSEngine: vitest bench has no native bench.skip(); use a
  * conditional wrapper that no-ops when the engine is unavailable.
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import { MathTSEngine } from '../src/numerical/mathts-engine.js';
 import { hasAutogradSupport } from '../src/numerical/tensor-engine.js';
 import type { TensorEngine, EngineTensor } from '../src/numerical/tensor-engine.js';
@@ -65,6 +65,10 @@ function ones(shape: number[]): number | number[] | number[][] {
 // fromNested is sync on MathTSEngine — no await needed.
 // ---------------------------------------------------------------------------
 
+// Each benchmark runs inside a test, and the test timeout stops the run.
+// Forward mode at [100×100] does one pass per element, so it needs more than the 60 s default.
+const AD_BENCH_TIMEOUT_MS = 600_000;
+
 for (const shape of [[10], [100], [10, 10], [100, 100]] as number[][]) {
   const label = `[${shape.join('×')}]`;
   const xData = ones(shape);
@@ -73,12 +77,16 @@ for (const shape of [[10], [100], [10, 10], [100, 100]] as number[][]) {
   const f64X: EngineTensor = f64.fromNested(xData as never, shape);
 
   describe(`AD — shape ${label}`, () => {
-    bench(`Float64 forward fn=x*x shape=${label}`, async () => {
-      await f64.forwardGrad!((t) => f64.mul(t, t), f64X);
+    test(`Float64 forward fn=x*x shape=${label}`, { timeout: AD_BENCH_TIMEOUT_MS }, async ({ bench }) => {
+      await bench(`Float64 forward fn=x*x shape=${label}`, async () => {
+        await f64.forwardGrad!((t) => f64.mul(t, t), f64X);
+      }).run();
     });
 
-    bench(`Float64 reverse fn=x*x shape=${label}`, async () => {
-      await f64.reverseGrad!((t) => f64.mul(t, t), f64X);
+    test(`Float64 reverse fn=x*x shape=${label}`, { timeout: AD_BENCH_TIMEOUT_MS }, async ({ bench }) => {
+      await bench(`Float64 reverse fn=x*x shape=${label}`, async () => {
+        await f64.reverseGrad!((t) => f64.mul(t, t), f64X);
+      }).run();
     });
 
     if (mathtsAvailable && mathts !== null) {
@@ -88,12 +96,16 @@ for (const shape of [[10], [100], [10, 10], [100, 100]] as number[][]) {
       // (MathTSEngine matches the TensorEngine sync contract for fromNested).
       const mtX: EngineTensor = mt.fromNested(xData as never, shape);
 
-      bench(`MathTS forward fn=x*x shape=${label}`, async () => {
-        await mt.forwardGrad!((t) => mt.mul(t, t), mtX);
+      test(`MathTS forward fn=x*x shape=${label}`, { timeout: AD_BENCH_TIMEOUT_MS }, async ({ bench }) => {
+        await bench(`MathTS forward fn=x*x shape=${label}`, async () => {
+          await mt.forwardGrad!((t) => mt.mul(t, t), mtX);
+        }).run();
       });
 
-      bench(`MathTS reverse fn=x*x shape=${label}`, async () => {
-        await mt.reverseGrad!((t) => mt.mul(t, t), mtX);
+      test(`MathTS reverse fn=x*x shape=${label}`, { timeout: AD_BENCH_TIMEOUT_MS }, async ({ bench }) => {
+        await bench(`MathTS reverse fn=x*x shape=${label}`, async () => {
+          await mt.reverseGrad!((t) => mt.mul(t, t), mtX);
+        }).run();
       });
     }
   });

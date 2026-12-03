@@ -7,7 +7,7 @@
  * Baselines, not thresholds: no assertion gates the printed hz lines.
  * The symbol array is hoisted outside the bench callback.
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import { parseUnit } from '../src/dimensional/units.js';
 import { UNIT_DATA } from '../src/dimensional/unit-data.js';
 
@@ -18,13 +18,15 @@ const SYMBOLS: readonly string[] = [
 ];
 
 describe('unit table', () => {
-  bench('parseUnit over every symbol in the table', () => {
-    for (const symbol of SYMBOLS) {
-      try {
-        parseUnit(symbol);
-      } catch {
-        // Refused spellings throw and are caught; the loop measures 118 parses plus 6 caught refusal throws.
+  test('parseUnit over every symbol in the table', async ({ bench }) => {
+    await bench('parseUnit over every symbol in the table', () => {
+      for (const symbol of SYMBOLS) {
+        try {
+          parseUnit(symbol);
+        } catch {
+          // Refused spellings throw and are caught; the loop measures 118 parses plus 6 caught refusal throws.
+        }
       }
-    }
+    }).run();
   });
 });

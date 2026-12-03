@@ -46,7 +46,7 @@
     "test:watch": "vitest",
     "prepublishOnly": "npm run validate",
     "bench": "vitest bench",
-    "bench:ci": "vitest bench --run --outputJson bench/results.json",
+    "bench:ci": "vitest bench --run --reporter=default --reporter=json --outputFile.json=bench/results.json",
     "docs:deps": "bun tools/create-dependency-graph/create-dependency-graph.ts --root=. --include-tests",
     "physjs:table": "bun scripts/generate-physjs-table.ts",
     "docs:cli": "bun scripts/cli-reference.ts",
@@ -109,14 +109,14 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "@viz-js/viz": "^3.28.0",
     "fast-check": "^4.8.0",
     "js-yaml": "^5.0.0",
     "tree-sitter": "0.25.1",
     "tree-sitter-typescript": "0.23.2",
     "typescript": "^7.0.2",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@huggingface/transformers": "^4.3.2",

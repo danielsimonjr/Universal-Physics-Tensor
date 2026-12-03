@@ -1,4 +1,4 @@
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import { computeWeylTensor } from '../src/numerical/weyl-lowering.js';
 
 describe('Weyl tensor assembly (Schwarzschild vacuum approx)', () => {
@@ -40,7 +40,9 @@ describe('Weyl tensor assembly (Schwarzschild vacuum approx)', () => {
     metricInverse: gInv,
   };
 
-  bench('computeWeylTensor', () => {
-    computeWeylTensor(input);
+  test('computeWeylTensor', async ({ bench }) => {
+    await bench('computeWeylTensor', () => {
+      computeWeylTensor(input);
+    }).run();
   });
 });

@@ -5,14 +5,18 @@
  *
  * v0.4.5: first bench file in UPT. No threshold gates.
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 
 describe('Sanity — Math.sqrt (toolchain validation)', () => {
-  bench('Math.sqrt(2)', () => {
-    Math.sqrt(2);
+  test('Math.sqrt(2)', async ({ bench }) => {
+    await bench('Math.sqrt(2)', () => {
+      Math.sqrt(2);
+    }).run();
   });
 
-  bench('Math.sqrt loop x 1000', () => {
-    for (let i = 0; i < 1000; i++) Math.sqrt(i + 1);
+  test('Math.sqrt loop x 1000', async ({ bench }) => {
+    await bench('Math.sqrt loop x 1000', () => {
+      for (let i = 0; i < 1000; i++) Math.sqrt(i + 1);
+    }).run();
   });
 });

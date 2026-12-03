@@ -28,7 +28,7 @@
  *
  * @see src/numerical/pderiv.ts  (pderivNumericalFn)
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import {
   schwarzschildGFn,
   schwarzschildRs,
@@ -61,27 +61,23 @@ const GRID_POINTS: ReadonlyArray<[number, number, number, number]> = (() => {
 // ---------------------------------------------------------------------------
 
 describe('PD-grid: pderivNumericalFn order=2 vs order=4 (Schwarzschild 3×3)', () => {
-  bench(
-    'pderiv order=2 — 9 points × 4 directions = 36 derivative calls',
-    () => {
-      for (const x of GRID_POINTS) {
-        for (let mu = 0; mu < 4; mu++) {
-          pderivNumericalFn(G_FN, x, mu, { order: 2 });
+  test('pderiv order=2 — 9 points × 4 directions = 36 derivative calls', async ({ bench }) => {
+    await bench('pderiv order=2 — 9 points × 4 directions = 36 derivative calls', () => {
+        for (const x of GRID_POINTS) {
+          for (let mu = 0; mu < 4; mu++) {
+            pderivNumericalFn(G_FN, x, mu, { order: 2 });
+          }
         }
-      }
-    },
-    { iterations: 100, time: 5_000 },
-  );
+      }).run({ iterations: 100, time: 5_000 });
+  });
 
-  bench(
-    'pderiv order=4 — 9 points × 4 directions = 36 derivative calls (v0.6.0 default)',
-    () => {
-      for (const x of GRID_POINTS) {
-        for (let mu = 0; mu < 4; mu++) {
-          pderivNumericalFn(G_FN, x, mu, { order: 4 });
+  test('pderiv order=4 — 9 points × 4 directions = 36 derivative calls (v0.6.0 default)', async ({ bench }) => {
+    await bench('pderiv order=4 — 9 points × 4 directions = 36 derivative calls (v0.6.0 default)', () => {
+        for (const x of GRID_POINTS) {
+          for (let mu = 0; mu < 4; mu++) {
+            pderivNumericalFn(G_FN, x, mu, { order: 4 });
+          }
         }
-      }
-    },
-    { iterations: 100, time: 5_000 },
-  );
+      }).run({ iterations: 100, time: 5_000 });
+  });
 });
