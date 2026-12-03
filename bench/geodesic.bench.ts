@@ -29,7 +29,7 @@
  * @see bench/fixtures/schwarzschild.ts        (Christoffel closure, bench-local copy)
  * @see tests/numerical/schwarzschild-radial-geodesic.test.ts (conformance test)
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import { integrateGeodesic } from '../src/numerical/geodesic-integrator.js';  // F12
 import { schwarzschildChristoffelFn, schwarzschildRs } from './fixtures/schwarzschild.js';
 
@@ -79,28 +79,25 @@ const INFALL_INPUTS_BASE = {
 // ---------------------------------------------------------------------------
 
 describe('Schwarzschild radial infall — 1k RK4 steps', () => {
-  bench(
-    'integrateGeodesic (1 000 steps)',
-    () => {
-      integrateGeodesic({ ...INFALL_INPUTS_BASE, steps: 1_000 });
-    },
-  );
+  test('integrateGeodesic (1 000 steps)', async ({ bench }) => {
+    await bench('integrateGeodesic (1 000 steps)', () => {
+        integrateGeodesic({ ...INFALL_INPUTS_BASE, steps: 1_000 });
+      }).run();
+  });
 });
 
 describe('Schwarzschild radial infall — 5k RK4 steps', () => {
-  bench(
-    'integrateGeodesic (5 000 steps)',
-    () => {
-      integrateGeodesic({ ...INFALL_INPUTS_BASE, steps: 5_000 });
-    },
-  );
+  test('integrateGeodesic (5 000 steps)', async ({ bench }) => {
+    await bench('integrateGeodesic (5 000 steps)', () => {
+        integrateGeodesic({ ...INFALL_INPUTS_BASE, steps: 5_000 });
+      }).run();
+  });
 });
 
 describe('Schwarzschild radial infall — 10k RK4 steps', () => {
-  bench(
-    'integrateGeodesic (10 000 steps)',
-    () => {
-      integrateGeodesic({ ...INFALL_INPUTS_BASE, steps: 10_000 });
-    },
-  );
+  test('integrateGeodesic (10 000 steps)', async ({ bench }) => {
+    await bench('integrateGeodesic (10 000 steps)', () => {
+        integrateGeodesic({ ...INFALL_INPUTS_BASE, steps: 10_000 });
+      }).run();
+  });
 });

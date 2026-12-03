@@ -21,7 +21,7 @@
  * @see src/numerical/curvature-lowering-helpers.ts (riemannLowerAt)
  */
 
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import {
   schwarzschildGFn,
   schwarzschildGInverseFn,
@@ -54,30 +54,24 @@ const G_INV_MERCURY = G_INV_FN(X_MERCURY);
 const G_INV_NEAR_HORIZON = G_INV_FN(X_NEAR_HORIZON);
 
 describe('O-3: Kretschmann scalar (compute-only, Riemann pre-built)', () => {
-  bench(
-    'computeKretschmann @ r=3·r_s (Mercury orbit)',
-    () => {
-      computeKretschmann(R_MERCURY, G_INV_MERCURY);
-    },
-    { iterations: 200, time: 5_000 },
-  );
+  test('computeKretschmann @ r=3·r_s (Mercury orbit)', async ({ bench }) => {
+    await bench('computeKretschmann @ r=3·r_s (Mercury orbit)', () => {
+        computeKretschmann(R_MERCURY, G_INV_MERCURY);
+      }).run({ iterations: 200, time: 5_000 });
+  });
 
-  bench(
-    'computeKretschmann @ r=1.5·r_s (near horizon, K-magnitude amplified)',
-    () => {
-      computeKretschmann(R_NEAR_HORIZON, G_INV_NEAR_HORIZON);
-    },
-    { iterations: 200, time: 5_000 },
-  );
+  test('computeKretschmann @ r=1.5·r_s (near horizon, K-magnitude amplified)', async ({ bench }) => {
+    await bench('computeKretschmann @ r=1.5·r_s (near horizon, K-magnitude amplified)', () => {
+        computeKretschmann(R_NEAR_HORIZON, G_INV_NEAR_HORIZON);
+      }).run({ iterations: 200, time: 5_000 });
+  });
 });
 
 describe('O-3: Kretschmann scalar (full pipeline incl. Riemann FD-build)', () => {
-  bench(
-    'riemannLowerAt + computeKretschmann @ r=3·r_s',
-    () => {
-      const R = riemannLowerAt(X_MERCURY, G_FN, G_INV_FN, N, ENGINE);
-      computeKretschmann(R, G_INV_MERCURY);
-    },
-    { iterations: 30, time: 5_000 },
-  );
+  test('riemannLowerAt + computeKretschmann @ r=3·r_s', async ({ bench }) => {
+    await bench('riemannLowerAt + computeKretschmann @ r=3·r_s', () => {
+        const R = riemannLowerAt(X_MERCURY, G_FN, G_INV_FN, N, ENGINE);
+        computeKretschmann(R, G_INV_MERCURY);
+      }).run({ iterations: 30, time: 5_000 });
+  });
 });

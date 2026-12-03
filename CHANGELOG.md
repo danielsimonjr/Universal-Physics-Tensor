@@ -10,6 +10,8 @@ from v0.1.0 onward.
 
 ### Changed
 
+- Upgrade vitest and `@vitest/coverage-v8` from 4.1 to 5.1.2. Vitest 5 removed the top-level `bench` export and the `--outputJson` flag, so the 16 files in `bench/` now define each benchmark with the `bench` fixture of a `test()` (`await bench(name, fn).run(options)`), and `npm run bench:ci` writes `bench/results.json` through the JSON reporter. Benchmark names, functions and run options are unchanged. No test, timeout or threshold changed.
+
 - Bump the MathTS packages: autograd 0.7.1, core 0.30.3, functions 0.89.22, matrix 0.13.2. MathTS now defines Bq, Gy, Sv and kat with the SI dimension and scale UPT holds, so the gap test became an agreement test. UPT keeps its rows for their `kind` flag.
 
 ### Fixed

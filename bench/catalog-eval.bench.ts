@@ -9,7 +9,7 @@
  * Input records are built OUTSIDE the bench callback so the loop measures
  * evaluation cost, not record-building cost.
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import { BRIDGE_EVALUATORS, evaluateBridge } from '../src/bridges/evaluators.js';
 
 // The sample values every required evaluator input binds. Copied verbatim from
@@ -70,7 +70,9 @@ const EVALUATOR_INPUTS: readonly (readonly [number, Record<string, number>])[] =
 ].map(([id, spec]) => [id, Object.fromEntries(spec.inputKeys.map((k) => [k, sample[k]]))]);
 
 describe('121 bridge catalog evaluators', () => {
-  bench('evaluateBridge over the 121 bridge catalog evaluators, sample inputs', () => {
-    for (const [id, inputs] of EVALUATOR_INPUTS) evaluateBridge(id, inputs);
+  test('evaluateBridge over the 121 bridge catalog evaluators, sample inputs', async ({ bench }) => {
+    await bench('evaluateBridge over the 121 bridge catalog evaluators, sample inputs', () => {
+      for (const [id, inputs] of EVALUATOR_INPUTS) evaluateBridge(id, inputs);
+    }).run();
   });
 });

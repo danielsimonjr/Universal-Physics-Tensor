@@ -19,7 +19,7 @@
  * @see src/numerical/covariant-eikonal.ts
  * @see docs/architecture/archive/pc-1.5-shapiro-residual-floor.md
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import { evaluateCovariantEikonalNumerical } from '../src/numerical/covariant-eikonal.js';
 import { C_SI, G_SI } from '../src/core/constants.js';
 
@@ -55,19 +55,18 @@ const STEP_COUNTS = [256, 1024, 2048, 4096, 8192] as const;
 
 describe('PC-1.5: BE-37 step-count sweep (Earth-Mars, radial, b=0)', () => {
   for (const N of STEP_COUNTS) {
-    bench(
-      `BE-37 GL4 Shapiro, ${N} steps`,
-      async () => {
-        await evaluateCovariantEikonalNumerical({
-          M_kg: M_SUN,
-          R_far_m: R_FAR_M,
-          R_near_m: R_NEAR_M,
-          b_m: 0,
-          steps: N,
-        });
-      },
+    test(`BE-37 GL4 Shapiro, ${N} steps`, async ({ bench }) => {
       // benchmarkTimeout (2 min cap) dropped — removed in vitest 4; tinybench
       // `time`/`iterations` govern run length instead.
-    );
+      await bench(`BE-37 GL4 Shapiro, ${N} steps`, async () => {
+          await evaluateCovariantEikonalNumerical({
+            M_kg: M_SUN,
+            R_far_m: R_FAR_M,
+            R_near_m: R_NEAR_M,
+            b_m: 0,
+            steps: N,
+          });
+        }).run();
+    });
   }
 });

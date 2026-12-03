@@ -22,7 +22,7 @@
  *
  * @see src/numerical/curvature-lowering-helpers.ts  (FD pipeline + contractRiemannJS)
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import {
   schwarzschildGFn,
   schwarzschildGInverseFn,
@@ -61,31 +61,27 @@ function buildRiemannAtPoint(): number[][][][] {
 // ---------------------------------------------------------------------------
 
 describe('PO-2: curvature-lowering pipeline (Schwarzschild r=3·r_s)', () => {
-  bench(
-    'Riemann FD-pipeline only (christoffelAt + dGammaAt + buildRiemann)',
-    () => {
-      buildRiemannAtPoint();
-    },
-    { iterations: 50, time: 5_000 },
-  );
+  test('Riemann FD-pipeline only (christoffelAt + dGammaAt + buildRiemann)', async ({ bench }) => {
+    await bench('Riemann FD-pipeline only (christoffelAt + dGammaAt + buildRiemann)', () => {
+        buildRiemannAtPoint();
+      }).run({ iterations: 50, time: 5_000 });
+  });
 
-  bench(
-    'Riemann + Ricci contraction (full pipeline)',
-    () => {
-      const Rup = buildRiemannAtPoint();
-      // Flatten and contract: R^λ_{μλν} → R_{μν} (Carroll Eq. 3.91).
-      const flat: number[] = [];
-      for (let i = 0; i < N; i++) {
-        for (let j = 0; j < N; j++) {
-          for (let k = 0; k < N; k++) {
-            for (let l = 0; l < N; l++) {
-              flat.push(Rup[i][j][k][l]);
+  test('Riemann + Ricci contraction (full pipeline)', async ({ bench }) => {
+    await bench('Riemann + Ricci contraction (full pipeline)', () => {
+        const Rup = buildRiemannAtPoint();
+        // Flatten and contract: R^λ_{μλν} → R_{μν} (Carroll Eq. 3.91).
+        const flat: number[] = [];
+        for (let i = 0; i < N; i++) {
+          for (let j = 0; j < N; j++) {
+            for (let k = 0; k < N; k++) {
+              for (let l = 0; l < N; l++) {
+                flat.push(Rup[i][j][k][l]);
+              }
             }
           }
         }
-      }
-      contractRiemannJS(flat, N, { upperAxis: 0, lowerAxis: 2, outAxes: [1, 3] });
-    },
-    { iterations: 50, time: 5_000 },
-  );
+        contractRiemannJS(flat, N, { upperAxis: 0, lowerAxis: 2, outAxes: [1, 3] });
+      }).run({ iterations: 50, time: 5_000 });
+  });
 });

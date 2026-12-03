@@ -45,7 +45,7 @@
  * @see src/numerical/gl4-integrator.ts  (integrateGeodesicGL4)
  * @see tests/fixtures/schwarzschild.ts  (schwarzschildGInverseFn etc.)
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import {
   schwarzschildGInverseFn,
   schwarzschildDgInverseFn,
@@ -131,30 +131,28 @@ const SAMPLE_X: readonly number[] = [0, r_p, Math.PI / 2, 0];
 // ---------------------------------------------------------------------------
 
 describe('BR-2 baseline: GL4 Mercury 1000-step profiling', () => {
-  bench(
-    'GL4 Mercury 1000 steps (full — nested-Christoffel baseline)',
-    () => {
-      integrateGeodesicGL4(INITIAL_STATE, {
-        steps: STEPS,
-        tauMax: TAU_MAX,
-        gInverseFn: G_INV_FN,
-        dgInverseFn: DG_INV_FN,
-        domainMinRadius: 1.5 * r_s,
-      });
-    },
+  test('GL4 Mercury 1000 steps (full — nested-Christoffel baseline)', async ({ bench }) => {
     // benchmarkTimeout (5 min cap) dropped — removed in vitest 4; tinybench
     // `time`/`iterations` govern run length instead.
-  );
+    await bench('GL4 Mercury 1000 steps (full — nested-Christoffel baseline)', () => {
+        integrateGeodesicGL4(INITIAL_STATE, {
+          steps: STEPS,
+          tauMax: TAU_MAX,
+          gInverseFn: G_INV_FN,
+          dgInverseFn: DG_INV_FN,
+          domainMinRadius: 1.5 * r_s,
+        });
+      }).run();
+  });
 
-  bench(
-    `Christoffel-only at Mercury sample rate (${CHRISTOFFEL_EVALS_PER_STEP} evals/call)`,
-    () => {
-      // Tight loop mirroring the per-step Christoffel call rate.
-      // Each iteration corresponds to one full GL4 step's worth of
-      // Christoffel evaluations.
-      for (let i = 0; i < CHRISTOFFEL_EVALS_PER_STEP; i++) {
-        CHRISTOFFEL_FN(SAMPLE_X);
-      }
-    },
-  );
+  test(`Christoffel-only at Mercury sample rate (${CHRISTOFFEL_EVALS_PER_STEP} evals/call)`, async ({ bench }) => {
+    await bench(`Christoffel-only at Mercury sample rate (${CHRISTOFFEL_EVALS_PER_STEP} evals/call)`, () => {
+        // Tight loop mirroring the per-step Christoffel call rate.
+        // Each iteration corresponds to one full GL4 step's worth of
+        // Christoffel evaluations.
+        for (let i = 0; i < CHRISTOFFEL_EVALS_PER_STEP; i++) {
+          CHRISTOFFEL_FN(SAMPLE_X);
+        }
+      }).run();
+  });
 });

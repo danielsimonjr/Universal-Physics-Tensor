@@ -32,7 +32,7 @@
  * @see src/bridges/equations/be-37-shapiro-delay.ts (evaluateBE37EikonalNumerical)
  * @see src/numerical/covariant-eikonal.ts (evaluateCovariantEikonalNumerical)
  */
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import { evaluateCovariantEikonalNumerical } from '../src/numerical/covariant-eikonal.js';
 
 // ---------------------------------------------------------------------------
@@ -58,10 +58,9 @@ const COVARIANT_INPUTS = {
 // ---------------------------------------------------------------------------
 
 describe('covariant eikonal — GL4 null-geodesic Shapiro delay', () => {
-  bench(
-    'evaluateCovariantEikonalNumerical (GL4, 2048 steps, solar geometry)',
-    async () => {
-      await evaluateCovariantEikonalNumerical(COVARIANT_INPUTS);
-    },
-  );
+  test('evaluateCovariantEikonalNumerical (GL4, 2048 steps, solar geometry)', async ({ bench }) => {
+    await bench('evaluateCovariantEikonalNumerical (GL4, 2048 steps, solar geometry)', async () => {
+        await evaluateCovariantEikonalNumerical(COVARIANT_INPUTS);
+      }).run();
+  });
 });

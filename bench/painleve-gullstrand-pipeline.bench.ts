@@ -22,7 +22,7 @@
  * @see src/numerical/kretschmann.ts (computeKretschmann)
  */
 
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import {
   painleveGullstrandGFn,
   painleveGullstrandGInverseFn,
@@ -45,23 +45,17 @@ const X_AT_HORIZON: readonly number[] = [0, r_s, Math.PI / 2, 0];
 const X_INSIDE_HORIZON: readonly number[] = [0, 0.5 * r_s, Math.PI / 2, 0];
 
 describe('O-6: PG metric closures (single-call cost)', () => {
-  bench(
-    'painleveGullstrandGFn @ r=10·r_s (far field)',
-    () => { PG_G(X_FAR); },
-    { iterations: 500, time: 3_000 },
-  );
+  test('painleveGullstrandGFn @ r=10·r_s (far field)', async ({ bench }) => {
+    await bench('painleveGullstrandGFn @ r=10·r_s (far field)', () => { PG_G(X_FAR); }).run({ iterations: 500, time: 3_000 });
+  });
 
-  bench(
-    'painleveGullstrandGFn @ r=r_s (AT horizon)',
-    () => { PG_G(X_AT_HORIZON); },
-    { iterations: 500, time: 3_000 },
-  );
+  test('painleveGullstrandGFn @ r=r_s (AT horizon)', async ({ bench }) => {
+    await bench('painleveGullstrandGFn @ r=r_s (AT horizon)', () => { PG_G(X_AT_HORIZON); }).run({ iterations: 500, time: 3_000 });
+  });
 
-  bench(
-    'painleveGullstrandGInverseFn @ r=0.5·r_s (inside horizon)',
-    () => { PG_G_INV(X_INSIDE_HORIZON); },
-    { iterations: 500, time: 3_000 },
-  );
+  test('painleveGullstrandGInverseFn @ r=0.5·r_s (inside horizon)', async ({ bench }) => {
+    await bench('painleveGullstrandGInverseFn @ r=0.5·r_s (inside horizon)', () => { PG_G_INV(X_INSIDE_HORIZON); }).run({ iterations: 500, time: 3_000 });
+  });
 });
 
 
@@ -69,22 +63,18 @@ describe('O-6: PG metric closures (single-call cost)', () => {
 // Float64Array(16) layout directly — the v0.9.0 H-1 unflatten shim removed.
 
 describe('O-6: PG full pipeline (Riemann FD-build + Kretschmann)', () => {
-  bench(
-    'riemannLowerAt + computeKretschmann @ r=10·r_s (PG far field)',
-    () => {
-      const R = riemannLowerAt(X_FAR, PG_G, PG_G_INV, N, ENGINE);
-      computeKretschmann(R, PG_G_INV(X_FAR));
-    },
-    { iterations: 30, time: 5_000 },
-  );
+  test('riemannLowerAt + computeKretschmann @ r=10·r_s (PG far field)', async ({ bench }) => {
+    await bench('riemannLowerAt + computeKretschmann @ r=10·r_s (PG far field)', () => {
+        const R = riemannLowerAt(X_FAR, PG_G, PG_G_INV, N, ENGINE);
+        computeKretschmann(R, PG_G_INV(X_FAR));
+      }).run({ iterations: 30, time: 5_000 });
+  });
 
-  bench(
-    'riemannLowerAt + computeKretschmann @ r=1.5·r_s (PG near horizon)',
-    () => {
-      const X = [0, 1.5 * r_s, Math.PI / 2, 0] as const;
-      const R = riemannLowerAt(X, PG_G, PG_G_INV, N, ENGINE);
-      computeKretschmann(R, PG_G_INV(X));
-    },
-    { iterations: 30, time: 5_000 },
-  );
+  test('riemannLowerAt + computeKretschmann @ r=1.5·r_s (PG near horizon)', async ({ bench }) => {
+    await bench('riemannLowerAt + computeKretschmann @ r=1.5·r_s (PG near horizon)', () => {
+        const X = [0, 1.5 * r_s, Math.PI / 2, 0] as const;
+        const R = riemannLowerAt(X, PG_G, PG_G_INV, N, ENGINE);
+        computeKretschmann(R, PG_G_INV(X));
+      }).run({ iterations: 30, time: 5_000 });
+  });
 });
