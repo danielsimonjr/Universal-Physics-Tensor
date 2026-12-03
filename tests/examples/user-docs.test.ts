@@ -129,9 +129,21 @@ function textFenceLines(section: string): string[] {
   );
 }
 
-function runCli(args: string[]): { status: number; stdout: string; stderr: string } {
+const spawnCounts = new Map<string, number>();
+
+type CliRun = { status: number; stdout: string; stderr: string };
+const cliRuns = new Map<string, CliRun>();
+
+/** One process start per distinct command: the output of a built CLI does not change within a run. */
+function runCli(args: string[]): CliRun {
+  const key = JSON.stringify(args);
+  const known = cliRuns.get(key);
+  if (known !== undefined) return known;
+  spawnCounts.set(key, (spawnCounts.get(key) ?? 0) + 1);
   const result = spawnSync(process.execPath, [join(root, 'bin/upt.mjs'), ...args], { cwd: root, encoding: 'utf8' });
-  return { status: result.status ?? 1, stdout: result.stdout ?? '', stderr: result.stderr ?? '' };
+  const run = { status: result.status ?? 1, stdout: result.stdout ?? '', stderr: result.stderr ?? '' };
+  cliRuns.set(key, run);
+  return run;
 }
 
 /** A pasted result line (a number, optionally with a unit), not a table id. */
@@ -356,5 +368,15 @@ describe('docs/user guides', () => {
       expect(started, `getting-started links ${tutorial}`).toContain(`](tutorials/${tutorial}.md)`);
     }
     expect(catalog, 'the catalog guide does not link the tutorials').not.toContain('tutorials/');
+  });
+});
+
+// Every distinct `upt` command costs one process start, 3 to 9 s on a loaded Windows machine.
+// The guide checks and their CONTROL mutations share one result per command, so the file stays
+// well inside the per-test limit without a longer timeout.
+describe('the CLI runs once per command', () => {
+  it('no command is spawned more than once in this file', () => {
+    const repeated = [...spawnCounts].filter(([, n]) => n > 1).map(([key, n]) => `${key} x${n}`);
+    expect(repeated).toEqual([]);
   });
 });
