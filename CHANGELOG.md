@@ -8,6 +8,10 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Documentation
+
+- `docs/planning/Workbench-Stack-Proposal.md`: a proposal to use MathTS, SciengJS, fourJS, MemoryJS, OpenUI and Stricli with UPT. The recommendation is to keep the kernel and add a separate workbench layer in five steps. No code changes.
+
 ### Changed
 
 - Upgrade vitest and `@vitest/coverage-v8` from 4.1 to 5.1.2. Vitest 5 removed the top-level `bench` export and the `--outputJson` flag, so the 16 files in `bench/` now define each benchmark with the `bench` fixture of a `test()` (`await bench(name, fn).run(options)`), and `npm run bench:ci` writes `bench/results.json` through the JSON reporter. Benchmark names, functions and run options are unchanged. No test or threshold changed. Each benchmark now runs under the test timeout (60 s in the bench project), which the old form did not have, and a slow benchmark now takes 64 samples by default. The forward-mode `[100×100]` benchmarks in `bench/ad.bench.ts` take about 170 s each and timed out, so `bench/ad.bench.ts` and `bench/geodesic-conservation.bench.ts` set a 10 min timeout. `bench/results.json` is now the JSON test report (each benchmark holds `latency` and `throughput`), so a file from an earlier vitest is not comparable field by field. The `benchmark.include` key of `vitest.config.ts` moved under `test`, where vitest reads it. The Dependabot rule that ignored vitest majors until this migration is removed.
