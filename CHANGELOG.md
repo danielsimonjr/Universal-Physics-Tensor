@@ -20,6 +20,7 @@ from v0.1.0 onward.
 
 ### Fixed
 
+- `tests/examples/tutorials.test.ts` runs one test for each `ts` fence and for each `upt` command of the tutorials. Before, one test ran every command in sequence inside one 60 s limit. A command start costs about 3 s on a slow machine (the import of `@danielsimonjr/mathts-functions` alone took 1.3 s to 1.4 s in three measurements), so the pre-push gate failed on that limit in four full runs. The assertions are the same; each command now has the limit to itself.
 - `tests/examples/user-docs.test.ts` starts the CLI once per distinct command. The CONTROL tests started it again for every mutation, so on a loaded Windows machine (3 to 9 s per start) the wrong-digit CONTROL ran 38 to 82 s against the 60 s test limit and timed out. A new test fails when any command starts more than once. The file runs in 29 s instead of 195 s. The run cache is keyed by the argument list (`JSON.stringify`), so two lists that differ only in where a space falls do not share a result.
 
 - Windows path handling in `scripts/public-tsdoc-gaps.ts` and the help fast-path import walker. Both compared resolved paths against `/`, so three test files failed on Windows. Behaviour on POSIX is unchanged.

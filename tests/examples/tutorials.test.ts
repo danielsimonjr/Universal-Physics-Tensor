@@ -191,27 +191,29 @@ describe('docs/user/tutorials', () => {
     }
   });
 
-  it('every ts fence is extracted verbatim, exits 0, and matches its stated text fence', () => {
-    for (const file of TUTORIALS) {
-      for (const [index, source] of tsFences(file).entries()) {
-        const result = runFence(source);
-        expect(result.status, `${file} ts fence ${index}: ${result.stderr}`).toBe(0);
-        const label = `ts fence ${index}`;
-        assertGuideMatchesStdout(file, label, statedAfterTsFence(file, source), result.stdout, statedAfterTsBody(file, source));
-      }
-    }
+  // One test for each fence and for each command. Each one starts a Node process. A process start
+  // costs seconds on a slow machine, so one test that ran them all had no margin in its time limit.
+  const TS_CASES = TUTORIALS.flatMap((file) => tsFences(file).map((source, index) => [file, index, source] as const));
+  const BASH_CASES = TUTORIALS.flatMap((file) => bashCommands(file).map((command) => [file, command] as const));
+
+  it('finds ts fences and bash commands to run', () => {
+    expect(TS_CASES.length).toBeGreaterThan(0);
+    expect(BASH_CASES.length).toBeGreaterThan(0);
   });
 
-  it('every bash command exits 0 and matches its stated text fence', () => {
-    for (const file of TUTORIALS) {
-      for (const command of bashCommands(file)) {
-        const result = runCli(argv(command).slice(1));
-        expect(result.status, `${file} \`${command}\`: ${result.stderr}`).toBe(0);
-        const prints = statedOutput(file, command);
-        expect(prints, `${file} \`${command}\` has a following text fence`).toBeTruthy();
-        assertGuideMatchesStdout(file, command, prints!, result.stdout, statedFenceBody(file, command));
-      }
-    }
+  it.each(TS_CASES)('%s ts fence %i is extracted verbatim, exits 0, and matches its stated text fence', (file, index, source) => {
+    const result = runFence(source);
+    expect(result.status, `${file} ts fence ${index}: ${result.stderr}`).toBe(0);
+    const label = `ts fence ${index}`;
+    assertGuideMatchesStdout(file, label, statedAfterTsFence(file, source), result.stdout, statedAfterTsBody(file, source));
+  });
+
+  it.each(BASH_CASES)('%s: %s exits 0 and matches its stated text fence', (file, command) => {
+    const result = runCli(argv(command).slice(1));
+    expect(result.status, `${file} \`${command}\`: ${result.stderr}`).toBe(0);
+    const prints = statedOutput(file, command);
+    expect(prints, `${file} \`${command}\` has a following text fence`).toBeTruthy();
+    assertGuideMatchesStdout(file, command, prints!, result.stdout, statedFenceBody(file, command));
   });
 
   it('every pasted text fence is claimed by exactly one command or ts fence', () => {
