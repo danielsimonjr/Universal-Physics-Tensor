@@ -8,6 +8,10 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Documentation
+
+- `docs/planning/Workbench-Stack-Proposal.md`: a proposal to use MathTS, SciengJS, fourJS, MemoryJS, OpenUI and Stricli with UPT. The recommendation is to keep the kernel and add a separate workbench layer in five steps. No code changes.
+
 ### Changed
 
 - Upgrade vitest and `@vitest/coverage-v8` from 4.1 to 5.1.2. Vitest 5 removed the top-level `bench` export and the `--outputJson` flag, so the 16 files in `bench/` now define each benchmark with the `bench` fixture of a `test()` (`await bench(name, fn).run(options)`), and `npm run bench:ci` writes `bench/results.json` through the JSON reporter. Benchmark names, functions and run options are unchanged. No test or threshold changed. Each benchmark now runs under the test timeout (60 s in the bench project), which the old form did not have, and a slow benchmark now takes 64 samples by default. The forward-mode `[100×100]` benchmarks in `bench/ad.bench.ts` take about 170 s each and timed out, so `bench/ad.bench.ts` and `bench/geodesic-conservation.bench.ts` set a 10 min timeout. `bench/results.json` is now the JSON test report (each benchmark holds `latency` and `throughput`), so a file from an earlier vitest is not comparable field by field. The `benchmark.include` key of `vitest.config.ts` moved under `test`, where vitest reads it. The Dependabot rule that ignored vitest majors until this migration is removed.
@@ -16,6 +20,7 @@ from v0.1.0 onward.
 
 ### Fixed
 
+- `tests/examples/tutorials.test.ts` runs one test for each `ts` fence and for each `upt` command of the tutorials. Before, one test ran every command in sequence inside one 60 s limit. A command start costs about 3 s on a slow machine (the import of `@danielsimonjr/mathts-functions` alone took 1.3 s to 1.4 s in three measurements), so the pre-push gate failed on that limit in four full runs. The assertions are the same; each command now has the limit to itself.
 - `tests/examples/user-docs.test.ts` starts the CLI once per distinct command. The CONTROL tests started it again for every mutation, so on a loaded Windows machine (3 to 9 s per start) the wrong-digit CONTROL ran 38 to 82 s against the 60 s test limit and timed out. A new test fails when any command starts more than once. The file runs in 29 s instead of 195 s. The run cache is keyed by the argument list (`JSON.stringify`), so two lists that differ only in where a space falls do not share a result.
 
 - Windows path handling in `scripts/public-tsdoc-gaps.ts` and the help fast-path import walker. Both compared resolved paths against `/`, so three test files failed on Windows. Behaviour on POSIX is unchanged.
