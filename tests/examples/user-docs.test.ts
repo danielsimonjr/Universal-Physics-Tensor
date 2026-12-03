@@ -136,7 +136,7 @@ const cliRuns = new Map<string, CliRun>();
 
 /** One process start per distinct command: the output of a built CLI does not change within a run. */
 function runCli(args: string[]): CliRun {
-  const key = args.join(' ');
+  const key = JSON.stringify(args);
   const known = cliRuns.get(key);
   if (known !== undefined) return known;
   spawnCounts.set(key, (spawnCounts.get(key) ?? 0) + 1);

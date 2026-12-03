@@ -14,7 +14,7 @@ from v0.1.0 onward.
 
 ### Fixed
 
-- `tests/examples/user-docs.test.ts` starts the CLI once per distinct command. The CONTROL tests started it again for every mutation, so on a loaded Windows machine (3 to 9 s per start) the wrong-digit CONTROL ran 38 to 82 s against the 60 s test limit and timed out. A new test fails when any command starts more than once. The file runs in 29 s instead of 195 s.
+- `tests/examples/user-docs.test.ts` starts the CLI once per distinct command. The CONTROL tests started it again for every mutation, so on a loaded Windows machine (3 to 9 s per start) the wrong-digit CONTROL ran 38 to 82 s against the 60 s test limit and timed out. A new test fails when any command starts more than once. The file runs in 29 s instead of 195 s. The run cache is keyed by the argument list (`JSON.stringify`), so two lists that differ only in where a space falls do not share a result.
 
 - Windows path handling in `scripts/public-tsdoc-gaps.ts` and the help fast-path import walker. Both compared resolved paths against `/`, so three test files failed on Windows. Behaviour on POSIX is unchanged.
 - `public-tsdoc-gaps` keeps a path on another Windows drive unchanged instead of treating the absolute `relative` result as under `src`.
