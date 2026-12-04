@@ -185,8 +185,8 @@ describe('rationalize — the double-only miss is the Fraction miss (second meth
     const edge = [1e-9, 1e-6, 0.999999, 1.000001, 719 / 720, 720 / 721, 1 / 721, 1e5 + 0.5, 123456.789, 999999.5];
     for (const maxDenominator of [1, 2, 5, 12, 30, 720]) {
       const xs = [...edge];
-      // Every fraction of denominator up to 12 (the cap 720 reads the edge list only, because its reference scan is slow), with four shifts.
-      for (let d = 1; d <= (maxDenominator <= 30 ? Math.min(maxDenominator, 12) : 0); d++) {
+      // Every fraction of a cap up to 30, with four shifts; the cap 720 reads the edge list only, because its reference scan is slow.
+      for (let d = 1; d <= (maxDenominator <= 30 ? maxDenominator : 0); d++) {
         for (let n = 1; n <= 3 * d; n++) for (const shift of [0, 0.4e-9, 1.6e-9, -0.4e-9, -1.6e-9]) xs.push((n / d) * (1 + shift));
       }
       for (const x of xs) {
