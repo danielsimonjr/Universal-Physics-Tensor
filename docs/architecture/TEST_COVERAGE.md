@@ -108,7 +108,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `oscillators/norm-transport-witness.ts` | `spring-lc-norm-transport.test.ts` | — |
 | `oscillators/norm-transport.ts` | `path-bound.test.ts`, `spring-lc-norm-transport.test.ts` | — |
 | `oscillators/norms.ts` | `path-bound.test.ts` | — |
-| `oscillators/pendulum-motion.ts` | `linear-oscillator-step.test.ts`, `pendulum-exact.test.ts`, `pendulum-position-translation.test.ts`, `mathts-delegation.test.ts` | — |
+| `oscillators/pendulum-motion.ts` | `linear-oscillator-step.test.ts`, `pendulum-exact.test.ts`, `pendulum-phase-translation.test.ts`, `pendulum-position-translation.test.ts`, `mathts-delegation.test.ts` | — |
 | `oscillators/phase-carriage.ts` | `spring-lc-phase-carriage.test.ts` | — |
 | `oscillators/phase-translation.ts` | `pendulum-phase-translation.test.ts` | — |
 | `oscillators/position-translation.ts` | `pendulum-exact.test.ts`, `pendulum-position-translation.test.ts` | — |
@@ -537,7 +537,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `atlas/overlay-types.test.ts` | 5 files |
 | `atlas/path-bound.test.ts` | 15 files |
 | `atlas/pendulum-exact.test.ts` | 5 files |
-| `atlas/pendulum-phase-translation.test.ts` | 6 files |
+| `atlas/pendulum-phase-translation.test.ts` | 7 files |
 | `atlas/pendulum-position-translation.test.ts` | 6 files |
 | `atlas/physjs-generated-table.test.ts` | 3 files |
 | `atlas/physjs-lean-path.test.ts` | 9 files |

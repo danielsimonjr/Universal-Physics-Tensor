@@ -8,6 +8,21 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Added
+
+- `tests/atlas/onnx-vector-cache.test.ts` pins the model identity of the ONNX vector cache through the embedder. A vector file holds no model name; its file name is the SHA-256 of the format, the model id, the dtype, the model file stamp and the texts. Five tests show that another model id with the same texts, dtype and model file stamp is a miss and writes its own files, that each model then reads its own files with no model load, that a foreign file of another width at a key is a miss and is replaced, that a reply of the wrong length is refused as `reply-not-a-vector` with nothing stored, and that a hand-built file in the format of release 18.3.0 is a hit. Before, the 18 tests of the file passed with the model id removed from the key, and with the format number changed.
+- `tests/atlas/pendulum-phase-translation.test.ts` and `tests/atlas/pendulum-position-translation.test.ts` each gain a test that a point check and its control read one integration. `tests/examples/tutorials.test.ts` gains a test that no command and no fence starts more than once. `tests/composition/clean-prefactor.test.ts` gains two tests that `rationalize` agrees with the full scan at the edge of the tolerance and on every fraction of the small caps.
+
+### Removed
+
+- `assertEmbedModel` (`src/core/models-file.ts`, tagged `@internal`) and its test. The function compared the model name that "an index records" with the model of a role. No store in this repository records a model name, so the function had no caller and none could exist. A guard with no caller shows a protection that does not exist. Vectors of two models do not meet: the only store of vectors, the ONNX vector cache, names each file by the model id, the dtype, the model file stamp and the texts, and the Ollama backend stores nothing. A store that records a model name would be a new format, and it would carry its own guard and test. No stored format changes, so every vector file of release 18.3.0 stays a hit.
+
+### Fixed
+
+- `tests/examples/tutorials.test.ts` starts each command and each fence once. The tests of the file shared no result, so 22 Node processes started for 11 distinct runs, and a process start costs seconds on a loaded machine. `runCli` and `runFence` now keep one result for each argument list and each source, and the last test fails when a command or fence starts twice. The mutated CONTROL fences are distinct sources and still run.
+- `rationalize` (`src/composition/rational-exponent.ts`) ends a call at once when no fraction of the cap lies within the tolerance. A walk to the two neighbours of the number in the Farey sequence of the cap proves it, in a few steps; the neighbours are read back before the proof counts, and the tolerance carries four units of double rounding. Before, every miss ran `Fraction.fromNumber` and a scan of 720 denominators, and the clean-prefactor rule asks for a miss 30 times for each number it refuses, so `tests/composition/clean-prefactor.test.ts` spent most of its time there. A number with a hit takes the unchanged path, so no result changes: the measured chance-hit pins (53 of 20000 and 19 of 20000) hold.
+- The point witnesses of the phase and position translations (`W7p@point`, `W7x@point`) integrate each resolution once. The check and its control differ in the target or the bound only, and each ran the same RK4 motions again. The samples are bit-identical to those before the change. The tests keep their limits, and none is retried or skipped.
+
 ## [18.3.0] - 2026-12-04
 
 The dependency audit found zero vulnerabilities across 124 packages. `bun outdated` lists no outdated package, and the npm registry shows each direct dependency at its latest release. This release retains the lockfile.

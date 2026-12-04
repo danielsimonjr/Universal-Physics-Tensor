@@ -162,6 +162,19 @@ describe('W7x — the executable witnesses, the point witness and the evidence d
     expect('unavailable' in TR.pointCheck(0)).toBe(true);
   });
 
+  it('integrates each resolution once: the check and its control read the same measured samples, and keep their own bounds', () => {
+    const pc = TR.pointCheck(pendulumPeriodErrorAt({ theta0: 0.5 }));
+    if ('unavailable' in pc) throw new Error(pc.unavailable);
+    const check = pc.check as DominanceWitnessSpec;
+    const control = pc.control as DominanceWitnessSpec;
+    for (const resolution of [check.coarseResolution, check.fineResolution]) {
+      const a = check.evaluate(resolution);
+      const b = control.evaluate(resolution);
+      expect(b.measured, `resolution ${resolution}: one integration serves both`).toBe(a.measured);
+      expect(b.bound, `resolution ${resolution}: the control keeps its own bound`).not.toEqual(a.bound);
+    }
+  });
+
   it('derives numerically-supported only from passing witnesses, and never formally-proved', () => {
     expect([...deriveEvidence({ witnesses: TR.witnesses }, new Set(['W7x', 'W7xa', 'W7xs']))]).toEqual(['numerically-supported']);
     expect([...deriveEvidence({ witnesses: TR.witnesses }, NO_PASSING_WITNESSES)]).toEqual(['proposed']);

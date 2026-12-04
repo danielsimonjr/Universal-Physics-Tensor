@@ -154,6 +154,50 @@ describe('rationalize — the double-only miss is the Fraction miss (second meth
     expect(hits).toBeGreaterThan(500);
     expect(hits).toBeLessThan(2500);
   });
+
+  // A proof that no fraction of the cap lies near x ends the call before the scan. That proof is
+  // exact only if it never claims a miss where the scan finds a hit. The draws below sit 0.5 to 2.5
+  // tolerances from an exact rational: the first three sides are hits, the last two are misses.
+  it('agrees at the edge of the tolerance, for small and large caps', () => {
+    const rnd = lcg(11n);
+    const factors = [0.5, 0.9, 1.1, 1.5, 2.5];
+    const caps = [5, 12, 100, 720];
+    const tolerances = [1e-9, 1e-6, 1e-3];
+    let hits = 0;
+    let misses = 0;
+    for (let i = 0; i < 6000; i++) {
+      const maxDenominator = caps[i % caps.length]!;
+      const tolerance = tolerances[i % tolerances.length]!;
+      const d = 1 + Math.floor(rnd() * maxDenominator);
+      const n = 1 + Math.floor(rnd() * 3000);
+      const x = (n / d) * (1 + (rnd() < 0.5 ? -1 : 1) * factors[i % factors.length]! * tolerance);
+      const got = rationalize(x, { maxDenominator, tolerance });
+      const want = reference(x, maxDenominator, tolerance);
+      expect(got?.toString(), `${x} cap ${maxDenominator} tolerance ${tolerance}`).toBe(want?.toString());
+      if (want === undefined) misses++;
+      else hits++;
+    }
+    expect(hits).toBeGreaterThan(1000);
+    expect(misses).toBeGreaterThan(1000);
+  });
+
+  it('agrees on every fraction of a small cap, its neighbours, and the ends of the range', () => {
+    const edge = [1e-9, 1e-6, 0.999999, 1.000001, 719 / 720, 720 / 721, 1 / 721, 1e5 + 0.5, 123456.789, 999999.5];
+    for (const maxDenominator of [1, 2, 5, 12, 30, 720]) {
+      const xs = [...edge];
+      // Every fraction of a cap up to 30, with four shifts; the cap 720 reads the edge list only, because its reference scan is slow.
+      for (let d = 1; d <= (maxDenominator <= 30 ? maxDenominator : 0); d++) {
+        for (let n = 1; n <= 3 * d; n++) for (const shift of [0, 0.4e-9, 1.6e-9, -0.4e-9, -1.6e-9]) xs.push((n / d) * (1 + shift));
+      }
+      for (const x of xs) {
+        for (const tolerance of [1e-9, 1e-12]) {
+          const got = rationalize(x, { maxDenominator, tolerance });
+          const want = reference(x, maxDenominator, tolerance);
+          expect(got?.toString(), `${x} cap ${maxDenominator} tolerance ${tolerance}`).toBe(want?.toString());
+        }
+      }
+    }
+  });
 });
 
 describe('the audit reads the rule', () => {

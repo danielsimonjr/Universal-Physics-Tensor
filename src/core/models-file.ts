@@ -275,26 +275,6 @@ export async function loadRole(
   return resolveRole(await readModelsFile(modelsPath(source)), role, override);
 }
 
-/**
- * The embed guard. Vectors of two embedding models are not comparable, so a consumer that holds
- * an index calls this function before it embeds.
- *
- * @param resolved The embedding role from {@link resolveRole}.
- * @param indexedModel The model that the index records.
- * @throws Error when the index records no model, or a model other than the model of the role.
- * The message names both models.
- * @internal
- */
-export function assertEmbedModel(resolved: ResolvedRole, indexedModel: string): void {
-  const indexed = indexedModel.trim();
-  if (indexed === '') throw new Error(`the index records no embedding model, and role "${resolved.role}" uses ${resolved.model}`);
-  if (indexed !== resolved.model) {
-    throw new Error(
-      `the index holds vectors of ${indexed}, and role "${resolved.role}" uses ${resolved.model}. Make a new index run, or restore the model.`,
-    );
-  }
-}
-
 /** True for a whole number from 1 to {@link MAX_NUM_CTX}. Text and booleans are refused. */
 function isNumCtx(v: unknown): v is number {
   return typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= MAX_NUM_CTX;

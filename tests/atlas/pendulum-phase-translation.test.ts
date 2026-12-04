@@ -10,7 +10,7 @@
  *
  * @module tests/atlas/pendulum-phase-translation
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { AB_PENDULUM_LINEAR, pendulumPeriodErrorAt } from '../../src/atlas/oscillators/bridges-limits.js';
 import { PENDULUM_PHASE_TRANSLATION as TR } from '../../src/atlas/oscillators/phase-translation.js';
@@ -21,6 +21,19 @@ import { runNumericWitness } from '../../src/atlas/witness-numeric.js';
 import { runTranslationCheck } from '../../src/atlas/translation-registry.js';
 import { PHASE_POINT_MAX_PERIODS } from '../../src/atlas/oscillators/phase-translation.js';
 import { measuredDrift, measuredHorizon } from './_phase-drift.js';
+
+// The real motion module, with a count of the integrations that the phase measurement starts.
+const integrations = vi.hoisted(() => ({ started: 0 }));
+vi.mock('../../src/atlas/oscillators/pendulum-motion.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../src/atlas/oscillators/pendulum-motion.js')>();
+  return {
+    ...actual,
+    crossingTimes: (...args: Parameters<typeof actual.crossingTimes>) => {
+      integrations.started += 1;
+      return actual.crossingTimes(...args);
+    },
+  };
+});
 
 const T0 = 2;
 const withoutOnePlusEps = (eps: number, t: number): number => 2 * Math.PI * (t / T0) * eps;
@@ -105,6 +118,17 @@ describe("W7p@point — the witness at the caller's θ0, bounded, with its contr
       expect(runTranslationCheck(pc.check).status).toBe('checked');
       expect(runTranslationCheck(pc.control).status).toBe('refuted');
     }
+  });
+
+  it('integrates each resolution once: the control reads the measurement of the check', () => {
+    const pc = TR.pointCheck(pendulumPeriodErrorAt({ theta0: 0.35 }));
+    if ('unavailable' in pc) throw new Error(pc.unavailable);
+    const before = integrations.started;
+    runTranslationCheck(pc.check);
+    const afterCheck = integrations.started;
+    expect(afterCheck, 'the counter sees the integrations of the check').toBeGreaterThan(before);
+    expect(runTranslationCheck(pc.control).status).toBe('refuted');
+    expect(integrations.started, 'the control starts no integration').toBe(afterCheck);
   });
 
   it('runs at small θ0 too, and its (1+ε) control is refuted there (audit I8 limit: was not run below θ0 ≈ 0.007, control blind below ≈ 0.013)', () => {

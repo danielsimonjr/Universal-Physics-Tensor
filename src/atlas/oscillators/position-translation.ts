@@ -96,17 +96,21 @@ const POSITION_POINT_MAX_PERIODS = 512;
 /** Samples per T0 both resolutions report at. */
 const SAMPLES_PER_PERIOD = 200;
 
+/** The RK4 samples |θ − θ_lin| of both motions, and the time of each sample. It does not depend on a bound. */
+interface DominanceMotion {
+  readonly measured: readonly number[];
+  readonly times: readonly number[];
+}
+
 /**
- * |θ(t) − θ_lin(t)| from RK4 of both motions, and B(t) at the same samples,
- * over `periods` of T0; `stepsPerPeriod` must be a multiple of 200. The
- * exact route is {@link exactDominanceSpec}; this one is what W7x registers,
- * so the integrator stays part of what the witness exercises.
+ * |θ(t) − θ_lin(t)| from RK4 of both motions, over `periods` of T0, sampled 200 per T0;
+ * `stepsPerPeriod` must be a multiple of 200.
  */
-function dominanceSamples(theta0: number, periods: number, stepsPerPeriod: number, bound: (t: number) => number) {
+function dominanceMotion(theta0: number, periods: number, stepsPerPeriod: number): DominanceMotion {
   const stride = stepsPerPeriod / SAMPLES_PER_PERIOD;
   const h = 1 / stepsPerPeriod;
   const measured: number[] = [];
-  const b: number[] = [];
+  const times: number[] = [];
   let x = theta0;
   let v = 0;
   let y = theta0;
@@ -117,10 +121,26 @@ function dominanceSamples(theta0: number, periods: number, stepsPerPeriod: numbe
     [y, u] = rk4Step(y, u, h, linearAccel);
     if (i % stride === 0) {
       measured.push(Math.abs(x - y));
-      b.push(bound(i * h));
+      times.push(i * h);
     }
   }
-  return { measured, bound: b };
+  return { measured, times };
+}
+
+/**
+ * The measured samples of {@link dominanceMotion} and B(t) at the same samples. The exact
+ * route is {@link exactDominanceSpec}; this one is what W7x registers, so the integrator
+ * stays part of what the witness exercises. A caller that holds the motion passes it, so the
+ * integration is not run again for another bound.
+ */
+function dominanceSamples(
+  theta0: number,
+  periods: number,
+  stepsPerPeriod: number,
+  bound: (t: number) => number,
+  motion: DominanceMotion = dominanceMotion(theta0, periods, stepsPerPeriod),
+) {
+  return { measured: motion.measured, bound: motion.times.map((t) => bound(t)) };
 }
 
 /** The window a dominance witness covers: up to antiphase (Δφ = π), past which B ≥ 2θ0 holds trivially, capped. */
@@ -161,13 +181,17 @@ export function exactDominanceSpec(id: string, eps: number): DominanceWitnessSpe
   };
 }
 
-function dominanceSpec(id: string, eps: number, drift: number, waveform: number): DominanceWitnessSpec {
+/** The motion at each resolution, run once for every spec that asks for it. */
+type MotionAt = (stepsPerPeriod: number) => DominanceMotion;
+
+function dominanceSpec(id: string, eps: number, drift: number, waveform: number, motionAt?: MotionAt): DominanceWitnessSpec {
   const theta0 = theta0OfPeriodError(eps);
   const periods = dominanceWindow(eps);
   return {
     id,
     kind: 'dominance',
-    evaluate: (stepsPerPeriod) => dominanceSamples(theta0, periods, stepsPerPeriod, positionBound(eps, drift, waveform)),
+    evaluate: (stepsPerPeriod) =>
+      dominanceSamples(theta0, periods, stepsPerPeriod, positionBound(eps, drift, waveform), motionAt?.(stepsPerPeriod)),
     coarseResolution: 200,
     fineResolution: 800,
   };
@@ -330,13 +354,23 @@ function positionPointCheck(eps: number): ReturnType<ObservableTranslation['poin
   if (!Number.isFinite(eps) || eps <= 0) return { unavailable: `θ0 = 0 at ε = ${eps}: both motions are at rest and the error is 0` };
   const theta0 = theta0OfPeriodError(eps);
   const periods = dominanceWindow(eps);
+  const motions = new Map<number, DominanceMotion>();
+  const motionAt: MotionAt = (stepsPerPeriod) => {
+    let motion = motions.get(stepsPerPeriod);
+    if (motion === undefined) {
+      motion = dominanceMotion(theta0, periods, stepsPerPeriod);
+      motions.set(stepsPerPeriod, motion);
+    }
+    return motion;
+  };
   const capped = periods === POSITION_POINT_MAX_PERIODS ? `, capped at ${POSITION_POINT_MAX_PERIODS} T0 (antiphase is at ${(1 + eps) / (2 * eps)} T0)` : ' (to antiphase, Δφ = π)';
   return {
     claim:
       `RK4 |θ − θ_lin| ≤ B(t) at every sample, θ0 = ${Number(theta0.toPrecision(8))} (recovered from ε), over t ≤ ${periods} T0${capped}; ` +
       `200 and 800 steps per T0, sampled 200 per T0; the coarse-to-fine difference is the uncertainty`,
-    check: dominanceSpec('W7x@point', eps, 1, 1),
-    control: dominanceSpec('W7x@point-control', eps, 1, 0),
+    // The check and its control differ in the bound only, so they read one integration of the motions.
+    check: dominanceSpec('W7x@point', eps, 1, 1, motionAt),
+    control: dominanceSpec('W7x@point-control', eps, 1, 0, motionAt),
     controlClaim: 'the same bound without its waveform term W̄, 2θ0 sin(Δφ/2) alone',
   };
 }

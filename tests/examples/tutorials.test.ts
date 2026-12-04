@@ -20,6 +20,7 @@
  */
 import '../helpers/dist.js';
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -80,7 +81,7 @@ function statedAfterTsFence(file: string, needle: string): string[] {
   return textFenceLines(statedAfterTsBody(file, needle));
 }
 
-function spawnIo(result: SpawnSyncReturns<string>): { status: number; stdout: string; stderr: string } {
+function spawnIo(result: SpawnSyncReturns<string>): Run {
   return {
     status: result.status ?? 1,
     stdout: result.stdout ?? '',
@@ -88,16 +89,34 @@ function spawnIo(result: SpawnSyncReturns<string>): { status: number; stdout: st
   };
 }
 
-function runFence(source: string): { status: number; stdout: string; stderr: string } {
+type Run = { status: number; stdout: string; stderr: string };
+
+/** How many times each command and each fence was started. The last test reads the counts. */
+const spawnCounts = new Map<string, number>();
+
+function countSpawn(key: string): void {
+  spawnCounts.set(key, (spawnCounts.get(key) ?? 0) + 1);
+}
+
+const fenceRuns = new Map<string, Run>();
+
+/** One process start per distinct source: a fence prints the same text each time it runs. */
+function runFence(source: string): Run {
+  const known = fenceRuns.get(source);
+  if (known !== undefined) return known;
+  const digest = createHash('sha256').update(source).digest('hex').slice(0, 10);
+  countSpawn(`fence ${digest} ${JSON.stringify(source.slice(0, 40))}`);
   const dir = tempDir('upt-tutorials-');
   mkdirSync(join(dir, 'node_modules'));
   symlinkSync(root, join(dir, 'node_modules', 'universal-physics-tensor'), 'junction');
   writeFileSync(join(dir, 'snippet.ts'), source);
-  return spawnIo(spawnSync(process.execPath, ['--experimental-strip-types', '--no-warnings', 'snippet.ts'], {
+  const run = spawnIo(spawnSync(process.execPath, ['--experimental-strip-types', '--no-warnings', 'snippet.ts'], {
     cwd: dir,
     encoding: 'utf8',
     timeout: SPAWN_TIMEOUT_MS,
   }));
+  fenceRuns.set(source, run);
+  return run;
 }
 
 /** Split a command line into argv the way a shell would, honouring double quotes. */
@@ -120,12 +139,21 @@ function bashCommands(file: string): string[] {
   return out;
 }
 
-function runCli(args: string[]): { status: number; stdout: string; stderr: string } {
-  return spawnIo(spawnSync(process.execPath, [join(root, 'bin/upt.mjs'), ...args], {
+const cliRuns = new Map<string, Run>();
+
+/** One process start per distinct command: the output of a built CLI does not change within a run. */
+function runCli(args: string[]): Run {
+  const key = JSON.stringify(args);
+  const known = cliRuns.get(key);
+  if (known !== undefined) return known;
+  countSpawn(`upt ${key}`);
+  const run = spawnIo(spawnSync(process.execPath, [join(root, 'bin/upt.mjs'), ...args], {
     cwd: root,
     encoding: 'utf8',
     timeout: SPAWN_TIMEOUT_MS,
   }));
+  cliRuns.set(key, run);
+  return run;
 }
 
 /** Slice after the closing fence of the bash block whose trimmed lines include `command`. */
@@ -403,5 +431,13 @@ describe('docs/user/tutorials', () => {
       expect(mutatedBlock).toContain(mutated);
       expect(() => assertGuideMatchesStdout(file, command, [mutated], result.stdout, mutatedBlock)).toThrow(/stdout of/);
     });
+  });
+
+  // Every start of a Node process costs seconds on a loaded machine. The tests of this file share
+  // one result per command and per fence, so the file stays inside the limit of each test.
+  // This test is the last one of the file, so it reads the counts of every test before it.
+  it('no command and no fence starts more than once', () => {
+    const repeated = [...spawnCounts].filter(([, n]) => n > 1).map(([key, n]) => `${key} x${n}`);
+    expect(repeated).toEqual([]);
   });
 });
