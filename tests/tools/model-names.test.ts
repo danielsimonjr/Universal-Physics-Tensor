@@ -1,8 +1,10 @@
 /**
  * The guard: no source file holds a model name. `models.yaml` is the only place that names a model.
  *
- * Scope: `src/`, `scripts/` and `tools/`. Tests, fixtures and docs are out of the scan: they
- * record which models produced a published result, and that record is evidence.
+ * Scope: every top-level folder of the package and every top-level source file, apart from the
+ * named exclusions (`EXCLUDED_ROOTS`). A new code folder is read with no change to this test. The
+ * scan fails when a required root is missing or holds no source file, and when it reads fewer
+ * files than the floor, so a scan that stops reading a folder cannot pass.
  *
  * The matcher finds shapes, so a new model family is found without a change to this test. It also
  * finds each model value and each server address of the shipped `models.yaml`. An allow entry
@@ -13,13 +15,39 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { readModelsFile, shippedModelsPath } from '../../src/core/models-file.js';
-import { modelNameHits, scan, sourceFiles, type Allow } from '../helpers/model-names.js';
+import { modelNameHits, scan, scanPackage, sourceFiles, type Allow, type PackageGuard } from '../helpers/model-names.js';
 import { tempDir } from '../helpers/tmp.js';
 
 /** The Hugging Face id of the ONNX default model. */
 const ONNX_ID = 'onnx-community/Qwen3-Embedding-0.6B-ONNX';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+
+/**
+ * The top-level folders that the guard does not read, each with the reason. Every other folder is
+ * read. A folder whose name starts with a dot is not read either. It holds version-control, CI or
+ * tool state (`.git`, `.github`, `.githooks`, `.lake`), and a tool cache can hold a whole copy of
+ * this tree. `sourceFiles` also skips a folder named `node_modules` or `dist` at every depth below
+ * a root. `lean`, `formal`, `data`, `bench`, `examples`, `cli` and `bin` are not here: a model name
+ * in code there has no reason to stand, and a folder with no source file costs nothing to read.
+ */
+const EXCLUDED_ROOTS: Readonly<Record<string, string>> = {
+  node_modules: 'Installed dependencies. They are not code of this package.',
+  dist: 'Compiler output of src/, ignored by git. The guard reads the source that makes it.',
+  tests: 'Tests and fixtures record which models produced a published result. That record is evidence.',
+  docs: 'Prose and research records. They name the models behind a result, and that name is evidence. The folder holds no source file today.',
+  coverage: 'Output of `vitest --coverage`, ignored by git. It is generated, not written.',
+  'scratch.tmp': 'Scratch folder inside a worktree, ignored by git. It is not part of the package.',
+};
+
+/**
+ * The roots that must exist and hold a source file. The scan fails when one is missing or empty:
+ * a scan that lost one of them would pass without reading it. `bin` is the CLI shim.
+ */
+const REQUIRED_ROOTS: readonly string[] = ['src', 'scripts', 'tools', 'bin'];
+
+/** The package guard. The floor is set below the count that the scan reads on this tree. */
+const GUARD: PackageGuard = { excluded: EXCLUDED_ROOTS, required: REQUIRED_ROOTS, floor: 400 };
 
 /**
  * Model names that stay in the source on purpose and that no shape finds: the guard scans for
@@ -155,13 +183,97 @@ describe('the scan', () => {
   });
 });
 
+/** A package tree in a temp dir. `files` maps a path below the package root to the text of the file. */
+function packageTree(files: Readonly<Record<string, string>>): string {
+  const dir = tempDir('upt-guard-');
+  for (const [path, text] of Object.entries(files)) {
+    mkdirSync(join(dir, dirname(path)), { recursive: true });
+    writeFileSync(join(dir, path), text);
+  }
+  return dir;
+}
+
+const CLEAN = 'const a = 1;\n';
+const HIT = 'const m = "zorblax9:7b";\n';
+/** One clean source file in each required root. */
+const CODE_ROOTS: Readonly<Record<string, string>> = {
+  'src/a.ts': CLEAN,
+  'scripts/b.mjs': CLEAN,
+  'tools/c.ts': CLEAN,
+  'bin/d.mjs': CLEAN,
+};
+/** The guard of the real tree, with a floor that fits the four-file control package. */
+const CONTROL_GUARD: PackageGuard = { ...GUARD, floor: 4 };
+
+describe('the scan of the package', () => {
+  it('reports nothing for a package whose required roots each hold a clean source file', () => {
+    expect(scanPackage(packageTree(CODE_ROOTS), CONTROL_GUARD, [], [])).toEqual([]);
+  });
+
+  it.each(REQUIRED_ROOTS)('fails when the required root %s is missing (mutation case)', (root) => {
+    const without = Object.fromEntries(Object.entries(CODE_ROOTS).filter(([path]) => !path.startsWith(`${root}/`)));
+    const problems = scanPackage(packageTree(without), { ...CONTROL_GUARD, floor: 0 }, [], []);
+    expect(problems).toEqual([expect.stringContaining(`required root ${root}/`)]);
+  });
+
+  it('fails when a required root holds no source file', () => {
+    const emptied = {
+      ...Object.fromEntries(Object.entries(CODE_ROOTS).filter(([path]) => !path.startsWith('tools/'))),
+      'tools/README.md': '# tools\n',
+    };
+    const problems = scanPackage(packageTree(emptied), { ...CONTROL_GUARD, floor: 0 }, [], []);
+    expect(problems).toEqual([expect.stringContaining('required root tools/ holds no source file')]);
+  });
+
+  it('fails when a required root is named in the exclusions', () => {
+    const guard = { ...CONTROL_GUARD, excluded: { ...EXCLUDED_ROOTS, tools: 'a control' }, floor: 0 };
+    const problems = scanPackage(packageTree(CODE_ROOTS), guard, [], []);
+    expect(problems).toEqual([expect.stringContaining('required root tools/')]);
+  });
+
+  it('fails when the scan reads fewer files than the floor', () => {
+    const problems = scanPackage(packageTree(CODE_ROOTS), { ...CONTROL_GUARD, floor: 5 }, [], []);
+    expect(problems).toEqual([expect.stringContaining('floor of 5')]);
+  });
+
+  it('reads a top-level folder that no list names', () => {
+    const dir = packageTree({ ...CODE_ROOTS, 'brandnew/x.ts': HIT });
+    const problems = scanPackage(dir, CONTROL_GUARD, [], []);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('brandnew/x.ts:1');
+  });
+
+  it('reads a source file at the package root', () => {
+    const problems = scanPackage(packageTree({ ...CODE_ROOTS, 'root.config.ts': HIT }), CONTROL_GUARD, [], []);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain('root.config.ts:1');
+  });
+
+  it('reads .mts and .cts files', () => {
+    const dir = packageTree({ ...CODE_ROOTS, 'scripts/e.mts': HIT, 'tools/f.cts': HIT });
+    expect(scanPackage(dir, { ...CONTROL_GUARD, floor: 6 }, [], [])).toHaveLength(2);
+  });
+
+  it('does not read an excluded folder or a folder whose name starts with a dot', () => {
+    const dir = packageTree({
+      ...CODE_ROOTS,
+      'tests/x.ts': HIT,
+      'docs/y.mjs': HIT,
+      'coverage/z.js': HIT,
+      'node_modules/n.js': HIT,
+      'dist/m.js': HIT,
+      '.cache/w.ts': HIT,
+      '.github/v.mjs': HIT,
+    });
+    expect(scanPackage(dir, CONTROL_GUARD, [], [])).toEqual([]);
+  });
+});
+
 describe('no source file holds a model name', () => {
-  it('holds none in src/, scripts/ or tools/, apart from the allow entries', async () => {
+  it('holds none in any code folder of the package, apart from the allow entries', async () => {
     const values = await shippedValues();
     expect(values.length).toBeGreaterThan(1);
-    const files = sourceFiles(['src', 'scripts', 'tools'].map((d) => join(ROOT, d)));
-    expect(files.length).toBeGreaterThan(100);
-    expect(scan(files, [...values, ...UNMOVED_VALUES], ROOT, ALLOW)).toEqual([]);
+    expect(scanPackage(ROOT, GUARD, [...values, ...UNMOVED_VALUES], ALLOW)).toEqual([]);
   });
 
   it('has an allow entry only where the text stands in a source file, and each entry has a reason', () => {
