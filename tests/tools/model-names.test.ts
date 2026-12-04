@@ -261,7 +261,7 @@ describe('the scan of the package', () => {
       'docs/y.mjs': HIT,
       'coverage/z.js': HIT,
       'node_modules/n.js': HIT,
-      'dist/m.js': HIT,
+      'dist/m.mjs': HIT,
       '.cache/w.ts': HIT,
       '.github/v.mjs': HIT,
     });
