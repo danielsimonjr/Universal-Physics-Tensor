@@ -21,14 +21,8 @@ import { emitJson } from '../output.js';
 import { mapFileError } from '../file-errors.js';
 import { repoRoot } from '../stored-results.js';
 
-/** Where `--embed` looks for Ollama when `--ollama-url` is not given. */
-const OLLAMA_DEFAULT_URL = 'http://127.0.0.1:11434';
-
-/**
- * The Ollama model `--embed` asks for with `--embed-backend=ollama` when
- * `--embed-model` is not given. It is the same model as the ONNX default; a test binds the two.
- */
-const OLLAMA_DEFAULT_MODEL = 'qwen3-embedding:0.6b';
+/** The environment variable that names the models file (the reader's own name; a test binds the two). */
+const MODELS_FILE_ENV = 'UPT_MODELS_FILE';
 
 /**
  * The Hugging Face model `--embed` asks for when `--embed-model` is not given.
@@ -106,14 +100,14 @@ const FLAGS: FlagSpec[] = [
     name: '--embed-model',
     valueStyle: 'attached',
     description:
-      'Embedding model. For the onnx backend, a Hugging Face model id. For the ollama backend, an Ollama tag. Used with --embed or --fetch-model.',
+      'Embedding model. For the onnx backend, a Hugging Face model id; the default below is the onnx default. For the ollama backend, an Ollama tag; without it, the model of the embed role of the models file. Used with --embed or --fetch-model.',
     defaultValue: ONNX_DEFAULT_MODEL,
   },
   {
     name: '--ollama-url',
     valueStyle: 'attached',
-    description: 'Ollama base URL. Used only with --embed and the ollama backend. Naming it selects the ollama backend when --embed-backend is not given.',
-    defaultValue: OLLAMA_DEFAULT_URL,
+    description:
+      'Ollama base URL. Used only with --embed and the ollama backend. Naming it selects the ollama backend when --embed-backend is not given. Without it, the URL is the host of the embed role of the models file.',
   },
   {
     name: '--fetch-model',
@@ -146,8 +140,12 @@ const HELP = `upt retrieve <claim> [--expr=FILE | --formula=TEXT --dim=name:dime
         cache, so a repeat run returns the stored vectors and is not a new
         measurement. An inserted or removed record changes its batch and every
         later batch. A changed record changes only its batch. --no-vector-cache embeds every batch again. The ollama
-        backend is not cached. ollama asks a local
-        Ollama server for ${OLLAMA_DEFAULT_MODEL} (--ollama-url, default ${OLLAMA_DEFAULT_URL}).
+        backend is not cached. ollama asks an Ollama server for the model of the
+        embed role of the models file, at the host of that role (--embed-model and
+        --ollama-url replace them). The file is models.yaml in the package root;
+        the environment variable ${MODELS_FILE_ENV} names another file. A missing or invalid file
+        is an error that names its path. The help of this one command prints the
+        model and the host that the file gives.
         If the embedder cannot be used, the same atlas search is printed and the
         reason is named: the embedding library is not installed,
         the model is not in the local cache (the download is not allowed or failed),
@@ -276,6 +274,38 @@ function parseFormulaQuery(api: CommandCtx['api'], formula: string, dimFlags: re
   }
 }
 
+/** The URL and the model that the ollama backend uses. */
+interface OllamaTarget {
+  url: string;
+  model: string;
+}
+
+/**
+ * The URL and the model of the ollama backend. A flag wins. A value that no flag gives comes from
+ * the embed role of the models file, which is read here and nowhere else in this command. A missing
+ * or invalid file, a missing role, or a role whose host has no URL is an error (exit 1) that names the path.
+ */
+async function resolveOllama(
+  api: CommandCtx['api'],
+  urlFlag: string | undefined,
+  modelFlag: string | undefined,
+): Promise<OllamaTarget> {
+  if (urlFlag !== undefined && modelFlag !== undefined) return { url: urlFlag, model: modelFlag };
+  try {
+    const role = await api.loadRole(api.EMBED_ROLE, { model: modelFlag });
+    const url = urlFlag ?? role.host.url;
+    if (url === undefined) {
+      throw new CliError(
+        `upt retrieve: models file ${role.path}: role "${role.role}" uses host "${role.host.name}", which has no URL. Use an ollama host, or give --ollama-url.`,
+      );
+    }
+    return { url, model: role.model };
+  } catch (error) {
+    if (error instanceof api.ModelsFileError) throw new CliError(`upt retrieve: ${error.message}`);
+    throw error;
+  }
+}
+
 async function run(ctx: CommandCtx): Promise<number> {
   const { args, out, api } = ctx;
   const backendFlag = args.flags.get('embed-backend')?.[0];
@@ -288,12 +318,11 @@ async function run(ctx: CommandCtx): Promise<number> {
   }
   const dtype: EmbedDtype = dtypeFlag !== undefined && isDtype(dtypeFlag) ? dtypeFlag : ONNX_DEFAULT_DTYPE;
   // Naming --ollama-url with no backend selects the ollama backend. Otherwise the backend is onnx.
-  const ollamaUrlFlag = args.flags.get('ollama-url')?.[0];
+  const ollamaUrlFlag = args.flags.get('ollama-url')?.[0]?.trim() || undefined;
   const backend = backendFlag ?? (ollamaUrlFlag !== undefined ? 'ollama' : 'onnx');
-  const ollamaUrl = ollamaUrlFlag ?? OLLAMA_DEFAULT_URL;
   const modelFlag = args.flags.get('embed-model')?.[0]?.trim();
   if (modelFlag !== undefined && modelFlag.length === 0) {
-    throw new UsageError('upt retrieve: --embed-model needs a model name, e.g. `--embed-model=qwen3-embedding:0.6b`');
+    throw new UsageError('upt retrieve: --embed-model needs a model name, e.g. `--embed-model=NAME`');
   }
   if (args.flags.has('fetch-model')) {
     return fetchModel(ctx, modelFlag ?? ONNX_DEFAULT_MODEL, dtype);
@@ -314,15 +343,18 @@ async function run(ctx: CommandCtx): Promise<number> {
   const expr =
     formula !== undefined ? parseFormulaQuery(api, formula, dimFlags) : exprPath === undefined ? undefined : loadExpr(api, exprPath);
   const embed = args.flags.has('embed');
-  const embedModel = modelFlag ?? (backend === 'ollama' ? OLLAMA_DEFAULT_MODEL : ONNX_DEFAULT_MODEL);
+  // Only the ollama backend of `--embed` reads the models file, and only for a value that no flag gives.
+  const ollama = embed && backend === 'ollama' ? await resolveOllama(api, ollamaUrlFlag, modelFlag) : undefined;
+  const ollamaUrl = ollama?.url ?? null;
+  const embedModel = ollama?.model ?? modelFlag ?? ONNX_DEFAULT_MODEL;
   const vectorCache = embed && backend === 'onnx' && !args.flags.has('no-vector-cache');
   if (vectorCache) refuseFileAsCacheDir();
   // One note per run: a full or read-only cache fails every batch the same way.
   let writeNoted = false;
   const embedder = !embed
     ? undefined
-    : backend === 'ollama'
-      ? api.ollamaEmbedder({ baseUrl: ollamaUrl, model: embedModel })
+    : ollama !== undefined
+      ? api.ollamaEmbedder({ baseUrl: ollama.url, model: ollama.model })
       : api.onnxEmbedder({
           modelId: embedModel,
           dtype,
@@ -348,7 +380,7 @@ async function run(ctx: CommandCtx): Promise<number> {
         options: {
           embed,
           backend: embed ? backend : null,
-          ollamaUrl: embed && backend === 'ollama' ? ollamaUrl : null,
+          ollamaUrl,
           embedModel: embed ? embedModel : null,
           embedDtype: embed && backend === 'onnx' ? dtype : null,
         },
@@ -362,8 +394,8 @@ async function run(ctx: CommandCtx): Promise<number> {
   out(result.note);
   if (result.fallback !== null) {
     out(
-      backend === 'ollama'
-        ? `  fallback reason: ${result.fallback} (Ollama at ${ollamaUrl}), model ${embedModel}`
+      ollama !== undefined
+        ? `  fallback reason: ${result.fallback} (Ollama at ${ollama.url}), model ${embedModel}`
         : `  fallback reason: ${result.fallback} (onnx), model ${embedModel}, dtype ${dtype}`,
     );
   }
@@ -389,6 +421,10 @@ export const command: Command = {
   positionals: { max: Infinity },
   flags: FLAGS,
   help: commandHelp(HELP, FLAGS),
+  /** The help of this one command also prints the model and the host that the models file gives. */
+  async helpNote() {
+    return (await import('../models-help.js')).embedRoleHelp();
+  },
   summary:
     'Search the atlas for a claim. --expr=FILE or --formula=TEXT with --dim ranks the corpus by an expression. --embed asks an embedding model (ONNX in process, or Ollama) and does not accept that order. --fetch-model downloads the ONNX model.',
   example: `upt retrieve rest energy --expr=${EXAMPLE_EXPR}`,

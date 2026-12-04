@@ -48,7 +48,7 @@ npm install universal-physics-tensor
 npx upt help
 ```
 
-The npm package ships `dist/`, `bin/`, `data/`, this README and the licence. The documentation and the
+The npm package ships `dist/`, `bin/`, `data/`, `models.yaml`, this README and the licence. The documentation and the
 examples live in the GitHub repository. From a clone, Bun is the package manager (`package.json`
 pins `bun@1.4.2`). Node does not install it: `corepack prepare bun@1.4.2 --activate` fails with
 `Unsupported package manager specification`. Install that Bun from <https://bun.sh/install>, then
@@ -60,6 +60,30 @@ second parser. MathTS accepts `factorial`, `erf`, `gamma()`, and juxtaposition s
 A bare `e` is the elementary charge, `E` is energy, and Euler's number is only `exp(x)`, for
 example `exp(1)`. The name `euler` is refused. `upt eval --debug` names the parser. `upt version`
 stays a bare semver line. `@viz-js/viz` (`upt map --format=svg`) stays an optional peer.
+
+### Configure the models file
+
+The file `models.yaml` in the package root names the models and the hosts that the Ollama embedding path and the atlas benchmark runner use. No source file holds a default for them. The Hugging Face id of the in-process ONNX embedder is the one other model name, and it stays in the source.
+
+```yaml
+schema: 1
+hosts:
+  local: { provider: ollama, url: "http://127.0.0.1:11434" }
+roles:
+  embed: { model: "qwen3-embedding:0.6b", num_ctx: 32768, host: local }
+```
+
+1. Make the `embed` role name a model that your Ollama host holds. Run `ollama list` to see them.
+2. Set the host `url` to the address of your Ollama host.
+3. To keep your edit through a package update, copy the file outside the package folder. Set `UPT_MODELS_FILE` to the path of the copy.
+
+- The roles are `embed` (the Ollama embedding model) and `benchmark-model` (the model that `scripts/atlas-benchmark-models.mjs` starts for each isolated instance).
+- Each role has a `model` and a `host`. A role on an `ollama` host also has a `num_ctx`. A host has a `provider` and, for `ollama`, a `url`.
+- A model comes from the first of these sources: the flag (`--embed-model`, `--ollama-url`), then the file. A missing value is an error that names the path of the file. A blank value counts as absent.
+- Only `upt retrieve --embed --embed-backend=ollama`, `ollamaEmbedder` called with no `model`, and the benchmark runner read the file. `upt help retrieve` also reads it, to print the model and the host. Every other command, `upt --help` and the import of the library never read the file and never load the YAML parser.
+- The file is read at each use. An edit applies at once, with no restart.
+- The check is strict. An unknown key, a missing field, an anchor, an alias, a tag, a duplicate key and a second document each stop the read. The error names the path.
+- A model that the host does not hold is not an error of the file. `upt retrieve` prints the atlas search and the line `fallback reason: model-not-there`.
 
 ## First five minutes
 

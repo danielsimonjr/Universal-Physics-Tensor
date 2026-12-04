@@ -1,0 +1,20 @@
+# The models that universal-physics-tensor uses. This is the only place that names them.
+#
+# Each role names a model and a host. A host is a model server or a model service.
+# The environment variable UPT_MODELS_FILE gives the library another file.
+# A command-line flag or an environment variable of a tool replaces the value of the file:
+#   --embed-model replaces the model of the embed role, and --ollama-url replaces its host URL.
+# A missing role, a missing file or an invalid file is an error that names the path of the file.
+#
+# An update of the package overwrites this file. To keep an edit, copy the file outside the
+# package folder and set UPT_MODELS_FILE to the path of the copy.
+schema: 1
+hosts:
+  local: { provider: ollama, url: "http://127.0.0.1:11434" }
+  anthropic: { provider: anthropic }
+roles:
+  # The embedding model of `upt retrieve --embed --embed-backend=ollama`, and the default model of
+  # ollamaEmbedder. num_ctx is the context length of the model card. The embedder does not send it.
+  embed: { model: "qwen3-embedding:0.6b", num_ctx: 32768, host: local }
+  # The model that scripts/atlas-benchmark-models.mjs starts for each isolated author, encoder and rater.
+  benchmark-model: { model: "claude-fable-5-1", host: anthropic }

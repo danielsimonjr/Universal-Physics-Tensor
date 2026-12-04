@@ -27,6 +27,11 @@
  * 3. RATER A and RATER B: separate instances with no shared context. Each sees
  *    only the public prose and returns valid/invalid plus a failure kind.
  *
+ * The model of every instance is the `benchmark-model` role of the models file (`models.yaml` in the
+ * package root; `UPT_MODELS_FILE` names another file). A stage reads the file when it starts, never
+ * when this module loads. A missing or invalid file stops the stage before any instance starts.
+ * The script imports the built reader, so run `bun run build` first.
+ *
  * Usage: node scripts/atlas-benchmark-models.mjs <author|encode|rate|all>
  * Raw outputs go to tests/fixtures/atlas/benchmark/provenance/.
  */
@@ -42,8 +47,18 @@ const PROV = resolve(repoRoot, 'tests', 'fixtures', 'atlas', 'benchmark', 'prove
 // atlas-blind instance cannot read src/atlas/ (AGENTS.md, Boundaries). It is a machine fact;
 // UPT_BENCH_ISO_CWD names it, and the recorded Windows path is only the default.
 const ISO_CWD = process.env.UPT_BENCH_ISO_CWD ?? 'F:/bench-iso';
-export const MODEL = 'claude-fable-5-1';
 const CONCURRENCY = 8;
+
+/**
+ * The model of the benchmark instances: the `benchmark-model` role of the models file. The file is
+ * read at each call. The reader comes from the build in `dist/`.
+ * @param {Record<string, string | undefined>} [env] The environment that names the file.
+ * @returns {Promise<string>} The model name.
+ */
+export async function loadBenchmarkModel(env = process.env) {
+  const { BENCHMARK_MODEL_ROLE, loadRole } = await import('../dist/core/models-file.js');
+  return (await loadRole(BENCHMARK_MODEL_ROLE, {}, env)).model;
+}
 
 const FAMILIES = {
   oscillators: 'oscillators: mass-spring, pendulum, LC and RLC circuits, damped and driven oscillation, normal modes',
@@ -159,11 +174,11 @@ ${JSON.stringify(items, null, 1)}`;
 }
 
 /** Run one isolated instance. Resolves to { text, meta }. */
-function runInstance(prompt) {
+function runInstance(prompt, model) {
   return new Promise((res, rej) => {
     mkdirSync(ISO_CWD, { recursive: true });
     const args = [
-      '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--setting-sources', '',
+      '-p', '--model', model, '--tools', '', '--strict-mcp-config', '--setting-sources', '',
       '--no-session-persistence', '--output-format', 'json', '--system-prompt', SYSTEM,
     ];
     const child = spawn('claude', args, {
@@ -190,7 +205,7 @@ function runInstance(prompt) {
       if (meta === undefined || init === undefined) return rej(new Error('CLI output lacks an init or a result event'));
       // The launch's own record of what the instance could reach. Refuse the
       // reply if the isolation did not take, rather than store it.
-      if (init.tools.length !== 0 || init.mcp_servers.length !== 0 || init.model !== MODEL) {
+      if (init.tools.length !== 0 || init.mcp_servers.length !== 0 || init.model !== model) {
         return rej(new Error(`isolation failed: tools=${init.tools.length} mcp=${init.mcp_servers.length} model=${init.model}`));
       }
       if (meta.is_error) return rej(new Error(`model error: ${String(meta.result).slice(0, 300)}`));
@@ -221,15 +236,15 @@ async function pool(tasks, n) {
 }
 
 /** Run a task, retrying ONCE on a transport or parse failure; the failure is recorded, never hidden. */
-async function call(label, prompt, validate) {
+async function call(label, prompt, validate, model) {
   const attempts = [];
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const { text, meta, isolation } = await runInstance(prompt);
+      const { text, meta, isolation } = await runInstance(prompt, model);
       const value = parseReply(text);
       const problem = validate(value);
       if (problem !== null) throw new Error(`shape: ${problem}`);
-      const record = { label, model: MODEL, isolation, prompt, reply: text, cost_usd: meta.total_cost_usd, duration_ms: meta.duration_ms, attempts };
+      const record = { label, model, isolation, prompt, reply: text, cost_usd: meta.total_cost_usd, duration_ms: meta.duration_ms, attempts };
       writeFileSync(resolve(PROV, `${label}.json`), JSON.stringify(record, null, 1));
       return value;
     } catch (e) {
@@ -242,7 +257,7 @@ async function call(label, prompt, validate) {
 const PUBLIC_KEYS = ['id', 'premises', 'conclusion', 'claimedRelation', 'family'];
 const publicView = (it) => Object.fromEntries(PUBLIC_KEYS.map((k) => [k, it[k]]));
 
-async function stageAuthor() {
+async function stageAuthor(model) {
   const jobs = [];
   for (const family of Object.keys(FAMILIES)) {
     for (const batch of [1, 2]) {
@@ -254,7 +269,7 @@ async function stageAuthor() {
           const kinds = new Set(inv.map((x) => x.failureKind));
           if (kinds.size !== 8 || ![...kinds].every((k) => FAILURE_KINDS.includes(k))) return 'each failure kind exactly once';
           return null;
-        });
+        }, model);
         return items.map((x, i) => ({ ...x, family, id: `mb-${family}-${batch}-${String(i + 1).padStart(2, '0')}` }));
       });
     }
@@ -275,21 +290,21 @@ const sameIds = (v, batch) =>
     ? null
     : 'reply must list the input ids, in order';
 
-async function stageEncode() {
+async function stageEncode(model) {
   const authored = JSON.parse(readFileSync(resolve(PROV, 'authored.json'), 'utf-8'));
   const batches = chunks(authored.map(publicView), 16);
-  const jobs = batches.map((b, i) => () => call(`encode-${String(i + 1).padStart(2, '0')}`, encoderPrompt(b), (v) => sameIds(v, b)));
+  const jobs = batches.map((b, i) => () => call(`encode-${String(i + 1).padStart(2, '0')}`, encoderPrompt(b), (v) => sameIds(v, b), model));
   const all = (await pool(jobs, CONCURRENCY)).flat();
   writeFileSync(resolve(PROV, 'encoded.json'), JSON.stringify(all, null, 1));
   console.log(`encode: ${all.length} items`);
 }
 
-async function stageRate() {
+async function stageRate(model) {
   const authored = JSON.parse(readFileSync(resolve(PROV, 'authored.json'), 'utf-8'));
   const batches = chunks(authored.map(publicView), 16);
   for (const rater of ['A', 'B']) {
     const jobs = batches.map((b, i) => () =>
-      call(`rater${rater}-${String(i + 1).padStart(2, '0')}`, raterPrompt(b), (v) => sameIds(v, b)),
+      call(`rater${rater}-${String(i + 1).padStart(2, '0')}`, raterPrompt(b), (v) => sameIds(v, b), model),
     );
     const all = (await pool(jobs, CONCURRENCY)).flat();
     writeFileSync(resolve(PROV, `rater-${rater}.json`), JSON.stringify(all, null, 1));
@@ -298,16 +313,20 @@ async function stageRate() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  mkdirSync(PROV, { recursive: true });
   const stage = process.argv[2];
-  if (stage === 'author' || stage === 'all') await stageAuthor();
-  if (stage === 'encode' || stage === 'all') {
-    if (!existsSync(resolve(PROV, 'authored.json'))) throw new Error('run the author stage first');
-    await stageEncode();
-  }
-  if (stage === 'rate' || stage === 'all') await stageRate();
   if (!['author', 'encode', 'rate', 'all'].includes(stage)) {
     console.error('usage: node scripts/atlas-benchmark-models.mjs <author|encode|rate|all>');
     process.exit(2);
   }
+  // The model comes from the models file, read once for the run. A missing or invalid file stops the
+  // run here, before any instance starts.
+  const model = await loadBenchmarkModel();
+  console.log(`benchmark model: ${model}`);
+  mkdirSync(PROV, { recursive: true });
+  if (stage === 'author' || stage === 'all') await stageAuthor(model);
+  if (stage === 'encode' || stage === 'all') {
+    if (!existsSync(resolve(PROV, 'authored.json'))) throw new Error('run the author stage first');
+    await stageEncode(model);
+  }
+  if (stage === 'rate' || stage === 'all') await stageRate(model);
 }

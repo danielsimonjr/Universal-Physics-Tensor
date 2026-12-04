@@ -31,7 +31,9 @@ read it.
   (`tests/node-floor.test.ts`); CONTRIBUTING.md states both.
 - **Required dependencies:** the `@danielsimonjr/mathts-*` packages (core, expression,
   functions, matrix, tensor, autograd). The library does not
-  start without them.
+  start without them. `yaml` (an exact version, no range) is the one other runtime dependency. It
+  parses `models.yaml`, and the reader loads it with a dynamic `import()` only when a command needs a
+  model.
   `@viz-js/viz` (SVG map rendering) stays an optional peer and must degrade when absent.
 - The lockfile is **`bun.lock` only** (no `package-lock.json`). **The repository root runs
   `package-ecosystem: bun` in `.github/dependabot.yml`**. Each benchmark in `bench/` is a `test()`
@@ -48,6 +50,7 @@ Top-level layout; each subsystem's local `README.md` has depth.
 |---|---|
 | `src/index.ts` | Public-API manifest (every `@public` symbol). **`MathTSEngine` is intentionally NOT re-exported here**; it is reachable only through the `universal-physics-tensor/numerical/mathts-engine` subpath. |
 | `src/core/` | `UniversalTensor`, runtime law/bridge/emergent-phenomenon types (`tensor.ts`, `types.ts`). |
+| `src/core/models-file.ts` | The one reader of `models.yaml` (package root; `UPT_MODELS_FILE` names another file): `readModelsFile`, `loadRole`, `resolveRole`, `assertEmbedModel`, `ModelsFileError`. No other source file holds a model name or a model host (`tests/tools/model-names.test.ts`). The file is read at each use, by the code that needs a model only, and the parser loads then (`tests/cli/models-file-lazy.test.ts`). A flag or an environment variable of a tool wins over the file; a missing value is an error that names the path. |
 | `src/core/mathts-read.ts` | The one reader of a typed MathTS result (`numberFrom`, `numberMatrixFrom`): a `typeof` check that throws a `TypeError` naming the MathTS function, never a cast. |
 | `src/core/compare.ts` | The one owner of relative comparison (`relDiff`, `symmetricRelDiff`, `withinRel`, `withinMixed`, `withinSymmetric`) and of codepoint ordering (`compareCodepoint`, `byKey`); each caller passes its own tolerance. |
 | `src/core/format.ts` | The one owner of number text: `formatQuantity`, `formatExact`, `formatPercent`. |

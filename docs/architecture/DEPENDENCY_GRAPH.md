@@ -42,10 +42,10 @@ The codebase is organized into the following modules:
 - **bridges**: 25 files
 - **canonical**: 21 files
 - **cases**: 7 files
-- **cli**: 60 files
+- **cli**: 61 files
 - **root**: 1 file
 - **composition**: 86 files
-- **core**: 18 files
+- **core**: 19 files
 - **diff**: 3 files
 - **dimensional**: 46 files
 - **entry**: 1 file
@@ -128,12 +128,13 @@ The codebase is organized into the following modules:
 | `../../canonical/registry.js` | `CANONICAL_EQUATIONS` | Import |
 | `../../canonical/residual.js` | `canonicalResidual, monomialResidual` | Import |
 | `./baselines.js` | `rankByStructure, CorpusRecord, RetrievalQuery` | Import |
+| `../../core/models-file.js` | `EMBED_ROLE` | Import |
 
 **Exports:**
 - Classes: `EmbeddingUnavailable`
 - Interfaces: `OllamaEmbedderOptions`, `HybridRetrieval`
 - Functions: `queryInput`, `stubVector`, `cosine`, `rankByCosine`, `decodeFloat32`, `canonicalRetrievalCorpus`, `ollamaEmbedder`, `retrieveHybrid`
-- Constants: `EMBEDDING_INSTRUCTION`, `OLLAMA_EMBEDDING_MODEL`, `FROZEN_VECTOR_DIMS`, `FROZEN_VECTOR_SHA256`, `OLLAMA_TIMEOUT_MS`, `ATLAS_ONLY_NOTE`, `PROPOSAL_NOTE`, `stubEmbedder`
+- Constants: `EMBEDDING_INSTRUCTION`, `FROZEN_VECTOR_DIMS`, `FROZEN_VECTOR_SHA256`, `OLLAMA_TIMEOUT_MS`, `ATLAS_ONLY_NOTE`, `PROPOSAL_NOTE`, `stubEmbedder`
 
 ---
 
@@ -642,7 +643,7 @@ The codebase is organized into the following modules:
 | `./benchmark/run-atlas.js` | `AtlasRunConfig, AtlasVerdict` | Re-export |
 | `./benchmark/baselines.js` | `rankBySymbolOverlap, rankByStructure, rankByTextOverlap, recallAtK` | Re-export |
 | `./benchmark/baselines.js` | `CorpusRecord, Ranking, RetrievalQuery` | Re-export |
-| `./benchmark/hybrid-retrieval.js` | `ATLAS_ONLY_NOTE, EMBEDDING_INSTRUCTION, FROZEN_VECTOR_DIMS, FROZEN_VECTOR_SHA256, OLLAMA_EMBEDDING_MODEL, OLLAMA_TIMEOUT_MS, PROPOSAL_NOTE, EmbeddingUnavailable, canonicalRetrievalCorpus, cosine, decodeFloat32, ollamaEmbedder, queryInput, rankByCosine, retrieveHybrid, stubEmbedder, stubVector` | Re-export |
+| `./benchmark/hybrid-retrieval.js` | `ATLAS_ONLY_NOTE, EMBEDDING_INSTRUCTION, FROZEN_VECTOR_DIMS, FROZEN_VECTOR_SHA256, OLLAMA_TIMEOUT_MS, PROPOSAL_NOTE, EmbeddingUnavailable, canonicalRetrievalCorpus, cosine, decodeFloat32, ollamaEmbedder, queryInput, rankByCosine, retrieveHybrid, stubEmbedder, stubVector` | Re-export |
 | `./benchmark/hybrid-retrieval.js` | `Embedder, EmbeddingFallbackReason, HybridRetrieval, OllamaEmbedderOptions` | Re-export |
 | `./benchmark/backend-shapes.js` | `parseBackendResponse` | Re-export |
 | `./benchmark/stats.js` | `cohensKappa, mcnemar, pairedDifferenceInterval, powerReport, wilsonInterval` | Re-export |
@@ -691,21 +692,21 @@ The codebase is organized into the following modules:
   VariantProblem, ABLATION_CONFIGS, FULL_CONFIG, runAtlasCondition, runAtlasOnItem, AtlasRunConfig,
   AtlasVerdict, rankBySymbolOverlap, rankByStructure, rankByTextOverlap, recallAtK, CorpusRecord,
   Ranking, RetrievalQuery, ATLAS_ONLY_NOTE, EMBEDDING_INSTRUCTION, FROZEN_VECTOR_DIMS,
-  FROZEN_VECTOR_SHA256, OLLAMA_EMBEDDING_MODEL, OLLAMA_TIMEOUT_MS, PROPOSAL_NOTE,
-  EmbeddingUnavailable, canonicalRetrievalCorpus, cosine, decodeFloat32, ollamaEmbedder, queryInput,
-  rankByCosine, retrieveHybrid, stubEmbedder, stubVector, Embedder, EmbeddingFallbackReason,
-  HybridRetrieval, OllamaEmbedderOptions, parseBackendResponse, cohensKappa, mcnemar,
-  pairedDifferenceInterval, powerReport, wilsonInterval, Interval, McNemarResult, PairedTable,
-  PowerReport, pairedRejection, scoreAblation, scoreCondition, AblationRow, ConditionAnswer,
-  ConditionMetrics, ItemLabel, PairedRejection, BackendShapeError, BenchmarkBackendRequest,
-  BenchmarkBackendResponse, runWitnessRegistry, artifactPassingWitnessIds, WitnessResultRecord,
-  WitnessResultsArtifact, WITNESS_REGISTRY, RegisteredNumericWitness, RegisteredSymbolicWitness,
-  RegisteredWitness, runSymbolicWitness, SymbolicSimplifier, SymbolicWitnessSpec, runNumericWitness,
-  Convergence, NumericWitnessRunResult, NumericWitnessSpec, contextUnion, statementContextUnion,
-  Context, ContextUnionFormed, ContextUnionRefused, ContextUnionResult, NoUnionReason, Statement,
-  StatementId, composeDerivations, composeDerivationsOrThrow, DerivationCompositionError,
-  makeDerivation, CompositeFormed, CompositeRefused, Derivation, DerivationCompositionResult,
-  DerivationId, DerivationSpec, NoCompositeReason
+  FROZEN_VECTOR_SHA256, OLLAMA_TIMEOUT_MS, PROPOSAL_NOTE, EmbeddingUnavailable,
+  canonicalRetrievalCorpus, cosine, decodeFloat32, ollamaEmbedder, queryInput, rankByCosine,
+  retrieveHybrid, stubEmbedder, stubVector, Embedder, EmbeddingFallbackReason, HybridRetrieval,
+  OllamaEmbedderOptions, parseBackendResponse, cohensKappa, mcnemar, pairedDifferenceInterval,
+  powerReport, wilsonInterval, Interval, McNemarResult, PairedTable, PowerReport, pairedRejection,
+  scoreAblation, scoreCondition, AblationRow, ConditionAnswer, ConditionMetrics, ItemLabel,
+  PairedRejection, BackendShapeError, BenchmarkBackendRequest, BenchmarkBackendResponse,
+  runWitnessRegistry, artifactPassingWitnessIds, WitnessResultRecord, WitnessResultsArtifact,
+  WITNESS_REGISTRY, RegisteredNumericWitness, RegisteredSymbolicWitness, RegisteredWitness,
+  runSymbolicWitness, SymbolicSimplifier, SymbolicWitnessSpec, runNumericWitness, Convergence,
+  NumericWitnessRunResult, NumericWitnessSpec, contextUnion, statementContextUnion, Context,
+  ContextUnionFormed, ContextUnionRefused, ContextUnionResult, NoUnionReason, Statement, StatementId,
+  composeDerivations, composeDerivationsOrThrow, DerivationCompositionError, makeDerivation,
+  CompositeFormed, CompositeRefused, Derivation, DerivationCompositionResult, DerivationId,
+  DerivationSpec, NoCompositeReason
   ```
 
 
@@ -3026,6 +3027,7 @@ The codebase is organized into the following modules:
 | `../output.js` | `emitJson` | Import |
 | `../file-errors.js` | `mapFileError` | Import |
 | `../stored-results.js` | `repoRoot` | Import |
+| `../models-help.js` | `*` | Import |
 
 **Exports:**
 - Constants: `command`
@@ -3256,6 +3258,18 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Constants: `METRIC_TOPICS`
+
+---
+
+### `src/cli/models-help.ts` - The live lines of a command help that name the model and the host of a role of the models file.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../core/models-file.js` | `*` | Import |
+
+**Exports:**
+- Functions: `embedRoleHelp`, `roleHelpLines`
 
 ---
 
@@ -3574,6 +3588,7 @@ The codebase is organized into the following modules:
 | `./bridges/evaluators.js` | `evaluatorRelation` | Re-export |
 | `./dimensional/formula-names.js` | `SynonymDisagreementError` | Re-export |
 | `./atlas/benchmark/hybrid-retrieval.js` | `canonicalRetrievalCorpus, EmbeddingUnavailable, ollamaEmbedder, retrieveHybrid` | Re-export |
+| `./core/models-file.js` | `EMBED_ROLE, loadRole, ModelsFileError` | Re-export |
 | `./atlas/benchmark/onnx-embedder.js` | `fetchOnnxModel, onnxEmbedder` | Re-export |
 | `./numerical/formula-dimension.js` | `builtinFormulaDimensionChecker, formulaHasBareE` | Re-export |
 | `./bridges/expr-parse.js` | `parseDeclaredExpression` | Re-export |
@@ -3642,10 +3657,10 @@ The codebase is organized into the following modules:
   formatQuantity, formatExact, formatPercent, CarrierSignError, naturalConstantOverrides, UnitMode,
   escapeRegExp, rewriteCatalogHyphens, candidateIdIfSlug, resolveQuantityName, evaluateResolved,
   resolveEvaluable, siUnitOf, unusedInputKeys, evaluatorRelation, SynonymDisagreementError,
-  canonicalRetrievalCorpus, EmbeddingUnavailable, ollamaEmbedder, retrieveHybrid, fetchOnnxModel,
-  onnxEmbedder, builtinFormulaDimensionChecker, formulaHasBareE, parseDeclaredExpression,
-  missingEvaluatorMessage, relationNotices, constantNotes, constantRecord, BridgeEdge, VizJunction,
-  VizModel, EvidenceTag, RelationType, EquationAnalysis
+  canonicalRetrievalCorpus, EmbeddingUnavailable, ollamaEmbedder, retrieveHybrid, EMBED_ROLE,
+  loadRole, ModelsFileError, fetchOnnxModel, onnxEmbedder, builtinFormulaDimensionChecker,
+  formulaHasBareE, parseDeclaredExpression, missingEvaluatorMessage, relationNotices, constantNotes,
+  constantRecord, BridgeEdge, VizJunction, VizModel, EvidenceTag, RelationType, EquationAnalysis
   ```
 
 
@@ -5652,6 +5667,22 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `numberFrom`, `numberMatrixFrom`
+
+---
+
+### `src/core/models-file.ts` - The models file: the one place that names the model, the context length and the host of each
+
+**Node.js Built-in Dependencies:**
+| Module | Import |
+|--------|--------|
+| `fs` | `readFileSync` |
+| `url` | `fileURLToPath` |
+
+**Exports:**
+- Classes: `ModelsFileError`
+- Interfaces: `Host`, `Role`, `ModelsFile`, `ResolvedRole`, `RoleOverride`
+- Functions: `shippedModelsPath`, `modelsPath`, `readModelsFile`, `parseModelsFile`, `resolveRole`, `loadRole`, `assertEmbedModel`
+- Constants: `MODELS_FILE_ENV`, `EMBED_ROLE`, `BENCHMARK_MODEL_ROLE`, `SCHEMA_VERSION`, `PROVIDERS`, `MAX_NUM_CTX`
 
 ---
 
@@ -7766,7 +7797,7 @@ The codebase is organized into the following modules:
 | `association` | 0 files | 1 files |
 | `backend-shapes` | 1 files | 1 files |
 | `baselines` | 6 files | 2 files |
-| `hybrid-retrieval` | 4 files | 3 files |
+| `hybrid-retrieval` | 5 files | 3 files |
 | `leakage` | 4 files | 2 files |
 | `loader` | 2 files | 0 files |
 | `onnx-embedder` | 3 files | 1 files |
@@ -7846,7 +7877,7 @@ graph TD
         N26[closed-form-range]
         N27[command]
         N28[_atlas-map]
-        N29[...55 more]
+        N29[...56 more]
     end
 
     subgraph Root
@@ -7868,7 +7899,7 @@ graph TD
         N39[cell]
         N40[compare]
         N41[constants]
-        N42[...13 more]
+        N42[...14 more]
     end
 
     subgraph Diff
@@ -7946,14 +7977,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total TypeScript Files | 397 |
+| Total TypeScript Files | 399 |
 | Total Modules | 13 |
-| Total Lines of Code | 92185 |
-| Total Exports | 2897 |
-| Total Re-exports | 1423 |
-| Total Classes | 86 |
-| Total Interfaces | 528 |
-| Total Functions | 974 |
+| Total Lines of Code | 92609 |
+| Total Exports | 2914 |
+| Total Re-exports | 1425 |
+| Total Classes | 87 |
+| Total Interfaces | 533 |
+| Total Functions | 983 |
 | Total Type Guards | 17 |
 | Total Enums | 0 |
 | Type-only Imports | 545 |

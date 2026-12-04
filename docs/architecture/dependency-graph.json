@@ -2,9 +2,9 @@
   "metadata": {
     "name": "universal-physics-tensor",
     "version": "18.2.1",
-    "totalFiles": 397,
+    "totalFiles": 399,
     "totalModules": 13,
-    "totalExports": 2897
+    "totalExports": 2914
   },
   "entryPoints": [
     {
@@ -223,11 +223,16 @@
               "CorpusRecord",
               "RetrievalQuery"
             ]
+          },
+          {
+            "file": "../../core/models-file.js",
+            "imports": [
+              "EMBED_ROLE"
+            ]
           }
         ],
         "exports": [
           "EMBEDDING_INSTRUCTION",
-          "OLLAMA_EMBEDDING_MODEL",
           "FROZEN_VECTOR_DIMS",
           "FROZEN_VECTOR_SHA256",
           "OLLAMA_TIMEOUT_MS",
@@ -263,7 +268,6 @@
         ],
         "constants": [
           "EMBEDDING_INSTRUCTION",
-          "OLLAMA_EMBEDDING_MODEL",
           "FROZEN_VECTOR_DIMS",
           "FROZEN_VECTOR_SHA256",
           "OLLAMA_TIMEOUT_MS",
@@ -2077,7 +2081,6 @@
               "EMBEDDING_INSTRUCTION",
               "FROZEN_VECTOR_DIMS",
               "FROZEN_VECTOR_SHA256",
-              "OLLAMA_EMBEDDING_MODEL",
               "OLLAMA_TIMEOUT_MS",
               "PROPOSAL_NOTE",
               "EmbeddingUnavailable",
@@ -2344,7 +2347,6 @@
           "EMBEDDING_INSTRUCTION",
           "FROZEN_VECTOR_DIMS",
           "FROZEN_VECTOR_SHA256",
-          "OLLAMA_EMBEDDING_MODEL",
           "OLLAMA_TIMEOUT_MS",
           "PROPOSAL_NOTE",
           "EmbeddingUnavailable",
@@ -2604,7 +2606,6 @@
           "EMBEDDING_INSTRUCTION",
           "FROZEN_VECTOR_DIMS",
           "FROZEN_VECTOR_SHA256",
-          "OLLAMA_EMBEDDING_MODEL",
           "OLLAMA_TIMEOUT_MS",
           "PROPOSAL_NOTE",
           "EmbeddingUnavailable",
@@ -10462,6 +10463,13 @@
             "imports": [
               "repoRoot"
             ]
+          },
+          {
+            "file": "../models-help.js",
+            "imports": [
+              "*"
+            ],
+            "sideEffect": true
           }
         ],
         "exports": [
@@ -11117,6 +11125,28 @@
         ],
         "constants": [
           "METRIC_TOPICS"
+        ]
+      },
+      "src/cli/models-help.ts": {
+        "description": "The live lines of a command help that name the model and the host of a role of the models file.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../core/models-file.js",
+            "imports": [
+              "*"
+            ],
+            "sideEffect": true
+          }
+        ],
+        "exports": [
+          "embedRoleHelp",
+          "roleHelpLines"
+        ],
+        "functions": [
+          "embedRoleHelp",
+          "roleHelpLines"
         ]
       },
       "src/cli/numeric-flag.ts": {
@@ -12647,6 +12677,15 @@
             "reExport": true
           },
           {
+            "file": "./core/models-file.js",
+            "imports": [
+              "EMBED_ROLE",
+              "loadRole",
+              "ModelsFileError"
+            ],
+            "reExport": true
+          },
+          {
             "file": "./atlas/benchmark/onnx-embedder.js",
             "imports": [
               "fetchOnnxModel",
@@ -12942,6 +12981,9 @@
           "EmbeddingUnavailable",
           "ollamaEmbedder",
           "retrieveHybrid",
+          "EMBED_ROLE",
+          "loadRole",
+          "ModelsFileError",
           "fetchOnnxModel",
           "onnxEmbedder",
           "builtinFormulaDimensionChecker",
@@ -13276,6 +13318,9 @@
           "EmbeddingUnavailable",
           "ollamaEmbedder",
           "retrieveHybrid",
+          "EMBED_ROLE",
+          "loadRole",
+          "ModelsFileError",
           "fetchOnnxModel",
           "onnxEmbedder",
           "builtinFormulaDimensionChecker",
@@ -20658,6 +20703,68 @@
         "functions": [
           "numberFrom",
           "numberMatrixFrom"
+        ]
+      },
+      "src/core/models-file.ts": {
+        "description": "The models file: the one place that names the model, the context length and the host of each",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "fs",
+            "imports": [
+              "readFileSync"
+            ]
+          },
+          {
+            "module": "url",
+            "imports": [
+              "fileURLToPath"
+            ]
+          }
+        ],
+        "internalDependencies": [],
+        "exports": [
+          "MODELS_FILE_ENV",
+          "EMBED_ROLE",
+          "BENCHMARK_MODEL_ROLE",
+          "SCHEMA_VERSION",
+          "PROVIDERS",
+          "MAX_NUM_CTX",
+          "shippedModelsPath",
+          "modelsPath",
+          "readModelsFile",
+          "parseModelsFile",
+          "resolveRole",
+          "loadRole",
+          "assertEmbedModel",
+          "ModelsFileError"
+        ],
+        "classes": [
+          "ModelsFileError"
+        ],
+        "interfaces": [
+          "Host",
+          "Role",
+          "ModelsFile",
+          "ResolvedRole",
+          "RoleOverride"
+        ],
+        "functions": [
+          "shippedModelsPath",
+          "modelsPath",
+          "readModelsFile",
+          "parseModelsFile",
+          "resolveRole",
+          "loadRole",
+          "assertEmbedModel"
+        ],
+        "constants": [
+          "MODELS_FILE_ENV",
+          "EMBED_ROLE",
+          "BENCHMARK_MODEL_ROLE",
+          "SCHEMA_VERSION",
+          "PROVIDERS",
+          "MAX_NUM_CTX"
         ]
       },
       "src/core/regime-registry.ts": {
@@ -28975,6 +29082,7 @@
           "src/cli/main.ts",
           "src/cli/map-evidence.ts",
           "src/cli/metric-topics.ts",
+          "src/cli/models-help.ts",
           "src/cli/numeric-flag.ts",
           "src/cli/output.ts",
           "src/cli/published-url.ts",
@@ -29100,6 +29208,7 @@
           "src/core/json-schema.ts",
           "src/core/labeled-tensor.ts",
           "src/core/mathts-read.ts",
+          "src/core/models-file.ts",
           "src/core/regime-registry.ts",
           "src/core/regime-rule-install.ts",
           "src/core/regimes-builtins.ts",
@@ -29238,17 +29347,17 @@
     ]
   },
   "statistics": {
-    "totalTypeScriptFiles": 397,
+    "totalTypeScriptFiles": 399,
     "totalModules": 13,
-    "totalLinesOfCode": 92185,
-    "totalExports": 2897,
-    "totalClasses": 86,
-    "totalInterfaces": 528,
-    "totalFunctions": 974,
+    "totalLinesOfCode": 92609,
+    "totalExports": 2914,
+    "totalClasses": 87,
+    "totalInterfaces": 533,
+    "totalFunctions": 983,
     "totalTypeGuards": 17,
     "totalEnums": 0,
-    "totalConstants": 405,
-    "totalReExports": 1423,
+    "totalConstants": 410,
+    "totalReExports": 1425,
     "totalTypeOnlyImports": 545,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 0,

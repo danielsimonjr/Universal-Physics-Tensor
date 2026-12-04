@@ -47,8 +47,11 @@ sit behind that function.
   --fetch-model` downloads the model and prints the SHA-256 of each
   ONNX weight file.
 - **Ollama.** A local process, spoken to over its HTTP API, selected
-  with `--embed-backend=ollama`. The default model is
-  `qwen3-embedding:0.6b`, the same model as the ONNX default. The
+  with `--embed-backend=ollama`. The model and the host come from the
+  `embed` role of `models.yaml` (package root; `UPT_MODELS_FILE` names
+  another file), unless `--embed-model` or `--ollama-url` gives them. The
+  shipped file names `qwen3-embedding:0.6b`, the same model as the ONNX
+  default. A missing or invalid file is an error that names its path. The
   package does not depend on that binary, on a client library, or on a
   GPU.
 

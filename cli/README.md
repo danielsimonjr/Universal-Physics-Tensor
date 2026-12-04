@@ -497,7 +497,7 @@ Every flag a registered command parses, written by `bun scripts/cli-reference.ts
 | `--embed` | `retrieve` | Embed the claim and every corpus record with the chosen backend. Acceptance stays the atlas search. A failure of the embedder still prints that search and exits 0. |
 | `--embed-backend` | `retrieve` | Embedding backend: onnx (in process) or ollama (a local server). Used only with --embed. |
 | `--embed-dtype` | `retrieve` | ONNX weight precision: q8, fp16 or fp32. Used only with the onnx backend or --fetch-model. |
-| `--embed-model` | `retrieve` | Embedding model. For the onnx backend, a Hugging Face model id. For the ollama backend, an Ollama tag. Used with --embed or --fetch-model. |
+| `--embed-model` | `retrieve` | Embedding model. For the onnx backend, a Hugging Face model id; the default below is the onnx default. For the ollama backend, an Ollama tag; without it, the model of the embed role of the models file. Used with --embed or --fetch-model. |
 | `--equation` | `map` | Inject TARGET = EXPR as a user node and report where it lands. |
 | `--equation-only` | `map` | Print only the equation verdict. Errors when --equation is missing. |
 | `--evidence` | `atlas`, `map` | atlas: With no bridge id, list every bridge's derived evidence and the witness results it observes. map: Keep edges whose derived evidence set contains TAG: on the quantity map, derived from the catalog row; on --family/--observable, derived from the bridge record and its witness results. |
@@ -518,7 +518,7 @@ Every flag a registered command parses, written by `bun scripts/cli-reference.ts
 | `--natural` | `eval`, `map` | eval: Set ħ = c = 1 (and h = 2π) when reading values. map: Set ħ = c = 1 when a dimension difference is a power of those constants. |
 | `--no-vector-cache` | `retrieve` | Do not read or write the ONNX vector cache. Every batch is embedded again. Used only with --embed and the onnx backend. |
 | `--observable` | `map` | Map bridges whose recorded text names this observable. |
-| `--ollama-url` | `retrieve` | Ollama base URL. Used only with --embed and the ollama backend. Naming it selects the ollama backend when --embed-backend is not given. |
+| `--ollama-url` | `retrieve` | Ollama base URL. Used only with --embed and the ollama backend. Naming it selects the ollama backend when --embed-backend is not given. Without it, the URL is the host of the embed role of the models file. |
 | `--out` | `map` | Write the report to PATH instead of stdout. |
 | `--problem` | `probe` | Problem JSON file for run, candidates, falsify, rank, and reproduce. |
 | `--proposed` | `map` | Overlay unadjudicated identity-consequence relations. |

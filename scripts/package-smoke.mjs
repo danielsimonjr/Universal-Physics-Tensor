@@ -37,6 +37,8 @@ const dataFiles = (dir) =>
     return statSync(join(root, path)).isDirectory() ? dataFiles(path) : [path];
   });
 for (const path of dataFiles('data')) required.add(path);
+// The library reads the models file (`models.yaml`) at run time, from the package root, so it must ship.
+required.add('models.yaml');
 for (const path of required) {
   if (!files.has(path)) throw new Error(`package smoke: required published file missing: ${path}`);
 }
@@ -45,4 +47,4 @@ for (const path of files) {
     throw new Error(`package smoke: development-only path leaked into package: ${path}`);
   }
 }
-console.log(`package smoke: ${files.size} files, ${report.size} bytes; exports/bin and every data/ file present; no dev-tree leakage`);
+console.log(`package smoke: ${files.size} files, ${report.size} bytes; exports/bin, models.yaml and every data/ file present; no dev-tree leakage`);
