@@ -407,6 +407,10 @@ type DeferredNodeKind =
   | 'cosmological-constant'
   | 'einstein-equation';
 
+/**
+ * The evaluator and the module for each AST kind that the lowering does not evaluate.
+ * The default arm of `lowerNode` reads the registry to name the evaluator in its error.
+ */
 export const DEFERRED_EVALUATOR_REGISTRY: Record<DeferredNodeKind, DeferredEvaluatorEntry> = {
   'killing-vector': {
     canonicalEvaluatorName: 'verifyKillingEquation',

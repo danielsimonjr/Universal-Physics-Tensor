@@ -573,6 +573,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt discover` command vets each quantity identification a≡b against the inference suite.
+ * The command ranks each identification as promising (magnitude checked or unchecked), inert or contradictory.
+ */
 export const command: Command = {
   name: 'discover',
   aliases: ['discovery'],

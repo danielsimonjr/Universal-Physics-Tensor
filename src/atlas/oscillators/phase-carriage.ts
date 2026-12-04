@@ -77,7 +77,13 @@ const W1PHI: NumericWitnessSpec = {
   tolerance: 1e-6,
 };
 
-/** @internal */
+/**
+ * The declaration of `ab-spring-lc` that its map carries the phase unchanged.
+ * A phase translation of an earlier bridge then holds on the path pendulum → spring → LC.
+ * The declaration says nothing about the position.
+ *
+ * @internal
+ */
 export const SPRING_LC_PHASE_CARRIAGE: ObservableCarriage = {
   bridgeId: 'ab-spring-lc',
   observable: 'phase',

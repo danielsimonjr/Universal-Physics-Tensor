@@ -24,6 +24,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { MODULE_EXT, SOURCE_ROOT, tableName, type TableKind } from './record-tables.js';
 
+/**
+ * The name of the method that finds the constant-table keys a command can reach, by static import reach.
+ * The value fills `Attribution.method`.
+ */
 export const REACH_METHOD = 'static-import-reach';
 
 /** The constant-table keys and module sources a recorded command can reach, by static import reach (it errs toward reachable). */

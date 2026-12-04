@@ -61,6 +61,10 @@ export const GLOBAL_FLAGS: readonly FlagSpec[] = [
   },
 ];
 
+/**
+ * The two verbs that `main.ts` handles itself: `help` and `version`.
+ * Neither verb is a registered `Command`, so `scripts/cli-reference.ts` lists both from this table.
+ */
 export const BUILTIN_VERBS: readonly {
   name: string;
   summary: string;

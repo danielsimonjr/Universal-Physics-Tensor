@@ -294,6 +294,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt eval` command evaluates the caller's own scalar formula with `name=value` bindings.
+ * A bare `e` is the elementary charge.
+ */
 export const command: Command = {
   name: 'eval',
   aliases: ['calc'],

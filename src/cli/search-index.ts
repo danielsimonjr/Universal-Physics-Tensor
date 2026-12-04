@@ -23,6 +23,10 @@ export type SearchKind =
   | 'regime'
   | 'metric';
 
+/**
+ * The sections of a `upt search` result, in print order.
+ * Each pair holds a `SearchKind` and the plural heading that the report prints for it.
+ */
 export const SEARCH_SECTIONS: readonly (readonly [SearchKind, string])[] = [
   ['catalog-bridge', 'catalog bridges'],
   ['canonical-equation', 'canonical equations'],
@@ -123,6 +127,7 @@ const KIND_WORDS: ReadonlySet<string> = new Set([
  */
 const MIN_SUGGESTION_TOKEN = 3;
 
+/** Lowercases `s` and removes its combining marks, so an accented and a plain spelling compare equal. */
 export const fold = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const WORD_BREAK = /[^\p{L}\p{N}]+/u;
 /** A possessive `'s` joins its word: `young's` is the word `youngs`, as in `youngs-modulus`. */

@@ -33,6 +33,11 @@ import { dim, op, pow, l1 } from './_l1-build.js';
 
 const MAGNETIC_MOMENT = dim(2, 0, 0, 1); // [L² I] (A·m²)
 
+/**
+ * The canonical L1 entries for atomic-scale constants and quantum monomials.
+ * Examples are the Rydberg energy, the Bohr radius and the Thomson cross-section.
+ * `CANONICAL_EQUATIONS` spreads this array in registry order.
+ */
 export const ATOMIC: readonly CanonicalEquation[] = [
   l1({ name: 'rydberg-energy', dim: ENERGY }, [
     { name: 'm_e', dim: MASS },

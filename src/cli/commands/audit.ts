@@ -136,6 +136,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt audit` command tries to derive every bridge equation by dimensions.
+ * The result sorts each bridge as derived, coefficient unset, decoy, not a monomial or open.
+ */
 export const command: Command = {
   name: 'audit',
   aliases: [],

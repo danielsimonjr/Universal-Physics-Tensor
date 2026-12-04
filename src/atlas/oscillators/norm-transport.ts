@@ -25,7 +25,12 @@
 import type { NormTransport } from '../types.js';
 import { RELATIVE_PERIOD_NORM } from './norms.js';
 
-/** @internal */
+/**
+ * The path of the test file that the witness `W1τ` of `SPRING_LC_RELATIVE_PERIOD_TRANSPORT` names.
+ * The path starts at the repository root.
+ *
+ * @internal
+ */
 export const SPRING_LC_TRANSPORT_TEST = 'tests/atlas/spring-lc-norm-transport.test.ts';
 
 /**
@@ -38,7 +43,14 @@ export const SPRING_LC_TRANSPORT_TEST = 'tests/atlas/spring-lc-norm-transport.te
  */
 export const W1TAU_FIXTURE = { L: 0.5, C: 0.25, q0: 1e-3, theta0: 0.5, omegaS: 2 } as const;
 
-/** @internal */
+/**
+ * The declared norm transport of `ab-spring-lc`, from the spring model to the LC model.
+ * The transport carries a bound in relative period error unchanged: K = 1, and nothing is added.
+ * The time map multiplies every period by the same factor ω_s/ω_LC.
+ * The transport holds in this one direction and this one norm.
+ *
+ * @internal
+ */
 export const SPRING_LC_RELATIVE_PERIOD_TRANSPORT: NormTransport = {
   id: 'nt-spring-lc-relative-period',
   fromModel: 'model-spring',

@@ -83,6 +83,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt priority` command triages the speculative bridges by structural decidability against established physics.
+ * The ranking is not a ranking of credibility.
+ */
 export const command: Command = {
   name: 'priority',
   aliases: ['prioritize', 'triage'],

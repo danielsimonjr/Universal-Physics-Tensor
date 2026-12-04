@@ -110,6 +110,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt search` command finds a bridge, equation, model, quantity, case or regime by its words.
+ * The command prints the command that inspects each match.
+ */
 export const command: Command = {
   name: 'search',
   aliases: [],

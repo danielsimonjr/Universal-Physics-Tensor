@@ -436,6 +436,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return verdicts.some((v) => v.ok === false) ? EXIT_CHECK_FAILED : 0;
 }
 
+/**
+ * The `upt regime` command reports where the models of a family are valid, violated or unknown.
+ * The report reads a point in regime coordinates.
+ */
 export const command: Command = {
   name: 'regime',
   aliases: [],

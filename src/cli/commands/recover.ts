@@ -97,6 +97,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt recover` command classifies each bridge-to-canonical link.
+ * The classes are restates-canonical, recovers and dimensional-only.
+ */
 export const command: Command = {
   name: 'recover',
   aliases: ['recovery', 'validate'],

@@ -38,6 +38,11 @@ const ANGULAR_MOMENTUM = ACTION; // [L² M T⁻¹]
 const MOMENT_OF_INERTIA = dim(2, 1, 0); // [L² M]
 const G_DIM = GRAVITATIONAL_CONSTANT; // Newton's constant [L³ M⁻¹ T⁻²]
 
+/**
+ * The canonical L1 entries for classical mechanics.
+ * Examples are Newton's second law, mass–energy, work, torque and Hooke's law.
+ * `CANONICAL_EQUATIONS` spreads this array in registry order.
+ */
 export const MECHANICS: readonly CanonicalEquation[] = [
   // ── foundational ──────────────────────────────────────────────────────────
   l1({ name: 'force', symbol: 'F', dim: FORCE }, [

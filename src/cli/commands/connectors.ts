@@ -102,6 +102,10 @@ function printVerdict(
   out('');
 }
 
+/**
+ * The `upt connectors` command finds the same-dimension identifications that would connect an isolated bridge to the anchored core.
+ * The result is a review surface.
+ */
 export const command: Command = {
   name: 'connectors',
   aliases: ['orphans'],

@@ -60,7 +60,16 @@ function printInfix(n: ExprNode, style: PrintStyle): string | null {
   return parts.join(sep);
 }
 
+/**
+ * The plain-text form of a scalar AST, with `·` for a product.
+ * The function returns `null` for a node that is not a `symbol` or an `op`.
+ */
 export const printDisplay = (n: ExprNode): string | null => printInfix(n, DISPLAY);
+/**
+ * The form of a scalar AST that `upt eval` parses.
+ * The function spells each named factor in a form that evaluates: `8pi` becomes `(8*pi)`.
+ * The function returns `null` for a node that is not a `symbol` or an `op`.
+ */
 export const printEval = (n: ExprNode): string | null => printInfix(n, EVAL);
 
 /** LaTeX for the constant and stub names; any other name is spelled by {@link latexName}. */

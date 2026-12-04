@@ -143,6 +143,12 @@ const FRIEDMANN_GOV = [
   { name: 'rho', dim: DENSITY },
 ];
 
+/**
+ * The canonical entries for relativity and gravitation.
+ * The array holds the Einstein field equation (L2) and the Friedmann equation.
+ * The array also holds the Hawking temperature, light deflection and perihelion precession.
+ * `CANONICAL_EQUATIONS` spreads this array in registry order.
+ */
 export const RELATIVITY: readonly CanonicalEquation[] = [
   l1(EFE_TARGET, EFE_GOV, {
     id: 'CE-einstein-field-eq',

@@ -241,6 +241,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt symbolic` command composes the symbolic forms of the registered bridge chains.
+ * The command validates each chain by dimension and prints a runnable `upt eval` form.
+ */
 export const command: Command = {
   name: 'symbolic',
   aliases: ['compose-symbolic'],

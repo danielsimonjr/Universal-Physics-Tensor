@@ -141,7 +141,15 @@ function phasePointCheck(eps: number): ReturnType<ObservableTranslation['pointCh
   };
 }
 
-/** @internal */
+/**
+ * The declared translation of `ab-pendulum-linear` from its bound ε into the phase error in rad.
+ * The bound ε is the relative period error.
+ * The map is exact: Δφ(t) = 2π (t/T0) ε/(1+ε).
+ * A tolerance on the phase gives a horizon t*.
+ * The translation is no bound on the position error.
+ *
+ * @internal
+ */
 export const PENDULUM_PHASE_TRANSLATION: ObservableTranslation = {
   bridgeId: 'ab-pendulum-linear',
   observable: 'phase',

@@ -42,6 +42,7 @@ export type TableKind = 'module-exports' | 'object';
 
 /** Source root (`dist/` when built, `src/` under a TypeScript loader) and its module extension. */
 export const SOURCE_ROOT = fileURLToPath(new URL('../', import.meta.url));
+/** The extension of this module's own file: `.js` when built, `.ts` under a TypeScript loader. The reach scan uses the extension to find module files. */
 export const MODULE_EXT = extname(fileURLToPath(import.meta.url));
 
 /** Serialised with sorted keys so the fingerprint does not depend on declaration order. */
@@ -75,6 +76,10 @@ function moduleFiles(rel: string): string[] {
     });
 }
 
+/**
+ * The name of the constant table of a module file.
+ * The name is the path below `SOURCE_ROOT`, without the extension, with `/` as separator, such as `core/constants`.
+ */
 export const tableName = (file: string): string =>
   relative(SOURCE_ROOT, file).slice(0, -MODULE_EXT.length).split(sep).join('/');
 

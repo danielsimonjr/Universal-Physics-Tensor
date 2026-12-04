@@ -142,8 +142,12 @@ fi
 # ---------------------------------------------------------------------------
 # code-docs and the architecture-docs claims, both through `repo-tools`.
 #
-# code-docs: every exported function, class, interface, type alias and method
-# under src/ needs a doc comment. The tool does not check exported constants.
+# code-docs: every exported function, class, interface, type alias, method and
+# constant under src/ needs a doc comment. The file `src/.code-docs.json` sets
+# `"constants": true`, which puts the exported constants in scope. The tool reads
+# that file at the root argument of its command (here `src`), not at the
+# repository root. A flag on the command line overrides the file; the hook
+# passes none.
 # `repo-tools docs check src` exits 0 on PASS and non-zero on a MUST issue or
 # when it cannot measure the root, so its exit status is a verdict. The hook also
 # requires the PASS line: a run that exits 0 and prints no verdict measured
@@ -151,11 +155,13 @@ fi
 # there is no backlog to ratchet against and no baseline file: any MUST issue
 # fails the push. On a PASS the tool counts SHOULD issues; they are not gated.
 #
-# The command needs @danielsimonjr/repo-tools 2.2.2 or later. Before 2.2.0 there
+# The command needs @danielsimonjr/repo-tools 2.11.0 or later. Before 2.2.0 there
 # is no `docs` command. 2.2.0 and 2.2.1 report the implementation signature of an
-# overloaded function as undocumented, and src/ has such functions. An older
-# install exits non-zero, so the hook fails and prints the tool's own output; it
-# never skips an installed tool.
+# overloaded function as undocumented, and src/ has such functions. Before 2.11.0
+# the tool ignores the `constants` key and checks no constant, and it still
+# prints PASS. The hook therefore also requires the `scope:` line to name
+# constants. An older install exits non-zero or fails that check, so the hook
+# fails and prints the tool's own output; it never skips an installed tool.
 #
 # Architecture-docs CLAIMS: the `## Verification` tables in docs/architecture/
 # checked against a fresh parse by `repo-tools check`. Its scope is those claim
@@ -173,7 +179,7 @@ fi
 if [ -z "${UPT_REPO_TOOLS:-}" ]; then
   echo ""
   echo "PRE-PUSH GATE FAILED: UPT_REPO_TOOLS is not set."
-  echo "Set it to the repo-tools executable (@danielsimonjr/repo-tools 2.2.2 or later)."
+  echo "Set it to the repo-tools executable (@danielsimonjr/repo-tools 2.11.0 or later)."
   exit 1
 fi
 REPO_TOOLS="$UPT_REPO_TOOLS"
@@ -189,13 +195,21 @@ if ! cd_out=$("$REPO_TOOLS" docs check src 2>&1); then
   echo "PRE-PUSH GATE FAILED: code-docs found MUST issues, or the checker did not run."
   printf '%s\n' "$cd_out"
   echo "Document each exported symbol the list names. The command needs"
-  echo "@danielsimonjr/repo-tools 2.2.2 or later."
+  echo "@danielsimonjr/repo-tools 2.11.0 or later."
   exit 1
 fi
 if ! printf '%s\n' "$cd_out" | grep -E "^PASS -- "; then
   echo ""
   echo "PRE-PUSH GATE FAILED: code-docs exited 0 but printed no PASS line."
   echo "The checker's output changed or it did not check; its output was:"
+  printf '%s\n' "$cd_out" | tail -20
+  exit 1
+fi
+if ! printf '%s\n' "$cd_out" | grep -Eq "^scope: .*[0-9] constants"; then
+  echo ""
+  echo "PRE-PUSH GATE FAILED: code-docs did not put the exported constants in scope."
+  echo "src/.code-docs.json must hold \"constants\": true, and the checker must be"
+  echo "@danielsimonjr/repo-tools 2.11.0 or later. Its output was:"
   printf '%s\n' "$cd_out" | tail -20
   exit 1
 fi

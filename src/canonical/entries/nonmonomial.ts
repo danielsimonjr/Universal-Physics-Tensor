@@ -50,6 +50,12 @@ const BOLTZMANN = ENTROPY;
 const INVERSE_LENGTH = WAVENUMBER;
 const INTENSITY = ENERGY_FLUX;
 
+/**
+ * The canonical entries whose right side is a sum or a transcendental, not a power monomial.
+ * Examples are Bernoulli's equation and radioactive decay.
+ * Dimensions alone cannot fix these entries, so the `scalarAst` carries the exact form.
+ * `CANONICAL_EQUATIONS` spreads this array in registry order.
+ */
 export const NONMONOMIAL: readonly CanonicalEquation[] = [
   l1(
     { name: 'bernoulli-total-pressure', dim: PRESSURE },

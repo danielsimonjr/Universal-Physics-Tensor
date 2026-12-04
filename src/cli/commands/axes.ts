@@ -73,6 +73,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt axes` command reports which tensor classification axes gate the discovery funnel.
+ * An axis gates the funnel only when the axis fires.
+ */
 export const command: Command = {
   name: 'axes',
   aliases: ['axis-audit'],

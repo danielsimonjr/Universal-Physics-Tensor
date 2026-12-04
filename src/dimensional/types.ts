@@ -120,6 +120,10 @@ export const RESISTIVITY:   Dimension = { L: 3, M: 1, T: -3, I: -2, Theta: 0, N:
 
 // --- Curated lookup table for `format()` to recognize named SI dimensions. ---
 // Order matters only for tie-breaks; the first matching name wins.
+/**
+ * The named SI dimensions that `format()` recognizes, as `[name, dimension]` pairs.
+ * The first pair that equals a dimension names it, so the order breaks a tie.
+ */
 export const NAMED_DIMENSIONS: ReadonlyArray<readonly [string, Dimension]> = [
   ['dimensionless', DIMENSIONLESS],
   ['length', LENGTH],

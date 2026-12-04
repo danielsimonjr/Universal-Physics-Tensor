@@ -19,9 +19,18 @@ import { pendulumPeriodErrorAt } from './bridges-limits.js';
 export const TWO_PI = 2 * Math.PI;
 /** ω0² at T0 = 1. @internal */
 export const W2 = TWO_PI ** 2;
-/** @internal */
+/**
+ * The pendulum's acceleration x″ = −ω0² sin x, with time in units of T0.
+ * The angle x is in rad.
+ *
+ * @internal
+ */
 export const pendulumAccel = (x: number): number => -W2 * Math.sin(x);
-/** @internal */
+/**
+ * The linear oscillator's acceleration x″ = −ω0² x, the small-angle form of `pendulumAccel`.
+ *
+ * @internal
+ */
 export const linearAccel = (x: number): number => -W2 * x;
 
 /**

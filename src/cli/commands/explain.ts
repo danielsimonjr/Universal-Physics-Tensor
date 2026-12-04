@@ -468,6 +468,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt explain` command shows how the graph determines a quantity.
+ * A name that is not a quantity of the graph is reported NOT COVERED, and the command exits 1.
+ */
 export const command: Command = {
   name: 'explain',
   aliases: [],

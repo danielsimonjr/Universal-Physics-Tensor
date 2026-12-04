@@ -336,6 +336,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   }).exit;
 }
 
+/**
+ * The `upt derive` command derives the dimensional form of the caller's own equation.
+ * With `--formula`, the command also derives the prefactor.
+ */
 export const command: Command = {
   name: 'derive',
   aliases: ['dim'],
