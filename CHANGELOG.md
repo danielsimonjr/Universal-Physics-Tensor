@@ -8,6 +8,10 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+## [18.3.0] - 2026-12-04
+
+The dependency audit found zero vulnerabilities across 124 packages. `bun outdated` lists no outdated package, and the npm registry shows each direct dependency at its latest release. This release retains the lockfile.
+
 ### Added
 
 - `models.yaml` at the package root names the models and the model hosts of the Ollama embedding path and of the atlas benchmark runner, and `src/core/models-file.ts` reads it. Two groups of values stay outside the file: the Hugging Face id of the in-process ONNX embedder, and the two literals of the pinned criterion 3 tools (`tools/criterion3-study`); each has an allow entry in the guard with its reason. The file holds two roles: `embed` (`qwen3-embedding:0.6b` on the Ollama host at `http://127.0.0.1:11434`) and `benchmark-model`. The environment variable `UPT_MODELS_FILE` names another file. The reader checks the file strictly: an unknown key, a missing field, an anchor, an alias, a tag, a duplicate key and a second document each fail, and a role or a host is found only as an own key of the file. Every failure is a `ModelsFileError` that names the path. The file is read at each use, and only by the code that needs a model: `upt retrieve --embed` with the ollama backend, `ollamaEmbedder` called with no `model`, and `scripts/atlas-benchmark-models.mjs`. The YAML parser loads then and no other time, so `upt --help`, `upt version`, every other command and the import of the library do not read the file and do not load the parser (`tests/cli/models-file-lazy.test.ts`). Why: a model name and a host in the source made a change of model an edit of code, and a machine with other models had to pass both flags on every call. A guard test (`tests/tools/model-names.test.ts`) fails when a model name, a model shape or a model server port appears in a source file of the package (see Changed for the scope).
