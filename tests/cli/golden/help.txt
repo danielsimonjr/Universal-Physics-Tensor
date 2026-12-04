@@ -957,8 +957,12 @@ Flags:
         cache, so a repeat run returns the stored vectors and is not a new
         measurement. An inserted or removed record changes its batch and every
         later batch. A changed record changes only its batch. --no-vector-cache embeds every batch again. The ollama
-        backend is not cached. ollama asks a local
-        Ollama server for qwen3-embedding:0.6b (--ollama-url, default http://127.0.0.1:11434).
+        backend is not cached. ollama asks an Ollama server for the model of the
+        embed role of the models file, at the host of that role (--embed-model and
+        --ollama-url replace them). The file is models.yaml in the package root;
+        the environment variable UPT_MODELS_FILE names another file. A missing or invalid file
+        is an error that names its path. The help of this one command prints the
+        model and the host that the file gives.
         If the embedder cannot be used, the same atlas search is printed and the
         reason is named: the embedding library is not installed,
         the model is not in the local cache (the download is not allowed or failed),
@@ -1004,9 +1008,9 @@ Flags:
   --embed-dtype=VALUE
         ONNX weight precision: q8, fp16 or fp32. Used only with the onnx backend or --fetch-model. Default: fp16.
   --embed-model=VALUE
-        Embedding model. For the onnx backend, a Hugging Face model id. For the ollama backend, an Ollama tag. Used with --embed or --fetch-model. Default: onnx-community/Qwen3-Embedding-0.6B-ONNX.
+        Embedding model. For the onnx backend, a Hugging Face model id; the default below is the onnx default. For the ollama backend, an Ollama tag; without it, the model of the embed role of the models file. Used with --embed or --fetch-model. Default: onnx-community/Qwen3-Embedding-0.6B-ONNX.
   --ollama-url=VALUE
-        Ollama base URL. Used only with --embed and the ollama backend. Naming it selects the ollama backend when --embed-backend is not given. Default: http://127.0.0.1:11434.
+        Ollama base URL. Used only with --embed and the ollama backend. Naming it selects the ollama backend when --embed-backend is not given. Without it, the URL is the host of the embed role of the models file.
   --fetch-model
         Download the ONNX model to the local cache and print each ONNX weight file with its size and SHA-256. The claim is not needed. With --json, print the same report as JSON.
   --no-vector-cache

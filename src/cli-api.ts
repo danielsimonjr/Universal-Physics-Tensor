@@ -360,6 +360,8 @@ export { evaluatorRelation } from './bridges/evaluators.js';
 export { SynonymDisagreementError } from './dimensional/formula-names.js';
 /** `upt retrieve`: the canonical corpus, the optional embedders (Ollama and ONNX), and the atlas-accepted hybrid search. */
 export { canonicalRetrievalCorpus, EmbeddingUnavailable, ollamaEmbedder, retrieveHybrid } from './atlas/benchmark/hybrid-retrieval.js';
+/** `upt retrieve`: the role of the models file (`models.yaml`) that names the Ollama model and host. The file is read when this is called. */
+export { EMBED_ROLE, loadRole, ModelsFileError } from './core/models-file.js';
 /** `upt retrieve`: the in-process ONNX embedder and the model fetch behind `--fetch-model`. */
 export { fetchOnnxModel, onnxEmbedder } from './atlas/benchmark/onnx-embedder.js';
 

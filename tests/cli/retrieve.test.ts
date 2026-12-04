@@ -7,11 +7,40 @@ import { captureMerged, text } from '../helpers/cli.js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { runCli } from '../../dist/cli/main.js';
 import { rankByStructure } from '../../src/atlas/benchmark/baselines.js';
-import { canonicalRetrievalCorpus, OLLAMA_EMBEDDING_MODEL } from '../../src/atlas/benchmark/hybrid-retrieval.js';
+import { canonicalRetrievalCorpus } from '../../src/atlas/benchmark/hybrid-retrieval.js';
+import { readModelsFile, shippedModelsPath } from '../../src/core/models-file.js';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tempDir } from '../helpers/tmp.js';
 import { ONNX_DEFAULT_DTYPE, ONNX_EMBEDDING_MODEL, VECTOR_CACHE_ENV } from '../../src/atlas/benchmark/onnx-embedder.js';
 import { command as retrieveCommand } from '../../dist/cli/commands/retrieve.js';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
+
+/** The model of the test models file. No test reaches a model host: every host is a closed port or a stubbed `fetch`. */
+const TEST_MODEL = 'test-embed:1b';
+/** The host of the test models file: a closed port. */
+const CLOSED_URL = 'http://127.0.0.1:1';
+
+/** Write a test models file, point `UPT_MODELS_FILE` at it, and return its path. */
+function useModelsFile(text?: string): string {
+  const path = join(tempDir('upt-retrieve-'), 'models.yaml');
+  writeFileSync(
+    path,
+    text ??
+      `schema: 1
+hosts:
+  local: { provider: ollama, url: "${CLOSED_URL}" }
+roles:
+  embed: { model: "${TEST_MODEL}", num_ctx: 8192, host: local }
+`,
+  );
+  vi.stubEnv('UPT_MODELS_FILE', path);
+  return path;
+}
 
 describe('upt retrieve', () => {
   it('defaults to the atlas search and does not mention an Ollama failure', async () => {
@@ -47,6 +76,7 @@ describe('upt retrieve', () => {
     // The CLI builds its embedder on the global `fetch`; the refusal is injected there rather
     // than dialled, because a sandbox that drops the packet to 127.0.0.1:1 would reach the
     // timeout and report `call-did-not-finish`, a different reason.
+    useModelsFile();
     vi.stubGlobal('fetch', async () => {
       throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ECONNREFUSED' } });
     });
@@ -75,6 +105,7 @@ describe('upt retrieve', () => {
   }
 
   it('--embed --embed-model=NAME asks Ollama for NAME and reports it', async () => {
+    useModelsFile();
     const models = captureModels();
     const c = captureMerged();
     expect(await runCli(['retrieve', 'mass', '--embed', '--embed-backend=ollama', '--embed-model=x', '--json'], c.io)).toBe(0);
@@ -84,12 +115,13 @@ describe('upt retrieve', () => {
     expect(env.result.fallback).toBe('model-not-there');
   });
 
-  it('--embed-backend=ollama without --embed-model asks for the Ollama default model', async () => {
+  it('--embed-backend=ollama without --embed-model asks for the model of the embed role of the models file', async () => {
+    useModelsFile();
     const models = captureModels();
     const c = captureMerged();
     expect(await runCli(['retrieve', 'mass', '--embed', '--embed-backend=ollama'], c.io)).toBe(0);
-    expect(models).toEqual([OLLAMA_EMBEDDING_MODEL]);
-    expect(text(c)).toContain(`(Ollama at http://127.0.0.1:11434), model ${OLLAMA_EMBEDDING_MODEL}`);
+    expect(models).toEqual([TEST_MODEL]);
+    expect(text(c)).toContain(`(Ollama at ${CLOSED_URL}), model ${TEST_MODEL}`);
   });
 
   it('the flag defaults are the one defaults of the embedders', () => {
@@ -144,6 +176,7 @@ describe('upt retrieve', () => {
   });
 
   it('a --embed-model of spaces only is a usage error, and no request leaves', async () => {
+    useModelsFile();
     const models = captureModels();
     const c = captureMerged();
     expect(await runCli(['retrieve', 'mass', '--embed', '--embed-model=  '], c.io)).toBe(2);
@@ -152,6 +185,7 @@ describe('upt retrieve', () => {
   });
 
   it('spaces around the --embed-model name do not reach Ollama', async () => {
+    useModelsFile();
     const models = captureModels();
     const c = captureMerged();
     expect(await runCli(['retrieve', 'mass', '--embed', '--embed-backend=ollama', '--embed-model= x ', '--json'], c.io)).toBe(0);
@@ -166,6 +200,7 @@ describe('upt retrieve', () => {
   });
 
   it('help names the fallback reasons and that the default does not call out', async () => {
+    useModelsFile();
     const c = captureMerged();
     expect(await runCli(['help', 'retrieve'], c.io)).toBe(0);
     const t = text(c);
@@ -180,7 +215,7 @@ describe('upt retrieve', () => {
     expect(t).toMatch(/the model is not in the local cache/);
     expect(t).toMatch(/the ONNX session did not load/);
     expect(t).toMatch(/--embed-model=NAME/);
-    expect(t).toContain(OLLAMA_EMBEDDING_MODEL);
+    expect(t).toContain(TEST_MODEL);
     expect(t).toMatch(/the process is not there/);
     expect(t).toMatch(/the model is not there/);
     expect(t).toMatch(/the call does\s+not finish/);
@@ -280,5 +315,134 @@ describe('upt retrieve and the ONNX vector cache', () => {
     expect(t).toContain('--no-vector-cache');
     expect(t).toContain('is not a new measurement');
     expect(t).toContain('The ollama backend is not cached');
+  });
+});
+
+describe('upt retrieve and the models file', () => {
+  /** Stub `fetch`; keep the URL and the model of each request. A reply of 404 ends the call at once. */
+  function captureRequests(): { url: string; model: string }[] {
+    const seen: { url: string; model: string }[] = [];
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      seen.push({ url, model: (JSON.parse(String(init?.body)) as { model: string }).model });
+      return new Response(JSON.stringify({ error: 'model not found' }), { status: 404 });
+    });
+    return seen;
+  }
+
+  it('asks the host and the model of the embed role when no flag names them', async () => {
+    useModelsFile();
+    const seen = captureRequests();
+    const c = captureMerged();
+    expect(await runCli(['retrieve', 'mass', '--embed', '--embed-backend=ollama', '--json'], c.io)).toBe(0);
+    expect(seen).toEqual([{ url: `${CLOSED_URL}/api/embed`, model: TEST_MODEL }]);
+    const env = JSON.parse(text(c));
+    expect(env.options.ollamaUrl).toBe(CLOSED_URL);
+    expect(env.options.embedModel).toBe(TEST_MODEL);
+  });
+
+  it('lets --ollama-url replace the host and --embed-model replace the model, each by itself', async () => {
+    useModelsFile();
+    const seen = captureRequests();
+    expect(await runCli(['retrieve', 'mass', '--embed', '--ollama-url=http://127.0.0.1:2'], captureMerged().io)).toBe(0);
+    expect(await runCli(['retrieve', 'mass', '--embed', '--embed-backend=ollama', '--embed-model=x'], captureMerged().io)).toBe(0);
+    expect(seen).toEqual([
+      { url: 'http://127.0.0.1:2/api/embed', model: TEST_MODEL },
+      { url: `${CLOSED_URL}/api/embed`, model: 'x' },
+    ]);
+  });
+
+  it('does not read the file when both flags are given', async () => {
+    vi.stubEnv('UPT_MODELS_FILE', join(tempDir('upt-retrieve-'), 'none.yaml'));
+    const seen = captureRequests();
+    const argv = ['retrieve', 'mass', '--embed', '--embed-model=x', '--ollama-url=http://127.0.0.1:2'];
+    expect(await runCli(argv, captureMerged().io)).toBe(0);
+    expect(seen).toEqual([{ url: 'http://127.0.0.1:2/api/embed', model: 'x' }]);
+  });
+
+  it('fails with the path of a missing file, and sends no request', async () => {
+    const missing = join(tempDir('upt-retrieve-'), 'none.yaml');
+    vi.stubEnv('UPT_MODELS_FILE', missing);
+    const seen = captureRequests();
+    const c = captureMerged();
+    expect(await runCli(['retrieve', 'mass', '--embed', '--embed-backend=ollama'], c.io)).toBe(1);
+    expect(text(c)).toContain(missing);
+    expect(text(c)).toMatch(/cannot read the file/);
+    expect(seen).toEqual([]);
+  });
+
+  it('fails with the path and the roles of the file when the file has no embed role', async () => {
+    const path = useModelsFile(`schema: 1
+hosts:
+  local: { provider: ollama, url: "${CLOSED_URL}" }
+roles:
+  other: { model: "x-other:1b", num_ctx: 8192, host: local }
+`);
+    const seen = captureRequests();
+    const c = captureMerged();
+    expect(await runCli(['retrieve', 'mass', '--embed', '--embed-backend=ollama'], c.io)).toBe(1);
+    expect(text(c)).toContain(path);
+    expect(text(c)).toContain('role "embed" is not in the file. The file holds: other');
+    expect(seen).toEqual([]);
+  });
+
+  it('fails with the path of an invalid file', async () => {
+    const path = useModelsFile('schema: 7\n');
+    const c = captureMerged();
+    expect(await runCli(['retrieve', 'mass', '--embed', '--embed-backend=ollama'], c.io)).toBe(1);
+    expect(text(c)).toContain(path);
+  });
+
+  it('reads the file in the package root when UPT_MODELS_FILE is blank', async () => {
+    vi.stubEnv('UPT_MODELS_FILE', '   ');
+    const shipped = await readModelsFile(shippedModelsPath());
+    const seen = captureRequests();
+    expect(await runCli(['retrieve', 'mass', '--embed', '--embed-backend=ollama'], captureMerged().io)).toBe(0);
+    expect(seen).toEqual([{ url: `${shipped.hosts[shipped.roles['embed']!.host]!.url}/api/embed`, model: shipped.roles['embed']!.model }]);
+  });
+
+  it('does not read the file on the default path, the ONNX path or the model download', async () => {
+    const missing = join(tempDir('upt-retrieve-'), 'none.yaml');
+    vi.stubEnv('UPT_MODELS_FILE', missing);
+    const seen = captureRequests();
+    for (const argv of [['retrieve', 'mass'], ['retrieve', 'mass', '--embed'], ['retrieve', 'mass', '--embed', '--embed-backend=onnx']]) {
+      const c = captureMerged();
+      expect(await runCli(argv, c.io), argv.join(' ')).toBe(0);
+      expect(text(c)).not.toContain(missing);
+    }
+    const fetchModel = captureMerged();
+    expect(await runCli(['retrieve', '--fetch-model'], fetchModel.io)).toBe(1);
+    expect(text(fetchModel)).not.toContain(missing);
+    expect(seen).toEqual([]);
+  });
+
+  it('keeps the model name and the host out of the static help, and prints them in the help of the command', async () => {
+    const path = useModelsFile();
+    expect(retrieveCommand.help).not.toContain(TEST_MODEL);
+    expect(retrieveCommand.help).not.toMatch(/11434/);
+    expect(retrieveCommand.help).toContain('UPT_MODELS_FILE');
+    for (const argv of [['help', 'retrieve'], ['retrieve', '--help']]) {
+      const c = captureMerged();
+      expect(await runCli(argv, c.io), argv.join(' ')).toBe(0);
+      expect(text(c)).toContain(`models file: ${path}`);
+      expect(text(c)).toContain(`embed role: model ${TEST_MODEL}, host ${CLOSED_URL}`);
+    }
+    const all = captureMerged();
+    expect(await runCli(['help'], all.io)).toBe(0);
+    expect(text(all)).not.toContain(path);
+    expect(text(all)).not.toContain(TEST_MODEL);
+  });
+
+  it('does not fail when the file is missing: the help names the path and the cause', async () => {
+    const missing = join(tempDir('upt-retrieve-'), 'none.yaml');
+    vi.stubEnv('UPT_MODELS_FILE', missing);
+    for (const argv of [['help', 'retrieve'], ['retrieve', '--help'], ['help']]) {
+      const c = captureMerged();
+      expect(await runCli(argv, c.io), argv.join(' ')).toBe(0);
+    }
+    const c = captureMerged();
+    await runCli(['help', 'retrieve'], c.io);
+    expect(text(c)).toContain(`models file: ${missing}`);
+    expect(text(c)).toMatch(/embed role: not read \(.*cannot read the file/);
+    expect(text(c)).toMatch(/does not call out of process/);
   });
 });

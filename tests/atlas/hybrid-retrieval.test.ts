@@ -3,10 +3,10 @@
  * A closed port is the only socket, and it is expected to refuse.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dim, sym } from '../../src/dimensional/ast-builders.js';
 import type { ExprNode } from '../../src/dimensional/ast-types.js';
 import { rankBySymbolOverlap, rankByStructure, type CorpusRecord, type RetrievalQuery } from '../../src/atlas/benchmark/baselines.js';
@@ -16,7 +16,6 @@ import {
   EmbeddingUnavailable,
   FROZEN_VECTOR_DIMS,
   FROZEN_VECTOR_SHA256,
-  OLLAMA_EMBEDDING_MODEL,
   cosine,
   decodeFloat32,
   canonicalRetrievalCorpus,
@@ -31,8 +30,30 @@ import { CANONICAL_EQUATIONS } from '../../src/canonical/registry.js';
 import { validate } from '../../src/dimensional/validator.js';
 import { parseCatalogExpression } from '../../src/bridges/expr-parse.js';
 
+import { ModelsFileError } from '../../src/core/models-file.js';
+import { tempDir } from '../helpers/tmp.js';
 import { leakageKey } from '../../src/atlas/benchmark/leakage.js';
 import { queryInput as registeredQueryInput } from '../../tools/criterion3-study/embedding.js';
+
+afterEach(() => vi.unstubAllEnvs());
+
+/** The text of a test models file with one embed role. The host is a closed port: no test reaches a model server. */
+function modelsText(model: string): string {
+  return `schema: 1
+hosts:
+  local: { provider: ollama, url: "http://127.0.0.1:1" }
+roles:
+  embed: { model: "${model}", num_ctx: 8192, host: local }
+`;
+}
+
+/** Write a test models file and point `UPT_MODELS_FILE` at it. */
+function useModelsFile(model: string): string {
+  const path = join(tempDir('upt-hybrid-'), 'models.yaml');
+  writeFileSync(path, modelsText(model));
+  vi.stubEnv('UPT_MODELS_FILE', path);
+  return path;
+}
 
 // Before the monomial record used '/': [2, 2, 2, 2]. The fifth pair is CE-compton-wavelength with
 // CE-compton-wavelength-full: one relation, hbar/(m c) against h/(m c), and the key drops the constant.
@@ -242,18 +263,67 @@ describe('Ollama fallback', () => {
     await expect(reply([[1, 'x', 3]])(['a'])).rejects.toMatchObject({ reason: 'reply-not-a-vector' });
     await expect(reply([[1, null, 3]])(['a'])).rejects.toMatchObject({ reason: 'reply-not-a-vector' });
 
-    const defaultModel = ollamaEmbedder({
+    // The frozen width applies only where the frozen file is read. A 1024 row is a vector.
+    const modelOfFile = ollamaEmbedder({
       baseUrl: 'http://127.0.0.1:9',
-      model: OLLAMA_EMBEDDING_MODEL,
       fetchImpl: async () => new Response(JSON.stringify({ embeddings: [row] }), { status: 200 }),
     });
-    // The frozen width applies only where the frozen file is read: the live default
-    // model is 1024 wide, and a 1024 row is a vector.
-    await expect(defaultModel(['a'])).resolves.toEqual([row]);
+    useModelsFile('file-model:1b');
+    await expect(modelOfFile(['a'])).resolves.toEqual([row]);
   });
 
-  it('the live Ollama default is qwen3-embedding:0.6b, the model of the ONNX default', () => {
-    expect(OLLAMA_EMBEDDING_MODEL).toBe('qwen3-embedding:0.6b');
+  describe('the model of the embedder comes from the models file when no option names it', () => {
+    /** An embedder on a stubbed `fetch` that records the model of each request. */
+    function recording(model?: string): { embed: ReturnType<typeof ollamaEmbedder>; models: string[] } {
+      const models: string[] = [];
+      const embed = ollamaEmbedder({
+        baseUrl: 'http://127.0.0.1:1',
+        ...(model === undefined ? {} : { model }),
+        fetchImpl: async (_url, init) => {
+          models.push((JSON.parse(String(init?.body)) as { model: string }).model);
+          return new Response(JSON.stringify({ embeddings: [[1, 2, 3]] }), { status: 200 });
+        },
+      });
+      return { embed, models };
+    }
+
+    it('asks the embed role of the file, and reads the file again at each call', async () => {
+      const path = useModelsFile('file-model:1b');
+      const { embed, models } = recording();
+      await embed(['a']);
+      writeFileSync(path, modelsText('second-model:2b'));
+      await embed(['a']);
+      expect(models).toEqual(['file-model:1b', 'second-model:2b']);
+    });
+
+    it('counts a blank model option as absent', async () => {
+      useModelsFile('file-model:1b');
+      const { embed, models } = recording('   ');
+      await embed(['a']);
+      expect(models).toEqual(['file-model:1b']);
+    });
+
+    it('does not read the file when the option names the model', async () => {
+      vi.stubEnv('UPT_MODELS_FILE', join(tempDir('upt-hybrid-'), 'none.yaml'));
+      const { embed, models } = recording(' named:3b ');
+      await embed(['a']);
+      expect(models).toEqual(['named:3b']);
+    });
+
+    it('fails with the path of a missing file, and sends no request', async () => {
+      const missing = join(tempDir('upt-hybrid-'), 'none.yaml');
+      vi.stubEnv('UPT_MODELS_FILE', missing);
+      const { embed, models } = recording();
+      await expect(embed(['a'])).rejects.toBeInstanceOf(ModelsFileError);
+      await expect(embed(['a'])).rejects.toThrow(missing);
+      expect(models).toEqual([]);
+    });
+
+    it('does not turn a models file error into a fallback of retrieveHybrid', async () => {
+      vi.stubEnv('UPT_MODELS_FILE', join(tempDir('upt-hybrid-'), 'none.yaml'));
+      const { embed } = recording();
+      await expect(retrieveHybrid({ query, corpus, embeddings: true, embedder: embed })).rejects.toBeInstanceOf(ModelsFileError);
+    });
   });
 
   it('names the in-process reasons', () => {

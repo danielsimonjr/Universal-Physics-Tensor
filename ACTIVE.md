@@ -20,6 +20,9 @@ Code review is a standing gate. ~~The owner's rule (2026-10-06): Tom deep-review
 
 ## Open tasks, easiest first
 
+- [x] Models file: move every model name and model host default out of `src/`, `scripts/` and `tools/` into `models.yaml` at the package root, read when a command needs a model. A flag or an environment variable still wins. A guard test fails when a model name returns to the source.
+  Done: `src/core/models-file.ts` reads `models.yaml` (`UPT_MODELS_FILE` names another file) in the code that needs a model, and loads the parser only then. `tests/tools/model-names.test.ts` is the guard. The allow entries and the open findings are in `NOTES.md`.
+
 - [x] Vitest 5: move the benchmarks in `bench/` to the `bench` fixture, and keep `npm run bench:ci` passing under the test timeout.
   Done: vitest and `@vitest/coverage-v8` are 5.1.2. The two forward-mode `[100×100]` benchmarks timed out at 60 s on the first run of `bench:ci`; `bench/ad.bench.ts` and `bench/geodesic-conservation.bench.ts` now set a 10 min timeout. The Dependabot vitest-major ignore rule is removed.
 - [x] F15: read standard unit names, fractional unit powers and temperature intervals through the shared unit grammar (#740, #765–#767, #769).

@@ -11,6 +11,7 @@
         "@danielsimonjr/mathts-functions": "^0.89.22",
         "@danielsimonjr/mathts-matrix": "^0.13.2",
         "@danielsimonjr/mathts-tensor": "^0.5.0",
+        "yaml": "2.9.1",
       },
       "devDependencies": {
         "@types/node": "^26.6.6",
@@ -279,6 +280,8 @@
     "why-is-node-running": ["why-is-node-running@3.2.1", "", { "bin": { "why-is-node-running": "cli.js" } }, "sha512-Tb2FUhB4vUsGQlfSquQLYkApkuPAFQXGFzxWKHHumVz2dK+X1RUm/HnID4+TfIGYJ1kTcwOaCk/buYCEJr6YjQ=="],
 
     "workerpool": ["@danielsimonjr/workerpool@10.2.2", "", {}, "sha512-2ku3pC7MzMWuAbLuS5AxUE3Dh2P75gf891Hi4RPoSkGtgo6ta7XlhOra19wtCea1ci6vcBx7MiMCt6oc9V2gBQ=="],
+
+    "yaml": ["yaml@2.9.1", "", { "bin": { "yaml": "bin.mjs" } }, "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw=="],
 
     "@danielsimonjr/mathts-matrix/@danielsimonjr/mathts-parallel": ["@danielsimonjr/mathts-parallel@0.12.1", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.30.0", "@danielsimonjr/mathts-workerpool": "^0.5.2" } }, "sha512-nfTT76LLpixE8TxmeNJtoVlNxwNjuPtqdUhVEZ03HSxw8JwLwR/cpCqZ+TOfss1sUNLNj3tgGzj5xd5IC1xwsw=="],
 

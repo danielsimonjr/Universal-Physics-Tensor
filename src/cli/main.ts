@@ -88,6 +88,11 @@ export function reportInternalError(error: unknown, io: Pick<Io, 'err'> = defaul
   return EX_SOFTWARE;
 }
 
+/** The help of one command: its static block, then the live lines of its `helpNote`, if it has one. */
+async function helpOf(command: Command): Promise<string> {
+  return command.helpNote === undefined ? command.help : `${command.help}\n\n${await command.helpNote()}`;
+}
+
 const unknownCommandMessage = (name: string): string => `Unknown command '${name}'. See \`upt help\`.`;
 
 const GLOBAL_FILE_OPTION = /^--(record|replay|show-record)(?:=(.*))?$/;
@@ -230,7 +235,7 @@ async function dispatch(argv: string[], io: Io): Promise<number> {
       if (target !== undefined) {
         const command = resolveCommand(target);
         if (!command) throw new UsageError(unknownCommandMessage(target));
-        out(command.help);
+        out(await helpOf(command));
         return 0;
       }
       const commands: Command[] = [];
@@ -252,7 +257,7 @@ async function dispatch(argv: string[], io: Io): Promise<number> {
     // bare `--` is a positional, so it is not read as the help request.
     const options = optionTokens(rest);
     if (options.includes('--help') || options.includes('-h')) {
-      out(command.help);
+      out(await helpOf(command));
       return 0;
     }
 

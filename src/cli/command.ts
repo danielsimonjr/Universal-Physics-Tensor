@@ -37,6 +37,12 @@ export interface Command {
   aliases: string[];
   flags: FlagSpec[];
   help: string; // per-command usage block; the Flags section is renderFlagCatalog(flags)
+  /**
+   * Live lines for the help of this one command (`upt help <command>`, `upt <command> --help`).
+   * The listing of every command and docs/CLI.md print `help` only, so they stay the same in every
+   * environment. A note reads the environment, so it must not throw: it prints the cause instead.
+   */
+  helpNote?(): Promise<string>;
   /** One line for the README table and docs/CLI.md. */
   summary?: string;
   /** One real invocation, including the `upt` word. */

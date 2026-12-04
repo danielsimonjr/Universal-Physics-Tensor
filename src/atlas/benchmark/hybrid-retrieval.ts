@@ -19,17 +19,11 @@ import { compareCodepoint } from '../../core/compare.js';
 import { CANONICAL_EQUATIONS } from '../../canonical/registry.js';
 import { canonicalResidual, monomialResidual } from '../../canonical/residual.js';
 import { rankByStructure, type CorpusRecord, type RetrievalQuery } from './baselines.js';
+import { EMBED_ROLE } from '../../core/models-file.js';
 
 /** The instruction line registered with the embedding condition. @internal */
 export const EMBEDDING_INSTRUCTION =
   'Given a physics claim, retrieve the established physical relation that the claim restates or misuses';
-
-/**
- * The Ollama tag of the default embedding model. It is the same model as the
- * ONNX default (`onnx-community/Qwen3-Embedding-0.6B-ONNX`), and both give
- * 1024-wide vectors. @internal
- */
-export const OLLAMA_EMBEDDING_MODEL = 'qwen3-embedding:0.6b';
 
 /**
  * Length stored in the frozen vector file
@@ -175,6 +169,11 @@ export function canonicalRetrievalCorpus(): CorpusRecord[] {
 /** Where an Ollama embedder reaches the server, which model it asks for, and the vector width it expects. @internal */
 export interface OllamaEmbedderOptions {
   readonly baseUrl: string;
+  /**
+   * The Ollama model tag. When it is absent or blank, each call of the embedder reads the
+   * `embed` role of the models file (`UPT_MODELS_FILE`, else `models.yaml` in the package root).
+   * A missing or invalid file, or a file with no `embed` role, is a `ModelsFileError` that names the path.
+   */
   readonly model?: string;
   /**
    * The vector length to require. When this is not given, every row of a reply
@@ -185,9 +184,13 @@ export interface OllamaEmbedderOptions {
   readonly fetchImpl?: (url: string, init?: RequestInit) => Promise<Response>;
 }
 
-/** A local Ollama embedder. Off unless a caller constructs it. @internal */
+/**
+ * An Ollama embedder. Off unless a caller constructs it. The host is `options.baseUrl`. The model
+ * is `options.model`, else the `embed` role of the models file, read at each call of the embedder.
+ * @internal
+ */
 export function ollamaEmbedder(options: OllamaEmbedderOptions): Embedder {
-  const model = options.model ?? OLLAMA_EMBEDDING_MODEL;
+  const named = options.model?.trim();
   // No model is held to a fixed length here. The caller names a length, or
   // every row of a reply must share the length of the first row.
   const expectedDims = options.expectedDims;
@@ -195,6 +198,7 @@ export function ollamaEmbedder(options: OllamaEmbedderOptions): Embedder {
   const fetchImpl = options.fetchImpl ?? fetch;
   const base = options.baseUrl.replace(/\/$/, '');
   return async (texts) => {
+    const model = named ? named : (await (await import('../../core/models-file.js')).loadRole(EMBED_ROLE)).model;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
