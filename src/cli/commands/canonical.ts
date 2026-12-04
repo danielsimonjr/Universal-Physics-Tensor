@@ -81,6 +81,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt canonical` command lists the canonical-equation registry.
+ * The list shows the fidelity, domain and bridge partners of each entry, and the coverage gap.
+ */
 export const command: Command = {
   name: 'canonical',
   aliases: ['laws'],

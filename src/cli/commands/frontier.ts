@@ -38,6 +38,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt frontier` command prints two lists: the null results and the missing connections.
+ * Neither list is a verdict or a score.
+ */
 export const command: Command = {
   name: 'frontier',
   aliases: [],

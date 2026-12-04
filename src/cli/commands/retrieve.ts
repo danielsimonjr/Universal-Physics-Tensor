@@ -415,6 +415,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt retrieve` command proposes canonical relations for a claim by atlas search.
+ * With `--embed`, an embedding model proposes an order, and the order is not evidence.
+ */
 export const command: Command = {
   name: 'retrieve',
   aliases: [],

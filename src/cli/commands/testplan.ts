@@ -172,6 +172,9 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt testplan` command prints the measurement plan of one bridge confrontation or one applied case.
+ */
 export const command: Command = {
   name: 'testplan',
   aliases: [],

@@ -59,6 +59,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt candidates` command proposes same-dimension links between clusters for physicist review.
+ * The list is a review surface, not a list of discovered bridges.
+ */
 export const command: Command = {
   name: 'candidates',
   aliases: ['propose'],

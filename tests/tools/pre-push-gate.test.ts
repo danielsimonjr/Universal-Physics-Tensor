@@ -81,12 +81,24 @@ describe('pre-push hook: the checker is found by an overridable path and never s
     expect(hook).toMatch(/PRE-PUSH GATE FAILED: architecture-docs claims do not match the source/);
   });
 
-  it('says that the repo-tools command needs version 2.2.2 or later when it fails', () => {
+  it('says that the repo-tools command needs version 2.11.0 or later when it fails', () => {
     // 2.2.0 and 2.2.1 have the `docs` command but report the implementation signature of an
     // overloaded function (`classifyStructure`, `captureEnvironment`) as undocumented, so they
-    // fail on this tree. Measured by running each version against `src/`.
-    expect(hook).toMatch(/@danielsimonjr\/repo-tools 2\.2\.2 or later/);
+    // fail on this tree. Before 2.11.0 the tool ignores the `constants` key and passes with no
+    // constant checked. Measured by running each version against `src/`.
+    expect(hook).toMatch(/@danielsimonjr\/repo-tools 2\.11\.0 or later/);
+    expect(hook).not.toMatch(/2\.2\.2 or later/);
     expect(hook).not.toMatch(/repo-tools 2\.2 or later/);
+  });
+
+  it('puts the exported constants in scope through src/.code-docs.json, with no flag on the command', () => {
+    // The tool reads `.code-docs.json` at the root argument of the command (here `src`), so a
+    // file at the repository root has no effect. A flag would override the file; the hook, the
+    // local run and any CI step then read the one file and agree.
+    const config = JSON.parse(readFileSync(resolve(root, 'src/.code-docs.json'), 'utf8'));
+    expect(config).toEqual({ constants: true });
+    expect(existsSync(resolve(root, '.code-docs.json'))).toBe(false);
+    expect(hook).not.toMatch(/docs check src +-/);
   });
 
   it('never skips a gate: an unset variable and a missing executable both fail the push', () => {
@@ -142,7 +154,12 @@ describe('pre-push hook: the repo-tools block, run under sh against a stub execu
     '  *) echo "unknown command" >&2; exit 2 ;;',
     'esac',
   ];
-  const passDocs = ['echo "checked 1 file(s) via git ls-files"', 'echo "PASS -- 1/1 exported symbols documented, 0 MUST issues"', 'exit 0'];
+  const passDocs = [
+    'echo "checked 1 file(s) via git ls-files"',
+    'echo "scope: counted 1 functions, 1 constants"',
+    'echo "PASS -- 1/1 exported symbols documented, 0 MUST issues"',
+    'exit 0',
+  ];
   const passCheck = ['echo "claims match"', 'exit 0'];
 
   it('finds the block it is about to run', () => {
@@ -196,6 +213,23 @@ describe('pre-push hook: the repo-tools block, run under sh against a stub execu
     expect(r.out).toMatch(/exited 0 but printed no PASS line/);
   });
 
+  it.skipIf(!hasSh)('fails when code-docs passes with no constants in scope (no scope line, or a scope line without them)', () => {
+    // repo-tools before 2.11.0 ignores the `constants` key and prints PASS with no scope line.
+    // 2.11.0 with the key missing prints a scope line that omits the constants. Both read as a
+    // pass of the exit status and the PASS line, and both checked no constant.
+    const pass = 'echo "PASS -- 1/1 exported symbols documented, 0 MUST issues"';
+    const old = run(dispatch(['echo "checked 1 file(s) via git ls-files"', pass, 'exit 0'], passCheck));
+    expect(old.status, old.out).toBe(1);
+    expect(old.out).toMatch(/PRE-PUSH GATE FAILED: code-docs did not put the exported constants in scope/);
+    expect(old.out).toMatch(/2\.11\.0 or later/);
+    const off = run(dispatch(['echo "scope: counted 1 functions, 1 methods"', pass, 'exit 0'], passCheck));
+    expect(off.status, off.out).toBe(1);
+    expect(off.out).toMatch(/did not put the exported constants in scope/);
+    // The control: the same stub with the constants in the scope line passes.
+    const on = run(dispatch(passDocs, passCheck));
+    expect(on.status, on.out).toBe(0);
+  });
+
   it.skipIf(!hasSh)('fails, naming the version, when an installed repo-tools has no docs command', () => {
     // An older install exits non-zero for an unknown command, as repo-tools 2.1 does. It is
     // installed, so the hook must not skip it.
@@ -203,7 +237,7 @@ describe('pre-push hook: the repo-tools block, run under sh against a stub execu
     expect(r.status, r.out).toBe(1);
     expect(r.out).toMatch(/PRE-PUSH GATE FAILED: code-docs/);
     expect(r.out).toMatch(/unknown subcommand or option 'docs'/);
-    expect(r.out).toMatch(/2\.2\.2 or later/);
+    expect(r.out).toMatch(/2\.11\.0 or later/);
     expect(r.out).not.toMatch(/SKIPPED/);
   });
 

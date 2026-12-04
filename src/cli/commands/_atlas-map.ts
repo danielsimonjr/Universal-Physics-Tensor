@@ -553,7 +553,15 @@ export function buildRouteView(api: Api, from: string, to: string, results: Witn
 
 // ── all routes ─────────────────────────────────────────────────────────────
 
+/**
+ * The default of `--max-routes`: the number of simple routes that `upt map --route=FROM,TO --all-routes` lists.
+ * When the search stops at this count, the report says that more routes exist.
+ */
 export const DEFAULT_MAX_ROUTES = 20;
+/**
+ * The largest `--max-routes` value, in routes.
+ * `upt map` refuses a larger value, or a value below 1, with exit 1.
+ */
 export const MAX_ROUTES_CEILING = 1000;
 
 /** The multi-route view between two atlas models, including composition outcomes for each route. */

@@ -53,6 +53,12 @@ const l0 = (
   ...e,
 });
 
+/**
+ * The canonical L0 entries for the textbook equations that the Buckingham-π engine recovers.
+ * Dimensions fix the exponents and never the leading constant.
+ * Each entry has `epistemicStatus` `dimensional`.
+ * `CANONICAL_EQUATIONS` spreads this array in registry order.
+ */
 export const DIMENSIONAL_CLASSICS: readonly CanonicalEquation[] = [
   l0({
     id: 'CE-pendulum-period',

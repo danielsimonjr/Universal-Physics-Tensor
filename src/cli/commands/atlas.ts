@@ -575,6 +575,9 @@ async function run(ctx: CommandCtx): Promise<number> {
   return exitCode;
 }
 
+/**
+ * The `upt atlas` command shows one atlas bridge with its relation, regime, bound, witnesses and formal reference.
+ */
 export const command: Command = {
   name: 'atlas',
   aliases: [],

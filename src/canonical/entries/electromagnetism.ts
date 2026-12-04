@@ -52,6 +52,12 @@ const POYNTING_FLUX = ENERGY_FLUX; // W/m² [M T⁻³] (power per area)
 const TURN_DENSITY = WAVENUMBER; // turns/m [L⁻¹]
 const FIELD_ENERGY_DENSITY = PRESSURE; // J/m³ [L⁻¹ M T⁻²] (energy per volume)
 
+/**
+ * The canonical L1 entries for electromagnetism and circuits.
+ * Examples are Ohm's law, capacitor energy and LC resonance.
+ * Maxwell's equations are out of scope, because they are vector PDEs.
+ * `CANONICAL_EQUATIONS` spreads this array in registry order.
+ */
 export const ELECTROMAGNETISM: readonly CanonicalEquation[] = [
   l1({ name: 'voltage', dim: VOLTAGE }, [
     { name: 'current', dim: CURRENT },

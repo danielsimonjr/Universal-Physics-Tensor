@@ -42,6 +42,11 @@ const HALL_COEFFICIENT = dim(3, 0, -1, -1); // [L³ T⁻¹ I⁻¹]
 const REDUCED_PLANCK = ACTION; // J·s [L² M T⁻¹]
 const VACUUM_PERMITTIVITY = PERMITTIVITY; // farad/m [L⁻³ M⁻¹ T⁴ I²]
 
+/**
+ * The canonical L1 entries for condensed-matter laws.
+ * The laws cover carrier transport, the Fermi gas, and the collective lattice and plasma frequencies.
+ * `CANONICAL_EQUATIONS` spreads this array in registry order.
+ */
 export const CONDENSED_MATTER: readonly CanonicalEquation[] = [
   // ── free-carrier transport (fully-quantitative clean monomials) ───────────
   l1({ name: 'carrier-mobility', dim: CARRIER_MOBILITY }, [

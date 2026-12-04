@@ -64,6 +64,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt predict` command ranks the empty cells of the scale-by-force regime plane as undiscovered-connection hypotheses.
+ * The list is a review surface.
+ */
 export const command: Command = {
   name: 'predict',
   aliases: ['predictions'],

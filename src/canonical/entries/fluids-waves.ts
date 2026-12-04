@@ -48,6 +48,12 @@ const DENSITY = MASS_DENSITY; // [M L⁻³]
 const VOLUME_FLOW_RATE = dim(3, 0, -1); // [L³ T⁻¹]
 const SURFACE_TENSION = SPRING_CONSTANT; // N/m [M T⁻²]
 
+/**
+ * The canonical L1 entries for fluids and waves.
+ * Examples are hydrostatic pressure, buoyancy, Stokes drag and the wave relation v = fλ.
+ * Their `domain` is `mechanics`, because `CanonicalDomain` has no fluids or waves arm.
+ * `CANONICAL_EQUATIONS` spreads this array in registry order.
+ */
 export const FLUIDS_WAVES: readonly CanonicalEquation[] = [
   l1({ name: 'pressure', dim: PRESSURE }, [
     { name: 'density', dim: DENSITY },

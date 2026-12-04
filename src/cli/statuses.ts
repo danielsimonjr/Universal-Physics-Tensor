@@ -17,6 +17,11 @@ export interface StatusDefinition {
   readonly commands: readonly string[];
 }
 
+/**
+ * The one table of the status words that the CLI prints.
+ * Each entry gives the meaning of the words and the commands that can emit them.
+ * `upt help statuses` prints the table, and `emitJson` copies the meanings that fit a command into its envelope.
+ */
 export const STATUS_GLOSSARY: readonly StatusDefinition[] = [
   {
     key: 'valid',

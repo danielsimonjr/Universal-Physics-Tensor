@@ -46,6 +46,11 @@ const SPECIFIC_LATENT_HEAT = dim(2, 0, -2, 0, 0); // [L² T⁻²] (J·kg⁻¹, n
 const DENSITY = MASS_DENSITY; // [M L⁻³] (kg/m³)
 const THERMAL_DIFFUSIVITY = DIFFUSIVITY; // [L² T⁻¹] (m²/s)
 
+/**
+ * The canonical L1 entries for thermodynamic, nuclear and cosmological laws.
+ * Examples are heat capacity, half-life, the Hubble distance, the Landauer bound and the Stefan–Boltzmann law.
+ * `CANONICAL_EQUATIONS` spreads this array in registry order.
+ */
 export const THERMO_NUCLEAR_COSMO: readonly CanonicalEquation[] = [
   l1({ name: 'heat-energy', dim: ENERGY }, [
     { name: 'mass', dim: MASS },

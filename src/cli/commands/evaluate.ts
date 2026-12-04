@@ -522,6 +522,10 @@ async function evaluate(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt evaluate` command evaluates a closed-form bridge or an applied case, with units on every input.
+ * A case whose regime check fails prints its outputs as NOT QUALIFIED and exits 3.
+ */
 export const command: Command = {
   name: 'evaluate',
   aliases: [],

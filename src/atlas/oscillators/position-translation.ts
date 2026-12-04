@@ -375,7 +375,13 @@ function positionPointCheck(eps: number): ReturnType<ObservableTranslation['poin
   };
 }
 
-/** @internal */
+/**
+ * The declared translation of `ab-pendulum-linear` from its bound ε into an upper bound on the position error.
+ * The position error is |θ(t) − θ_lin(t)|, in rad.
+ * The upper bound is not the error: past its horizon the bound exceeds the tolerance, and the error may not.
+ *
+ * @internal
+ */
 export const PENDULUM_POSITION_TRANSLATION: ObservableTranslation = {
   bridgeId: 'ab-pendulum-linear',
   observable: 'position',

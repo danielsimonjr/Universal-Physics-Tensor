@@ -1432,6 +1432,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return exitCode;
 }
 
+/**
+ * The `upt path` command shows the chain of bridges between two models.
+ * The report names the composed relation and says whether a bound is claimed at the given point.
+ */
 export const command: Command = {
   name: 'path',
   aliases: [],

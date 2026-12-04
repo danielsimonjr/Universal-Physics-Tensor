@@ -196,6 +196,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt metric` command prints the Christoffel symbols and the curvature scalars of one exact metric.
+ * The metric is Minkowski, Schwarzschild, FLRW or Kerr.
+ */
 export const command: Command = {
   name: 'metric',
   aliases: ['curvature'],

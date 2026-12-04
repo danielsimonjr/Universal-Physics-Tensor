@@ -44,6 +44,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt coverage` command counts catalog bridges by empirical grounding tier.
+ * The tiers are data-confronted, graph-computable, encoded-only and thin.
+ */
 export const command: Command = {
   name: 'coverage',
   aliases: ['grounding'],

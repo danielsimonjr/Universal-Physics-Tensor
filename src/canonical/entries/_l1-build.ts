@@ -20,6 +20,7 @@ import { dimensionalFields } from '../dimensional-fields.js';
  */
 export { dim } from '../../dimensional/ast-builders.js';
 
+/** An operator node: `o` applied to `args`. `pow` and the entry files use `op` to build a scalar AST. */
 export const op = (
   o: '+' | '-' | '*' | '/' | '^',
   args: ExprNode[],

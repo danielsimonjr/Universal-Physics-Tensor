@@ -16,10 +16,20 @@ import { runDominanceWitness } from './witness-dominance.js';
 import { runNumericWitness } from './witness-numeric.js';
 import type { WitnessRunResult } from './witness-result.js';
 
-/** @internal */
+/**
+ * Every declared observable translation, in registry order.
+ * `translationsOf` filters the list by bridge.
+ *
+ * @internal
+ */
 export const OBSERVABLE_TRANSLATIONS: readonly ObservableTranslation[] = [PENDULUM_PHASE_TRANSLATION, PENDULUM_POSITION_TRANSLATION];
 
-/** @internal */
+/**
+ * Every declaration that a bridge carries an observable unchanged, in registry order.
+ * `carriageOf` finds one by bridge and observable.
+ *
+ * @internal
+ */
 export const OBSERVABLE_CARRIAGES: readonly ObservableCarriage[] = [SPRING_LC_PHASE_CARRIAGE];
 
 /** The translations declared for one bridge, in registry order. @internal */

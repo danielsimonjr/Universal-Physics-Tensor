@@ -549,6 +549,10 @@ function notFalsified(result: {
     }));
 }
 
+/**
+ * The `upt probe` command runs the experimental expression and residual search (Product B).
+ * The search has subverbs, such as `scan` and `run`, and is not `upt discover`.
+ */
 export const command: Command = {
   name: 'probe',
   aliases: [],

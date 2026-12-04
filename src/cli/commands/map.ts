@@ -910,6 +910,10 @@ async function runReport(ctx: CommandCtx): Promise<number> {
   return exitCode;
 }
 
+/**
+ * The `upt map` command shows how the equations link: clusters, the anchored core, hubs and the isolated tail.
+ * With `--equation`, the command shows where the caller's own equation lands on that graph.
+ */
 export const command: Command = {
   name: 'map',
   aliases: ['linkage'],

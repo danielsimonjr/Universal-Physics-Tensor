@@ -196,6 +196,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt ground` command prints the grounding ledger of one discovery candidate.
+ * The ledger names the falsifiers that passed and the falsifiers that abstained.
+ */
 export const command: Command = {
   name: 'ground',
   aliases: [],

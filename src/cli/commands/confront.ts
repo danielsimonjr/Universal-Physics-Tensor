@@ -410,6 +410,10 @@ async function run(ctx: CommandCtx): Promise<number> {
   return 0;
 }
 
+/**
+ * The `upt confront` command runs the committed predicted-versus-observed confrontations of the catalog.
+ * Each confrontation carries its rigor tier.
+ */
 export const command: Command = {
   name: 'confront',
   aliases: [],

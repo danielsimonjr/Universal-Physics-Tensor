@@ -32,6 +32,11 @@ const NUMBER_DENSITY = dim(-3, 0, 0, 0, 0); // [L⁻³]
 const KINETIC_PRESSURE = dim(-1, 1, -2, 0, 0); // Pa [L⁻¹ M T⁻²]
 const MEAN_SQUARE_SPEED = dim(2, 0, -2, 0, 0); // m²/s² [L² T⁻²]
 
+/**
+ * The canonical L1 entries for statistical mechanics.
+ * The entries are equipartition, Stokes–Einstein diffusion, kinetic pressure and the Maxwell–Boltzmann most probable speed.
+ * `CANONICAL_EQUATIONS` spreads this array in registry order.
+ */
 export const STATISTICAL_MECHANICS: readonly CanonicalEquation[] = [
   l1({ name: 'thermal-energy', dim: ENERGY }, [
     { name: 'k_B', dim: BOLTZMANN_CONSTANT },
