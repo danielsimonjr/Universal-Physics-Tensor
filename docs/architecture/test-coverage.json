@@ -1399,6 +1399,7 @@
     "src/atlas/oscillators/pendulum-motion.ts": [
       "tests/atlas/linear-oscillator-step.test.ts",
       "tests/atlas/pendulum-exact.test.ts",
+      "tests/atlas/pendulum-phase-translation.test.ts",
       "tests/atlas/pendulum-position-translation.test.ts",
       "tests/numerical/mathts-delegation.test.ts"
     ],
@@ -15071,6 +15072,7 @@
     "src/atlas/oscillators/pendulum-motion.ts": [
       "tests/atlas/linear-oscillator-step.test.ts",
       "tests/atlas/pendulum-exact.test.ts",
+      "tests/atlas/pendulum-phase-translation.test.ts",
       "tests/atlas/pendulum-position-translation.test.ts",
       "tests/numerical/mathts-delegation.test.ts"
     ],
@@ -19283,7 +19285,8 @@
       "src/atlas/translation-registry.ts",
       "src/atlas/families.ts",
       "src/atlas/derive-evidence.ts",
-      "src/atlas/witness-numeric.ts"
+      "src/atlas/witness-numeric.ts",
+      "src/atlas/oscillators/pendulum-motion.ts"
     ],
     "tests/atlas/pendulum-position-translation.test.ts": [
       "src/atlas/oscillators/bridges-limits.ts",

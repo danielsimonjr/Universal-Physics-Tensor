@@ -4,7 +4,7 @@
     "version": "18.3.0",
     "totalFiles": 399,
     "totalModules": 13,
-    "totalExports": 2914
+    "totalExports": 2913
   },
   "entryPoints": [
     {
@@ -20736,7 +20736,6 @@
           "parseModelsFile",
           "resolveRole",
           "loadRole",
-          "assertEmbedModel",
           "ModelsFileError"
         ],
         "classes": [
@@ -20755,8 +20754,7 @@
           "readModelsFile",
           "parseModelsFile",
           "resolveRole",
-          "loadRole",
-          "assertEmbedModel"
+          "loadRole"
         ],
         "constants": [
           "MODELS_FILE_ENV",
@@ -29349,11 +29347,11 @@
   "statistics": {
     "totalTypeScriptFiles": 399,
     "totalModules": 13,
-    "totalLinesOfCode": 92609,
-    "totalExports": 2914,
+    "totalLinesOfCode": 92696,
+    "totalExports": 2913,
     "totalClasses": 87,
     "totalInterfaces": 533,
-    "totalFunctions": 983,
+    "totalFunctions": 982,
     "totalTypeGuards": 17,
     "totalEnums": 0,
     "totalConstants": 410,

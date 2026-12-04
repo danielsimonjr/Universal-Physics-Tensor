@@ -20,6 +20,13 @@ Code review is a standing gate. ~~The owner's rule (2026-10-06): Tom deep-review
 
 ## Open tasks, easiest first
 
+- [x] Embed guard: find where a stored embedding vector can meet a model other than its own, and guard it. The one guard function has no call site.
+  Done: no store records a model name, so the guard function could not have a caller, and it is removed. The ONNX vector cache names each file by the model id, the dtype, the model file stamp and the texts, so vectors of two models never meet. `tests/atlas/onnx-vector-cache.test.ts` pins this through the embedder (same model hit, other model or other width miss, wrong-length reply refused, release 18.3.0 file read). `NOTES.md` states the legacy-store decision and the one open case.
+- [x] Four slow tests: the phase and position translation witnesses, the clean-prefactor rule and the tutorials reach the 60 s test limit on a loaded machine. Measure each, fix the cause, and keep every limit.
+  Done: the tutorials started each distinct command twice (now once, with a guard test). `rationalize` proves a clear miss with a Farey walk instead of a 720-step scan. The point witnesses of the phase and position translations integrate once for the check and its control. The timings are in the pull request. No limit changed, and no test moved to the long-tests job.
+- [x] CLI start time: measure the start of the built CLI at v18.2.1 and at master, and fix any import that master added and that the measurement shows.
+  Done: 10 alternating runs at each tag show no change for `--help` and `version`. `help retrieve` is about 135 ms slower at master, because it now reads `models.yaml` on purpose to print the model and the host. No source changed. The numbers are in the pull request.
+
 - [x] Models file: move every model name and model host default out of `src/`, `scripts/` and `tools/` into `models.yaml` at the package root, read when a command needs a model. A flag or an environment variable still wins. A guard test fails when a model name returns to the source.
   Done: `src/core/models-file.ts` reads `models.yaml` (`UPT_MODELS_FILE` names another file) in the code that needs a model, and loads the parser only then. `tests/tools/model-names.test.ts` is the guard. The allow entries and the open findings are in `NOTES.md`.
 

@@ -3,7 +3,7 @@
  * transformers.js. Its vectors depend on every text of the batch, so a cache that
  * changes the batch composition returns wrong vectors and a test sees it.
  */
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -19,8 +19,12 @@ import {
 
 const WIDTH = 4;
 
-/** A fake library. Each vector folds in its own text and every text of its batch. */
-function batchMateLibrary(version = '4.3.2') {
+/**
+ * A fake library. Each vector folds in its own text and every text of its batch. The salt
+ * stands for the weights of a model: two salts give two models that read the same texts
+ * differently. The width is the length of each vector.
+ */
+function batchMateLibrary(version = '4.3.2', salt = '', width = WIDTH) {
   const counts = { loads: 0, batches: 0 };
   const lib: TransformersLibrary = {
     env: { version } as TransformersLibrary['env'],
@@ -31,8 +35,8 @@ function batchMateLibrary(version = '4.3.2') {
         const mates = texts.join('|');
         const rows = texts.map((t) => {
           let h = 0;
-          for (const ch of `${t}#${mates}`) h = (h * 31 + ch.charCodeAt(0)) % 1_000_003;
-          return [h / 1_000_003, 0.1, -0, t.length / 7];
+          for (const ch of `${salt}${t}#${mates}`) h = (h * 31 + ch.charCodeAt(0)) % 1_000_003;
+          return [h / 1_000_003, 0.1, -0, t.length / 7, ...Array.from({ length: width - WIDTH }, () => 0.5)];
         });
         return { tolist: () => rows };
       };
@@ -300,5 +304,146 @@ describe('onnx vector cache', () => {
     const [a, b] = await Promise.all([embedder(batchMateLibrary().lib)(inputs), embedder(batchMateLibrary().lib)(inputs)]);
     expect(b).toEqual(a);
     expect(readdirSync(cacheDir()).every((f) => f.endsWith('.vec'))).toBe(true);
+  });
+});
+
+/**
+ * One vector directory serves every model that runs against it. The file header holds no model
+ * name; the file name does: it is the SHA-256 of the model id, the dtype, the model file stamp
+ * and the texts. So a model never meets the vectors of another model, and the cases below show
+ * that through the embedder, not through the key function.
+ */
+describe('onnx vector cache: one directory, more than one model', () => {
+  const OTHER_MODEL = 'example-org/other-embedding-model';
+  const OTHER_WIDTH = WIDTH + 2;
+  /** The stamp of both model files: size 5 and this time in seconds. Only the model id then differs. */
+  const SAME_TIME = 1_700_000_000;
+
+  /** Puts a model file of 5 bytes and a fixed time where the embedder stamps it. */
+  function placeModelFile(modelId: string): void {
+    const dir = join(root, ...modelId.split('/'), 'onnx');
+    mkdirSync(dir, { recursive: true });
+    const file = join(dir, 'model_fp16.onnx');
+    writeFileSync(file, 'graph');
+    utimesSync(file, SAME_TIME, SAME_TIME);
+  }
+
+  const inputs = ['query', ...corpus(20)];
+  const batchCount = Math.ceil(inputs.length / ONNX_BATCH_SIZE);
+
+  /** One embedder per model: its own fake weights, its own id, its own width. */
+  function modelRun(modelId: string | undefined, salt: string, width = WIDTH, extra: Partial<OnnxEmbedderOptions> = {}) {
+    const fake = batchMateLibrary('4.3.2', salt, width);
+    const run = embedder(fake.lib, { ...(modelId === undefined ? {} : { modelId }), expectedDims: width, ...extra });
+    return { counts: fake.counts, run };
+  }
+
+  /** What a model gives with no cache at all. */
+  const uncached = (modelId: string | undefined, salt: string, width = WIDTH, texts: readonly string[] = inputs) =>
+    onnxEmbedder({
+      loadLibrary: async () => batchMateLibrary('4.3.2', salt, width).lib,
+      cacheDir: root,
+      expectedDims: width,
+      ...(modelId === undefined ? {} : { modelId }),
+    })(texts);
+
+  it('another model id with the same texts, dtype and model file stamp is a miss, and its vectors are its own', async () => {
+    placeModelFile(ONNX_EMBEDDING_MODEL);
+    placeModelFile(OTHER_MODEL);
+    const first = modelRun(undefined, 'weights-a:');
+    const a = await first.run(inputs);
+    expect(vecFiles()).toHaveLength(batchCount);
+
+    const events: string[] = [];
+    const second = modelRun(OTHER_MODEL, 'weights-b:', WIDTH, { onCacheEvent: (e) => events.push(e.kind) });
+    const b = await second.run(inputs);
+    expect(events).toEqual(Array.from({ length: batchCount }, () => 'miss'));
+    expect(second.counts.loads).toBe(1);
+    expect(b).not.toEqual(a);
+    expect(b).toEqual(await uncached(OTHER_MODEL, 'weights-b:'));
+    // The second model wrote its own files and left the files of the first model alone.
+    expect(vecFiles()).toHaveLength(2 * batchCount);
+  });
+
+  it('each model then reads its own files: same model accepted, no load', async () => {
+    placeModelFile(ONNX_EMBEDDING_MODEL);
+    placeModelFile(OTHER_MODEL);
+    const a = await modelRun(undefined, 'weights-a:').run(inputs);
+    const b = await modelRun(OTHER_MODEL, 'weights-b:').run(inputs);
+    for (const [modelId, salt, want] of [
+      [undefined, 'weights-a:', a],
+      [OTHER_MODEL, 'weights-b:', b],
+    ] as const) {
+      const again = modelRun(modelId, salt);
+      expect(await again.run(inputs)).toEqual(want);
+      expect(again.counts.loads).toBe(0);
+    }
+  });
+
+  it('a file of another width at the key of a model is a miss and is repaired, never read', async () => {
+    placeModelFile(ONNX_EMBEDDING_MODEL);
+    placeModelFile(OTHER_MODEL);
+    // Two full batches, so every file holds the same number of rows and only the width can differ.
+    const full = corpus(2 * ONNX_BATCH_SIZE);
+    // The first model fills the directory with vectors of WIDTH.
+    await modelRun(undefined, 'weights-a:').run(full);
+    // The second model, of another width, runs once in a scratch directory. Its file names are its keys.
+    const scratch = join(root, 'scratch-b');
+    await modelRun(OTHER_MODEL, 'weights-b:', OTHER_WIDTH, { vectorCacheDir: scratch }).run(full);
+    const keys = readdirSync(scratch).filter((f) => f.endsWith('.vec'));
+    expect(keys).toHaveLength(2);
+    // Plant the files of the first model under the keys of the second: the foreign file of a legacy store.
+    const own = vecFiles();
+    expect(own).toHaveLength(2);
+    keys.forEach((key, i) => copyFileSync(join(cacheDir(), own[i]!), join(cacheDir(), key)));
+    for (const key of keys) expect(readFileSync(join(cacheDir(), key)).readUInt32LE(8)).toBe(WIDTH);
+
+    const events: string[] = [];
+    const second = modelRun(OTHER_MODEL, 'weights-b:', OTHER_WIDTH, { onCacheEvent: (e) => events.push(e.kind) });
+    const b = await second.run(full);
+    expect(events).toEqual(['miss', 'miss']);
+    expect(second.counts.loads).toBe(1);
+    expect(b).toEqual(await uncached(OTHER_MODEL, 'weights-b:', OTHER_WIDTH, full));
+    expect(b.every((row) => row.length === OTHER_WIDTH)).toBe(true);
+    // The planted files are replaced by files of the right width.
+    for (const key of keys) expect(readFileSync(join(cacheDir(), key)).readUInt32LE(8)).toBe(OTHER_WIDTH);
+  });
+
+  it('a model that replies with another length than the call expects is refused, and nothing is stored', async () => {
+    placeModelFile(OTHER_MODEL);
+    const wrong = modelRun(OTHER_MODEL, 'weights-b:', OTHER_WIDTH, { expectedDims: WIDTH });
+    const error = await wrong.run(inputs).catch((e: unknown) => e);
+    expect(error).toMatchObject({ name: 'EmbeddingUnavailable', reason: 'reply-not-a-vector' });
+    expect((error as Error).message).toContain('its length is not the length expected for the model');
+    expect(vecFiles()).toHaveLength(0);
+  });
+
+  it('a store written by the format of release 18.3.0 is read: no stored vector is orphaned', async () => {
+    // The file name is the SHA-256 of the format, the default model id, the dtype, the options, the
+    // padding side, the stamp [5, 1700000000000] and the one text. A change to any of them orphans every
+    // file that a user holds, and this name then misses. The bytes are laid out here, apart from the writer.
+    placeModelFile(ONNX_EMBEDDING_MODEL);
+    const name = '4a9d4209f7fab68933a88322c3fb04623d7c429531a0ef3e0ba20abd621184ad.vec';
+    const stored = [0.25, -0.5, 0.125, 0.75];
+    const version = Buffer.from('4.3.2', 'utf8');
+    const file = Buffer.alloc(12 + 4 + version.length + stored.length * 8);
+    file.write('UPTV', 0, 'latin1');
+    file.writeUInt32LE(1, 4);
+    file.writeUInt32LE(stored.length, 8);
+    file.writeUInt32LE(version.length, 12);
+    version.copy(file, 16);
+    stored.forEach((x, i) => file.writeDoubleLE(x, 16 + version.length + i * 8));
+    mkdirSync(cacheDir(), { recursive: true });
+    writeFileSync(join(cacheDir(), name), file);
+
+    const events: string[] = [];
+    const run = modelRun(undefined, '', WIDTH, { onCacheEvent: (e) => events.push(e.kind) });
+    expect(await run.run(['legacy query'])).toEqual([stored]);
+    expect(events).toEqual(['hit']);
+    expect(run.counts.loads).toBe(0);
+    // The writer names a new file the same way.
+    rmSync(join(cacheDir(), name));
+    await modelRun(undefined, '').run(['legacy query']);
+    expect(vecFiles()).toEqual([name]);
   });
 });

@@ -5681,7 +5681,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `ModelsFileError`
 - Interfaces: `Host`, `Role`, `ModelsFile`, `ResolvedRole`, `RoleOverride`
-- Functions: `shippedModelsPath`, `modelsPath`, `readModelsFile`, `parseModelsFile`, `resolveRole`, `loadRole`, `assertEmbedModel`
+- Functions: `shippedModelsPath`, `modelsPath`, `readModelsFile`, `parseModelsFile`, `resolveRole`, `loadRole`
 - Constants: `MODELS_FILE_ENV`, `EMBED_ROLE`, `BENCHMARK_MODEL_ROLE`, `SCHEMA_VERSION`, `PROVIDERS`, `MAX_NUM_CTX`
 
 ---
@@ -7979,12 +7979,12 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 399 |
 | Total Modules | 13 |
-| Total Lines of Code | 92609 |
-| Total Exports | 2914 |
+| Total Lines of Code | 92696 |
+| Total Exports | 2913 |
 | Total Re-exports | 1425 |
 | Total Classes | 87 |
 | Total Interfaces | 533 |
-| Total Functions | 983 |
+| Total Functions | 982 |
 | Total Type Guards | 17 |
 | Total Enums | 0 |
 | Type-only Imports | 545 |

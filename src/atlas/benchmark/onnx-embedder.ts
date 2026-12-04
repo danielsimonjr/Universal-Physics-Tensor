@@ -51,7 +51,12 @@ export const VECTOR_CACHE_ENV = 'UPT_VECTOR_CACHE';
  */
 export const VECTOR_CACHE_SUBDIR = '.upt-vectors';
 
-/** The format of a vector file and of its key. Changing the format makes every stored file a miss. */
+/**
+ * The format of a vector file and of its key. Changing the format makes every stored file a miss.
+ * A file records no model name. The model is in the name of the file: the key covers the model id,
+ * the dtype and the model file stamp. So one directory serves any number of models, and a call
+ * never reads a file of another model. A file of another width at a key is a miss.
+ */
 const VECTOR_FORMAT = 1;
 
 /** The first four bytes of a vector file. */

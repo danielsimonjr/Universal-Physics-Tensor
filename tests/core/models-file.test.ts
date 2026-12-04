@@ -10,7 +10,6 @@ import {
   EMBED_ROLE,
   MODELS_FILE_ENV,
   ModelsFileError,
-  assertEmbedModel,
   loadRole,
   modelsPath,
   parseModelsFile,
@@ -176,17 +175,6 @@ describe('resolveRole', () => {
     for (const name of ['toString', 'constructor', '__proto__', 'hasOwnProperty']) {
       expect(() => resolveRole(f, name), name).toThrow(new RegExp(`role "${name}" is not in the file.*chat, review, vision`));
     }
-  });
-});
-
-describe('assertEmbedModel', () => {
-  it('passes on the same model and refuses another, with both names', async () => {
-    const f = await parseModelsFile(GOOD.replace('vision:', 'embed: '), 'X:/models.yaml');
-    const embed = resolveRole(f, 'embed');
-    assertEmbedModel(embed, 'beta7-mix:latest');
-    assertEmbedModel(embed, ' beta7-mix:latest ');
-    expect(() => assertEmbedModel(embed, 'other-embed:1')).toThrow(/beta7-mix:latest.*other-embed:1|other-embed:1.*beta7-mix:latest/);
-    expect(() => assertEmbedModel(embed, '  ')).toThrow(/index/);
   });
 });
 

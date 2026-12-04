@@ -119,7 +119,16 @@ function phasePointCheck(eps: number): ReturnType<ObservableTranslation['pointCh
   }
   const target = phaseHorizon(eps, measured, 1);
   const periods = Math.ceil(target) + 2;
-  const evaluate = (stepsPerPeriod: number): number => measurePhaseHorizonWithin(theta0, measured, stepsPerPeriod, periods);
+  // The check and its control read one measurement: the integration does not depend on the target.
+  const horizons = new Map<number, number>();
+  const evaluate = (stepsPerPeriod: number): number => {
+    let horizon = horizons.get(stepsPerPeriod);
+    if (horizon === undefined) {
+      horizon = measurePhaseHorizonWithin(theta0, measured, stepsPerPeriod, periods);
+      horizons.set(stepsPerPeriod, horizon);
+    }
+    return horizon;
+  };
   const spec = { evaluate, coarseResolution: 200, fineResolution: 800, tolerance: PHASE_POINT_RELATIVE_TOLERANCE * target };
   const capped = measured < PHASE_POINT_DRIFT ? ` (the drift reached in ${PHASE_POINT_MAX_PERIODS} T0)` : '';
   return {
