@@ -58,7 +58,10 @@ describe('MathTS carries the special functions', () => {
   });
 
   it('the random walk, the McNemar tail and the Wilson interval read lgamma, binomialTest and wilsonInterval (U6, M4)', () => {
-    expect(source('../../src/atlas/diffusion/numerics.ts')).toMatch(/\blgamma\b/);
+    expect(source('../../src/atlas/diffusion/numerics.ts')).toMatch(/import \{ logChoose \}/);
+    const numerical = source('../../src/numerical/statistics.ts');
+    expect(numerical).toMatch(/\blgamma\(/);
+    expect(numerical).toMatch(/\bbetaln\(/);
     expect(source('../../src/atlas/diffusion/numerics.ts')).not.toMatch(/function logBinomial\b/);
     const stats = source('../../src/atlas/benchmark/stats.ts');
     expect(stats).toMatch(/\bbinomialTest\b/);

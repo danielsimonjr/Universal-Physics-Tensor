@@ -46,8 +46,17 @@ interface MathtsFunctionsModule {
   ): { evaluate(scope: Record<string, number>): unknown };
 }
 
-/** The compiled-formula cache holds at most this many expression texts; the oldest is evicted first. @internal */
+/** Each parser cache holds at most this many entries, evicting the oldest first. @internal */
 export const MAX_FORMULA_CACHE_ENTRIES = 2048;
+
+/** Insert a new key after a cache miss. Both maps use insertion order for FIFO. */
+function remember<T>(cache: Map<string, T>, key: string, value: T): void {
+  if (cache.size >= MAX_FORMULA_CACHE_ENTRIES) {
+    const oldest = cache.keys().next().value;
+    if (oldest !== undefined) cache.delete(oldest);
+  }
+  cache.set(key, value);
+}
 
 /**
  * Build a {@link FormulaParser} bound to an already-loaded mathts-functions
@@ -65,43 +74,23 @@ export const MAX_FORMULA_CACHE_ENTRIES = 2048;
 export function createMathtsFormulaParser(
   mod: MathtsFunctionsModule,
 ): FormulaParser {
-  const builtinCache = new Map<string, boolean>();
-  const isBuiltin = (name: string): boolean => {
-    const cached = builtinCache.get(name);
+  // Probe each name once while resident, even if it occurs both as a callee
+  // and as a quantity across formulas. A MathTS function such as gamma
+  // resolves in an empty scope, but only numbers (pi, tau, …) are constants.
+  // Bound unknown names too, since callers can keep submitting new symbols.
+  type SymbolKind = 'number' | 'other' | 'unknown';
+  const symbols = new Map<string, SymbolKind>();
+  const classify = (name: string): SymbolKind => {
+    const cached = symbols.get(name);
     if (cached !== undefined) return cached;
-    let builtin: boolean;
+    let kind: SymbolKind;
     try {
-      mod.parse(name).evaluate({});
-      builtin = true; // pi / e / sin / … resolve with an empty scope
+      kind = typeof mod.parse(name).evaluate({}) === 'number' ? 'number' : 'other';
     } catch {
-      builtin = false; // a free variable does not
+      kind = 'unknown';
     }
-    builtinCache.set(name, builtin);
-    return builtin;
-  };
-
-  // A MathTS *function* (`gamma`, `distance`, `zeta`, `sin`, …) also resolves
-  // with an empty scope: it returns the function. That is not a value. A bare
-  // symbol with that name is a quantity (the adiabatic index, a length), and
-  // treating it as a built-in dropped it from the free-variable list, so
-  // `sqrt(gamma*pressure/density)` died as "undeclared symbol 'gamma'".
-  // Only a name that evaluates to a number is a MathTS constant (`pi`, `tau`).
-  // Bare `e` is one of those under MathTS's default (Euler's number). Evaluation
-  // below reads it as the elementary charge by binding `e` to `E_SI` in the scope.
-  // An explicit scope `e` still wins. The name `euler` is refused below.
-  // A call such as `gamma(5)` is still a callee, decided separately.
-  const valueConstantCache = new Map<string, boolean>();
-  const isValueConstant = (name: string): boolean => {
-    const cached = valueConstantCache.get(name);
-    if (cached !== undefined) return cached;
-    let constant = false;
-    try {
-      constant = typeof mod.parse(name).evaluate({}) === 'number';
-    } catch {
-      constant = false;
-    }
-    valueConstantCache.set(name, constant);
-    return constant;
+    remember(symbols, name, kind);
+    return kind;
   };
 
   // Functions the built-in parser documents but MathTS does not define (`ln`),
@@ -109,7 +98,7 @@ export function createMathtsFormulaParser(
   // parser. Anything outside the documented list still fails.
   const shims: Record<string, (...args: number[]) => number> = {};
   for (const name of BUILTIN_FUNCTION_NAMES) {
-    if (!isBuiltin(name)) shims[name] = (...args) => callBuiltinFunction(name, args);
+    if (classify(name) === 'unknown') shims[name] = (...args) => callBuiltinFunction(name, args);
   }
 
   const formulaCache = new Map<string, CompiledFormula>();
@@ -128,34 +117,16 @@ export function createMathtsFormulaParser(
         );
       }
 
-      // Free variables = symbol names − function callees − numeric constants.
-      // A function name is excluded only where it is called (`gamma(5)`), not
-      // where it is a quantity (`gamma` the adiabatic index).
-      const callees = new Set(
-        node
-          .filter((n) => n.isFunctionNode === true)
-          .map((n) => n.fn?.name)
-          .filter((n): n is string => typeof n === 'string'),
-      );
-      // A callee MathTS does not resolve and no shim supplies: evaluation would fail with MathTS's
-      // own "Undefined function", so it fails with the shared diagnostic instead (audit I4).
-      const symbolNames = node
-        .filter((n) => n.isSymbolNode === true)
-        .map((n) => n.name)
-        .filter((n): n is string => typeof n === 'string');
-      if (symbolNames.includes('euler') || callees.has('euler')) {
-        throw new EulerNumberError();
+      // Collect both sets in a single AST walk, then classify distinct names.
+      const callees = new Set<string>();
+      const symbolNames = new Set<string>();
+      for (const n of node.filter((n) => n.isFunctionNode === true || n.isSymbolNode === true)) {
+        if (n.isFunctionNode && typeof n.fn?.name === 'string') callees.add(n.fn.name);
+        if (n.isSymbolNode && typeof n.name === 'string') symbolNames.add(n.name);
       }
-      const unknownCallee = [...callees].find((n) => !(n in shims) && !isBuiltin(n));
-      const variables = [
-        ...new Set(
-          node
-            .filter((n) => n.isSymbolNode === true)
-            .map((n) => n.name)
-            .filter((n): n is string => typeof n === 'string')
-            .filter((n) => !callees.has(n) && !isValueConstant(n)),
-        ),
-      ].sort();
+      if (symbolNames.has('euler') || callees.has('euler')) throw new EulerNumberError();
+      const unknownCallee = [...callees].find((n) => !(n in shims) && classify(n) === 'unknown');
+      const variables = [...symbolNames].filter((n) => !callees.has(n) && classify(n) !== 'number').sort();
 
       // `compileExpr` applies `{ physics: true }` on each evaluation. Bare `e` is the SI
       // magnitude through the `e: E_SI` default below, and a scope entry for `e` wins.
@@ -197,12 +168,7 @@ export function createMathtsFormulaParser(
           return result;
         },
       });
-      if (formulaCache.size >= MAX_FORMULA_CACHE_ENTRIES) {
-        // FIFO: drop the oldest entry. `Map` iteration is insertion order.
-        const oldest = formulaCache.keys().next().value;
-        if (oldest !== undefined) formulaCache.delete(oldest);
-      }
-      formulaCache.set(expr, formula);
+      remember(formulaCache, expr, formula);
       return formula;
     },
   };
