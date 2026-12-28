@@ -8,7 +8,56 @@ Approval of any row is an owner decision. The pointer is `ACTIVE.md`. What has a
 
 The schedule it sits beside is [`docs/design/roadmap-lean-proven-bridges.md`](../design/roadmap-lean-proven-bridges.md). The keying and coverage rules are [`docs/planning/Catalog-FormalRef-Design-Note.md`](Catalog-FormalRef-Design-Note.md). The library search those documents inherit is [`docs/research/phase-4-formalref-scoping.md`](../research/phase-4-formalref-scoping.md). The dimensional audit is [`docs/research/Bridge-Equation-Dimensional-Audit.md`](../research/Bridge-Equation-Dimensional-Audit.md). That audit is not a credibility ranking and it is not this order.
 
-## Baseline
+## Verification pilot for [#903](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/903)
+
+### P0 claim inventory
+
+Use the [catalog](../../data/bridge-catalog.json) entry with numeric id N for the equation,
+context and references of `be-N`. Join by that key to the [manifest](../../formal/lean/manifest.json)
+and the [gap analysis](Bridge-Gap-Inference.md). Read each declaration below in the local
+`PhysJS` namespace. The older PhysJS links and baseline below are historical. This is a
+scope review only. Leave unrecorded model ids, conventions and assumptions unknown.
+
+| Catalog key | Mathematical target to reuse | Separate physical obligation |
+|---|---|---|
+| `be-58` | [JohnsonNyquist.tendsto_classical](../../lean/JohnsonNyquist.lean), limit of the defined one-sided spectrum as ω → 0⁺, for real R, ℏ, k_B, T with k_B T > 0 and ℏ ≠ 0. The limit is 4 k_B T R. | Derive the equilibrium fluctuation–dissipation parent and justify the spectral convention. Distinguish the ω argument from density per Hz and check the conversion before interpreting the result. |
+| `be-61` | [Sommerfeld.integral_eq](../../lean/Sommerfeld.lean), coefficient integral π²/3 over the entire real line. The positive half gives π²/6. | Derive the transport model linking that integral to the Lorenz number. |
+| `be-11` | [Lindblad.preserve](../../lean/Lindblad.lean), one finite matrix channel has zero trace and gives a Hermitian derivative for Hermitian H and ρ. | Justify Born–Markov coarse-graining and the catalog rate law. |
+| `be-17` | [EinsteinCartan.inversion](../../lean/EinsteinCartan.lean), S·S = T·T/κ² given κ ≠ 0 and Tᵢ = κ Sᵢ for every component. | Derive the field relation and its normalization. Dimensional homogeneity leaves C in T = C κ S free. |
+
+**Atlas controls.** Match [the oscillator records](../../src/atlas/oscillators/bridges-exact.ts)
+to [OscillatorDictionary](../../lean/OscillatorDictionary.lean). For `ab-spring-lc`
+and `ab-damped-rlc`, reuse `SpringLc.time_rescale_equationOfMotion` and
+`DampedRlc.time_rescale_equationOfMotion` respectively. The equivalence concerns smooth
+unforced trajectories under q(t) = β x(ω_target t / ω_source), β ≠ 0, L,C > 0.
+Keep the lossless restriction for spring → LC. For damped spring → RLC require matched
+damping ratios and keep the atlas restriction b,R > 0 even though Lean admits R = 0.
+
+**Proposal only.** Select `IC-erasure-energy--photon-energy--nu` from the committed
+[`upt discover --derive --source=both` snapshot](../../tests/cli/golden/discover-derive.txt).
+Use [CE-landauer](../../src/canonical/entries/thermo-nuclear-cosmo.ts) at the isothermal,
+quasi-static one-bit bound and [CE-planck-einstein](../../src/canonical/entries/atomic.ts).
+For real T ≥ 0 in kelvin and positive k_B and h in SI, **if** those energies coincide,
+ν = k_B T ln(2)/h in Hz. A common physical system realizing the identification is
+unspecified. Neither the sample value nor the alternate route via `be-16` establishes
+photon emission. Retain the novelty and literature review gate before promotion.
+
+### Next sprint in dependency order
+
+Effort estimates are engineering days, excluding review and build wait time.
+
+| Priority and effort | Work and prerequisites | Acceptance check or blocker |
+|---|---|---|
+| P0 · 2 days | Freeze the above meanings, model maps, domains and source references in the existing statement and context records. | Equal dimensions alone cannot identify energies. Keep named-only statements readable and report missing structure for executable targets. |
+| P0 · 3 days | After that review, extend [emitProofTarget](../../src/atlas/proof-target.ts) for the conditional proposal. | Elaborate the implication with explicit real variables and energy equality. Refuse a missing premise or a restatement. Keep drafts separate from reviewed references. |
+| P1 · 2 days | From the frozen records, show prerequisites and affected targets in the existing report. | Separate lemma dependencies, physical assumptions and imports. Flag missing references and circular justification. A change to the shared time map must reopen both oscillator controls. |
+| P1 · 3 days | Use the dependency view to replay the controls and compose `ab-pendulum-linear` → `ab-spring-lc`. | Carry [relative period error with K = 1](../../src/atlas/oscillators/norm-transport.ts), θ₀ ≤ 0.5 rad and the [mapped time horizon](../../src/atlas/oscillators/bridges-limits.ts). Reject unmatched damping or an unsupported norm. For `be-58`, reuse the exponential limit and `wrong_dictionary_plus_one` with R ≠ 0. |
+| P1 · 2 days | After elaboration and replay, require separate statement and physical reviews plus provenance. | Bind the reviewed declaration, source revision and dependency pins to an executed Lake build and axiom audit. A skipped build alone cannot certify changed inputs. Invalidate affected downstream evidence on change. |
+
+Defer the parent mechanisms above and the separate perihelion, Casimir, Unruh and BCS
+projects (`be-52`, `be-56`, `be-57`, `be-62`) to individual feasibility reviews.
+
+## Historical baseline
 
 The checkout this triage is written against is PhysJS `57a9ecbc851952d539882400a7176926d2990d34`, toolchain `leanprover/lean4:v4.34.1`, Mathlib `v4.34.1`, Physlib `af484f78ee0701290595f8bf892b157b10d64940`. A later library can move a row. This note does not track that move.
 
