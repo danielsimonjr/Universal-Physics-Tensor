@@ -364,7 +364,7 @@ can be folded by MathTS `simplify`, so CT-1 reduces to
 ### Formal Specification
 Complete theoretical foundation of the Universal Physics Tensor Framework.
 See the **[specification index](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/specification/README.md)** for the full
-reader's map. See the **[spec revision history](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/specification/CHANGELOG.md)**
+reader's map. See the **[spec revision history](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/archive/specification/CHANGELOG.md)**
 for how the documents evolved.
 
 - **[Part I: Foundation & Mathematical Framework](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/specification/Part-I.md)** - Theoretical foundation: the rank-6 catalog `Π`, framing commitment, consistency invariants, and the cross-domain bridges in categories A–E
