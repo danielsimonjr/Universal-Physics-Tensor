@@ -34,6 +34,11 @@ from v0.1.0 onward.
 - `rationalize` (`src/composition/rational-exponent.ts`) ends a call at once when no fraction of the cap lies within the tolerance. A walk to the two neighbours of the number in the Farey sequence of the cap proves it, in a few steps; the neighbours are read back before the proof counts, and the tolerance carries four units of double rounding. Before, every miss ran `Fraction.fromNumber` and a scan of 720 denominators, and the clean-prefactor rule asks for a miss 30 times for each number it refuses, so `tests/composition/clean-prefactor.test.ts` spent most of its time there. A number with a hit takes the unchanged path, so no result changes: the measured chance-hit pins (53 of 20000 and 19 of 20000) hold.
 - The point witnesses of the phase and position translations (`W7p@point`, `W7x@point`) integrate each resolution once. The check and its control differ in the target or the bound only, and each ran the same RK4 motions again. The samples are bit-identical to those before the change. The tests keep their limits, and none is retried or skipped.
 
+### Documentation
+
+- Retracted the Part XI PE-3 claim that ~~511 keV is the electron pair-production and inverse-Compton threshold~~ (#904). It is the electron rest energy. The specification now gives the nuclear recoil correction and explains why inverse Compton scattering can occur at lower photon energies. The proposal remains unpromoted.
+- The verification pilot for #903 separates mathematical results from physical assumptions and lists prerequisites and review steps. No evidence classification changed.
+
 ## [18.3.0] - 2026-12-04
 
 The dependency audit found zero vulnerabilities across 124 packages. `bun outdated` lists no outdated package, and the npm registry shows each direct dependency at its latest release. This release retains the lockfile.

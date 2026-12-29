@@ -24,6 +24,8 @@ Code review is a standing gate. ~~The owner's rule (2026-10-06): Tom deep-review
 
 ## Open tasks, easiest first
 
+- [x] Map the verification pilot to existing theorem and proposal identifiers and sequence the work for #903. The proof, review and certification work remains open on the issue.
+- [x] Correct the interpretation of the PE-3 energy match in Part XI and verify the reaction thresholds against the cited sources (#904).
 - [x] Code-docs gate: put the exported constants of `src/` in the scope of `repo-tools docs check src`, so that the pre-push hook fails on an exported constant with no doc comment. Document the constants the checker reports, and raise every repo-tools pin to 2.11.0.
   Done: `src/.code-docs.json` holds `{ "constants": true }`. The checker reads that file at the root argument of its command, so a file at the repository root does nothing. The checker now counts 2205 exported symbols, was 1795, and reports 0 MUST issues. The 60 constants that it reported (51 with no doc comment, 9 with a comment that has a tag and no summary line) have a doc comment, and the diff of `src/` holds comment lines only. The hook also fails when the `scope:` line does not name constants, and it names 2.11.0 as its minimum. Every repo-tools pin is 2.11.0. No CI job runs `docs check src`: the in-repo ratchet compares each changed export, constants included, with its base ref.
 - [x] Embed guard: find where a stored embedding vector can meet a model other than its own, and guard it. The one guard function has no call site.
