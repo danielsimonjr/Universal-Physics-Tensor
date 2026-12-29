@@ -24,6 +24,7 @@ const DOC_PATH = new URL('../../docs/architecture/FILE_INVENTORY.md', import.met
 const AREA_BY_DIR: Record<string, string> = {
   tests: 'tests',
   src: 'src',
+  workbench: 'src',
   tools: 'tools',
   scripts: 'tools',
   bench: 'benchmarks',

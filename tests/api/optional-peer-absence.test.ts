@@ -65,8 +65,8 @@ describe('the public barrel reaches MathTS and not the optional viz peer', () =>
     expect(existsSync(entry)).toBe(true);
   });
 
-  it('the optional peers are @huggingface/transformers and @viz-js/viz', () => {
-    expect(optionalPeers()).toEqual(['@huggingface/transformers', '@viz-js/viz']);
+  it('the optional peers cover embeddings, graphs and notation', () => {
+    expect(optionalPeers()).toEqual(['@huggingface/transformers', '@viz-js/viz', '@danielsimonjr/sciengjs']);
   });
 
   it('the barrel statically imports a MathTS package and not @viz-js/viz', () => {
@@ -74,6 +74,8 @@ describe('the public barrel reaches MathTS and not the optional viz peer', () =>
     expect(files.size).toBeGreaterThan(10);
     const specs = [...externals.values()].flat();
     expect(specs.some((s) => s.startsWith('@danielsimonjr/mathts-'))).toBe(true);
-    expect(specs.some((s) => s === '@viz-js/viz' || s.startsWith('@viz-js/viz/'))).toBe(false);
+    for (const peer of optionalPeers()) {
+      expect(specs.some(s => s === peer || s.startsWith(peer + '/')), peer).toBe(false);
+    }
   });
 });

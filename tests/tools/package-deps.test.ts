@@ -11,12 +11,12 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8'));
 
 const MATHTS: Record<string, string> = {
-  '@danielsimonjr/mathts-autograd': '^0.7.1',
-  '@danielsimonjr/mathts-core': '^0.30.3',
-  '@danielsimonjr/mathts-expression': '^0.14.0',
-  '@danielsimonjr/mathts-functions': '^0.89.22',
-  '@danielsimonjr/mathts-matrix': '^0.13.2',
-  '@danielsimonjr/mathts-tensor': '^0.5.0',
+  '@danielsimonjr/mathts-autograd': '0.7.4',
+  '@danielsimonjr/mathts-core': '0.33.3',
+  '@danielsimonjr/mathts-expression': '0.16.1',
+  '@danielsimonjr/mathts-functions': '0.94.2',
+  '@danielsimonjr/mathts-matrix': '0.16.3',
+  '@danielsimonjr/mathts-tensor': '0.6.1',
 };
 
 /** The exact version of the YAML parser that the models file reader loads. */
@@ -72,8 +72,9 @@ describe('package.json dependency blocks', () => {
   });
 
   it('keeps @viz-js/viz (mirrored as a devDependency) and @huggingface/transformers (not installed) as optional peers', () => {
-    expect(pkg.peerDependencies).toEqual({ '@huggingface/transformers': '^4.3.2', '@viz-js/viz': '^3.28.0' });
-    expect(pkg.peerDependenciesMeta).toEqual({ '@huggingface/transformers': { optional: true }, '@viz-js/viz': { optional: true } });
+    expect(pkg.peerDependencies).toEqual({ '@danielsimonjr/sciengjs': '1.5.0', '@huggingface/transformers': '^4.3.2', '@viz-js/viz': '^3.28.0' });
+    expect(pkg.peerDependenciesMeta).toEqual({ '@danielsimonjr/sciengjs': { optional: true }, '@huggingface/transformers': { optional: true }, '@viz-js/viz': { optional: true } });
+    expect(pkg.devDependencies['@danielsimonjr/sciengjs']).toBe('1.5.0');
     expect(pkg.devDependencies['@viz-js/viz']).toBe('^3.28.0');
     // The embedding library is not a devDependency: a CLI test asserts library-not-installed,
     // and CI installs no native onnxruntime addon.

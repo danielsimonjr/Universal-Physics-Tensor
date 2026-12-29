@@ -8,6 +8,10 @@ Code review is a standing gate. ~~The owner's rule (2026-10-06): Tom deep-review
 
 `Scientific-Bridge-Discovery-v1.md` is not authorized by being named here. A phase of it is authorized only when it is an open task below.
 
+## Tensor rendering
+
+- [x] Upgrade the six MathTS packages, optimize numerical integration and add SciEngJS notation and a FourJS tensor workbench.
+
 ## Closed sprints
 
 - [x] **Sprint 0 — Oscillator pilot.** Code complete (2026-09-20). Closed 2026-10-01 when the owner dropped the two study gates that were not code.

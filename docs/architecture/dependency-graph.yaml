@@ -1,9 +1,9 @@
 metadata:
   name: universal-physics-tensor
   version: 18.3.0
-  totalFiles: 399
-  totalModules: 13
-  totalExports: 2913
+  totalFiles: 400
+  totalModules: 14
+  totalExports: 2915
 entryPoints:
   - file: src/index.ts
     type: main
@@ -19631,6 +19631,7 @@ modules:
       externalDependencies:
         - package: "@danielsimonjr/mathts-functions"
           imports:
+            - betaln
             - lgamma
             - mean
             - std
@@ -19883,6 +19884,24 @@ modules:
       constants:
         - ALL_EVIDENCE_TAGS
         - FORMAL_REF_KINDS
+  visualization:
+    src/visualization/notation.ts:
+      description: Display quantities and tensor equations without changing the values used by solvers.
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: ../core/cell.js
+          imports:
+            - CellBase
+          typeOnly: true
+      exports:
+        - formatQuantityLatex
+        - renderNotation
+      interfaces:
+        - QuantityNotation
+      functions:
+        - formatQuantityLatex
+        - renderNotation
 dependencyGraph:
   circularDependencies:
     runtime: []
@@ -20316,19 +20335,22 @@ dependencyGraph:
         - src/relations/regime-vocabularies.ts
         - src/relations/regime.ts
         - src/relations/types.ts
+    - name: Visualization
+      files:
+        - src/visualization/notation.ts
 statistics:
-  totalTypeScriptFiles: 399
-  totalModules: 13
-  totalLinesOfCode: 92957
-  totalExports: 2913
+  totalTypeScriptFiles: 400
+  totalModules: 14
+  totalLinesOfCode: 93002
+  totalExports: 2915
   totalClasses: 87
-  totalInterfaces: 533
-  totalFunctions: 982
+  totalInterfaces: 534
+  totalFunctions: 984
   totalTypeGuards: 17
   totalEnums: 0
   totalConstants: 410
   totalReExports: 1425
-  totalTypeOnlyImports: 545
+  totalTypeOnlyImports: 546
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
   unusedFilesCount: 0
