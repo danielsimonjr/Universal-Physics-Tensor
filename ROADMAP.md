@@ -217,7 +217,7 @@ query, and make path error a computed bound.
 - `(K, δ)` on approximation edges. A path bound is `boundPath`, not `propagateUncertainty`.
   `propagateUncertainty` does not implement the uniformity gate. The composition table was
   not widened.
-- Use `upt regime <family>` to inspect uncovered samples and interval overlap on shared coordinates. [Comparing model predictions](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/919) also requires an observable and an error budget.
+- Use `upt regime <family>` to inspect uncovered samples and interval overlap on shared coordinates. [Compare pendulum and spring periods](docs/user/catalog.md#comparing-predictions-in-a-shared-regime) in a common norm, domain and clock using an explicit tolerance.
 - `upt map` gains `--relation=<type>` and `--evidence=<tag>` filters.
 
 **Exit criteria.** The oscillator family's regime space renders from the CLI; the pendulum
@@ -354,7 +354,7 @@ The completed engineering work is archived below. A check mark records the deliv
 - [x] **Oscillator pilot** · [model family and witnesses](src/atlas/oscillators/)
 - [x] **Relation overlay** · [contracts](src/relations/) and [citation review](docs/research/phase-1-citation-check.md)
 - [x] **Regimes and error transport** · [path bounds](src/atlas/path-bound.ts)
-- [x] **Models and poster index** · [poster controls](tests/atlas/poster.test.ts). The [source check for the encoded 8 → 12 direction](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/918) is separate from the implementation.
+- [x] **Models and poster index** · [poster controls](tests/atlas/poster.test.ts). [Blueprint Appendix A](docs/planning/Atlas-Phase-3-Design.md#poster-source-and-fidelity) specifies the identities and direction 8 → 12. The [pilot controls](docs/planning/Atlas-Phase-0-Design.md) distinguish the fourteen source checks from the local integration control.
 - [x] **Verification workflow** · [manifest](formal/lean/manifest.json) and [verified pilot](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/903)
 - [x] **Invalid-bridge harness** · [protocol](docs/research/atlas-benchmark-preregistration.md). The [owner decision of 2026-10-01](ACTIVE.md#closed-sprints) retired the human study gates.
 - [x] **Study reporting and public API (S6.7)** · [measured results](docs/research/atlas-study-results.md), [namespace decision](docs/decisions/atlas-tier1-namespace.md) and [root export](src/index.ts)
@@ -369,4 +369,4 @@ The completed engineering work is archived below. A check mark records the deliv
 - [x] [Probe-searchable gaps](docs/design/tier-8-probe-searchable-gaps.md) and [cross-family paths](docs/design/tier-10-cross-family-path.md) have distinct eligibility rules.
 - [x] [Dependency-ordered verification](docs/planning/Unproven-Bridges-Lean-Feasibility.md) separates proved components from physical assumptions.
 
-The [owner ruling of 2026-10-09](NOTES.md) gives the criteria for composition phases B–D. Consult the [archived implementation plan](docs/planning/Atlas-Roadmap-Implementation-Plan.md) for the design rationale and the [tracking index](ACTIVE.md#tracked-follow-ups) for unresolved items.
+The [owner ruling of 2026-10-09](NOTES.md) gives the criteria for composition phases B–D. Consult the [archived implementation plan](docs/archive/planning/Atlas-Roadmap-Implementation-Plan.md) for the design rationale and the [tracking index](ACTIVE.md#tracked-follow-ups) for unresolved items.

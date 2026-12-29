@@ -1,8 +1,7 @@
 /**
  * PC-1.5 investigation — BE-37 Shapiro residual floor.
  *
- * Carried from v0.5.1 → v0.6.0 → v0.7 per `docs/planning/
- * v0.6.0-Brainstorm.md` "PC-1.5". v0.6.0 Phase 1 cleared the
+ * Carried from v0.5.1 → v0.6.0 → v0.7 per `docs/archive/planning/v0.6.0-Brainstorm.md` "PC-1.5". v0.6.0 Phase 1 cleared the
  * GL4 integrator as the suspect (bit-exact Killing-charge
  * conservation). Remaining suspects per the brainstorm:
  *   (1) GL4 step count — current default 2048; floor may sit at
@@ -14,7 +13,7 @@
  * This file is **measure-and-document** per v0.6.0 Decision #8:
  * the sweep ASSERTS only sanity bounds (residual stays in a
  * documented band); the actual numbers are captured to the
- * findings doc `docs/architecture/archive/v0.7-pc15-shapiro-floor.md`.
+ * findings doc `docs/archive/architecture/v0.7-pc15-shapiro-floor.md`.
  *
  * @module tests/numerical/be37-shapiro-step-sweep
  */

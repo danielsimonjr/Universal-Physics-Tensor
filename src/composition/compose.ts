@@ -1,6 +1,6 @@
 /**
  * Compose edges at a shared quantity.
- * See docs/planning/v0.8.0-Design.md §3 and the r2 deltas.
+ * See docs/archive/planning/v0.8.0-Design.md §3 and the r2 deltas.
  *
  * `composeEdges(first, second)` pipes `first`'s output quantity into a
  * matching source of `second`, producing a NEW `BridgeEdge` (design

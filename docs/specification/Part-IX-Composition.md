@@ -97,7 +97,7 @@ operator requires either:
   bridge as `numbers → numbers`, lose all type safety).
 
 Phase B was to choose between (a) and (b); the design it chose is
-`docs/planning/v0.8.0-Design.md`.
+`docs/archive/planning/v0.8.0-Design.md`.
 
 ## 5. Calibration set (Phase B target, named here per Decision #3)
 
@@ -138,7 +138,7 @@ The track fails only if Phases A-D end with **no clear yes-or-no**
 — a vague "more research needed" that doesn't advance the field.
 
 ## 7. Open questions (cross-referenced in
-`docs/planning/v0.7-Proposal-6-PhaseA-Open-Questions.md`)
+`docs/archive/planning/v0.7-Proposal-6-PhaseA-Open-Questions.md`)
 
 Phase B should not open until at least Q1-Q3 below are resolved
 (or explicitly deferred to calibration with documented justification):

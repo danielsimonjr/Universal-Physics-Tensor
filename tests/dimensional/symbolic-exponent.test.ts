@@ -1,6 +1,6 @@
 /**
  * Symbolic exponents on a dimensionless base (v0.13 — `^` grammar extension,
- * Adam+Eve-vetted; docs/planning/v0.13-Symbolic-Exponent-Design.md).
+ * Adam+Eve-vetted; docs/archive/planning/v0.13-Symbolic-Exponent-Design.md).
  *
  * A non-literal (input-dependent) exponent is sound iff the base is
  * dimensionless: dimensionless^(dimensionless) = dimensionless. Literal

@@ -1,5 +1,5 @@
 /**
- * Gap rows for the MathTS leverage plan (`docs/superpowers/plans/2026-11-07-mathts-leverage.md`,
+ * Gap rows for the MathTS leverage plan (`docs/archive/superpowers/plans/2026-11-07-mathts-leverage.md`,
  * task U0). Each row asserts a present MathTS limitation that keeps a UPT routine local. A row
  * fails on the day a MathTS release removes the limitation. The matching M task then turns the
  * row into an agreement test and deletes the UPT copy.

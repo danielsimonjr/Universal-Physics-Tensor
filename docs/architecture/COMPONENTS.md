@@ -25,7 +25,7 @@
 
 UPT follows a layered architecture. Use the module roles below to locate an operation. Each module section below describes the main files of the module. The generated `dependency-graph.json` lists every file of `src/` with its description and its imports.
 
-`atlas` holds typed relations between physical models (see Atlas Module). `bridges` catalogs, evaluates, and adjudicates established equations, and confronts them against real data through the evidence-spine registry. `canonical` is the textbook L-layer registry that bridges are validated against. The registry has 109 canonical equations, checked by `tests/canonical/canonical-count-prose.test.ts`. It spans a monomial L0 tier, a non-monomial L1-sum tier, and a condensed-matter domain. `composition` is the graph-lite bridge-composition layer. The layer holds the catalog graph (one typed edge for each catalog relation), the canonical-only graph, the discovery-hardening funnel, and the epistemic-grounding ledger. `INTEGRATION_MAP.md` maps the parallel implementations. `dimensional` provides the symbolic layer, including the connection and curvature AST. `numerical` provides the compute layer, including the GR integrators and evaluators. `core` holds `UniversalTensor` (the rank-6 sparse store of law, bridge and emergence cells), the flat constants, and the intelligent-index / regime layer. `diff` computes bridge gradients. `visualization` formats numerical quantities for display. `relations` holds the shared relation vocabulary. `cases` holds qualified applied-case evaluators. `cli` is the typed CLI command tree behind the `bin/upt.mjs` shim. The generator names `src/index.ts` the module `entry`. That file is the public re-export surface of the package root. The generator names `src/cli-api.ts` the module `root`. That file is the barrel of the CLI.
+`atlas` holds typed relations between physical models (see Atlas Module). `bridges` catalogs, evaluates, and adjudicates established equations, and confronts them against real data through the evidence-spine registry. `canonical` is the textbook L-layer registry that bridges are validated against. The registry spans a monomial L0 tier, a non-monomial L1-sum tier, and a condensed-matter domain. `composition` is the graph-lite bridge-composition layer. The layer holds the catalog graph (one typed edge for each catalog relation), the canonical-only graph, the discovery-hardening funnel, and the epistemic-grounding ledger. `INTEGRATION_MAP.md` maps the parallel implementations. `dimensional` provides the symbolic layer, including the connection and curvature AST. `numerical` provides the compute layer, including the GR integrators and evaluators. `core` holds `UniversalTensor` (the rank-6 sparse store of law, bridge and emergence cells), the flat constants, and the intelligent-index / regime layer. `diff` computes bridge gradients. `visualization` formats numerical quantities for display. `relations` holds the shared relation vocabulary. `cases` holds qualified applied-case evaluators. `cli` is the typed CLI command tree behind the `bin/upt.mjs` shim. The generator names `src/index.ts` the module `entry`. That file is the public re-export surface of the package root. The generator names `src/cli-api.ts` the module `root`. That file is the barrel of the CLI.
 
 ```
 ┌────────────────────────────────────────────────────────────────┐
@@ -91,7 +91,7 @@ UPT follows a layered architecture. Use the module roles below to locate an oper
 └────────────────────────────────────────────────────────────────┘
 ```
 
-**Total** (`src/` scope): the generator writes the file, export and re-export counts to `docs/architecture/dependency-graph.json` (`statistics`) and to the Summary Statistics of `DEPENDENCY_GRAPH.md`. `bun run docs:deps` regenerates both. `data/bridge-catalog.json` is the record of the bridge catalog: its size, id range and status split. The test fixture `tests/fixtures/catalog-census.json` pins the census. `CANONICAL_GRAPH` has one edge for each canonical equation (123 canonical equations). The scope has 19 real-data confrontations (`DATA_CONFRONTED_IDS`). The ids are BE-11, BE-21, BE-23, BE-35, BE-36, BE-37, BE-48, BE-51, BE-52, BE-55, BE-56, BE-58, BE-59, BE-60, BE-61, BE-62, BE-63, BE-64, BE-65.
+**Total** (`src/` scope): the generator writes the file, export and re-export counts to `docs/architecture/dependency-graph.json` (`statistics`) and to the Summary Statistics of `DEPENDENCY_GRAPH.md`. `bun run docs:deps` regenerates both. `data/bridge-catalog.json` is the record of the bridge catalog: its size, id range and status split. The test fixture `tests/fixtures/catalog-census.json` pins the census. `CANONICAL_GRAPH` has one edge for each canonical equation (123 canonical equations, checked by `tests/canonical/canonical-count-prose.test.ts`). The scope has 19 real-data confrontations (`DATA_CONFRONTED_IDS`). The ids are BE-11, BE-21, BE-23, BE-35, BE-36, BE-37, BE-48, BE-51, BE-52, BE-55, BE-56, BE-58, BE-59, BE-60, BE-61, BE-62, BE-63, BE-64, BE-65.
 
 (The `src/`-scope file and export counts come from the Summary Statistics in `docs/architecture/DEPENDENCY_GRAPH.md`, which `bun run docs:deps` regenerates.)
 
@@ -121,7 +121,7 @@ The computable bridge-membership criterion has two cases. *A bridge is an edge w
 
 ### `REJECTED_BRIDGE_ADJUDICATIONS` / `REJECTED_BRIDGE_IDS` (`src/bridges/rejected.ts`)
 
-The negative catalog records exclusions and their reasons. To distinguish a rejection from an unresolved case, inspect the adjudication for the specific id. See [the membership analysis](v0.8.0-catalog-adjudication.md) for worked cases.
+The negative catalog records exclusions and their reasons. To distinguish a rejection from an unresolved case, inspect the adjudication for the specific id. See [the membership analysis](../archive/architecture/v0.8.0-catalog-adjudication.md) for worked cases.
 
 ### `CONFRONTATIONS` / `runConfrontation` / `listConfrontations` (`src/bridges/confrontations.ts`)
 
@@ -1008,7 +1008,7 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1297 | `dependency-graph.json` `statistics.totalSourceFiles` |
+| totalSourceFiles | 1305 | `dependency-graph.json` `statistics.totalSourceFiles` |
 | runtimeCircularDeps | 0 | `dependency-graph.json` `statistics.runtimeCircularDeps` |
 | typeOnlyCircularDeps | 0 | `dependency-graph.json` `statistics.typeOnlyCircularDeps` |
 

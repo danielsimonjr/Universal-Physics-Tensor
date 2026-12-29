@@ -10,6 +10,10 @@ from v0.1.0 onward.
 
 ### Documentation
 
+- Move completed plans, older task ledgers and frozen audits into the [documentation archive](docs/archive/README.md). Check local links, archived hashes and executable examples in a [focused workflow](.github/workflows/docs-only.yml) on changes confined to `docs/`.
+- Reconcile the poster with Appendix A of *Physics Equation Atlas: Blueprint v2*. The manuscript identifies fourteen checks. UPT’s additional integration check remains independent.
+- Record the source review, model controls and bounded formalization plans for the eight cases in [the feasibility study](docs/planning/Unproven-Bridges-Lean-Feasibility.md). Keep the empirical and formal limits explicit.
+
 - Organize the documentation and research indexes by question. Separate completed work from the [tracked follow-ups](ACTIVE.md#tracked-follow-ups) and retain the original sources, dated measurements and negative results.
 - Generate API descriptions from durable source comments. The verification pilot review covers the revised guide and source comments with the same statement versions, Lean inputs and scientific scope.
 
@@ -22,6 +26,16 @@ from v0.1.0 onward.
 - Prove the PE-1 frequency relation conditional on the equality of two energies. The positive witness and counterexample separate algebraic consistency from single-photon emission. The pilot review records physical assumptions and counterexamples. No catalog row or evidence tag changed.
 
 ### Added
+
+- Render an individual supported symbolic chain with SciEngJS as SVG or MathML. Compare ideal pendulum and spring periods within their shared regime using an explicit tolerance and elapsed time.
+- Report inferred Planckian coefficients for seven materials. Reproduce the erasure and galaxy data checks without treating conditional samples or fitted inputs as independent tests.
+
+### Corrections
+
+- ~~The four-layer count with prefactor 4/√6 estimates the Ricci scalar.~~ The Benincasa–Dowker operator on −1 targets half the curvature. BE-31 uses −2, giving 8/√6 with the layer signs of the discrete operator.
+- ~~Hartnoll’s diffusivity argument fixes the Drude slope, the SYK interaction order fixes α and Planckian transport saturates the chaos bound.~~ The slope needs a transport model. Relaxation time and the scrambling exponent are different observables. See the [source review](docs/research/Catalog-Judgments-Record.md).
+- ~~The two reported 2025 malonaldehyde splitting values are interchangeable after unit conversion.~~ They disagree after conversion. The [paired sensitivity calculation](docs/research/bohr-width-validation/README.md) uses independent spectroscopy and keeps the width interpretation unresolved.
+- Prevent the Part VIII coverage checker from counting a documentation example as a test. Check both the metric derivative’s free indices and its inverse-length dimension.
 
 - `upt atlas --verification` lists the assumptions, proofs and unresolved physics for the pilot. The report traces changed dependencies and separates discoveries from the catalog. A checked proposal example and a restricted period transport exercise both paths. The Lean index can now verify a completed build and axiom audit against the reviewed sources.
 

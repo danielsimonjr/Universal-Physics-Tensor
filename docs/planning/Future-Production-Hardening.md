@@ -220,4 +220,4 @@ If any section here becomes active work, the corresponding section should:
 
 1. Move back to the appropriate planning doc with concrete acceptance criteria.
 2. Reference the spec part(s) in `docs/specification/Part-I.md` through `Part-VI.md` it implements.
-3. Drop the "deferred" framing and adopt the bridge-equation-status-driven prioritization in the [development plan](Development-Plan.md).
+3. Drop the "deferred" framing and adopt the bridge-equation-status-driven prioritization in the [development plan](../archive/planning/Development-Plan.md).

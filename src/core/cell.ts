@@ -7,8 +7,8 @@
  * validator-registry's discriminated-union pattern at
  * `src/dimensional/validator-registry.ts`.
  *
- * Design doc: `docs/planning/v0.7-Proposal-3-Design.md`.
- * Review findings: `docs/planning/v0.7-Proposal-3-Review-Findings.md`.
+ * Design doc: `docs/archive/planning/v0.7-Proposal-3-Design.md`.
+ * Review findings: `docs/archive/planning/v0.7-Proposal-3-Review-Findings.md`.
  *
  * Migration relationship to `src/core/types.ts`:
  *   - `PhysicalLaw` ↔ `LawCell` (field-shape faithful; `confidence`

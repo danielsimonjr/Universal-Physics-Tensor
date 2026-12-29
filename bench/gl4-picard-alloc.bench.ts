@@ -1,7 +1,7 @@
 /**
  * PO-1 allocation diagnostic — `gl4Step` Picard-iteration overhead.
  *
- * Carried forward from v0.5.1 (deferred per `todo.md` → "Bench harnesses").
+ * Carried forward from v0.5.1 (deferred per `docs/archive/todo.md` → "Bench harnesses").
  * Measures the per-call cost of `gl4Step` on Mercury perihelion
  * canonical state — the hot path inside `integrateGeodesicGL4` whose
  * Picard inner solver allocates per-iteration `(x, p)` arrays.

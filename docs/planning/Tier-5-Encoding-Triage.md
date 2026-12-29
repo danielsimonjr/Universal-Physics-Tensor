@@ -88,7 +88,7 @@ encoding their broken spec form would lock in the gap.
 - `no-r3-invalid` — the entry has been dispositioned R3 invalid. Two
   unfixable known_issues mark it; not encodable, not reformulable.
   Preserved as historical record. (Currently: BE-37; see brief at
-  `BE-37-VSL-Disposition-Brief.md`.)
+  [the superseded brief](../archive/planning/BE-37-VSL-Disposition-Brief.md).)
 
 ## Triage table
 
@@ -116,7 +116,7 @@ encoding their broken spec form would lock in the gap.
 | 34 | established | `yes-ready` | `n_defect = (τ_Q/τ_0)^{−dν/(1+zν)} · exp(−m c²/(k_B T_reh))`. Pure scalar; non-trivial exponent involves dimensionless ratios + Boltzmann factor. |
 | 35 | established | `no-tensor` | 4-point CFT correlator `⟨O₁O₂O₃O₄⟩ = Σ C₁₂ C₃₄ g_{Δ,ℓ}(u,v)` — operator-valued correlation function with conformal block structure; no scalar reduction. |
 | 36 | speculative (Wave P-C R-C3) | `no-tensor` | **Reformulated 2026-05-06** to canonical Bekenstein 2004 TeVeS relativistic MOND with three-field action `S = S_g + S_φ + S_A + S_matter`. Tensor-valued; not in scalar AST scope. tractability_class: `numerical-tractable`. |
-| 37 | **invalid (genuinely unreformulable)** | `no-r3-invalid` | **R3 disposition applied 2026-05-05.** Two unfixable known_issues: (1) Ellis-Uzan 2005 operational-meaninglessness (arXiv:gr-qc/0305099); (2) non-equivalence of Albrecht-Magueijo / Moffat / Barrow VSL frameworks. See `docs/planning/BE-37-VSL-Disposition-Brief.md`. **Final invalid bridge alongside BE-16.** |
+| 37 | **invalid (genuinely unreformulable)** | `no-r3-invalid` | **R3 disposition applied 2026-05-05.** Two unfixable known_issues: (1) Ellis-Uzan 2005 operational-meaninglessness (arXiv:gr-qc/0305099); (2) non-equivalence of Albrecht-Magueijo / Moffat / Barrow VSL frameworks. See `docs/archive/planning/BE-37-VSL-Disposition-Brief.md`. **Final invalid bridge alongside BE-16.** |
 | 38 | speculative (Wave I.B C4) | `yes-ready` | **Reformulated 2026-05-05** to canonical Milgrom MOND `μ(x) = x/√(1+x²)`. tractability_class: `numerical-tractable`. |
 | 39 | speculative | `no-functional` | Functional renormalization-group flow at the schematic level only; truncation must be specified. |
 | 40 | established | `yes-ready` | Composite Higgs potential `V(h) = −αf² sin²(h/f) + βf⁴[sin⁴(h/f) − sin²(h/f)cos²(h/f)]`. Treating `sin(h/f)`, `cos(h/f)` as dimensionless symbols (since h/f is dimensionless), the potential is a polynomial in those × powers of f. The status_text in `notes` flags "dimensionally inhomogeneous as written" — we MUST verify the encoding is dimensionally homogeneous; if not, this becomes `no-r2-gap`. **Verified during encoding scratch:** treating sin/cos as dimensionless yields `[energy²]`-vs-`[energy⁴]` mixing — inhomogeneous. **Re-classified `no-r2-gap`** post-investigation. |

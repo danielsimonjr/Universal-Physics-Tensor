@@ -17,7 +17,7 @@
  * relative Summary output is the diagnostic signal.
  *
  * @see src/numerical/covariant-eikonal.ts
- * @see docs/architecture/archive/pc-1.5-shapiro-residual-floor.md
+ * @see docs/archive/architecture/pc-1.5-shapiro-residual-floor.md
  */
 import { describe, test } from 'vitest';
 import { evaluateCovariantEikonalNumerical } from '../src/numerical/covariant-eikonal.js';

@@ -1,6 +1,6 @@
 # Atlas Phase 6 — design note: study, scoped release, discovery hypothesis
 
-[`Atlas-Roadmap-Implementation-Plan.md`](Atlas-Roadmap-Implementation-Plan.md) §Sprint 6.
+[`Atlas-Roadmap-Implementation-Plan.md`](../archive/planning/Atlas-Roadmap-Implementation-Plan.md) §Sprint 6.
 
 ## 0. What Phase 6 depends on
 
@@ -12,7 +12,7 @@ synthetic in-memory labels; the end-to-end path loads the frozen set, scores it,
 results file.
 
 S6.7 moves symbols onto the public API. That is an ADR-level decision, and it belongs to
-Mothership ([`Atlas-API-Review.md`](Atlas-API-Review.md)).
+Mothership ([`Atlas-API-Review.md`](../archive/planning/Atlas-API-Review.md)).
 
 ## 1. Link prediction (S6.3) — the one result
 

@@ -7,7 +7,7 @@
  * with only happy-path coverage via the integration-level
  * covariant-derivative-node + riemann-tensor tests.
  *
- * Spec: docs/planning/v0.5.1-Implementation-Plan.md Task 14 / Design Decision #4.
+ * Spec: docs/archive/planning/v0.5.1-Implementation-Plan.md Task 14 / Design Decision #4.
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { validate } from '../../src/dimensional/validator.js';

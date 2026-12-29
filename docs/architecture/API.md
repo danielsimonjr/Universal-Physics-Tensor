@@ -569,7 +569,7 @@ const landauer = evaluateRelation('be-16', { temperature: 300 });
 
 - **`adjudicateBridgeEntry(entry)`** — returns a `BridgeVerdict` (`'bridge' | 'not-a-bridge' | 'unadjudicated'`) for one catalog entry (tuple proxy + rejected-registry overlay). A tuple with two equal members is also `not-a-bridge`.
 - **`adjudicateCatalog(...)`** — whole-catalog adjudication; returns a `CatalogAdjudicationReport`.
-- **`REJECTED_BRIDGE_ADJUDICATIONS`** / **`REJECTED_BRIDGE_IDS`** — look up rejected ids and their adjudication reasons. See the [catalog adjudication report](v0.8.0-catalog-adjudication.md) for examples.
+- **`REJECTED_BRIDGE_ADJUDICATIONS`** / **`REJECTED_BRIDGE_IDS`** — look up rejected ids and their adjudication reasons. See the [catalog adjudication report](../archive/architecture/v0.8.0-catalog-adjudication.md) for examples.
 
 ### Catalog confrontations (`src/bridges/confrontations.ts`)
 
@@ -1243,10 +1243,10 @@ Regenerate: `npx @danielsimonjr/repo-tools@2.11.0 map . --out=<dir>` · Check: `
 
 | Claim | Value | Source |
 |---|---|---|
-| totalExports | 4017 | `dependency-graph.json` `statistics.totalExports` |
-| unusedExportsCount | 197 | `dependency-graph.json` `statistics.unusedExportsCount` |
+| totalExports | 4020 | `dependency-graph.json` `statistics.totalExports` |
+| unusedExportsCount | 194 | `dependency-graph.json` `statistics.unusedExportsCount` |
 
-Both counts cover the whole repository, which is the default scope of `repo-tools map`. Reproduce them with the pinned command above; `<dir>/dependency-graph.json` is that run's artifact, not a repository file. The project generator `bun run docs:deps` writes a different `docs/architecture/dependency-graph.json` from `src/` only (`totalExports` 2922). Static import analysis can count a namespace import as references to several exports. Inspect the importing module before interpreting a change in these counts.
+Both counts cover the whole repository, which is the default scope of `repo-tools map`. Reproduce them with the pinned command above; `<dir>/dependency-graph.json` is that run's artifact, not a repository file. The project generator `bun run docs:deps` writes a different `docs/architecture/dependency-graph.json` from `src/` only (`totalExports` 2925). Static import analysis can count a namespace import as references to several exports. Inspect the importing module before interpreting a change in these counts.
 
 Use `--api-surface` with entry `src/index.ts` to distinguish runtime exports from type-only exports and inspect each declaration’s stability tag. `tests/api/public-surface.test.ts` pins the runtime names.
 

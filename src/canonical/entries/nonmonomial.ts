@@ -17,7 +17,7 @@
  * sum- and transcendental-aware). A 2026-07-04 measurement found they produce
  * ZERO structural bridge matches today — the value is reference-completeness,
  * not bridge-validation (design + measurement:
- * docs/superpowers/specs/2026-07-04-l1-sum-tier-design.md).
+ * docs/archive/superpowers/specs/2026-07-04-l1-sum-tier-design.md).
  *
  * @module canonical/entries/nonmonomial
  */

@@ -1,5 +1,5 @@
 /**
- * The CLI-only applied-physicist audit of 0.47.1 (docs/audit/Universal_Physics_Tensor_CLI_Audit.md,
+ * The CLI-only applied-physicist audit of 0.47.1 (docs/archive/audit/Universal_Physics_Tensor_CLI_Audit.md,
  * §11 findings ledger). One block per finding not already pinned beside its command's own tests.
  * In-process against dist/cli/main.js.
  */

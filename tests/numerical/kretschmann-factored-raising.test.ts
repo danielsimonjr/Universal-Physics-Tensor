@@ -1,6 +1,6 @@
 /**
  * Value-identity pins for the 2026-06-11 `computeKretschmann`
- * factored-raising optimization (todo.md "Kretschmann O(4⁸) symmetry
+ * factored-raising optimization (docs/archive/todo.md "Kretschmann O(4⁸) symmetry
  * optimization" item, resolved as loop-factoring — see the rejected
  * pair-iteration alternative documented in src/numerical/kretschmann.ts).
  *

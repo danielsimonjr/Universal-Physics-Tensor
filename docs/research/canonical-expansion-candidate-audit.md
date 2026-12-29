@@ -1,7 +1,7 @@
 # Canonical L-Layer Expansion — Monomial-Fit Candidate Audit
 
 **Date:** 2026-07-03 · **Gating Task-0** for the L-layer expansion
-(`docs/superpowers/specs/2026-07-03-canonical-l-layer-expansion-design.md`, r2).
+(`docs/archive/superpowers/specs/2026-07-03-canonical-l-layer-expansion-design.md`, r2).
 Purpose: classify the standard textbook laws in each target area by whether they
 fit the L0 monomial model, yielding the HONEST monomial-compliant count + the
 executable batch list. Non-monomials are logged as the L1-sum/L2 backlog, NOT

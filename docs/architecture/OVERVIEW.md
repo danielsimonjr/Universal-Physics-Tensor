@@ -58,7 +58,7 @@ UPT is organized into five conceptual layers that build on each other:
 
 A catalog record at Layer 1 is parsed into AST nodes at Layer 2 and checked with the dimensional algebra. Layer 3 metric primitives build on Layer 2, and Layer 4 evaluates the resulting trees numerically. Layer 5 (the curvature / general-relativity layer) is built on top of Layers 2–4. Its curvature node kinds are `ExprNode` members with their own validators and lowering arms. The GL4 integrator takes the inverse metric and its derivative as closures. The Layer-4 RK4 integrator takes a Christoffel-symbol closure. A caller who only wants catalog metadata (status, known issues, references) calls nothing in layers 2–5. Layers 1 to 5 describe the data flow, not the import order. The import order is the tier table in `tools/layer-order/check.ts`, which `bun run layer:check` enforces.
 
-Beside the layers sits a **composition graph** (`src/composition/`). `CATALOG_GRAPH` in `src/composition/catalog-graph.ts` holds each catalog relation as a `BridgeEdge` over `Quantity` endpoints, composable via `composeEdges`. Catalog membership is computable (`src/bridges/membership.ts` + the `src/bridges/rejected.ts` negative catalog — see [the catalog adjudication report](v0.8.0-catalog-adjudication.md)). The graph also has:
+Beside the layers sits a **composition graph** (`src/composition/`). `CATALOG_GRAPH` in `src/composition/catalog-graph.ts` holds each catalog relation as a `BridgeEdge` over `Quantity` endpoints, composable via `composeEdges`. Catalog membership is computable (`src/bridges/membership.ts` + the `src/bridges/rejected.ts` negative catalog — see [the catalog adjudication report](../archive/architecture/v0.8.0-catalog-adjudication.md)). The graph also has:
 
 - a Phase-D candidate enumerator (`enumerateCompositions`);
 - first-order uncertainty propagation (`propagateUncertainty`);
@@ -74,7 +74,7 @@ Beside the catalog sits an atlas of typed relations between models (`src/atlas/`
 
 ## History and plans
 
-The repository root holds `CHANGELOG.md` (what shipped, and when), `ACTIVE.md` (open work), `ROADMAP.md` (the direction) and `todo.md` (the closed task ledger). The per-release planning documents are under `docs/planning/`.
+See [release history](../../CHANGELOG.md), [open work](../../ACTIVE.md) and the [roadmap](../../ROADMAP.md) at the repository root. Read [design guidance](../planning/) separately from the [closed task ledger](../archive/todo.md) and [archived proposals](../archive/planning/).
 
 See `ARCHITECTURE.md` for detailed module design. See `COMPONENTS.md` for per-file component breakdown. See `DATAFLOW.md` for concrete data-flow traces through the system. See `API.md` for the public API reference.
 
@@ -87,8 +87,8 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1297 | `dependency-graph.json` `statistics.totalSourceFiles` |
-| totalExports | 4017 | `dependency-graph.json` `statistics.totalExports` |
+| totalSourceFiles | 1305 | `dependency-graph.json` `statistics.totalSourceFiles` |
+| totalExports | 4020 | `dependency-graph.json` `statistics.totalExports` |
 | runtimeCircularDeps | 0 | `dependency-graph.json` `statistics.runtimeCircularDeps` |
 | typeOnlyCircularDeps | 0 | `dependency-graph.json` `statistics.typeOnlyCircularDeps` |
 

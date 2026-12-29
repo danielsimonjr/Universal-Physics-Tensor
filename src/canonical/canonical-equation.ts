@@ -15,7 +15,7 @@
  * the entry supports; `freeDimensionlessGroups > 0` means dimensions cannot pin
  * the form. Consumers must not use an entry above its `epistemicStatus`.
  *
- * See `docs/planning/Canonical-Equation-Registry-A-Design.md`.
+ * See `docs/archive/planning/Canonical-Equation-Registry-A-Design.md`.
  *
  * @module canonical/canonical-equation
  */

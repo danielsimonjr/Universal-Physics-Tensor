@@ -114,7 +114,7 @@ tooling — symbolic composition included — cannot mechanically confirm them; 
 framework's correct role here is exactly what it already does: surface CI-1/CI-2
 as the strongest candidates and hand them to a physicist.
 
-**Symbolic exponents.** The [grammar design](../planning/v0.13-Symbolic-Exponent-Design.md) of 2026-06-15 permits an input-dependent, dimensionless exponent when the base is also dimensionless. This accommodates `ξ_0·(T/T₀)^(−1/z)` for BE-33 without fixing z. CI-1 still requires an independent physical identification because it compares two determinations of a quantity.
+**Symbolic exponents.** The [grammar design](../archive/planning/v0.13-Symbolic-Exponent-Design.md) of 2026-06-15 permits an input-dependent, dimensionless exponent when the base is also dimensionless. This accommodates `ξ_0·(T/T₀)^(−1/z)` for BE-33 without fixing z. CI-1 still requires an independent physical identification because it compares two determinations of a quantity.
 
 ## Honest framing
 

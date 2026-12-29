@@ -29,7 +29,7 @@
  * ESCALATION (per plan Task 16): ANY failure here is a v0.5.1 release-blocker
  * — a flat-spacetime convention regression. STOP and report.
  *
- * Spec: docs/planning/v0.5.1-Implementation-Plan.md Task 16 / Design Decision #5.
+ * Spec: docs/archive/planning/v0.5.1-Implementation-Plan.md Task 16 / Design Decision #5.
  */
 import { describe, it, expect } from 'vitest';
 import { ricci, einstein } from '../../src/dimensional/curvature.js';

@@ -5,7 +5,7 @@
 > and §28.3 Cosmic Engineering), XXIX (Emergency Protocols and Crisis
 > Management), and XXX (International Governance and Policy Framework) of
 > `docs/specification/Part-VI.md`, relocated **verbatim** on 2026-06-11 per
-> `docs/planning/v0.8.0-Improvement-Plan.md` G-4 (essay relegation), to keep
+> `docs/archive/planning/v0.8.0-Improvement-Plan.md` G-4 (essay relegation), to keep
 > the core spec lean. These are exploratory essays — thought experiments
 > about far-future possibilities *if* the speculative bridge equations were
 > correct — not engineering specifications, operational protocols, or policy

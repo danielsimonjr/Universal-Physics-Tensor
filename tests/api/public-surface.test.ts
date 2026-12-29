@@ -10,7 +10,7 @@
  * isChristoffelSymmetric is intentionally absent — removed per E9 adversarial
  * review (μ↔ν symmetry of Γ holds by construction of the symmetric metric).
  *
- * See docs/planning/v0.4.0-api-surface.md for per-symbol rationale.
+ * See docs/archive/planning/v0.4.0-api-surface.md for per-symbol rationale.
  *
  * @module tests/api/public-surface
  */

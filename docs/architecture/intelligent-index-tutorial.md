@@ -116,7 +116,7 @@ shared and independent identities.
 
 ## Decisions and non-goals
 
-The [index design](../planning/v0.7-Proposal-1-Design.md) explains these constraints.
+The [index design](../archive/planning/v0.7-Proposal-1-Design.md) explains these constraints.
 
 - **Adapter.** `LabeledTensor` wraps engine data. The AST uses
   `TensorSymbolNode.indices` and `computeContraction` independently.

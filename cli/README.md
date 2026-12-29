@@ -483,8 +483,9 @@ Every flag a registered command parses, written by `bun scripts/cli-reference.ts
 | `--bounds` | `probe` | Design bounds JSON file with variables mapped to {min, max, steps?}. |
 | `--bridge` | `confront` | Select one bridge id, the same selection as a positional be-XX. |
 | `--budget-ms` | `probe` | Wall-clock cap in milliseconds. |
+| `--chain` | `symbolic` | Select one equation for --render by exact ID, CT-1 (erasure energy) or CT-1b (temperature). |
 | `--communities` | `map` | Also print the layout communities (Louvain, heuristic) of the largest component. A drawing aid, not physics. |
-| `--compare` | `path` | Sweep a second route from the same source to this model id and mark NEITHER where no limit applies. |
+| `--compare` | `path`, `regime` | path: Sweep a second route from the same source to this model id and mark NEITHER where no limit applies. regime: Compare pendulum-period for ideal motion released from rest with k/m = g/ℓ. |
 | `--corr` | `evaluate` | A pairwise correlation as a,b=rho, used with --sigma. |
 | `--csv` | `path` | Write sweep rows as CSV. |
 | `--cycles` | `map` | Also print the derivation cycles: strongly connected components of the directed source→target quantity graph. |
@@ -521,10 +522,12 @@ Every flag a registered command parses, written by `bun scripts/cli-reference.ts
 | `--observable` | `map` | Map bridges whose recorded text names this observable. |
 | `--ollama-url` | `retrieve` | Ollama base URL. Used only with --embed and the ollama backend. Naming it selects the ollama backend when --embed-backend is not given. Without it, the URL is the host of the embed role of the models file. |
 | `--out` | `map` | Write the report to PATH instead of stdout. |
+| `--periods` | `regime` | Elapsed time t/T0 for --compare, in linear periods. |
 | `--problem` | `probe` | Problem JSON file for run, candidates, falsify, rank, and reproduce. |
 | `--proposed` | `map` | Overlay unadjudicated identity-consequence relations. |
 | `--rank-hubs` | `map` | Also rank quantities by betweenness centrality (normalised). Computed only when asked. |
 | `--relation` | `map` | Keep edges whose recorded relation is TYPE: on the quantity map, the relation that the catalog row records; on --family/--observable, the relation that the atlas bridge records. |
+| `--render` | `symbolic` | Write one equation as svg or mathml using optional @danielsimonjr/sciengjs. Requires --chain and excludes --json. |
 | `--replication` | `probe` | study: replication rows from a separate JSON or CSV file. |
 | `--require-evaluated-substitution` | `discover` | Hide promising candidates without an evaluated downstream substitution. Implies --substitutions and cannot be combined with --derive. |
 | `--require-falsifier` | `discover` | Hide promising rows (either tier) that no independent falsifier ran on and survived, counted per tier. |
@@ -541,7 +544,7 @@ Every flag a registered command parses, written by `bun scripts/cli-reference.ts
 | `--stored` | `atlas`, `map` | atlas: Read witness results from https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/master/data/atlas/witness-results.json. When the file is absent (a checkout or install without data/), the command names --run. map: Derive evidence from https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/master/data/atlas/witness-results.json. When the file is absent (a checkout or install without data/), the command names --run. |
 | `--substitutions` | `discover` | Include downstream evaluation, domain refusals and abstentions for representative inputs. Cannot be combined with --derive. |
 | `--sweep` | `path` | Sample one coordinate as name=lo:hi:n or name=lo:hi:n:log, with n from 2 to 200. |
-| `--tolerance` | `path` | Judge adequacy against EPS in the bound's norm, or name:EPS through a declared translation. Exit 3 when inadequate. |
+| `--tolerance` | `path`, `regime` | path: Judge adequacy against EPS in the bound's norm, or name:EPS through a declared translation. Exit 3 when inadequate. regime: Nonnegative relative prediction tolerance for --compare. |
 | `--vars` | `canonical` | Also print each entry's target and governing variable names. |
 | `--verbose` | `map` | With --equation, also print the linkage map. |
 | `--verification` | `atlas` | Show the scoped proof queue, assumptions and physical blockers. JSON also includes both inventories. |

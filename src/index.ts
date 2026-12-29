@@ -9,7 +9,7 @@
 export { UniversalTensor } from './core/tensor.js';
 // CODATA 2022 and SI constants
 // The numerical, dimensional and bridge layers share src/core/constants.ts.
-// See docs/planning/v0.5.1-Implementation-Plan.md for the source conventions.
+// See docs/archive/planning/v0.5.1-Implementation-Plan.md for the source conventions.
 export {
   C_SI,
   G_SI,
@@ -399,8 +399,8 @@ export { computeKretschmann } from './numerical/kretschmann.js';
 
 // Numerical-contraction backend
 // Import `MathTSEngine` from `universal-physics-tensor/numerical/mathts-engine`.
-// The MathTS packages are required dependencies. See docs/planning/v0.3.5-Design.md
-// and docs/planning/v0.4.0-Implementation-Plan.md for the numerical contract.
+// The MathTS packages are required dependencies. See docs/archive/planning/v0.3.5-Design.md
+// and docs/archive/planning/v0.4.0-Implementation-Plan.md for the numerical contract.
 /** Numerical evaluation, the covariant eikonal integrator, the GL4 geodesic integrator, and the perihelion finder. */
 export {
   evaluateNumerical,
@@ -447,7 +447,7 @@ export type {
 // ---------------------------------------------------------------------------
 // Composition graph and edge composition
 // Use `composeEdges` to chain relations. Use `compose` to populate a tensor
-// from cells. See docs/planning/v0.8.0-Design.md for the graph contract.
+// from cells. See docs/archive/planning/v0.8.0-Design.md for the graph contract.
 // ---------------------------------------------------------------------------
 export {
   composeEdges,

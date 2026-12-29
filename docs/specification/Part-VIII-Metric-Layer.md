@@ -166,7 +166,7 @@ export const BE37_EIKONAL_RHS_ZERO = {
 
 **Forward-compat.** v0.4.0 will swap `pderiv` for the covariant derivative `∇_μ` (the proper eikonal equation in curved spacetime uses ∇_μ, not ∂_μ, but the two coincide when acting on a scalar — Christoffel terms cancel). The outer encoding structure here is preserved verbatim; only the operator changes. See §VIII.9 for the related `pderiv(g_lower, ...)` composition that is the building block for the v0.4.0 Christoffel symbol.
 
-For the full BE-37 selection rationale (Pareto-frontier analysis, axis scorecard, alternatives considered, the raise-vs-direct-contract trade-off in more depth), see `docs/planning/v0.3.0-Bridge-Selection.md`.
+For the full BE-37 selection rationale (Pareto-frontier analysis, axis scorecard, alternatives considered, the raise-vs-direct-contract trade-off in more depth), see `docs/archive/planning/v0.3.0-Bridge-Selection.md`.
 
 The v0.2.1 scalar form is RETAINED for numerical-evaluator continuity; the structural form is ADDITIVE. The structural form is validated by `tests/bridges/be-37-shapiro-eikonal-structural.test.ts`; the v0.2.1 scalar form remains validated by `tests/bridges/be-37-shapiro-encoding.test.ts`.
 
@@ -185,7 +185,7 @@ The v0.2.1 scalar form is RETAINED for numerical-evaluator continuity; the struc
 >
 > All three v0.3.0 node kinds (`metric-tensor`, `tensor-symbol`, `kronecker-delta`) participate in this refactor. The flag lives in the spec so the v0.5.0 design pass starts with this constraint in view.
 >
-> **Deferral update (2026-05-20).** As of v0.6.0 this refactor has **not** shipped — both v0.5.0 and v0.6.0 were released without it. `metric-tensor`, `tensor-symbol`, and `kronecker-delta` still carry a flat `dim: Dimension`; the per-component-dimension support promised "for v0.5.0+" remains **deferred** (the v0.6.0 `stress-energy-validators.ts` work added a per-component `componentDim` channel only for the new `stress-energy` node, not the structured-`dim` refactor of the three v0.3.0 kinds). Treat this flag as an open carry-forward, not imminent v0.5.0 scope — see `todo.md` for the live status of this deferred item.
+> **Deferral update (2026-05-20).** As of v0.6.0 this refactor has **not** shipped — both v0.5.0 and v0.6.0 were released without it. `metric-tensor`, `tensor-symbol`, and `kronecker-delta` still carry a flat `dim: Dimension`; the per-component-dimension support promised "for v0.5.0+" remains **deferred** (the v0.6.0 `stress-energy-validators.ts` work added a per-component `componentDim` channel only for the new `stress-energy` node, not the structured-`dim` refactor of the three v0.3.0 kinds). Treat this flag as an open carry-forward, not imminent v0.5.0 scope — see `docs/archive/todo.md` for the live status of this deferred item.
 
 ## §VIII.11 SemVer posture for v0.3.0
 

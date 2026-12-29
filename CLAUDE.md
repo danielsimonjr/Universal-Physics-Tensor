@@ -10,7 +10,7 @@ exactly one of the files below, and `AGENTS.md` says which kind goes where.
 - `NOTES.md` — dated state: criteria, results, open defects, measured counts.
 
 Open work and the authorization gate are in `ACTIVE.md`, history in `CHANGELOG.md` (what landed)
-and `todo.md` (the closed task ledger), and the vision in `README.md`.
+and `docs/archive/todo.md` (the closed task ledger), and the vision in `README.md`.
 
 @AGENTS.md
 @WORKFLOWS.md

@@ -8,7 +8,7 @@
  * operation, with `axisOf(key)` as the safe label→position accessor.
  *
  * Design + Adam (GREEN) + Eve (YELLOW→resolved):
- * docs/planning/v0.14-LabeledTensor-AxisOrder-Design.md.
+ * docs/archive/planning/v0.14-LabeledTensor-AxisOrder-Design.md.
  *
  * MathTS engine free-axis order is verified only in the gated optional-dep
  * suite; these run against MathTSEngine (the default, verifiable

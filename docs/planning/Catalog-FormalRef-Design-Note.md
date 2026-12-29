@@ -259,21 +259,21 @@ and regenerates the JSON.
 | `docs/specification/Part-II.md` | The Bridge Equation 38 heading |
 | `src/bridges/equations/be-38-mond.ts` | The `@see` line that quotes `Entropic Gravity Correction Term` |
 | `tests/bridges/be-38-reformulation.test.ts` | The header comment and the `describe` title. The test does not assert `name` |
-| `docs/architecture/bridge-coverage-audit.md` | The row-38 display name `Entropic Gravity / MOND interpolation` |
+| `docs/archive/architecture/bridge-coverage-audit.md` | The row-38 display name `Entropic Gravity / MOND interpolation` |
 
 A history file keeps the name it recorded.
 
 | File | Why it stays |
 |---|---|
 | `CHANGELOG.md` | The reformulation note uses the old heading |
-| `docs/planning/Bridge-Remediation-Plan.md` | Dated remediation row for id 38 |
-| `docs/architecture/archive/v0.7-unknown-unknown-bridges-inventory.md` | Archived inventory row |
-| `docs/architecture/archive/bridge-audit/bridge-catalog-current.json` | Archived catalog snapshot |
-| `docs/architecture/archive/bridge-audit/categorization-batch-2.json` | Archived finding |
-| `docs/architecture/archive/bridge-audit/verdict-table.json` | Archived verdict |
-| `docs/architecture/archive/bridge-audit/prompts/be-38.txt` | Archived prompt |
-| `docs/architecture/archive/bridge-audit/responses/be-38-adam.txt` | Archived review |
-| `docs/architecture/archive/bridge-audit/responses/be-38-eve.txt` | Archived review |
+| `docs/archive/planning/Bridge-Remediation-Plan.md` | Dated remediation row for id 38 |
+| `docs/archive/architecture/v0.7-unknown-unknown-bridges-inventory.md` | Archived inventory row |
+| `docs/archive/architecture/bridge-audit/bridge-catalog-current.json` | Archived catalog snapshot |
+| `docs/archive/architecture/bridge-audit/categorization-batch-2.json` | Archived finding |
+| `docs/archive/architecture/bridge-audit/verdict-table.json` | Archived verdict |
+| `docs/archive/architecture/bridge-audit/prompts/be-38.txt` | Archived prompt |
+| `docs/archive/architecture/bridge-audit/responses/be-38-adam.txt` | Archived review |
+| `docs/archive/architecture/bridge-audit/responses/be-38-eve.txt` | Archived review |
 
 ### BE-38 deep-MOND limit, a prerequisite
 

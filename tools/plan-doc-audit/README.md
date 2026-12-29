@@ -6,7 +6,7 @@ Static-analysis tool that walks every `docs/planning/**/*.md`, extracts code sym
 
 The tool exists to prevent **plan-doc rot**: the situation where plan checkboxes silently drift out of sync with the actual codebase — tasks marked unchecked long after the code shipped, or marked done while the implementation is still a stub. This tool catches that drift mechanically.
 
-> Adapted from the `memoryjs` sister repo. The plan-doc location was retrofitted from `docs/superpowers/plans` + `docs/roadmap` to UPT's actual location, `docs/planning/`.
+> Adapted from the `memoryjs` sister repo. The plan-doc location was retrofitted from `docs/archive/superpowers/plans` + `docs/roadmap` to UPT's actual location, `docs/planning/`.
 
 ## Why it reads function bodies
 

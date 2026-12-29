@@ -10,7 +10,7 @@ ADR-level calls on this repository. No independent human reviewer took part.
 - The ROADMAP (Phase 6) says: "promotion of the atlas subpath to `src/index.ts` only if the
   study justifies it".
 - Tier 1 was promoted as the root `atlas` namespace in commit `07041cc`, BEFORE the study ran.
-  The selection is in `docs/planning/Atlas-API-Review.md`.
+  The selection is in `docs/archive/planning/Atlas-API-Review.md`.
 - The study then ran. Its pre-registered criterion 2 is NOT MET: the atlas rejected 6 of 61
   invalid items, the best local LLM baseline rejected 51 of 61, and the 95% interval for the
   difference is −73.8% [−82.7%, −58.7%] (`docs/research/atlas-study-results.md`).

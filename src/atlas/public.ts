@@ -4,7 +4,7 @@
  *
  * This file is the SINGLE list of what is public. Nothing else states the set
  * or its size: the tests derive both from the re-exports below. Decision and
- * criteria: `docs/planning/Atlas-API-Review.md` (Tier 1 — contracts unchanged
+ * criteria: `docs/archive/planning/Atlas-API-Review.md` (Tier 1 — contracts unchanged
  * across Sprints 4–6, independently tested, no repository coupling, and CLOSED
  * under type references: no public type may name a non-public one).
  *
