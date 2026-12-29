@@ -1,12 +1,11 @@
 /**
- * `upt symbolic` — compose bridges' SYMBOLIC (AST) forms, not just their
- * numeric evaluators (the Observable contract). Transposed verbatim from
- * bin/upt.mjs's `symbolicCmd()` + `exprToString()` (lines 734-777), plus
- * `--json`.
+ * Compose the registered symbolic chains. Rendering consumes a single printed
+ * equation and never supplies values to evaluation or simplification.
  */
 import type { FlagSpec } from '../args.js';
 import { registerCommand, type Command, type CommandCtx } from '../command.js';
 import { commandHelp, JSON_FLAG } from '../flag-help.js';
+import { CliError, UsageError } from '../errors.js';
 import { emitJson } from '../output.js';
 import type { ExprNode } from '../../dimensional/validator.js';
 import { EVAL_STUBS, primaryUnitLabel, printDisplay, printEval, printLatex, latexName } from '../expr-print.js';
@@ -17,10 +16,20 @@ const FLAGS: FlagSpec[] = [
     valueStyle: 'none',
     description: 'Fold each composed AST with MathTS, then check the fold dimensionally and numerically.',
   },
+  {
+    name: '--chain',
+    valueStyle: 'attached',
+    description: 'Select one equation for --render by exact ID, CT-1 (erasure energy) or CT-1b (temperature).',
+  },
+  {
+    name: '--render',
+    valueStyle: 'attached',
+    description: 'Write one equation as svg or mathml using optional @danielsimonjr/sciengjs. Requires --chain and excludes --json.',
+  },
   JSON_FLAG,
 ];
 
-const HELP = `upt symbolic [--simplify]
+const HELP = `upt symbolic [--simplify] [--chain=ID --render=FORMAT]
         Compose bridges' SYMBOLIC (AST) forms, not just their numeric
         evaluators (the Observable contract). Shows the CT-1 / CT-1b chains
         composed by substitution, dimensionally validated and evaluable.
@@ -29,7 +38,10 @@ const HELP = `upt symbolic [--simplify]
         'eval form': a runnable \`upt eval\` command, fully grouped, that
         reproduces the printed value, a LaTeX form (\\frac for every
         division) and a symbol table: each symbol's meaning, value, SI unit
-        and the source of a constant or the point an input is evaluated at.`;
+        and the source of a constant or the point an input is evaluated at.
+        To write only the selected equation to stdout, use e.g.
+        upt symbolic --chain=CT-1 --render=svg
+        Add --simplify to render the folded equation.`;
 
 function exprToString(n: ExprNode): string {
   return printDisplay(n) ?? `⟨${n.kind}⟩`;
@@ -131,19 +143,54 @@ const latexOf = (name: string, leaves: readonly string[], n: ExprNode): string |
   const rhs = printLatex(n);
   return rhs === null ? null : `${latexName(name)}(${leaves.map(latexName).join(', ')}) = ${rhs}`;
 };
+
+async function renderEquation(chain: string, equation: string | null, format: 'svg' | 'mathml'): Promise<string> {
+  if (equation === null) {
+    throw new CliError(`upt symbolic: ${chain} contains an expression without a LaTeX form. Inspect it without --render and --chain.`);
+  }
+  const { renderNotation } = await import('../../visualization/notation.js');
+  try {
+    return await renderNotation({ equation }, { format });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (error instanceof Error && 'code' in error && error.code === 'ERR_MODULE_NOT_FOUND'
+        && message.includes("'@danielsimonjr/sciengjs'")) {
+      throw new CliError('upt symbolic: rendering requires SciEngJS. Run npm install @danielsimonjr/sciengjs alongside UPT.');
+    }
+    throw new CliError(`upt symbolic: cannot render ${chain} as ${format}: ${message}. Inspect its LaTeX without --render and --chain.`);
+  }
+}
+
 async function run(ctx: CommandCtx): Promise<number> {
   const { args, api, out } = ctx;
   const doSimplify = args.flags.has('simplify');
   const isJson = args.flags.has('json');
   const demo = api.demonstrationEdges();
   const chains = [
-    { first: demo.hawking, second: demo.landauer, label: 'CT-1  (Hawking temperature composed with Landauer erasure, via temperature)' },
+    { id: 'CT-1', first: demo.hawking, second: demo.landauer, description: '(Hawking temperature composed with Landauer erasure, via temperature)' },
     {
+      id: 'CT-1b',
       first: demo.schwarzschild,
       second: demo.hawkingViaRadius,
-      label: 'CT-1b (Schwarzschild radius composed with Hawking temperature, name-match junction)',
+      description: '(Schwarzschild radius composed with Hawking temperature, name-match junction)',
     },
   ];
+
+  const format = args.flags.get('render')?.[0];
+  const chain = args.flags.get('chain')?.[0];
+  if (format !== undefined || chain !== undefined) {
+    if (isJson) throw new UsageError('upt symbolic: --json cannot be combined with --render or --chain.');
+    if (format !== 'svg' && format !== 'mathml') {
+      throw new UsageError('upt symbolic: choose --render=svg or --render=mathml with --chain.');
+    }
+    const selected = chains.find(({ id }) => id === chain);
+    if (!selected) throw new UsageError('upt symbolic: select exactly one equation with --chain=CT-1 or --chain=CT-1b.');
+    const composed = api.composeSymbolic(selected.first, selected.second);
+    const result = doSimplify ? await api.simplifyObservable(composed) : composed;
+    const equation = latexOf(result.name, result.leaves, result.expr);
+    ctx.write(await renderEquation(selected.id, equation, format));
+    return 0;
+  }
 
   const jsonResult: unknown[] = [];
 
@@ -152,7 +199,8 @@ async function run(ctx: CommandCtx): Promise<number> {
     out('(the Observable contract: composed AST, dimensionally validated + numerically evaluable)\n');
   }
 
-  for (const { first, second, label } of chains) {
+  for (const { first, second, id, description } of chains) {
+    const label = `${id.padEnd(5)} ${description}`;
     const obs = api.composeSymbolic(first, second);
     const point = { mass: api.M_SUN_KG };
     const num = obs.evaluate(point);

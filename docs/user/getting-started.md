@@ -106,6 +106,26 @@ atlas bridges:
       inspect: upt atlas ab-pendulum-linear
 ```
 
+## Render one symbolic equation
+
+Run `npx upt symbolic` to inspect both composed equations, their units and
+the provenance of each constant. Install the optional SciEngJS peer alongside
+UPT to send a single equation to stdout as a standalone SVG or presentation
+MathML document.
+
+```bash
+npm install @danielsimonjr/sciengjs
+npx upt symbolic --chain=CT-1 --render=svg
+npx upt symbolic --chain=CT-1b --simplify --render=mathml
+```
+
+Append `> energy.svg` to the first rendering command to save the Landauer
+erasure energy. The second renders the Hawking temperature after substituting
+the Schwarzschild radius and simplifying. Use the exact chain ID in each
+case. Omit both rendering flags for the full report, or use `--json` alone
+to read both LaTeX forms programmatically. A rendered equation omits the
+report's physical assumptions and confidence information.
+
 ## Run the CLI from a clone
 
 For development, clone the repository and [install Bun](https://bun.sh/install).
