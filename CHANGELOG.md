@@ -28,7 +28,11 @@ from v0.1.0 onward.
 ### Added
 
 - Render an individual supported symbolic chain with SciEngJS as SVG or MathML. Compare ideal pendulum and spring periods within their shared regime using an explicit tolerance and elapsed time.
-- Report inferred Planckian coefficients for seven materials. Reproduce the erasure and galaxy data checks without treating conditional samples or fitted inputs as independent tests.
+- Replace the BE-23 aggregate with inferred Planckian coefficients for seven materials. Pin the numeric fields for each row in the [comparison fixture](tests/fixtures/confrontation-numbers.golden.json) using [Legros et al., Table 1](https://arxiv.org/pdf/1805.02512#page=15). All other fixture entries are unchanged. Reproduce the erasure and galaxy data checks without treating conditional samples or fitted inputs as independent tests.
+
+- `upt atlas --verification` lists the assumptions, proofs and unresolved physics for the pilot. The report traces changed dependencies and separates discoveries from the catalog. A checked proposal example and a restricted period transport exercise both paths. The Lean index can now verify a completed build and axiom audit against the reviewed sources.
+
+- The private FourJS workbench displays two axes of a numerical tensor and identifies each selected component. The offline example computes a sixth moment with MathTS and embeds its equation as SciEngJS MathML. The optional notation entry point renders equations and scientific or engineering quantities to SVG and MathML.
 
 ### Corrections
 
@@ -36,10 +40,6 @@ from v0.1.0 onward.
 - ~~Hartnoll’s diffusivity argument fixes the Drude slope, the SYK interaction order fixes α and Planckian transport saturates the chaos bound.~~ The slope needs a transport model. Relaxation time and the scrambling exponent are different observables. See the [source review](docs/research/Catalog-Judgments-Record.md).
 - ~~The two reported 2025 malonaldehyde splitting values are interchangeable after unit conversion.~~ They disagree after conversion. The [paired sensitivity calculation](docs/research/bohr-width-validation/README.md) uses independent spectroscopy and keeps the width interpretation unresolved.
 - Prevent the Part VIII coverage checker from counting a documentation example as a test. Check both the metric derivative’s free indices and its inverse-length dimension.
-
-- `upt atlas --verification` lists the assumptions, proofs and unresolved physics for the pilot. The report traces changed dependencies and separates discoveries from the catalog. A checked proposal example and a restricted period transport exercise both paths. The Lean index can now verify a completed build and axiom audit against the reviewed sources.
-
-- The private FourJS workbench displays two axes of a numerical tensor and identifies each selected component. The offline example computes a sixth moment with MathTS and embeds its equation as SciEngJS MathML. The optional notation entry point renders equations and scientific or engineering quantities to SVG and MathML.
 
 ### Changed
 
