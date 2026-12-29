@@ -25,12 +25,17 @@
   },
   {
     "bridgeId": 23,
-    "kind": "value",
+    "kind": "table",
     "numbers": {
-      "predicted": 1,
-      "observed": 1,
-      "sigma": 0.4,
-      "residualInSigma": 0,
+      "rows": [
+        { "predicted": 1, "observed": 1.1, "sigma": 0.3, "residualInSigma": 0.333333333333 },
+        { "predicted": 1, "observed": 1, "sigma": 0.4, "residualInSigma": 0 },
+        { "predicted": 1, "observed": 0.9, "sigma": 0.3, "residualInSigma": 0.333333333333 },
+        { "predicted": 1, "observed": 0.7, "sigma": 0.4, "residualInSigma": 0.75 },
+        { "predicted": 1, "observed": 0.8, "sigma": 0.2, "residualInSigma": 1 },
+        { "predicted": 1, "observed": 1.2, "sigma": 0.3, "residualInSigma": 0.666666666667 },
+        { "predicted": 1, "observed": 1, "sigma": 0.3, "residualInSigma": 0 }
+      ],
       "provenance": {
         "year": 2019
       }

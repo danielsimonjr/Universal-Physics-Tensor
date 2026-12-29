@@ -17,10 +17,11 @@
  * So the expected values live in a COMMITTED artifact, captured at
  * 2026-09-21 07:40 on `8520228`, before any Sprint 2 edit existed.
  *
- * One row moved after that capture, on purpose: be-52's recorded inputs did not reproduce its
- * predicted value in the stated unit (9.0.0 audit §3, Low); the 2026-10-09 fix made them, and the
- * predicted value and residual moved by one unit in the last place. The golden carries the new
- * bytes for that row only; every other row is the original capture.
+ * Deliberate changes outside the GR re-expression are documented in
+ * CHANGELOG.md. In particular, #910 replaces only the BE-23 aggregate
+ * with the individual Legros et al. Table 1 values. The separate
+ * planckian-table test reconstructs the coefficients from both sheet
+ * slopes. Keep the numeric columns of every material in this fixture.
  *
  * ## Zero tolerance, deliberately
  *
@@ -38,10 +39,6 @@
  * If this test fails during Sprint 2, the re-expression is wrong. Do NOT
  * regenerate the golden to make it pass: that discards the only evidence that
  * the physics was preserved.
- *
- * The sole later delta is be-63's predicted Chandrasekhar mass. It scales as
- * ħ to the 3/2, and HBAR_SI is now H_SI/(2π). Every other number is still the
- * 2026-09-21 capture.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -61,6 +58,7 @@ function numbersOf(value: unknown): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries((value ?? {}) as Record<string, unknown>)) {
     if (typeof v === 'number') out[k] = v;
+    else if (k === 'rows' && Array.isArray(v)) out[k] = v.map(numbersOf);
     else if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
       const nested = numbersOf(v);
       if (Object.keys(nested).length > 0) out[k] = nested;
@@ -83,7 +81,7 @@ describe('Phase 2 §0 — confrontation numbers are unchanged by the GR re-expre
     expect(live.map((c) => c.bridgeId)).toEqual(golden.map((c) => c.bridgeId));
   });
 
-  it('every numeric field is bit-identical to the pre-Sprint-2 capture', () => {
+  it('every captured numeric field is bit-identical to the reviewed fixture', () => {
     // Compared as one object rather than per row: a single diff shows every
     // drifted field at once, instead of failing on the first and hiding the rest.
     expect(live).toEqual(golden);
