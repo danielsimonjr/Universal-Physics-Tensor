@@ -317,7 +317,7 @@ That derived relation — the minimum erasure cost at a black-hole
 horizon — is the framework's first **derived** (rather than encoded)
 literature-anchored result. The result was pre-registered before implementation and
 pinned to relErr ≤ 10⁻¹² (see [Part IX](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/specification/Part-IX-Composition.md)
-and `docs/planning/v0.8.0-Design.md`). A computable **membership
+and `docs/archive/planning/v0.8.0-Design.md`). A computable **membership
 criterion** adjudicates the catalog. The criterion is the catalog's `bridges` label tuple: two different regime labels, and a
 rejected id is not a bridge. The adjudicated catalog has <!-- readme-status:membership -->152 bridges · 5 not-a-bridge · 3 unadjudicated (by the catalog's `bridges` label tuple, not the endpoint-regime criterion)<!-- /readme-status:membership -->.
 A reviewable negative catalog (`src/bridges/rejected.ts`) records the rejections.

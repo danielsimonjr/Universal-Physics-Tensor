@@ -42,13 +42,21 @@ For users of the CLI and the npm package:
 
 ## Planning (`planning/`)
 
-Historical plans and design notes. Three plans from 2026-05-04 are **superseded**. They describe a v0.1.0 formalization phase (TypeScript 5.x, ESLint, npm, a catalog of about 40 bridges):
+Design notes and open proposals. Three plans from 2026-05-04 are **superseded**. They describe a v0.1.0 formalization phase (TypeScript 5.x, ESLint, npm, a catalog of about 40 bridges):
 
-- **[Development Plan](planning/Development-Plan.md)** — superseded.
-- **[Implementation Plan](planning/Implementation-Plan.md)** — superseded.
-- **[System Requirements](planning/System-Requirements.md)** — superseded.
+- **[Development Plan](archive/planning/Development-Plan.md)** — superseded.
+- **[Implementation Plan](archive/planning/Implementation-Plan.md)** — superseded.
+- **[System Requirements](archive/planning/System-Requirements.md)** — superseded.
 
 Later planning lives in [`ROADMAP.md`](../ROADMAP.md), [`ACTIVE.md`](../ACTIVE.md) (the live ledger and authorization gate), and [`planning/Future-Production-Hardening.md`](planning/Future-Production-Hardening.md); `todo.md` is the historical ledger. The other files under `planning/` are design and review records. Their unchecked boxes preserve those documents.
+
+## Archive (`archive/`)
+
+Completed and superseded plans, with a dated archive note at the top of each file. Filenames are kept, so `git log --follow` and the path strings in ledgers (`NOTES.md`, `ACTIVE.md`, `todo.md`, src comments) still resolve.
+
+- **[`archive/planning/`](archive/planning/)** — per-release design, implementation-plan and review records (`v0.1.0` … `v6.0.0`), the superseded 2026-05-04 formalization plans, and the audit artifacts of `v0.3.0-audit/`. Per-release proposal designs of the `v0.7` series (`v0.7-Proposal-*.md`) remain under `planning/` while their dispositions stay recorded in `ROADMAP.md` and `NOTES.md`.
+- **[`archive/plans/`](archive/plans/)** — the completed root plan ledger (`LEAN_PROOFS_MIGRATION_PLAN.md`, `MATHTS_UNITS_AND_CASES_PLAN.md`, `ONNX_EMBEDDING_PLAN.md`).
+- **[`archive/superpowers/plans/`](archive/superpowers/plans/)** — the executed sprint plans (CLI overhaul, discovery hardening, MathTS integration, the 2026-11-21 optimization sprints).
 
 ## Purpose
 

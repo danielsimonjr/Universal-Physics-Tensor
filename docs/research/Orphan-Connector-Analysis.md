@@ -124,7 +124,7 @@ as the strongest candidates and hand them to a physicist.
 
 **Scoped grammar follow-on — DONE (2026-06-15).** Independently of CI-1, the
 bounded AST extension landed (v0.13, Adam+Eve-vetted —
-`docs/planning/v0.13-Symbolic-Exponent-Design.md`): the `^` arm now accepts a
+`docs/archive/planning/v0.13-Symbolic-Exponent-Design.md`): the `^` arm now accepts a
 symbolic (input-dependent) exponent on a **dimensionless** base — sound because
 `dimensionless^(dimensionless) = dimensionless`. `be33Edge` consequently carries
 the faithful `ξ_0·(T/T₀)^(−1/z)` symbolic form (previously the catalog pinned

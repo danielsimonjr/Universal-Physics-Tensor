@@ -1,6 +1,6 @@
 # UPT optimization, reduction, MathTS units, and user docs
 
-Design for a sequence of small pull requests. It authorizes nothing. `ACTIVE.md` is the gate. The ordered work, the commands, and the measured baseline are in [`docs/superpowers/plans/2026-11-21-upt-optimization-docs.md`](../plans/2026-11-21-upt-optimization-docs.md). A number in this file would be a second copy of that baseline, so this file states the decisions and points at that table.
+Design for a sequence of small pull requests. It authorizes nothing. `ACTIVE.md` is the gate. The ordered work, the commands, and the measured baseline are in [`docs/superpowe../../archive/superpowers/plans/2026-11-21-upt-optimization-docs.md`](../../archive/superpowers/plans/2026-11-21-upt-optimization-docs.md). A number in this file would be a second copy of that baseline, so this file states the decisions and points at that table.
 
 No sprint here bumps `package.json`, tags, or publishes. The public names `parseUnit`, `convertValue`, `evaluateRelation`, `evaluateBridge`'s callers, and the CLI verbs stay. A sprint that would change a printed value, an error class, or a golden stops.
 
@@ -21,7 +21,7 @@ No sprint rewrites `mul`, the geodesic integrator, the curvature lowering, or `f
 
 Two older documents use the word reduction for other work. They stay as they are.
 
-- [`docs/audit/2026-11-05-mathts-integration-gaps.md`](../../audit/2026-11-05-mathts-integration-gaps.md) is the #581 gap analysis. Its UPT-2 row is "delete the unused direct dependencies `mathts-wasm`, `mathts-parallel`, and `mathts-workerpool`". Task P0 of [`docs/superpowers/plans/2026-11-07-mathts-integration-refactor.md`](../plans/2026-11-07-mathts-integration-refactor.md) is that row. The lockfile carries only the six MathTS packages named in `package.json`, and `NOTES.md` records the removal. This design does not remove or bump a dependency.
+- [`docs/audit/2026-11-05-mathts-integration-gaps.md`](../../audit/2026-11-05-mathts-integration-gaps.md) is the #581 gap analysis. Its UPT-2 row is "delete the unused direct dependencies `mathts-wasm`, `mathts-parallel`, and `mathts-workerpool`". Task P0 of [`docs/superpowe../../archive/superpowers/plans/2026-11-07-mathts-integration-refactor.md`](../../archive/superpowers/plans/2026-11-07-mathts-integration-refactor.md) is that row. The lockfile carries only the six MathTS packages named in `package.json`, and `NOTES.md` records the removal. This design does not remove or bump a dependency.
 - GitHub pull request **#603** is the U9 gradient-spike note ("docs(plan): record the U9 gradient spike"). It is not a dependency-reduction plan. There is no document in this repository by that name.
 - [`docs/design/bridge-reduction-pass.md`](../../design/bridge-reduction-pass.md) is a generating-set design for catalog equations. It is a different pass. This design does not run it and does not edit a catalog row.
 

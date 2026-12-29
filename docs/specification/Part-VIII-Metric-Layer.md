@@ -166,7 +166,7 @@ export const BE37_EIKONAL_RHS_ZERO = {
 
 **Forward-compat.** v0.4.0 will swap `pderiv` for the covariant derivative `∇_μ` (the proper eikonal equation in curved spacetime uses ∇_μ, not ∂_μ, but the two coincide when acting on a scalar — Christoffel terms cancel). The outer encoding structure here is preserved verbatim; only the operator changes. See §VIII.9 for the related `pderiv(g_lower, ...)` composition that is the building block for the v0.4.0 Christoffel symbol.
 
-For the full BE-37 selection rationale (Pareto-frontier analysis, axis scorecard, alternatives considered, the raise-vs-direct-contract trade-off in more depth), see `docs/planning/v0.3.0-Bridge-Selection.md`.
+For the full BE-37 selection rationale (Pareto-frontier analysis, axis scorecard, alternatives considered, the raise-vs-direct-contract trade-off in more depth), see `docs/archive/planning/v0.3.0-Bridge-Selection.md`.
 
 The v0.2.1 scalar form is RETAINED for numerical-evaluator continuity; the structural form is ADDITIVE. The structural form is validated by `tests/bridges/be-37-shapiro-eikonal-structural.test.ts`; the v0.2.1 scalar form remains validated by `tests/bridges/be-37-shapiro-encoding.test.ts`.
 

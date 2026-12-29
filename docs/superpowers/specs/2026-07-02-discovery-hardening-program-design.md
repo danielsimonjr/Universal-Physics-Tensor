@@ -31,7 +31,7 @@ formalism*. Three deficits are documented in the repo's own research corpus:
 - **Per-release Design + Adam/Eve vet.** This document orders the program;
   each phase after Phase 1 gets its own design + adversarial vet before
   execution (todo.md §Conventions). Phase 1's executable plan is
-  `docs/superpowers/plans/2026-07-02-discovery-hardening-phase1.md`.
+  `docs/archive/superpowers/plans/2026-07-02-discovery-hardening-phase1.md`.
 
 ## Phase map (proposal № → release)
 

@@ -15,6 +15,18 @@ its own subdirectory.
 | `chunking-for-files/` | Splits large markdown/JSON/TypeScript files into editable chunks and merges them back. Zero deps. |
 | `compress-for-context/` | Compresses files (JSON/YAML/MD/CSV/code/etc.) to fit LLM context windows; reversible. Zero deps. |
 
+## Loose scripts at the `tools/` root
+
+These intentionally stay at this level: tests import or spawn them by exact
+relative path (`tests/architecture/single-owner.test.ts`,
+`tests/bridges/wkb-tunneling-rate.test.ts`), so they must not move.
+
+| Script | Purpose |
+|---|---|
+| `wkb-rectangle.mjs` | WKB bridge validation: reduces a tabulated constant-mass profile to an action-equivalent rectangle (input: JSON with `stateEnergyJ` and ordered `points` of `positionM`/`potentialJ`). Used by `docs/planning/bohr-width-validation.md` and `docs/research/bohr-width-validation/`. |
+| `bohr-width-review.mjs` | Reproducible paired rectangular-barrier probe for the Bohr-width study: runs the bare WKB catalog edge and a supplied joint-sample distribution (`node tools/bohr-width-review.mjs <input.json>`; needs a `bun run build` first — it imports from `dist/`). |
+| `duplicate-owner-scans.ts` | Single-owner scan helpers used by `tests/architecture/single-owner.test.ts`: asserts each registry fact has exactly one owning source (temperature constants, the synonym name table, canonical prefactors, bridge literals, canonical JSON). |
+
 ## node_modules is not committed
 
 Tool dependencies are installed per-tool and are gitignored

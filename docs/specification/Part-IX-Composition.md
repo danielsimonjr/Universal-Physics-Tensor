@@ -107,7 +107,7 @@ operator requires either:
   bridge as `numbers → numbers`, lose all type safety).
 
 Phase B was to choose between (a) and (b); the design it chose is
-`docs/planning/v0.8.0-Design.md`.
+`docs/archive/planning/v0.8.0-Design.md`.
 
 ## 5. Calibration set (Phase B target, named here per Decision #3)
 

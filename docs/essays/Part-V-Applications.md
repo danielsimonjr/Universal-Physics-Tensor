@@ -3,7 +3,7 @@
 > **Provenance:** Sections XXI (Technology Transfer and Applications) and
 > XXII (Risk Assessment and Safety Protocols) of
 > `docs/specification/Part-V.md`, relocated **verbatim** on 2026-06-11 per
-> `docs/planning/v0.8.0-Improvement-Plan.md` G-4 (essay relegation), to keep
+> `docs/archive/planning/v0.8.0-Improvement-Plan.md` G-4 (essay relegation), to keep
 > the core spec lean. These are exploratory essays — not engineering
 > specifications, not predictions, and (for §21.2) **not medical or clinical
 > guidance**. Original section numbering, internal cross-references, and all

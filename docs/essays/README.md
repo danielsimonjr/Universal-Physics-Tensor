@@ -2,7 +2,7 @@
 
 Companion folder for the highly-speculative APPLICATION/RISK essay content
 relocated out of the core formal specification on 2026-06-11, per
-`docs/planning/v0.8.0-Improvement-Plan.md` G-4 (essay relegation).
+`docs/archive/planning/v0.8.0-Improvement-Plan.md` G-4 (essay relegation).
 
 | File | Relocated from | Content |
 |---|---|---|
