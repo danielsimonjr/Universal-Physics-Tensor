@@ -1,0 +1,8 @@
+{
+  "name": "upt-workbench",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@danielsimonjr/fourjs": "1.0.0"
+  }
+}

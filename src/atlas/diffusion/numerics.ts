@@ -11,7 +11,7 @@
 
 import { trapz } from '@danielsimonjr/mathts-functions';
 import { integrateRK4 } from '../../numerical/null-ray-integrator.js';
-// `logChoose` is `ln C(n, k)` through MathTS `lgamma`, the one owner of the log binomial coefficient.
+// `logChoose` is `ln C(n, k)` through MathTS `lgamma` and `betaln`, the one owner of the log binomial coefficient.
 import { logChoose } from '../../numerical/statistics.js';
 
 /**
