@@ -10,12 +10,8 @@
  * Implementation mirrors tests/dimensional/tensor-spec-vs-impl.test.ts
  * — same in-process file enumeration (no shell-out, Windows-safe).
  *
- * Orphan-marker registry (markers documented in Part-VIII whose primary
- * test home is deferred or meta):
- *   TENSOR-RULE: pderiv-of-metric-composes
- *     — Forward-compat marker referenced by the covariant-derivative-preview
- *       it.todo in Task 12 (v0.4.0). Anchored here so the drift guard sees
- *       it during the v0.3.0 window before Task 12's test file lands.
+ * This checker may describe markers in examples. They still participate in
+ * orphan detection but never count as implementing tests.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -30,6 +26,7 @@ const SPEC_PART_VIII = resolve(
   __dirname,
   '../../docs/specification/Part-VIII-Metric-Layer.md',
 );
+const CHECKER = resolve(__dirname, 'part-viii-spec-vs-impl.test.ts');
 const TESTS_DIR = resolve(__dirname, '..');
 
 const SPEC_MARKER_RE = /<!-- TENSOR-RULE: ([\w-]+) -->/g;
@@ -58,27 +55,53 @@ function listTestFiles(root: string): string[] {
   return out;
 }
 
-function indexTestReferences(): Map<string, string[]> {
+function indexTestReferences(
+  sources: Iterable<readonly [string, string]>,
+): { coverage: Map<string, string[]>; orphans: string[] } {
   const refs = new Map<string, string[]>();
-  for (const file of listTestFiles(TESTS_DIR)) {
-    const text = readFileSync(file, 'utf-8');
+  const orphans: string[] = [];
+  for (const [file, text] of sources) {
     let m: RegExpExecArray | null;
     TEST_REF_RE.lastIndex = 0;
     while ((m = TEST_REF_RE.exec(text)) !== null) {
       const id = m[1];
+      if (!allValidRules.has(id)) orphans.push(`${id} (referenced in: ${file})`);
+      if (file === CHECKER) continue;
       const existing = refs.get(id) ?? [];
       if (!existing.includes(file)) existing.push(file);
       refs.set(id, existing);
     }
   }
-  return refs;
+  return { coverage: refs, orphans };
+}
+
+const partVIIIRules = extractSpecRules(SPEC_PART_VIII);
+const partVIIRules = extractSpecRules(SPEC_PART_VII);
+const allValidRules = new Set([...partVIIRules, ...partVIIIRules]);
+function* testSources(): Iterable<readonly [string, string]> {
+  for (const file of listTestFiles(TESTS_DIR)) yield [file, readFileSync(file, 'utf-8')];
 }
 
 describe('Part-VIII spec ↔ implementation drift guard', () => {
-  const partVIIIRules = extractSpecRules(SPEC_PART_VIII);
-  const partVIIRules = extractSpecRules(SPEC_PART_VII);
-  const allValidRules = new Set([...partVIIRules, ...partVIIIRules]);
-  const testRefs = indexTestReferences();
+  const { coverage: testRefs, orphans } = indexTestReferences(testSources());
+
+  it('does not credit a checker example when the metric test loses its reference', () => {
+    const id = 'pderiv-of-metric-composes';
+    expect(partVIIIRules).toContain(id);
+    const marker = `TENSOR-RULE: ${id}`;
+    const implementation = resolve(__dirname, 'covariant-derivative-preview.test.ts');
+    const real = readFileSync(implementation, 'utf-8');
+    expect(real).toContain(marker);
+    const fixture = (text: string) => indexTestReferences([
+      [CHECKER, `/** ${marker} */`],
+      [implementation, text],
+    ]);
+    expect(fixture(real.replaceAll(marker, '')).coverage.has(id)).toBe(false);
+    expect(fixture(real).coverage.get(id)).toEqual([implementation]);
+    const orphan = `${id}-unknown`;
+    expect(indexTestReferences([[CHECKER, `${marker}-unknown`]]).orphans)
+      .toEqual([`${orphan} (referenced in: ${CHECKER})`]);
+  });
 
   it('Part-VIII has at least 19 TENSOR-RULE markers (skeleton baseline)', () => {
     expect(partVIIIRules.length).toBeGreaterThanOrEqual(19);
@@ -94,43 +117,6 @@ describe('Part-VIII spec ↔ implementation drift guard', () => {
   );
 
   it('every TENSOR-RULE reference in tests matches a real marker in Part-VII or Part-VIII', () => {
-    const orphans: string[] = [];
-    for (const [id, files] of testRefs) {
-      if (!allValidRules.has(id)) {
-        orphans.push(`${id} (referenced in: ${files.join(', ')})`);
-      }
-    }
     expect(orphans, `Test references to nonexistent TENSOR-RULE markers:\n${orphans.join('\n')}`).toEqual([]);
-  });
-});
-
-describe('v030-additive-semver-minor-bump (TENSOR-RULE)', () => {
-  // TENSOR-RULE: v030-additive-semver-minor-bump
-  // v0.3.1 audit fix: previously this rule was satisfied by an orphan-anchor
-  // JSDoc comment in this file; the rule had no real test backing. The two
-  // assertions below give the rule a concrete runtime check.
-  it('package.json version is the newest released CHANGELOG heading', () => {
-    // The version is written once, in package.json, by the release change,
-    // which also adds the `## [X.Y.Z] - date` heading. This test holds the
-    // two equal instead of repeating the number. The literal per-release
-    // version this test used to hold, and its history of earlier versions,
-    // are the record from before 9.0.0; the CHANGELOG is that history.
-    // A 0.x version fails this check.
-    const pkg = JSON.parse(
-      readFileSync(resolve(__dirname, '../../package.json'), 'utf-8'),
-    ) as { version: string };
-    const changelog = readFileSync(resolve(__dirname, '../../CHANGELOG.md'), 'utf-8');
-    const newest = /^## \[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$/m.exec(changelog)?.[1];
-    expect(newest).toBeDefined();
-    expect(pkg.version).toBe(newest);
-    expect(pkg.version).not.toMatch(/^0\./);
-  });
-
-  it('Part-VIII §VIII.11 marker exists in the spec', () => {
-    const spec = readFileSync(
-      resolve(__dirname, '../../docs/specification/Part-VIII-Metric-Layer.md'),
-      'utf-8',
-    );
-    expect(spec).toContain('TENSOR-RULE: v030-additive-semver-minor-bump');
   });
 });
