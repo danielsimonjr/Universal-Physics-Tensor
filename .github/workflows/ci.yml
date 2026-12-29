@@ -22,38 +22,55 @@ permissions:
 
 jobs:
   test:
+    # Keep this required status even when the focused workflow supplies the checks.
+    needs: [paths-touched, docs-fast-track]
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     steps:
+      - name: Require the documentation workflow to pass
+        if: needs.paths-touched.outputs.docs_only == 'true'
+        env:
+          DOCS_RESULT: ${{ needs.docs-fast-track.result }}
+        run: test "$DOCS_RESULT" = success
       # Bun first: it needs no repository content, and every job that invokes `bun` must install it.
       # Anchoring setup-bun to setup-node previously left jobs that lack the latter with rewritten
       # commands and no runtime to run them.
       - name: Setup Bun
+        if: needs.paths-touched.outputs.docs_only != 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: '1.4.2'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: needs.paths-touched.outputs.docs_only != 'true'
       # The shrink check reads tools/layer-order/allowlist.json from origin/master. A
       # depth-1 checkout of the pull-request branch does not have that ref.
       - name: Fetch master for the layer-order shrink check
+        if: needs.paths-touched.outputs.docs_only != 'true'
         run: git fetch origin master --depth=1
       # Node stays: Bun is the package manager and script driver; Node is the runtime under test
       # and what the published library ships to. No `cache: npm` — package-lock.json is gone.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: needs.paths-touched.outputs.docs_only != 'true'
         with:
           node-version: 22
       - name: Restore Bun's install cache
+        if: needs.paths-touched.outputs.docs_only != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
+        if: needs.paths-touched.outputs.docs_only != 'true'
       # One compile of src (`tsc` fails on a type error whether or not it emits), one of the
       # tests project, one run of the suite. `bun run typecheck` would compile src again with
       # --noEmit, and `bun run test` would compile it a third time through `pretest`.
       - run: bun run build
+        if: needs.paths-touched.outputs.docs_only != 'true'
       - run: bun run typecheck:tests
+        if: needs.paths-touched.outputs.docs_only != 'true'
       - name: Equation recovery regression controls
+        if: needs.paths-touched.outputs.docs_only != 'true'
         run: node tools/equation-recovery/control.mjs
       # `--coverage` on the ONE suite run is Product B's coverage gate: vitest.config.ts limits
       # the report to src/composition/probe and sets the thresholds (statements/lines/functions
@@ -61,36 +78,57 @@ jobs:
       # time for the same number. The gate was once run only by hand, and branch coverage fell
       # below its threshold unnoticed; a gate CI does not run is a gauge, not a gate.
       - run: bunx vitest run --coverage
+        if: needs.paths-touched.outputs.docs_only != 'true'
         env:
           UPT_REQUIRE_PEERS: '1'
 
   quality:
+    # Keep this required status even when the focused workflow supplies the checks.
+    needs: [paths-touched, docs-fast-track]
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     steps:
+      - name: Require the documentation workflow to pass
+        if: needs.paths-touched.outputs.docs_only == 'true'
+        env:
+          DOCS_RESULT: ${{ needs.docs-fast-track.result }}
+        run: test "$DOCS_RESULT" = success
       - name: Setup Bun
+        if: needs.paths-touched.outputs.docs_only != 'true'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: '1.4.2'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: needs.paths-touched.outputs.docs_only != 'true'
       - name: Fetch master for the layer-order shrink check
+        if: needs.paths-touched.outputs.docs_only != 'true'
         run: git fetch origin master --depth=1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: needs.paths-touched.outputs.docs_only != 'true'
         with:
           node-version: 22
       - name: Restore Bun's install cache
+        if: needs.paths-touched.outputs.docs_only != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
+        if: needs.paths-touched.outputs.docs_only != 'true'
       - run: bun run build
+        if: needs.paths-touched.outputs.docs_only != 'true'
       - run: bun run layer:check
+        if: needs.paths-touched.outputs.docs_only != 'true'
       - run: bun run audit:plans
+        if: needs.paths-touched.outputs.docs_only != 'true'
       - run: bun run package:check
+        if: needs.paths-touched.outputs.docs_only != 'true'
       - name: Fail when the unit splitter disagrees with the frozen local splitter
+        if: needs.paths-touched.outputs.docs_only != 'true'
         run: bun scripts/m6-readings-agreement.ts
       - name: Fail when a token of the unit product walk reads wrong
+        if: needs.paths-touched.outputs.docs_only != 'true'
         run: bun scripts/unit-product-walk.ts
       # `npm audit` requires package-lock.json; Bun owns the lockfile now.
       # GHSA-fc5q-39xc-vjpf (picomatch ReDoS, high) has no patched release: every picomatch
@@ -98,6 +136,7 @@ jobs:
       # vitest toolchain (vitest > vite > tinyglobby > fdir > picomatch), not the published dist.
       # Remove the --ignore when a picomatch release above 4.0.7 fixes the advisory.
       - run: bun audit --audit-level=high --ignore=GHSA-fc5q-39xc-vjpf
+        if: needs.paths-touched.outputs.docs_only != 'true'
 
   docs-fresh:
     runs-on: ubuntu-latest
@@ -218,6 +257,8 @@ jobs:
       - name: Fail when an architecture document claim no longer matches the source
         run: repo-tools check . --docs=docs/architecture
 
+  # Only nonempty changes entirely within docs/ qualify for the fast track.
+  # A missing classifier output keeps the expensive suites enabled.
   # Which expensive suites does this change need? Computed with git rather than a third-party
   # paths-filter action: one less action to SHA-pin and audit for a two-line diff check.
   #
@@ -236,6 +277,7 @@ jobs:
     if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
     outputs:
+      docs_only: ${{ steps.check.outputs.docs_only }}
       numerical: ${{ steps.check.outputs.numerical }}
       lean: ${{ steps.check.outputs.lean }}
     steps:
@@ -245,29 +287,49 @@ jobs:
       - id: check
         env:
           EVENT: ${{ github.event_name }}
-          BASE_REF: ${{ github.base_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           BEFORE: ${{ github.event.before }}
+        shell: bash
         run: |
-          lean_paths='^(lean/|lean\.lean$|lakefile\.toml$|lake-manifest\.json$|lean-toolchain$|formal/lean/|data/bridge-catalog\.json$|\.github/workflows/ci\.yml$)'
-          if [ "$EVENT" = "pull_request" ]; then
-            git fetch -q origin "$BASE_REF"
-            changed=$(git diff --name-only "origin/$BASE_REF"...HEAD)
-            numerical=false
-            if printf '%s\n' "$changed" | grep -qE '^src/numerical/'; then numerical=true; fi
-          else
-            numerical=false
-            if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-              changed=$(git diff --name-only "$BEFORE" HEAD)
-            else
-              changed=lean/
-            fi
+          # Use the full diff, including deletions. Seeing both sides of a rename
+          # keeps a move from src/ to docs/ on the full path. No filename splitting.
+          base="$BEFORE"
+          head=HEAD
+          if [ "$EVENT" = pull_request ]; then
+            head="$HEAD_SHA"
+            base=$(git merge-base "$BASE_SHA" "$head" || true)
           fi
+          changes="$RUNNER_TEMP/ci-paths"
+          docs_only=false
+          numerical=false
           lean=false
-          if printf '%s\n' "$changed" | grep -qE "$lean_paths"; then lean=true; fi
-          echo "numerical=$numerical" >> "$GITHUB_OUTPUT"
-          echo "lean=$lean" >> "$GITHUB_OUTPUT"
-          echo "src/numerical/ touched on a pull request: $numerical (the accuracy suite runs when true)."
-          echo "Lean tree, lake config, Lean manifest, catalog or this workflow touched: $lean (lake build runs when true)."
+          if git cat-file -e "$base^{commit}" 2>/dev/null; then
+            git diff --no-renames --name-only -z "$base" "$head" > "$changes"
+            if [ -s "$changes" ]; then docs_only=true; fi
+            while IFS= read -r -d '' path; do
+              if [[ "$path" != docs/* ]]; then docs_only=false; fi
+              if [[ "$EVENT" = pull_request && "$path" = src/numerical/* ]]; then numerical=true; fi
+              case "$path" in
+                lean/*|lean.lean|lakefile.toml|lake-manifest.json|lean-toolchain|formal/lean/*|data/bridge-catalog.json|.github/workflows/ci.yml)
+                  lean=true ;;
+              esac
+            done < "$changes"
+          else
+            # A missing base cannot establish that only documentation changed.
+            lean=true
+            if [ "$EVENT" = pull_request ]; then numerical=true; fi
+          fi
+          {
+            echo "docs_only=$docs_only"
+            echo "numerical=$numerical"
+            echo "lean=$lean"
+          } | tee -a "$GITHUB_OUTPUT"
+
+  docs-fast-track:
+    needs: [paths-touched]
+    if: needs.paths-touched.outputs.docs_only == 'true'
+    uses: ./.github/workflows/docs-only.yml
 
   long-tests:
     # This job runs UNCONDITIONALLY so that it can safely be a REQUIRED status context.
@@ -289,7 +351,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] \
              || [ "${{ github.event_name }}" = "workflow_dispatch" ] \
-             || [ "${{ needs.paths-touched.outputs.numerical }}" = "true" ]; then
+             || [ "${{ needs.paths-touched.outputs.numerical }}" != "false" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "Accuracy suite WILL run for this event."
           else
@@ -366,7 +428,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           LEAN_TOUCHED: ${{ needs.paths-touched.outputs.lean }}
         run: |
-          if [ "$EVENT" = "schedule" ] || [ "$EVENT" = "workflow_dispatch" ] || [ "$LEAN_TOUCHED" = "true" ]; then
+          if [ "$EVENT" = "schedule" ] || [ "$EVENT" = "workflow_dispatch" ] || [ "$LEAN_TOUCHED" != "false" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "The Lean build WILL run for this event."
           else

@@ -347,7 +347,7 @@ That derived relation — the minimum erasure cost at a black-hole
 horizon — is the framework's first **derived** (rather than encoded)
 literature-anchored result. The result was pre-registered before implementation and
 pinned to relErr ≤ 10⁻¹² (see [Part IX](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/specification/Part-IX-Composition.md)
-and `docs/planning/v0.8.0-Design.md`). A computable **membership
+and `docs/archive/planning/v0.8.0-Design.md`). A computable **membership
 criterion** adjudicates the catalog. The criterion is the catalog's `bridges` label tuple: two different regime labels, and a
 rejected id is not a bridge. The adjudicated catalog has <!-- readme-status:membership -->152 bridges · 5 not-a-bridge · 3 unadjudicated (by the catalog's `bridges` label tuple, not the endpoint-regime criterion)<!-- /readme-status:membership -->.
 A reviewable negative catalog (`src/bridges/rejected.ts`) records the rejections.
@@ -364,7 +364,7 @@ can be folded by MathTS `simplify`, so CT-1 reduces to
 ### Formal Specification
 Complete theoretical foundation of the Universal Physics Tensor Framework.
 See the **[specification index](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/specification/README.md)** for the full
-reader's map. See the **[spec revision history](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/specification/CHANGELOG.md)**
+reader's map. See the **[spec revision history](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/archive/specification/CHANGELOG.md)**
 for how the documents evolved.
 
 - **[Part I: Foundation & Mathematical Framework](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/specification/Part-I.md)** - Theoretical foundation: the rank-6 catalog `Π`, framing commitment, consistency invariants, and the cross-domain bridges in categories A–E
@@ -378,9 +378,9 @@ for how the documents evolved.
 
 ### Planning & Development
 - **[ROADMAP.md](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/ROADMAP.md)** - Strategic direction: from bridge catalog to a verified, regime-aware physics atlas (phased, with exit criteria)
-- **[Development Plan](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/planning/Development-Plan.md)** - Phased implementation roadmap
-- **[Implementation Plan](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/planning/Implementation-Plan.md)** - Technical architecture
-- **[System Requirements](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/planning/System-Requirements.md)** - Functional requirements
+- **[Development Plan](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/archive/planning/Development-Plan.md)** - Phased implementation roadmap
+- **[Implementation Plan](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/archive/planning/Implementation-Plan.md)** - Technical architecture
+- **[System Requirements](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/archive/planning/System-Requirements.md)** - Functional requirements
 
 ### Architecture
 

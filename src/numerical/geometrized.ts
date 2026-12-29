@@ -8,8 +8,8 @@
  * → c metres); the geometrized quantity is a pure length L^(l+m+t).
  *
  * This is the self-contained FOUNDATION of the units-normalization layer
- * (design: docs/planning/v0.10.0-Units-Normalization-Design-Note.md, Adam-
- * vetted r2; plan: docs/planning/v0.13-G9-Adapters-Plan.md, Eve-vetted). Only c
+ * (design: docs/archive/planning/v0.10.0-Units-Normalization-Design-Note.md, Adam-
+ * vetted r2; plan: docs/archive/planning/v0.13-G9-Adapters-Plan.md, Eve-vetted). Only c
  * and G are in scope: a nonzero electromagnetic / thermal / molar / luminous
  * exponent (I/Θ/N/J) throws.
  *
@@ -17,7 +17,7 @@
  * geometrized (G = c = 1) units converts scalars at the boundary with these
  * adapters. The consumer-wide DEFAULT-pipeline migration (increment 3) was
  * DECLINED after adversarial review — it is measured to give no precision win
- * (and far worse far-field; see docs/planning/v0.14-G9-Increment3-Disposition.md).
+ * (and far worse far-field; see docs/archive/planning/v0.14-G9-Increment3-Disposition.md).
  * The SI pipeline stays the default; this geometrized layer is the optional
  * boundary API.
  *

@@ -1,6 +1,6 @@
 /**
  * Composition graph — edges (bridges and laws) + validity domains
- * (v0.8.0 T1+T2+T3, per docs/planning/v0.8.0-Design.md §3).
+ * (v0.8.0 T1+T2+T3, per docs/archive/planning/v0.8.0-Design.md §3).
  *
  * A `BridgeEdge` is an edge in the composition graph: n-ary source
  * quantities → one target quantity, carrying a closed-form evaluator,

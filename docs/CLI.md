@@ -117,12 +117,14 @@ upt metric schwarzschild M=1Msun r=1e8 theta=pi/2
 Compose the symbolic forms of the registered bridge chains. Aliases: `compose-symbolic`.
 
 ```
-upt symbolic [--simplify]
+upt symbolic [--simplify] [--chain=ID --render=FORMAT]
 ```
 
 | Flag | Value | Default | Description |
 |---|---|---|---|
 | `--simplify` | no |  | Fold each composed AST with MathTS, then check the fold dimensionally and numerically. |
+| `--chain=VALUE` | `=` value |  | Select one equation for --render by exact ID, CT-1 (erasure energy) or CT-1b (temperature). |
+| `--render=VALUE` | `=` value |  | Write one equation as svg or mathml using optional @danielsimonjr/sciengjs. Requires --chain and excludes --json. |
 | `--json` | no |  | Write a JSON envelope to stdout instead of the text report. |
 
 ```
@@ -278,6 +280,9 @@ upt regime <family> [--at group=value ...] [--assume premise ...] [--deny premis
 | `--at=VALUE (repeatable) (or --at VALUE)` | `=` or next token, repeatable |  | State one regime coordinate as group=value. A value may be an expression such as pi/2. |
 | `--assume=VALUE (repeatable) (or --assume VALUE)` | `=` or next token, repeatable |  | Record a prose premise as your declaration. It is not evidence and it is not evaluated. |
 | `--deny=VALUE (repeatable) (or --deny VALUE)` | `=` or next token, repeatable |  | Mark one prose premise contradicted. The others stay unspecified. |
+| `--compare=VALUE (or --compare VALUE)` | `=` or next token |  | Compare pendulum-period for ideal motion released from rest with k/m = g/ℓ. |
+| `--periods=VALUE (or --periods VALUE)` | `=` or next token |  | Elapsed time t/T0 for --compare, in linear periods. |
+| `--tolerance=VALUE (or --tolerance VALUE)` | `=` or next token |  | Nonnegative relative prediction tolerance for --compare. |
 | `--json` | no |  | Write a JSON envelope to stdout instead of the text report. |
 
 ```

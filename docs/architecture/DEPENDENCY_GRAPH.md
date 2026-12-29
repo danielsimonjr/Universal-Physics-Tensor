@@ -800,7 +800,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../core/mathts-read.js` | `numberFrom` | Import |
 | `../physjs-ref.js` | `physjsFormalRef` | Import |
-| `../regime.js` | `makeRegime` | Import |
+| `../regime.js` | `makeRegime, regimeHolds, regimeOverlap` | Import |
 | `../types.js` | `MissingHorizonError` | Import |
 | `../types.js` | `ApproximationBound, AtlasBridge, RelationContract, Regime` | Import (type-only) |
 | `./bridges-exact.js` | `relationContractOf` | Import |
@@ -809,8 +809,8 @@ The codebase is organized into the following modules:
 | `../../dimensional/types.js` | `ACCELERATION, LENGTH, MASS` | Import |
 
 **Exports:**
-- Functions: `makeApproximation`, `pendulumPeriodErrorAt`, `dampedOffsetBoundAt`
-- Constants: `AB_PENDULUM_LINEAR`, `AB_DAMPED_MASSLESS`, `LIMIT_BRIDGES`, `LIMIT_CONTRACTS`
+- Functions: `makeApproximation`, `pendulumPeriodErrorAt`, `dampedOffsetBoundAt`, `comparePendulumPeriods`
+- Constants: `AB_PENDULUM_LINEAR`, `AB_DAMPED_MASSLESS`, `LIMIT_BRIDGES`, `LIMIT_CONTRACTS`, `PERIOD_ASSUMPTIONS`
 
 ---
 
@@ -1108,7 +1108,7 @@ The codebase is organized into the following modules:
 - Classes: `PosterStatementError`
 - Interfaces: `PosterEntry`
 - Functions: `buildPosterRegistry`, `posterEntry`, `posterId`
-- Constants: `POSTER_MODEL_UNRECORDED`, `UNIDENTIFIED`, `POSTER_ENTRIES`, `HIDDEN_NODES`, `SUPPORTING_STATEMENTS`, `POSTER_ALL_STATEMENTS`, `POSTER_REGISTRY`
+- Constants: `POSTER_MODEL_UNRECORDED`, `POSTER_ENTRIES`, `HIDDEN_NODES`, `SUPPORTING_STATEMENTS`, `POSTER_ALL_STATEMENTS`, `POSTER_REGISTRY`
 
 ---
 
@@ -1264,11 +1264,13 @@ The codebase is organized into the following modules:
 | `./witness-dominance.js` | `runDominanceWitness` | Import |
 | `./witness-numeric.js` | `runNumericWitness` | Import |
 | `./witness-result.js` | `WitnessRunResult` | Import (type-only) |
+| `./oscillators/bridges-limits.js` | `PERIOD_ASSUMPTIONS, comparePendulumPeriods` | Re-export |
 
 **Exports:**
 - Interfaces: `PendulumPeriodRequest`
 - Functions: `translationsOf`, `carriageOf`, `runTranslationCheck`, `pendulumPeriodPilot`, `composePendulumPeriod`
 - Constants: `OBSERVABLE_TRANSLATIONS`, `OBSERVABLE_CARRIAGES`
+- Re-exports: `PERIOD_ASSUMPTIONS`, `comparePendulumPeriods`
 
 ---
 
@@ -3025,6 +3027,7 @@ The codebase is organized into the following modules:
 | `../errors.js` | `CliError, EXIT_CHECK_FAILED, UsageError` | Import |
 | `../output.js` | `emitJson` | Import |
 | `../bindings.js` | `splitAssignments` | Import |
+| `../../atlas/translation-registry.js` | `*` | Import |
 
 **Exports:**
 - Functions: `parseAt`, `resolveAtPoint`, `showInequality`
@@ -3076,7 +3079,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/cli/commands/symbolic.ts` - `upt symbolic` — compose bridges' SYMBOLIC (AST) forms, not just their
+### `src/cli/commands/symbolic.ts` - Compose the registered symbolic chains. Rendering consumes a single printed
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -3084,9 +3087,11 @@ The codebase is organized into the following modules:
 | `../args.js` | `FlagSpec` | Import (type-only) |
 | `../command.js` | `registerCommand, Command, CommandCtx` | Import |
 | `../flag-help.js` | `commandHelp, JSON_FLAG` | Import |
+| `../errors.js` | `CliError, UsageError` | Import |
 | `../output.js` | `emitJson` | Import |
 | `../../dimensional/validator.js` | `ExprNode` | Import (type-only) |
 | `../expr-print.js` | `EVAL_STUBS, primaryUnitLabel, printDisplay, printEval, printLatex, latexName` | Import |
+| `../../visualization/notation.js` | `*` | Import |
 
 **Exports:**
 - Constants: `command`
@@ -7682,7 +7687,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/tensor-engine.ts` - The TensorEngine contract. `MathTSEngine` implements it. See docs/planning/
+### `src/numerical/tensor-engine.ts` - The TensorEngine contract implemented by `MathTSEngine`.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -8023,12 +8028,12 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 400 |
 | Total Modules | 14 |
-| Total Lines of Code | 93460 |
-| Total Exports | 2922 |
-| Total Re-exports | 1425 |
+| Total Lines of Code | 93609 |
+| Total Exports | 2925 |
+| Total Re-exports | 1427 |
 | Total Classes | 87 |
 | Total Interfaces | 535 |
-| Total Functions | 992 |
+| Total Functions | 993 |
 | Total Type Guards | 17 |
 | Total Enums | 0 |
 | Type-only Imports | 547 |

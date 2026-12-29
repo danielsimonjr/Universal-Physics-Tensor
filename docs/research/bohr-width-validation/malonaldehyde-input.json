@@ -17,6 +17,12 @@
       "massKg": 1.67262192369e-27,
       "attemptFrequencyHz": null,
       "independentRateHz": null,
+      "splitting": {
+        "prefactorCmInverse": 168708.20611562073,
+        "observedCmInverse": 21.58313829229153,
+        "quotedErrorCmInverse": 6.337717808764888e-07
+      },
+      "sampleBasis": "rounding",
       "samples": [
         {
           "barrierHeightJ": 9.446543273671729e-20,

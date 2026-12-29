@@ -5,7 +5,7 @@
  * always returns `<base>_<counter>` starting at counter=1 regardless of
  * base availability; deterministic across runs.
  *
- * Spec: docs/planning/v0.5.1-Implementation-Plan.md Task 15 / Design Theme C.
+ * Spec: docs/archive/planning/v0.5.1-Implementation-Plan.md Task 15 / Design Theme C.
  */
 import { describe, it, expect } from 'vitest';
 import { freshLabel } from '../../src/dimensional/fresh-label.js';

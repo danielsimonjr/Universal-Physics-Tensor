@@ -4,7 +4,7 @@
  * Sprint 3 adds L1 entries, which moves this number. The Sprint 3 plan states that the count
  * "lives only in `CHANGELOG.md`, `ROADMAP.md`, and the architecture docs" — three locations.
  * MEASURED 2026-09-22: the literal appears in **22 files**, and the live product docs the plan
- * did NOT name include `README.md`, `todo.md`, `docs/specification/Part-V.md` and three files
+ * did NOT name include `README.md`, `docs/archive/todo.md`, `docs/specification/Part-V.md` and three files
  * under `docs/research/`. So adding an entry would leave at least seven live prose statements
  * stale while every test still passed.
  *
@@ -18,9 +18,9 @@
  * without anyone remembering to add it here, which is the property the hand-maintained list
  * lacked.
  *
- * Deliberately NOT covered: `CHANGELOG.md` and `docs/architecture/archive/` are HISTORY. A release
+ * Deliberately NOT covered: `CHANGELOG.md` and `docs/archive/` are HISTORY. A release
  * note recording "103 canonical equations" at v0.40.0 stays true forever and must not be rewritten
- * when the registry grows. The same applies to dated audit findings under `docs/planning/`, which
+ * when the registry grows. The same applies to archived audit findings, which
  * record what was measured at the time.
  */
 
@@ -36,10 +36,7 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** History and dated findings: a count recorded there is a fact about the past, not a claim now. */
 const HISTORY = [
   `CHANGELOG.md`,
-  join('docs', 'architecture', 'archive') + sep,
-  join('docs', 'planning', 'v0.3.0-audit') + sep,
-  join('docs', 'planning', 'v0.6.0-Review-Findings.md'),
-  join('docs', 'superpowers') + sep,
+  join('docs', 'archive') + sep,
 ];
 
 /**
@@ -119,8 +116,14 @@ describe('the stated canonical-entry count matches the registry', () => {
     expect(hits).toEqual(expect.arrayContaining([
       'README.md',
       join('docs', 'architecture', 'COMPONENTS.md'),
-      join('docs', 'planning', 'Atlas-Roadmap-Implementation-Plan.md'),
     ]));
+  });
+
+  it('keeps the archived roadmap census tied to its cited reference tree', () => {
+    const plan = join('docs', 'archive', 'planning', 'Atlas-Roadmap-Implementation-Plan.md');
+    const text = readFileSync(join(repoRoot, plan), 'utf8');
+    expect(text).toMatch(/f94153960ef02275bc3ef2058f5eaf893b12b5f3\/src\/canonical.*123 canonical entries/);
+    expect(HISTORY.some(prefix => plan.startsWith(prefix))).toBe(true);
   });
 
   /**

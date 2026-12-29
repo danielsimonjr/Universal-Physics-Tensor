@@ -1,7 +1,7 @@
 /**
  * `upt version` does not pay for the heavy CLI module graph.
  *
- * The S2 baseline (plan `docs/superpowers/plans/2026-11-21-upt-optimization-docs.md`)
+ * The S2 baseline (plan `docs/archive/superpowers/plans/2026-11-21-upt-optimization-docs.md`)
  * measured `upt version` at 646 ms wall clock against a 20 ms bare-Node baseline,
  * because `src/cli/main.ts` statically imported `cli-api.js` (~572 ms via
  * `mathts-functions`), `commands/index.js`, and `record.js` (~507 ms). This file

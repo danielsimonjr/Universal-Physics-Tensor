@@ -46,7 +46,7 @@ for gaps and controls.
 | `ROADMAP.md` | Phase exits, evidence rules, and the §8 pointers |
 | `MEMORY.md` | Where the Lean project lives, and what it requires |
 | `TOOLS.md`, `formal/physlib/README.md` | The axiom gate, and the pinned Physlib checkout it measures |
-| `todo.md` | be-16, be-23, be-38, and the criterion-3 residual follow-up |
+| `docs/archive/todo.md` | be-16, be-23, be-38, and the criterion-3 residual follow-up |
 | `src/atlas/`, `src/bridges/`, `src/canonical/` | The records. This note does not re-list them |
 
 ## The first five

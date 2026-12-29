@@ -1,6 +1,6 @@
 /**
  * Geometrized boundary adapters (G-9 increment 1; Adam+Eve-vetted —
- * docs/planning/v0.13-G9-Adapters-Plan.md). The dimension functor drives the
+ * docs/archive/planning/v0.13-G9-Adapters-Plan.md). The dimension functor drives the
  * SI↔geometrized conversion `Q_geom = Q_SI·G^M·c^(T−2M)`. Pins (Eve-verified):
  * absolute factor values, mass-energy self-consistency, the round-trip
  * property, and the I/Θ/N/J domain guard. Round-trips alone are insufficient

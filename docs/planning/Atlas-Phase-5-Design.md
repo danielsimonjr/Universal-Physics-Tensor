@@ -1,6 +1,6 @@
 # Atlas Phase 5 — design note (L5.1): the invalid-bridge benchmark
 
-[`Atlas-Roadmap-Implementation-Plan.md`](Atlas-Roadmap-Implementation-Plan.md) §Sprint 5.
+[`Atlas-Roadmap-Implementation-Plan.md`](../archive/planning/Atlas-Roadmap-Implementation-Plan.md) §Sprint 5.
 
 ## 0. The independence wall — read this first
 

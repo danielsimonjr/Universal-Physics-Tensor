@@ -1,7 +1,7 @@
 /**
  * PO-2 curvature-cost diagnostic — Riemann → Ricci → metric-lower pipeline.
  *
- * Carried forward from v0.5.1 (deferred per `todo.md` → "Bench harnesses").
+ * Carried forward from v0.5.1 (deferred per `docs/archive/todo.md` → "Bench harnesses").
  * Measures the per-call cost of the full curvature-lowering pipeline on
  * a pre-computed Schwarzschild fixture:
  *

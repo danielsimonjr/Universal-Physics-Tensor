@@ -1,6 +1,6 @@
 # docs/essays — Speculative Application Essays
 
-These thought experiments explore the assumptions behind speculative applications and risks. The source for the separation from the specification is [G-4 of the improvement plan](../planning/v0.8.0-Improvement-Plan.md), 2026-06-11.
+These thought experiments explore the assumptions behind speculative applications and risks. The source for the separation from the specification is [G-4 of the improvement plan](../archive/planning/v0.8.0-Improvement-Plan.md), 2026-06-11.
 
 | File | Relocated from | Content |
 |---|---|---|

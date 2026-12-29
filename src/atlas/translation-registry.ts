@@ -8,6 +8,7 @@
  * @internal
  */
 
+export { PERIOD_ASSUMPTIONS, comparePendulumPeriods } from './oscillators/bridges-limits.js';
 import { AB_PENDULUM_LINEAR } from './oscillators/bridges-limits.js';
 import { BRIDGE_SPRING_LC } from './oscillators/bridges-exact.js';
 import { W1TAU_FIXTURE } from './oscillators/norm-transport.js';

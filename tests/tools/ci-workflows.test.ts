@@ -14,7 +14,9 @@
  * - The code-docs ratchet runs on pushes to master as well as on pull requests, so a direct push
  *   (the recorded workflow for local work) does not bypass it.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'js-yaml';
@@ -30,6 +32,8 @@ interface Step {
   readonly if?: string;
 }
 interface Job {
+  readonly uses?: string;
+  readonly needs?: readonly string[];
   readonly if?: string;
   readonly steps: readonly Step[];
 }
@@ -42,8 +46,9 @@ const read = (name: string): Workflow =>
 
 const ci = read('ci.yml');
 const publish = read('publish.yml');
-const steps = (wf: Workflow): Step[] => Object.values(wf.jobs).flatMap((j) => j.steps);
-const runs = (job: Job): string[] => job.steps.map((s) => s.run ?? '').filter((r) => r !== '');
+const docs = read('docs-only.yml');
+const steps = (wf: Workflow): Step[] => Object.values(wf.jobs).flatMap((j) => j.steps ?? []);
+const runs = (job: Job): string[] => (job.steps ?? []).map((s) => s.run ?? '').filter((r) => r !== '');
 
 describe('publish.yml runs the suite once', () => {
   it('has no explicit test step: prepublishOnly (validate) is the one run', () => {
@@ -83,10 +88,11 @@ describe('ci.yml test job compiles once and runs the probe suite once', () => {
 describe('ci.yml and publish.yml pin third-party actions to a commit', () => {
   it('every `uses:` names a 40-hex commit and a version comment', () => {
     const text = (name: string) => readFileSync(resolve(root, '.github/workflows', name), 'utf8');
-    for (const name of ['ci.yml', 'publish.yml']) {
+    for (const name of ['ci.yml', 'publish.yml', 'docs-only.yml']) {
       const uses = [...text(name).matchAll(/^\s*(?:- )?uses:\s*(\S+)(.*)$/gm)];
       expect(uses.length).toBeGreaterThan(0);
       for (const [, ref, rest] of uses) {
+        if (ref === './.github/workflows/docs-only.yml') continue;
         expect(ref, `${name}: ${ref}`).toMatch(/^[\w.-]+\/[\w.-]+@[0-9a-f]{40}$/);
         expect(rest, `${name}: ${ref} needs a "# vX.Y.Z" comment`).toMatch(/#\s*v\d/);
       }
@@ -94,7 +100,8 @@ describe('ci.yml and publish.yml pin third-party actions to a commit', () => {
   });
 
   it('every job that installs with Bun restores Bun\'s install cache first', () => {
-    for (const [name, job] of Object.entries({ ...ci.jobs, ...publish.jobs })) {
+    for (const [name, job] of Object.entries({ ...ci.jobs, ...publish.jobs, ...docs.jobs })) {
+      if (job.uses) continue;
       const installs = job.steps.findIndex((s) => /bun install/.test(s.run ?? ''));
       if (installs === -1) continue;
       const cache = job.steps.findIndex((s) => /^actions\/cache@/.test(s.uses ?? ''));
@@ -237,10 +244,85 @@ describe('architecture census documents are hand-authored, not repo-tools map du
 
 describe('no workflow runs the suite through `bun run test` twice', () => {
   it('each job runs at most one suite', () => {
-    for (const [name, job] of Object.entries({ ...ci.jobs, ...publish.jobs })) {
+    for (const [name, job] of Object.entries({ ...ci.jobs, ...publish.jobs, ...docs.jobs })) {
       const suites = runs(job).filter((r) => /\bvitest run\b|\bbun run test\b|\bnpm test\b/.test(r));
       expect(suites.length, `${name}: ${suites.join(' | ')}`).toBeLessThanOrEqual(1);
     }
     expect(steps(ci).length).toBeGreaterThan(0);
+  });
+});
+
+
+describe('the docs-only fast track', () => {
+  it('gates both required statuses on the focused suite and preserves full CI otherwise', () => {
+    const fast = ci.jobs['docs-fast-track'];
+    expect(fast?.uses).toBe('./.github/workflows/docs-only.yml');
+    expect(fast?.if).toContain("needs.paths-touched.outputs.docs_only == 'true'");
+    for (const name of ['test', 'quality']) {
+      const job = ci.jobs[name]!;
+      expect(job.needs).toContain('docs-fast-track');
+      expect(job.if).toContain('always()');
+      expect(job.steps[0].env?.DOCS_RESULT).toBe('${{ needs.docs-fast-track.result }}');
+      expect(job.steps[0].run).toContain('test "$DOCS_RESULT" = success');
+      for (const step of job.steps.slice(1)) expect(step.if).toBe("needs.paths-touched.outputs.docs_only != 'true'");
+    }
+    expect(ci.jobs['docs-fresh']!.if).toBeUndefined();
+    expect(runs(ci.jobs.lean!).join(' ')).toContain('"$LEAN_TOUCHED" != "false"');
+    expect(runs(ci.jobs['long-tests']!).join(' ')).toContain('outputs.numerical }}" != "false"');
+    const quick = read('docs-only.yml');
+    const focused = runs(quick.jobs.check!).join(' ');
+    for (const check of [
+      'tools/docs-integrity', 'tools/file-inventory-zones', 'dimensional/metric-semver', 'dimensional/quantity-default-unit',
+      'bridges/spec-vs-index', 'bridges/tensor-index', 'bridges/catalog-filing-ledger',
+      'atlas/link-prediction', 'atlas/hybrid-retrieval', 'internal/no-raw-nul',
+    ]) expect(focused).toContain('tests/' + check + '.test.ts');
+  });
+
+  it.skipIf(process.platform === 'win32')('classifies the complete Git diff, including deleted paths and both sides of moves', () => {
+    const script = ci.jobs['paths-touched']!.steps.find(step => step.run?.includes('GITHUB_OUTPUT'))!.run!;
+    const cwd = mkdtempSync(resolve(tmpdir(), 'upt-doc-paths-'));
+    const git = (...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+    const commit = () => {
+      git('add', '-A');
+      git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'fixture');
+      return git('rev-parse', 'HEAD');
+    };
+    const classify = (base: string, event = 'pull_request') => {
+      const out = resolve(cwd, '.git', 'output');
+      writeFileSync(out, '');
+      execFileSync('bash', ['-e', '-c', script], { cwd, env: {
+        ...process.env, EVENT: event, BASE_SHA: base, HEAD_SHA: git('rev-parse', 'HEAD'),
+        BEFORE: base, GITHUB_OUTPUT: out, RUNNER_TEMP: resolve(cwd, '.git'),
+      } });
+      return Object.fromEntries(readFileSync(out, 'utf8').trim().split('\n').map(line => line.split('=')));
+    };
+    try {
+      git('init', '-q');
+      mkdirSync(resolve(cwd, 'docs'));
+      mkdirSync(resolve(cwd, 'src/numerical'), { recursive: true });
+      writeFileSync(resolve(cwd, 'src/numerical/model.ts'), 'model');
+      writeFileSync(resolve(cwd, 'docs/old.md'), 'old');
+      const base = commit();
+      rmSync(resolve(cwd, 'docs/old.md'));
+      writeFileSync(resolve(cwd, 'docs/one file.md'), 'one');
+      const docs = commit();
+      for (const event of ['pull_request', 'push']) {
+        expect(classify(base, event)).toEqual({ docs_only: 'true', lean: 'false', numerical: 'false' });
+      }
+      expect(classify(docs).docs_only).toBe('false');
+      expect(classify('0'.repeat(40), 'push')).toMatchObject({ docs_only: 'false', lean: 'true' });
+      git('mv', 'src/numerical/model.ts', 'docs/model.ts');
+      const moved = commit();
+      expect(classify(docs)).toMatchObject({ docs_only: 'false', numerical: 'true' });
+      writeFileSync(resolve(cwd, 'docs/path\nwith-newline.md'), 'newline');
+      const unusual = commit();
+      expect(classify(moved).docs_only).toBe('true');
+      writeFileSync(resolve(cwd, 'lean.lean'), '-- new');
+      commit();
+      expect(classify(moved)).toMatchObject({ docs_only: 'false', lean: 'true' });
+      expect(classify(unusual).docs_only).toBe('false');
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
   });
 });

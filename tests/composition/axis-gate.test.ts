@@ -6,7 +6,7 @@
  * silent on an axis — including a fold-conflict among identified
  * contributors — abstains that axis rather than clashing. Information is
  * annotation-only this phase (never falsifies, never enters `axisClashes`).
- * See docs/superpowers/specs/2026-07-02-discovery-hardening-phase2-design.md
+ * See docs/archive/superpowers/specs/2026-07-02-discovery-hardening-phase2-design.md
  * D1.
  *
  * Controlled fixtures mirror `discovery.test.ts`'s pattern: a synthetic

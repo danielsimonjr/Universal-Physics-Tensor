@@ -2,7 +2,7 @@
  * Composition graph exports for quantities, edges and composition.
  * The catalog in `src/bridges/index.ts` supplies the records.
  *
- * See docs/planning/v0.8.0-Design.md for the design. The catalog edges are
+ * See docs/archive/planning/v0.8.0-Design.md for the design. The catalog edges are
  * projected from `data/bridge-catalog.json` by `./catalog-graph.js`; the
  * pre-registered CT-* composed ids are `REGISTERED_COMPOSITION_IDS` in
  * `./enumerate.js`.

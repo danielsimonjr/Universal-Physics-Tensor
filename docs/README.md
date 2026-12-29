@@ -8,7 +8,7 @@ Choose a starting point by the question you want to answer.
 | What physical claim does a bridge make? | [Catalog guide](user/catalog.md), [specification](specification/README.md) and [research notes](research/README.md) |
 | What does a proof actually cover? | [Verification pilot](planning/Unproven-Bridges-Lean-Feasibility.md), [Lean manifest](../formal/lean/manifest.json) and [audit procedure](../WORKFLOWS.md#checking-the-verification-pilot) |
 | How does the implementation work? | [Architecture](architecture/OVERVIEW.md), [designs](design/) and [decisions](decisions/) |
-| Where can I check the original observations? | [Audits](audit/README.md), [persona reports](persona-sessions/README.md) and [archived reviews](architecture/archive/README.md) |
+| Where can I check the original observations? | [Audits](archive/audit/README.md), [persona reports](persona-sessions/README.md) and [archived reviews](archive/architecture/README.md) |
 
 The [changelog](../CHANGELOG.md) records releases. See [Notes](../NOTES.md) for project status and measurements. [Active work](../ACTIVE.md) tracks authorized tasks. A date or package identifier in a research report identifies the source, dataset or environment behind that result.
 
@@ -47,9 +47,9 @@ For users of the CLI and the npm package:
 - **[API reference](user/api.md)** — every public export of the package (runtime, types, the `atlas` namespace and the `MathTSEngine` subpath), generated from the source TSDoc.
 - **[Tutorials](user/tutorials/evaluate-a-bridge.md)** — [evaluate a bridge](user/tutorials/evaluate-a-bridge.md), [units](user/tutorials/units.md) and [search and explain](user/tutorials/search-and-explain.md): walkthroughs whose code fences and stated outputs the test suite executes.
 
-## Planning (`planning/`)
+## Planning and archived work
 
-Read the [planning notes](planning/), [implementation plans](plans/) and [design briefs](superpowers/specs/) for constraints, rationale and acceptance criteria. The proposals dated 2026-05-04 in the [development plan](planning/Development-Plan.md), [implementation plan](planning/Implementation-Plan.md) and [system requirements](planning/System-Requirements.md) describe the original formalization proposal. Use the [workflows](../WORKFLOWS.md) for repository procedures.
+Use [planning notes](planning/) for design constraints and [the archive](archive/README.md) for completed implementation plans, earlier proposals and audit evidence. The proposals dated 2026-05-04 in the [development plan](archive/planning/Development-Plan.md), [implementation plan](archive/planning/Implementation-Plan.md) and [system requirements](archive/planning/System-Requirements.md) describe the original formalization proposal. Use the [workflows](../WORKFLOWS.md) for repository procedures.
 
 ## Important note
 

@@ -125,6 +125,29 @@ function sampleReview(samples, label, transmission) {
   };
 }
 
+// A splitting amplitude is proportional to exp(-I/ℏ), unlike the catalog
+// transmission exp(-2I/ℏ). Hold the model prefactor fixed across arms.
+function splittingSensitivity(pair, input, label) {
+  const prefactor = positiveNumber(input?.prefactorCmInverse, label + '.prefactorCmInverse', false);
+  const observed = positiveNumber(input?.observedCmInverse, label + '.observedCmInverse', false);
+  const quotedError = positiveNumber(input?.quotedErrorCmInverse, label + '.quotedErrorCmInverse', false);
+  if (pair.comparison.status !== 'compared') return { status: pair.comparison.status };
+  const logAmplitude = Math.log(prefactor);
+  const actual = Math.exp(logAmplitude - pair.actual.exponent / 2);
+  const bohr = Math.exp(logAmplitude - pair.bohr.exponent / 2);
+  if (![actual, bohr].every(x => Number.isFinite(x) && x > 0)) return { status: 'unresolved' };
+  return {
+    status: 'frozen-prefactor sensitivity only',
+    prefactorCmInverse: prefactor,
+    observedCmInverse: observed,
+    quotedErrorCmInverse: quotedError,
+    actualCmInverse: actual,
+    bohrCmInverse: bohr,
+    actualMinusObservedCmInverse: actual - observed,
+    bohrMinusObservedCmInverse: bohr - observed,
+  };
+}
+
 const ids = new Set();
 const cases = document.cases.map((row, index) => {
   const label = `cases[${index}]`;
@@ -143,15 +166,26 @@ const cases = document.cases.map((row, index) => {
   if (transmission && independentRateHz !== null) {
     throw new Error(`${label} cannot supply independentRateHz in transmission mode.`);
   }
+  const nominal = pairedReview(scenario, transmission);
+  if (row.splitting !== undefined && !transmission) {
+    throw new Error(`${label}.splitting requires transmission mode, without kinetic rates.`);
+  }
+  const uncertainty = row.samples === undefined ? undefined : sampleReview(row.samples, `${label}.samples`, transmission);
+  if (uncertainty && row.sampleBasis === 'rounding') {
+    uncertainty.fractionMeaning = 'Deterministic rounding corners only. No measurement probabilities.';
+  }
   return {
     id,
     mode,
     reportedSaddleHeightJ: positiveNumber(row.reportedSaddleHeightJ, `${label}.reportedSaddleHeightJ`, true),
-    nominal: pairedReview(scenario, transmission),
+    nominal,
+    ...(row.splitting === undefined ? {} : {
+      splittingSensitivity: splittingSensitivity(nominal, row.splitting, label + '.splitting'),
+    }),
     independentRate: independentRateHz === null
       ? { status: 'unresolved' }
       : { status: 'provided', rateHz: independentRateHz },
-    ...(row.samples === undefined ? {} : { uncertainty: sampleReview(row.samples, `${label}.samples`, transmission) }),
+    uncertainty,
   };
 });
 

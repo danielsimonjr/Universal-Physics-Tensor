@@ -24,7 +24,7 @@
 import { ellipticK } from '@danielsimonjr/mathts-functions';
 import { numberFrom } from '../../core/mathts-read.js';
 import { physjsFormalRef } from '../physjs-ref.js';
-import { makeRegime } from '../regime.js';
+import { makeRegime, regimeHolds, regimeOverlap } from '../regime.js';
 import { MissingHorizonError } from '../types.js';
 import type { ApproximationBound, AtlasBridge, RelationContract, Regime } from '../types.js';
 import { relationContractOf } from './bridges-exact.js';
@@ -375,3 +375,79 @@ export const LIMIT_CONTRACTS: readonly RelationContract[] = [
   CONTRACT_PENDULUM_LINEAR,
   CONTRACT_DAMPED_MASSLESS,
 ];
+
+
+/** Hypotheses fixed by the shared clock and the two ideal trajectories. @internal */
+export const PERIOD_ASSUMPTIONS = ['ideal undamped motion', 'release from rest', 'k/m = g/ℓ'] as const;
+
+/**
+ * Compare two ideal models released from rest on the same clock, T0 = 2π√(ℓ/g).
+ * Only the period is transported. The requested tolerance tests the two
+ * predictions directly. The bridge's uniform domain bound is reported separately.
+ * @internal
+ */
+export function comparePendulumPeriods(
+  point: { theta0?: number; periods?: number; tolerance?: number; denied?: boolean },
+  bridge: AtlasBridge = AB_PENDULUM_LINEAR,
+) {
+  const { theta0, periods, tolerance } = point;
+  const source: Regime = {
+    ...PENDULUM_REGIME,
+    inequalities: [{ group: 'theta0', op: '>', bound: 0 }, { group: 'theta0', op: '<', bound: Math.PI }],
+  };
+  const { bound, regime } = bridge;
+  const unresolved = (reason: string) => ({ kind: 'unresolved', reason } as const);
+  if (bridge.relation !== 'approximation' || bridge.id !== AB_PENDULUM_LINEAR.id || bridge.premises.length !== 1 ||
+      bridge.premises[0] !== 'model-pendulum' || bridge.conclusion !== 'model-spring' ||
+      !bridge.transformation || bridge.transformation !== AB_PENDULUM_LINEAR.transformation ||
+      regime.family !== FAMILY || !regime.inequalities.some(i => i.group === 'theta0')) {
+    return unresolved('Missing compatible pendulum → spring map in the theta0 coordinate.');
+  }
+  if (!bound?.horizonAt || !bound.horizonHolds || bound.norm !== RELATIVE_PERIOD_NORM || bound.K !== 1 ||
+      !Number.isFinite(bound.delta) || bound.delta < 0) {
+    return unresolved('Requires an identity map on the relative period norm with a finite budget and horizon.');
+  }
+  if (point.denied) return unresolved('A required premise of the period comparison was denied.');
+  // Release from rest at zero amplitude is stationary and has no measured
+  // period. Apply the same strict positivity condition to both predictions.
+  const target: Regime = {
+    ...regime, inequalities: [...regime.inequalities, { group: 'theta0', op: '>', bound: 0 }],
+  };
+  const overlap = regimeOverlap(source, target);
+  if (overlap === 'disjoint') return { kind: 'disjoint', overlap, reason: 'No shared range of release angles.' } as const;
+  if (theta0 === undefined || !Number.isFinite(theta0)) return unresolved('Supply --at theta0 in radians.');
+  const checks = [source, target].map(r => regimeHolds(r, { theta0 }).ok);
+  if (checks.includes(false) || regimeHolds(PENDULUM_REGIME, { theta0 }).ok !== true) {
+    return { kind: 'outside-domain', overlap, reason: 'Require 0 < theta0 ≤ 0.5 radians in both models.' } as const;
+  }
+  if (checks.includes('unknown')) return unresolved('Missing coordinate for a regime inequality.');
+  if (periods === undefined || !Number.isFinite(periods) || periods < 0 ||
+      tolerance === undefined || !Number.isFinite(tolerance) || tolerance < 0) {
+    return unresolved('Supply nonnegative --periods (t/T0) and --tolerance (relative error).');
+  }
+  const params = { theta0, T0: 1 };
+  const horizon = bound.horizonAt(params);
+  if (!horizon || !Number.isFinite(horizon.maximum)) return unresolved('No finite horizon at this amplitude.');
+  if (!bound.horizonHolds(periods, params)) {
+    return { kind: 'outside-horizon', overlap, reason: 'Require t/T0 < ' + horizon.maximum } as const;
+  }
+  // The nonlinear period is a complete elliptic integral. The linear spring
+  // with k/m = g/ℓ has period T0 at every amplitude. Never use the tolerance
+  // or the domain-wide error budget as an input to either prediction.
+  const linear = 1;
+  const pendulum = 1 + pendulumPeriodErrorAt({ theta0 });
+  const difference = Math.abs(pendulum - linear) / linear;
+  // Subtraction near unity can lose the entire signal at tiny amplitudes.
+  // Avoid classifying tolerances at the precision of the computed periods.
+  const resolution = 8 * Number.EPSILON * pendulum;
+  if (!Number.isFinite(difference) || difference <= resolution || Math.abs(difference - tolerance) <= resolution) {
+    return unresolved('Insufficient numerical resolution for this difference or tolerance.');
+  }
+  return {
+    kind: difference <= tolerance ? 'agree' as const : 'disagree' as const,
+    overlap, observable: 'period', unit: 'T0', norm: bound.norm, theta0, periods,
+    map: bridge.transformation, assumptions: PERIOD_ASSUMPTIONS,
+    horizonExclusive: horizon.maximum, pendulum, linear, difference, tolerance,
+    bridgeBudget: bound.delta, withinBridgeBudget: difference <= bound.delta,
+  };
+}

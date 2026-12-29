@@ -170,7 +170,7 @@ describe('promoteProposal — promotion gate (guardrail #5)', () => {
     const req = promoteProposal(p, {
       citation: 'no known literature — coincidence',
       status: 'highly-speculative',
-      reviewRef: 'docs/planning/v0.24.0-Review-Findings.md',
+      reviewRef: 'docs/archive/planning/v0.24.0-Review-Findings.md',
     });
     expect(req.proposal).toBe(p);
     expect(req.evidence.status).toBe('highly-speculative');

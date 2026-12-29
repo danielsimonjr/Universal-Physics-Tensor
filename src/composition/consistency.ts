@@ -1,6 +1,6 @@
 /**
  * Shared-source consistency relations.
- * See docs/planning/v0.8.0-Design.md §2.
+ * See docs/archive/planning/v0.8.0-Design.md §2.
  *
  * `consistencyRatio` is a PARALLEL graph operation, honestly distinct
  * from sequential composition: two edges that share source quantities

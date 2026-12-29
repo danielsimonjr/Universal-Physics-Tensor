@@ -19,7 +19,7 @@ reason. This note adds a direction rule on top of the barrel rule.
 It builds on the module map in `docs/architecture/ARCHITECTURE.md`, the
 generated graph in `docs/architecture/DEPENDENCY_GRAPH.md`, the Phase 1
 overlay in `ROADMAP.md` ("Relation contracts as an additive overlay"), and
-the public-surface decision in `docs/planning/Atlas-API-Review.md` (S6.7).
+the public-surface decision in `docs/archive/planning/Atlas-API-Review.md` (S6.7).
 
 ## What this keeps
 
@@ -141,7 +141,7 @@ Nine canonical entry modules import `sym` from
 `nonmonomial`, `atomic`, `relativity`, `statistical-mechanics`.
 `_be-helpers.ts` re-exports `sym` from `dimensional/ast-builders.ts`.
 `dimensional-classics.ts` and `_l1-build.ts` already import the dimensional
-module. The nine are a same-tier edge, so the gate allows them. `todo.md`
+module. The nine are a same-tier edge, so the gate allows them. `docs/archive/todo.md`
 records the earlier dedup that left this re-export in place so those
 importers would keep compiling. Retargeting them at `ast-builders.ts` is
 optional cleanup, because loading `_be-helpers` also loads the bridge

@@ -137,3 +137,48 @@ describe('upt regime', () => {
     expect(cap.lines.join('')).toMatch(/upt regime <family>/);
   });
 });
+
+describe('period predictions within an overlap', () => {
+  async function compare(...args: string[]) {
+    const cap = captureMerged();
+    const status = await runCli(['regime', 'oscillators', '--compare=pendulum-period', ...args, '--json'], cap.io);
+    const { result } = JSON.parse(cap.lines.join(''));
+    return { status, result };
+  }
+  it('separates an accuracy request from interval overlap and the model budget', async () => {
+    const base = ['--at', 'theta0=0.2', '--periods=1'];
+    const ok = await compare(...base, '--tolerance=0.003');
+    const strict = await compare(...base, '--tolerance=0.002');
+    expect(ok.status).toBe(0);
+    expect(strict.status).toBe(0);
+    expect(ok.result.overlaps).toEqual(strict.result.overlaps);
+    expect(ok.result.comparison).toMatchObject({ overlap: 'nested', kind: 'agree', unit: 'T0', linear: 1 });
+    expect(strict.result.comparison).toMatchObject({ kind: 'disagree', withinBridgeBudget: true });
+    expect(strict.result.comparison.pendulum).toBeCloseTo(1.00250574, 7);
+    expect(strict.result.comparison.difference).toBeCloseTo(0.00250574, 7);
+  });
+  it('requires an admissible point, horizon, premises and tolerance', async () => {
+    const base = ['--at', 'theta0=0.5', '--tolerance=0.02'];
+    expect((await compare(...base)).result.comparison.kind).toBe('unresolved');
+    expect((await compare('--periods=1', '--tolerance=0.01')).result.comparison.kind).toBe('unresolved');
+    expect((await compare('--at', 'theta0=0.2', '--periods=1')).result.comparison.kind).toBe('unresolved');
+    expect((await compare(...base, '--periods=16')).result.comparison.kind).toBe('outside-horizon');
+    expect((await compare(...base, '--periods=1', '--deny', 'period')).result.comparison.kind).toBe('unresolved');
+    const denied = await compare(...base, '--periods=1', '--deny', 'release from rest');
+    expect(denied.result.comparison.kind).toBe('unresolved');
+    expect(denied.result.unmatchedDeclarations).toEqual([]);
+    const outside = await compare('--at', 'theta0=0.51', '--periods=1', '--tolerance=1');
+    expect(outside.status).toBe(3);
+    expect(outside.result.comparison.kind).toBe('outside-domain');
+  });
+  it('rejects dimensional angles and malformed controls, and leaves the default schema alone', async () => {
+    for (const extra of [['--compare=pendulum-period', '--at', 'theta0=0.2m'], ['--tolerance=0.03'],
+      ['--compare=pendulum-period', '--periods=Infinity'], ['--compare=pendulum-period', '--tolerance=-0.1']]) {
+      const cap = captureMerged();
+      expect(await runCli(['regime', 'oscillators', ...extra], cap.io)).not.toBe(0);
+    }
+    const cap = captureMerged();
+    await runCli(['regime', 'oscillators', '--at', 'theta0=0.2', '--json'], cap.io);
+    expect(JSON.parse(cap.lines.join('')).result).not.toHaveProperty('comparison');
+  });
+});

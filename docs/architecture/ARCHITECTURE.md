@@ -114,7 +114,7 @@ The bridges module has two distinct layers that should not be confused:
 
 **Evaluator layer**: `src/bridges/evaluators.ts` projects `BRIDGE_EVALUATORS` from the catalog. `src/bridges/relation-eval.ts` evaluates the expression. `src/bridges/rhs-registry.ts` builds `BRIDGE_RHS_BY_ID` from the same expression. `evaluateRelation` (`src/composition/evaluate-relation.ts`) is the public call. `src/numerical/covariant-eikonal.ts` integrates a covariant eikonal for a null ray. The function is a public numerical evaluator. The closed-form relation of catalog entry be-37 does not call it. `bridge-coverage-audit.md` records the per-bridge coverage audit.
 
-**Membership layer**: `src/bridges/membership.ts` makes catalog membership computable — *a bridge is an edge whose endpoint quantities differ in at least one regime attribute* (`adjudicateBridgeEntry` / `adjudicateCatalog`). `src/bridges/rejected.ts` records negative decisions and their reasons. Consult [the adjudication report](v0.8.0-catalog-adjudication.md) for the reasoning behind individual decisions.
+**Membership layer**: `src/bridges/membership.ts` makes catalog membership computable — *a bridge is an edge whose endpoint quantities differ in at least one regime attribute* (`adjudicateBridgeEntry` / `adjudicateCatalog`). `src/bridges/rejected.ts` records negative decisions and their reasons. Consult [the adjudication report](../archive/architecture/v0.8.0-catalog-adjudication.md) for the reasoning behind individual decisions.
 
 **Confrontation layer**: `src/bridges/confrontations.ts` projects each catalog confrontation, including the GW-speed bound and the Planckian-dissipation comparison. The outcome is the recorded comparison. Residual arithmetic stays in `src/bridges/observations/types.ts`.
 
@@ -278,7 +278,7 @@ The engine architecture follows a strict three-part structure:
 
 A catalog record in `data/bridge-catalog.json` is the equation. `src/bridges/catalog-load.ts` reads it through `src/core/data-file.ts`, which checks every data file against the schema beside it (`data/<name>.schema.json`) when it loads. `src/bridges/expr-parse.ts` builds the expression tree. `src/bridges/relation-eval.ts` evaluates it. `evaluateRelation` (`src/composition/evaluate-relation.ts`) is the public call.
 
-`src/bridges/index.ts` exports `BRIDGE_EQUATIONS`, the projection of the catalog rows. Bridge metadata (`dimensional_signature`, `status`, `known_issues`, `type`, `formalKey`) lives on the record. `membership.ts` adjudicates bridge-vs-law membership mechanically, with the `rejected.ts` negative catalog as overlay (see [the catalog adjudication report](v0.8.0-catalog-adjudication.md)).
+`src/bridges/index.ts` exports `BRIDGE_EQUATIONS`, the projection of the catalog rows. Bridge metadata (`dimensional_signature`, `status`, `known_issues`, `type`, `formalKey`) lives on the record. `membership.ts` adjudicates bridge-vs-law membership mechanically, with the `rejected.ts` negative catalog as overlay (see [the catalog adjudication report](../archive/architecture/v0.8.0-catalog-adjudication.md)).
 
 ---
 
@@ -344,7 +344,7 @@ The suite also includes fast-check property tests (e.g., dimension-algebra and c
 
 ---
 
-Dated historical records live in `docs/architecture/archive/`. See `OVERVIEW.md` for the high-level orientation. See `COMPONENTS.md` for the per-file component breakdown. See `DATAFLOW.md` for concrete data-flow traces. See `API.md` for the public API reference.
+Dated historical records live in `docs/archive/architecture/`. See `OVERVIEW.md` for the high-level orientation. See `COMPONENTS.md` for the per-file component breakdown. See `DATAFLOW.md` for concrete data-flow traces. See `API.md` for the public API reference.
 
 ---
 

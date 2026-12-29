@@ -14,7 +14,7 @@
  * catalog adapter — it operates on `BridgeEquationEntry`, not `Cell`,
  * per Decision #3 (resolves Adam-V3).
  *
- * Design: docs/planning/v0.7-Proposal-2-Design.md (redraft commit
+ * Design: docs/archive/planning/v0.7-Proposal-2-Design.md (redraft commit
  * 01632b5). Decisions #5, #6, #8 are load-bearing here.
  *
  * @module core/flux-rules

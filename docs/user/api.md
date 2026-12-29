@@ -62,7 +62,7 @@ Match candidates against recorded human verdicts so a reviewed identification ca
 
 ### CODATA 2022 and SI constants
 
-The numerical, dimensional and bridge layers share src/core/constants.ts. See docs/planning/v0.5.1-Implementation-Plan.md for the source conventions.
+The numerical, dimensional and bridge layers share src/core/constants.ts. See docs/archive/planning/v0.5.1-Implementation-Plan.md for the source conventions.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -196,7 +196,7 @@ Map catalog entries to cells and inspect rule violations before storing them.
 
 ### Composition graph and edge composition
 
-Use `composeEdges` to chain relations. Use `compose` to populate a tensor from cells. See docs/planning/v0.8.0-Design.md for the graph contract.
+Use `composeEdges` to chain relations. Use `compose` to populate a tensor from cells. See docs/archive/planning/v0.8.0-Design.md for the graph contract.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -229,7 +229,7 @@ MathTS `compileScalarGradient` differentiates the encoded right-hand side. Check
 
 ### Numerical-contraction backend
 
-Import `MathTSEngine` from `universal-physics-tensor/numerical/mathts-engine`. The MathTS packages are required dependencies. See docs/planning/v0.3.5-Design.md and docs/planning/v0.4.0-Implementation-Plan.md for the numerical contract.
+Import `MathTSEngine` from `universal-physics-tensor/numerical/mathts-engine`. The MathTS packages are required dependencies. See docs/archive/planning/v0.3.5-Design.md and docs/archive/planning/v0.4.0-Implementation-Plan.md for the numerical contract.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -278,7 +278,7 @@ Convert a scalar between SI and geometrized units (G = c = 1). The dimension exp
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
-| `REJECTED_BRIDGE_ADJUDICATIONS` | `const` | `export const REJECTED_BRIDGE_ADJUDICATIONS: ReadonlyArray<RejectedBridgeAdjudication> = catalogRejections().map(` | The negative catalog, in ledger order. The 2026-06-11 adjudication (`docs/architecture/v0.8.0-catalog-adjudication.md`) reinstated BE-42. BE-44/46/50 remain contested. |
+| `REJECTED_BRIDGE_ADJUDICATIONS` | `const` | `export const REJECTED_BRIDGE_ADJUDICATIONS: ReadonlyArray<RejectedBridgeAdjudication> = catalogRejections().map(` | The negative catalog, in ledger order. The 2026-06-11 adjudication (`docs/archive/architecture/v0.8.0-catalog-adjudication.md`) reinstated BE-42. BE-44/46/50 remain contested. |
 | `REJECTED_BRIDGE_IDS` | `const` | `export const REJECTED_BRIDGE_IDS: ReadonlySet<number> = new Set(` | The rejected ids as a Set, for overlay lookups. |
 | `adjudicateBridgeEntry` | `function` | `export function adjudicateBridgeEntry(entry: BridgeEquationEntry): BridgeVerdict {` | Apply the membership criterion to one catalog entry (tuple proxy + rejected-registry overlay). |
 | `adjudicateCatalog` | `function` | `export function adjudicateCatalog(` | Adjudicate every entry of a catalog under the membership criterion. |

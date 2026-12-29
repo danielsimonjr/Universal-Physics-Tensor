@@ -17,7 +17,7 @@ its tests. The status of a physical claim is separate from implementation covera
 | IX | [Part-IX-Composition.md](Part-IX-Composition.md) | Bridge composition: numerical-cascade semantics, C1–C5 calibration set, open questions, §9 Phase-D candidate identifications (proposed, unadjudicated) | Research track. See `composeEdges` in `src/composition/compose.ts` for operational semantics |
 | X | [Part-X-Curvature-and-Field-Equations.md](Part-X-Curvature-and-Field-Equations.md) | Grammar: connection/curvature node family, Einstein-field-equation layer, structural field-equation nodes | Supplement; descriptive (code-first) |
 | XI | [Part-XI-Proposed-Equations.md](Part-XI-Proposed-Equations.md) | Identity-consequence surfacer: machine-derived candidate relations (`upt discover --derive`), held OUT of the catalog pending §XXVII-B review | Supplement; **NON-NORMATIVE / unadjudicated** |
-| — | [CHANGELOG.md](CHANGELOG.md) | Revision-history ledger: the 2026-05 "Wave" adversarial-review provenance, grouped by part | History |
+| — | [revision history](../archive/specification/CHANGELOG.md) | Revision-history ledger: the 2026-05 "Wave" adversarial-review provenance, grouped by part | History |
 | — | [../essays/](../essays/README.md) | Speculative application/risk essays relocated from Parts V–VI (G-4, 2026-06-11) | Companion; exploratory, non-normative |
 
 ## Conventions
@@ -34,7 +34,7 @@ its tests. The status of a physical claim is separate from implementation covera
   repository's `lean/`.
   Kind `bridge` is the only kind that lights `formally-proved`. The catalog path
   passes that reference, except an unadjudicated row stays `proposed`.
-- **Revision provenance** is recorded in [CHANGELOG.md](CHANGELOG.md) (2026-06-10).
+- **Revision provenance** is recorded in [revision history](../archive/specification/CHANGELOG.md) (2026-06-10).
   Keep the dated corrections and proof citations attached to their original
   statements. Use the [local manifest](../../formal/lean/manifest.json) for the
   scope of each reference. Preserve superseded forms when the rationale

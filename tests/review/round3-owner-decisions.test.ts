@@ -22,11 +22,23 @@ const value = (id: string, inputs: Record<string, number>): number => {
 
 describe('be-31: the Benincasa–Dowker bracket is 1 − N0 + 9N1 − 16N2 + 8N3 (Surya 2019 eq. 33; BD 2010 eq. 14)', () => {
   const lp = 1.616255e-35;
+  it('estimates Ricci with B(−2), not the Einstein–Hilbert summand B(−1)', () => {
+    // The top of a three-element chain has one link and one two-step predecessor.
+    // BD (2010) Eq. 2 applied to a constant field. Dowker–Glaser (2013) Eq. 40.
+    const b = (phi: number) => 4 / Math.sqrt(6) * (-phi + (phi - 9 * phi));
+    const scalar = (length: number) => value('be-31', {
+      'causal-set-count-0': 1, 'causal-set-count-1': 1,
+      'causal-set-count-2': 0, 'causal-set-count-3': 0, 'planck-length': length,
+    });
+    expect(scalar(lp) * lp ** 2).toBeCloseTo(b(-2), 10);
+    expect(scalar(lp) * lp ** 2).not.toBeCloseTo(b(-1), 10);
+    expect(scalar(lp) / scalar(2 * lp)).toBeCloseTo(4, 10);
+  });
   it('the algebraic zero is one link and nothing else: (N0, N1, N2, N3) = (1, 0, 0, 0)', () => {
     expect(value('be-31', { 'causal-set-count-0': 1, 'causal-set-count-1': 0, 'causal-set-count-2': 0, 'causal-set-count-3': 0, 'planck-length': lp })).toBe(0);
   });
-  it('each count enters with the source sign: −1, +9, −16, +8 times 4/√6 per ℓ_P²', () => {
-    const unit = (4 / Math.sqrt(6)) / (lp * lp);
+  it('each count enters with the source sign: −1, +9, −16, +8 times 8/√6 per ℓ_P²', () => {
+    const unit = (8 / Math.sqrt(6)) / (lp * lp);
     const at = (n0: number, n1: number, n2: number, n3: number): number =>
       value('be-31', { 'causal-set-count-0': n0, 'causal-set-count-1': n1, 'causal-set-count-2': n2, 'causal-set-count-3': n3, 'planck-length': lp }) / unit;
     expect(at(0, 0, 0, 0)).toBeCloseTo(1, 9);

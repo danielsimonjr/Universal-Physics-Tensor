@@ -1,6 +1,6 @@
 /**
  * Quantity nodes in the composition graph.
- * See docs/planning/v0.8.0-Design.md §3.
+ * See docs/archive/planning/v0.8.0-Design.md §3.
  *
  * A `Quantity` is a node in the composition graph: a named physical
  * quantity with an exact SI dimension (the ℤ⁷ exponent vector) and a

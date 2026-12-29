@@ -36,7 +36,7 @@ gathered. Open an issue (or PR against the JSON/markdown directly):
 1. **Adjudicate BE-44 (soft hair).** Is the encoded `Q_soft²` L²-norm a
    genuine information↔gravity bridge, or internal to classical
    radiation theory? Both readings are laid out in
-   `docs/architecture/v0.8.0-catalog-adjudication.md`; the membership
+   `docs/archive/architecture/v0.8.0-catalog-adjudication.md`; the membership
    criterion is in `src/bridges/membership.ts`'s docstring.
 2. **Adjudicate BE-46 (multiverse measure)** — same document: is
    anthropic selection a regime?

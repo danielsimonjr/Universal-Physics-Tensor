@@ -6,7 +6,7 @@
 
 > **Scientific boundary:** UPT is a hypothesis-generation, hypothesis-auditing, and experiment-prioritization instrument. It does not autonomously establish a new law of nature. A machine-generated candidate remains a candidate until independent scientific review, independent evidence, and appropriate replication justify a stronger status.
 
-> **SemVer boundary:** Historical notes in `todo.md` use “v1.0” for an unrelated P6 composition milestone. This program does **not** retarget that milestone, does **not** imply `package.json` → `1.0.0`, and does **not** stabilize new public APIs before Phase 12. Until then every new type, CLI verb, and schema is experimental and off `src/index.ts`.
+> **SemVer boundary:** Historical notes in `docs/archive/todo.md` use “v1.0” for an unrelated P6 composition milestone. This program does **not** retarget that milestone, does **not** imply `package.json` → `1.0.0`, and does **not** stabilize new public APIs before Phase 12. Until then every new type, CLI verb, and schema is experimental and off `src/index.ts`.
 
 ---
 
@@ -14,7 +14,7 @@
 
 ### 0.1 Reuse and interpretation
 
-The [audit](Scientific-Bridge-Discovery-v1-AUDIT.md) motivates the following constraints.
+The [audit](../archive/planning/Scientific-Bridge-Discovery-v1-AUDIT.md) motivates the following constraints.
 
 1. Do not build a second UPT inside UPT (`constraints/`, `discovery/`, `evidence/` hierarchies).
 2. Do not replace existing epistemic types (`CanonicalEquation.epistemicStatus`, `BridgeEquationStatus`, `VettedCandidate.verdict`, `AdjudicationVerdict`).
@@ -47,7 +47,7 @@ The first rewrite was reviewed as a standalone design. Re-reading `src/`, `cli/`
 | 2 | CLI `upt discover run`, `upt discover candidates`, `upt discover falsify`. | `upt discover` already exists and is the identification vetter. `upt candidates` already exists (raw same-dimension pairs). The CLI is a **flat** verb registry (`src/cli/command.ts`); there is no nested-subcommand dispatcher. | New work uses a new verb `upt probe`. Never hijack `discover` / `candidates` / `ground` / `connectors` / `predict`. |
 | 3 | `IdentifiabilityAssessment.status = identifiable \| …` with optional `rank`. | `classifyIdentifiability` answers a **graph-structural** question (`given` / `under-determined` / `exactly-determined` / `over-determined`) over `BridgeEdge`s. It is not Jacobian rank of free parameters vs data. | Keep both concepts. Do not reuse the existing type for parametric identifiability. |
 | 4 | New `src/research/` and `src/data/`. | `docs/research/` is the scientist-facing research corpus. Repo-root `data/` already holds `bridge-catalog.json` + `bridge-catalog.schema.json`. `src/` has ten physics modules and no generic “data” layer. | No `src/research/`, no `src/data/`. Run schemas live next to the existing catalog artifact pattern under `data/`. Probe code lives under `src/composition/probe/`. |
-| 5 | `docs/architecture/adr/` for Phase 0A. | There is **no** ADR directory. Repo standard is `docs/planning/<Name>-Design.md` (+ Implementation-Plan + Review-Findings) and, for SDD programs, `docs/superpowers/specs/`. | Phase 0A writes `docs/planning/Scientific-Bridge-Discovery-v1-Integration.md`. |
+| 5 | `docs/architecture/adr/` for Phase 0A. | There is **no** ADR directory. Design notes belong in `docs/planning/`. Earlier development briefs are in `docs/archive/superpowers/specs/`. | Phase 0A writes `docs/planning/Scientific-Bridge-Discovery-v1-Integration.md`. |
 | 6 | Tranche A “two rediscovery fixtures” + “existing discovery/retrodiction/dimensional machinery only” + §23 pendulum/Newton/Kepler ladder. | Existing machinery cannot rediscover a pendulum equation. It can rediscover/reject `a ≡ b`. The pendulum ladder needs a generator that does not exist until Phase 3. | Split fixtures by product. Tranche A scores **hand-authored** expression candidates against blind fixtures; it does not rebuild `discovery-calibration.test.ts`. |
 | 7 | Phase 3 generates; Phase 5 adds holdouts and multiple-hypothesis control. | Discovery-hardening Unit B was **cancelled** because a coincidence generator produced ~730 expected chance hits. Generating first and calibrating later repeats that failure. | Budgets, abstention, holdout isolation, and MHC *metadata* ship with the first generator. Full FDR machinery can deepen later; uncalibrated search cannot ship first. |
 | 8 | Phase 11 “scientist workbench and visualization.” | `upt map --format=mermaid\|dot\|svg` already exists. `docs/planning/Future-Production-Hardening.md` parks interactive viz in a **separate future repo**. | Phase 11 is CLI reports + reuse of `graph-viz`. No in-package workbench UI. |
@@ -1579,7 +1579,7 @@ Every scientist-facing feature needs at least one worked example showing: what i
 
 ## 32. Governance and review gates
 
-Project convention: both the design and the implementation plan get independent Adam+Eve review; the plan does not inherit the design’s fixes (`todo.md` §Conventions). This document is the program design. Phase 0A’s integration note is the module-mapping design. Code phases get Task-0 gates.
+Project convention: both the design and the implementation plan get independent Adam+Eve review; the plan does not inherit the design’s fixes (`docs/archive/todo.md` §Conventions). This document is the program design. Phase 0A’s integration note is the module-mapping design. Code phases get Task-0 gates.
 
 ### Scientific-review required
 

@@ -2,7 +2,7 @@
 
 The decision record for one reviewed act: the composition-table cell *approximation then
 exact-equivalence*, and the per-bridge declaration that licenses a bound across it. Its subject is
-audit item I2 (finding F05, `docs/audit/Universal_Physics_Tensor_CLI_Audit.md` §4.3 and §14 item 2)
+audit item I2 (finding F05, `docs/archive/audit/Universal_Physics_Tensor_CLI_Audit.md` §4.3 and §14 item 2)
 and the cell that `Atlas-Phase-1-Design.md` §2.2 item 3 names as conservative. The widening follows
 `Atlas-Phase-2-Design.md` §4. The owner chose option 4 of §7, with the first answer to the question
 of §5.1. When and by whom it landed is in `CHANGELOG.md`.

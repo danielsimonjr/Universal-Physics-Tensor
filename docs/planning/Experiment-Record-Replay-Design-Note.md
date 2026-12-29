@@ -1,7 +1,7 @@
 # Experiment record and replay — design note
 
 Design and intent only. State, results and history live in `NOTES.md`, `CHANGELOG.md` and
-`todo.md`.
+`docs/archive/todo.md`.
 
 ## Problem
 

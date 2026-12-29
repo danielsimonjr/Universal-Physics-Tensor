@@ -2,7 +2,7 @@
 
 > The gap list is [`Bridge-Gap-Inference.md`](Bridge-Gap-Inference.md). The S4.3 bullet that `formally-proved` holds whenever `formalRef.fidelity` is not `unreviewed` is the rule this note specified.
 
-[`Atlas-Roadmap-Implementation-Plan.md`](Atlas-Roadmap-Implementation-Plan.md) §Sprint 4.
+[`Atlas-Roadmap-Implementation-Plan.md`](../archive/planning/Atlas-Roadmap-Implementation-Plan.md) §Sprint 4.
 Where this note and the plan disagree, **this note wins and the deviation is stated here**,
 in the same way Phase 3's note superseded the plan's wording on `boundaryData`.
 

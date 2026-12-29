@@ -3,7 +3,7 @@ metadata:
   version: 18.3.0
   totalFiles: 400
   totalModules: 14
-  totalExports: 2922
+  totalExports: 2925
 entryPoints:
   - file: src/index.ts
     type: main
@@ -2101,6 +2101,8 @@ modules:
         - file: ../regime.js
           imports:
             - makeRegime
+            - regimeHolds
+            - regimeOverlap
         - file: ../types.js
           imports:
             - MissingHorizonError
@@ -2131,18 +2133,22 @@ modules:
         - AB_DAMPED_MASSLESS
         - LIMIT_BRIDGES
         - LIMIT_CONTRACTS
+        - PERIOD_ASSUMPTIONS
         - makeApproximation
         - pendulumPeriodErrorAt
         - dampedOffsetBoundAt
+        - comparePendulumPeriods
       functions:
         - makeApproximation
         - pendulumPeriodErrorAt
         - dampedOffsetBoundAt
+        - comparePendulumPeriods
       constants:
         - AB_PENDULUM_LINEAR
         - AB_DAMPED_MASSLESS
         - LIMIT_BRIDGES
         - LIMIT_CONTRACTS
+        - PERIOD_ASSUMPTIONS
     src/atlas/oscillators/dimensions.ts:
       description: Dimension constants the oscillator pilot needs.
       externalDependencies: []
@@ -2736,7 +2742,6 @@ modules:
           typeOnly: true
       exports:
         - POSTER_MODEL_UNRECORDED
-        - UNIDENTIFIED
         - POSTER_ENTRIES
         - HIDDEN_NODES
         - SUPPORTING_STATEMENTS
@@ -2756,7 +2761,6 @@ modules:
         - posterId
       constants:
         - POSTER_MODEL_UNRECORDED
-        - UNIDENTIFIED
         - POSTER_ENTRIES
         - HIDDEN_NODES
         - SUPPORTING_STATEMENTS
@@ -3171,7 +3175,14 @@ modules:
           imports:
             - WitnessRunResult
           typeOnly: true
+        - file: ./oscillators/bridges-limits.js
+          imports:
+            - PERIOD_ASSUMPTIONS
+            - comparePendulumPeriods
+          reExport: true
       exports:
+        - PERIOD_ASSUMPTIONS
+        - comparePendulumPeriods
         - OBSERVABLE_TRANSLATIONS
         - OBSERVABLE_CARRIAGES
         - translationsOf
@@ -3179,6 +3190,9 @@ modules:
         - runTranslationCheck
         - pendulumPeriodPilot
         - composePendulumPeriod
+      reExported:
+        - PERIOD_ASSUMPTIONS
+        - comparePendulumPeriods
       interfaces:
         - PendulumPeriodRequest
       functions:
@@ -7084,6 +7098,10 @@ modules:
         - file: ../bindings.js
           imports:
             - splitAssignments
+        - file: ../../atlas/translation-registry.js
+          imports:
+            - "*"
+          sideEffect: true
       exports:
         - command
         - parseAt
@@ -7188,7 +7206,7 @@ modules:
       constants:
         - command
     src/cli/commands/symbolic.ts:
-      description: "`upt symbolic` — compose bridges' SYMBOLIC (AST) forms, not just their"
+      description: Compose the registered symbolic chains. Rendering consumes a single printed
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -7205,6 +7223,10 @@ modules:
           imports:
             - commandHelp
             - JSON_FLAG
+        - file: ../errors.js
+          imports:
+            - CliError
+            - UsageError
         - file: ../output.js
           imports:
             - emitJson
@@ -7220,6 +7242,10 @@ modules:
             - printEval
             - printLatex
             - latexName
+        - file: ../../visualization/notation.js
+          imports:
+            - "*"
+          sideEffect: true
       exports:
         - command
       constants:
@@ -19768,7 +19794,7 @@ modules:
         - flatIndex
         - sameShape
     src/numerical/tensor-engine.ts:
-      description: The TensorEngine contract. `MathTSEngine` implements it. See docs/planning/
+      description: The TensorEngine contract implemented by `MathTSEngine`.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -20443,15 +20469,15 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 400
   totalModules: 14
-  totalLinesOfCode: 93460
-  totalExports: 2922
+  totalLinesOfCode: 93609
+  totalExports: 2925
   totalClasses: 87
   totalInterfaces: 535
-  totalFunctions: 992
+  totalFunctions: 993
   totalTypeGuards: 17
   totalEnums: 0
   totalConstants: 411
-  totalReExports: 1425
+  totalReExports: 1427
   totalTypeOnlyImports: 547
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0

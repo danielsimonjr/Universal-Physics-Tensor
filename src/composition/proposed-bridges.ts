@@ -24,7 +24,7 @@
  * equations (a) have a non-null `dimensional.monomial` (determinate) and (b) are
  * `epistemicStatus: 'fully-quantitative'` (so the eliminated prefactor is a
  * closed numeric constant, not an operator-valued stub — this gates out
- * `CE-jarzynski`). See `docs/planning/v0.24.0-{Design,Review-Findings}.md`.
+ * `CE-jarzynski`). See `docs/archive/planning/v0.24.0-{Design,Review-Findings}.md`.
  *
  * INTERNAL tooling — deliberately NOT re-exported from `src/index.ts`.
  *

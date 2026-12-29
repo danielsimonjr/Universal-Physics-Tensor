@@ -144,9 +144,26 @@ function readOutcome(row: CatalogConfrontationRecord): asserts row is CatalogCon
       }
       break;
     }
-    case 'table':
-      if (!Array.isArray(o['rows'])) throw new Error(`${where}: outcome.rows must be an array`);
+    case 'table': {
+      const rows = o['rows'];
+      if (!Array.isArray(rows) || !rows.length) throw new Error(`${where}: outcome.rows must be a nonempty array`);
+      const labels = new Set<string>();
+      for (const [index, point] of rows.entries()) {
+        const location = `${where} row ${index}`;
+        if (!point || typeof point !== 'object' || Array.isArray(point) ||
+            typeof point.label !== 'string' || !point.label.trim() || labels.has(point.label.trim())) {
+          throw new Error(`${location}: each row needs a distinct nonempty label`);
+        }
+        labels.add(point.label.trim());
+        const computed = residualInSigma(
+          number(point, 'predicted', location), number(point, 'observed', location), number(point, 'sigma', location),
+        );
+        if (!Number.isFinite(computed) || !agreesToStoredPrecision(number(point, 'residualInSigma', location), computed)) {
+          throw new Error(`${location}: residualInSigma must equal |predicted − observed|/sigma`);
+        }
+      }
       break;
+    }
   }
 }
 

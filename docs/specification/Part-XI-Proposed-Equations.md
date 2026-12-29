@@ -214,5 +214,5 @@ node bin/upt.mjs discover --source=both --derive --anchor=mass=1.673e-27   # ato
 The registry and renderer are `deriveProposedBridges` / `toProposedEntry` in
 `src/composition/proposed-bridges.ts`, pinned by
 `tests/composition/proposed-bridges.test.ts`. Design, implementation plan, and the
-Adam+Eve adversarial review: `docs/planning/v0.24.0-{Design,Implementation-Plan,Review-Findings}.md`.
+Adam+Eve adversarial review: `docs/archive/planning/v0.24.0-{Design,Implementation-Plan,Review-Findings}.md`.
 This Part is a snapshot; the code and its tests are authoritative.

@@ -96,13 +96,14 @@ INDEPENDENT determination (real critical systems), not a recompute of the bootst
 
 Delta_epsilon = 1.412625(10)
 
-ρ = m* / (n e² τ), into a Planckian scattering coefficient α defined by
+[Legros et al., Table 1, p. 15](https://arxiv.org/pdf/1805.02512#page=15)
 
-The per-material α table from Legros et al. was NOT reproduced here:
+Legros et al. infer α from the ratio of the low-temperature sheet resistance slope to its Drude value at ℏ/τ = k_B T.
 
-α = 1.0 ± 0.4 (i.e., α is O(1), within roughly a factor of 2 of the
+BE-23 leaves α free. The fixed reference α = 1 tests the scale of the inference without fitting these rows.
 
-NOT claimed: that UPT/SYK *predicts* α (BE-23 bundles α_SYK as a
+For sample conditions, transport assumptions and the meaning of the error bars see the
+[dataset analysis](../docs/research/phase3-dataset-verification.md#transport-coefficients-for-be-23).
 
 with the paper's CONSERVATIVE lower distance bound D = 26 Mpc
 
