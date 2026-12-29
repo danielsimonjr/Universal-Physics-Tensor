@@ -10,8 +10,30 @@ Choose a starting point by the question you want to answer.
 | How does the implementation work? | [Architecture](architecture/OVERVIEW.md), [designs](design/) and [decisions](decisions/) |
 | Where can I check the original observations? | [Audits](archive/audit/README.md), [persona reports](persona-sessions/README.md) and [archived reviews](archive/architecture/README.md) |
 | How do I check an edit to this guide? | [Documentation checks](#checking-a-documentation-change) |
+| How do I build the website and API reference? | [Website](#website) |
 
 The [changelog](../CHANGELOG.md) records releases. See [Notes](../NOTES.md) for project status and measurements. [Active work](../ACTIVE.md) tracks authorized tasks. A date or package identifier in a research report identifies the source, dataset or environment behind that result.
+
+## Website
+
+The [website](https://danielsimonjr.com/Universal-Physics-Tensor/) introduces the project and gives a command-line example.
+The [API reference](https://danielsimonjr.com/Universal-Physics-Tensor/api/) lists root exports, atlas members, the numerical engine and notation helpers.
+Each entry links to the TypeScript source.
+
+From the repository root, run the following commands with the Bun version in `package.json`.
+
+```sh
+bun install --frozen-lockfile
+bun run docs:site
+bunx vitest run tests/tools/site.test.ts
+```
+
+Serve `site/` with a local HTTP server to preview the home page and `api/`.
+The [generator](../scripts/generate-site.mjs) reads the README and uses the source resolver for the [API guide](user/api.md).
+The [Site workflow](../.github/workflows/site.yml) runs on pushes to `master` and manual requests on that branch.
+Select GitHub Actions as the Pages source after merge.
+The build has read access. A separate job accepts only the two generated pages.
+The deployment job publishes the Pages artifact. The final job checks both live pages against the build.
 
 ## Formal specification (`specification/`)
 

@@ -160,7 +160,7 @@ function resolveName(rel: string, name: string, seen: Set<string>): Site[] {
 }
 
 /** Every exported name of a module, following re-export clauses one hop. */
-function topLevelNames(rel: string): { runtime: Set<string>; types: Set<string> } {
+export function topLevelNames(rel: string): { runtime: Set<string>; types: Set<string> } {
   const mod = moduleExports(rel);
   const runtime = new Set<string>();
   const types = new Set<string>();

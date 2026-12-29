@@ -10,6 +10,8 @@
 [![Lean-proved bridges: 119 full · 25 weak · 16 pending](https://img.shields.io/badge/Lean--proved%20bridges-119%20full%20%C2%B7%2025%20weak%20%C2%B7%2016%20pending-blue)](https://github.com/danielsimonjr/universal-physics-tensor/tree/master/lean)
 <!-- /readme-status:badge -->
 
+[Website](https://danielsimonjr.com/Universal-Physics-Tensor/) · [API reference](https://danielsimonjr.com/Universal-Physics-Tensor/api/) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
+
 ## Vision
 
 Modern physics is fragmented across scales and domains: quantum mechanics governs the microscopic, general relativity explains the cosmic, and statistical mechanics bridges between them. Each regime has its own mathematics, assumptions, and approximations. **What if we could represent all of physics in a single mathematical object?**

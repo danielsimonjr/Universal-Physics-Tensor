@@ -15,7 +15,7 @@ Traced credit through a barrel says the module was LOADED, not that any assertio
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 400 |
-| Total Test Files | 786 |
+| Total Test Files | 787 |
 | Source files imported directly by a test | 354 |
 | Source files reached directly or through a barrel or side-effect import | 388 |
 | Source files no test reaches either way | 12 |
@@ -1238,6 +1238,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `tools/readme-examples.test.ts` | 0 files |
 | `tools/readme-links.test.ts` | 0 files |
 | `tools/readme-status.test.ts` | 8 files |
+| `tools/site.test.ts` | 0 files |
 | `tools/test-coverage-columns.test.ts` | 0 files |
 | `tools/untracked-gate-inputs.test.ts` | 0 files |
 | `tools/unused-export-consumers.test.ts` | 0 files |
