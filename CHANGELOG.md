@@ -8,6 +8,10 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep the managed privacy hooks when they already call `.githooks`. A dependency install during a push previously replaced that chain.
+
 ### Documentation
 
 - Archive the 6.0.0 integration design with its completed phases. Link the [tools guide](tools/README.md) to the scripts and their inputs.

@@ -6,6 +6,7 @@ questions, see [the issue index](../../ACTIVE.md#tracked-follow-ups).
 
 ## Documentation and verification
 
+- [x] ~~Preserve the managed privacy hooks when the package installer prepares a linked worktree.~~
 - [x] ~~Reconcile the documentation archive and tools guide with the completed integration work.~~
 - [x] Run focused documentation checks for docs-only changes and keep the full suite on mixed changes.
 - [x] #909 Verify the Bérut one-bit reset measurement for the BE-16 comparison.

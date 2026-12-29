@@ -97,3 +97,18 @@ describe('pre-push from a linked worktree — child git stays out of the reposit
     expect(GIT_LOCAL_ENV_VARS.filter((name) => name in process.env)).toEqual([]);
   });
 });
+
+it('prepare installs the project hooks and preserves the privacy wrapper that calls them', () => {
+  const { main, wt } = setup(true);
+  const pkg = JSON.parse(readFileSync(resolve(__dirname, '../../package.json'), 'utf8'));
+  writeFileSync(join(wt, 'package.json'), JSON.stringify({ scripts: { prepare: pkg.scripts.prepare } }));
+  const prepare = () => execFileSync('bun', ['run', 'prepare'], { cwd: wt, stdio: 'pipe' });
+  const hooks = () => git(main, 'config', '--local', '--get', 'core.hooksPath');
+  prepare();
+  expect(hooks()).toBe('.githooks');
+  const managed = git(main, 'rev-parse', '--absolute-git-dir') + '/repo-tools-hooks';
+  git(main, 'config', 'repo-tools.privacyOriginalHooksPath', '.githooks');
+  git(main, 'config', 'core.hooksPath', managed);
+  prepare();
+  expect(hooks()).toBe(managed);
+});
