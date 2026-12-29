@@ -64,7 +64,20 @@ count of the old file.
 - **Pre-execution verification gates**: before each TDD cycle, read the source and run the
   prerequisites.
 - **Review tier:** design, plan and physics-correctness checks go to the Adam+Eve adversarial pair.
-  The model mapping and invocation conventions live in `todo.md` §Conventions.
+  The model mapping and invocation conventions live in `docs/archive/todo.md` §Conventions.
+
+## Checking documentation changes
+
+CI examines the complete Git diff on pull requests and pushes to `master`. A nonempty
+diff confined to `docs/` invokes the [documentation fast track](.github/workflows/docs-only.yml).
+It checks local links and headings, archive integrity, specification references, executable
+examples, API declarations and research fixtures. `docs-fresh` still checks generated
+references. The required `test` and `quality` jobs report the result of the focused suite.
+
+Changes outside `docs/`, including either side of a rename, keep the full CI path. Empty
+diffs, missing bases, scheduled runs and manual runs of the main workflow also use that path.
+The documentation workflow can be run independently from Actions. The local pre-push check
+still exercises the full suite.
 
 ## Checking the verification pilot
 
