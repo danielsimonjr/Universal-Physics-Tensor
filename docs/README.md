@@ -9,6 +9,7 @@ Choose a starting point by the question you want to answer.
 | What does a proof actually cover? | [Verification pilot](planning/Unproven-Bridges-Lean-Feasibility.md), [Lean manifest](../formal/lean/manifest.json) and [audit procedure](../WORKFLOWS.md#checking-the-verification-pilot) |
 | How does the implementation work? | [Architecture](architecture/OVERVIEW.md), [designs](design/) and [decisions](decisions/) |
 | Where can I check the original observations? | [Audits](archive/audit/README.md), [persona reports](persona-sessions/README.md) and [archived reviews](archive/architecture/README.md) |
+| How do I check an edit to this guide? | [Documentation checks](#checking-a-documentation-change) |
 
 The [changelog](../CHANGELOG.md) records releases. See [Notes](../NOTES.md) for project status and measurements. [Active work](../ACTIVE.md) tracks authorized tasks. A date or package identifier in a research report identifies the source, dataset or environment behind that result.
 
@@ -50,6 +51,17 @@ For users of the CLI and the npm package:
 ## Planning and archived work
 
 Use [planning notes](planning/) for design constraints and [the archive](archive/README.md) for completed implementation plans, earlier proposals and audit evidence. The proposals dated 2026-05-04 in the [development plan](archive/planning/Development-Plan.md), [implementation plan](archive/planning/Implementation-Plan.md) and [system requirements](archive/planning/System-Requirements.md) describe the original formalization proposal. Use the [workflows](../WORKFLOWS.md) for repository procedures.
+
+## Checking a documentation change
+
+When every changed file is under `docs/`, CI runs the [documentation fast track](../.github/workflows/docs-only.yml).
+For a broken link, look for the file, line number and target in the focused test output.
+For a stale generated page, follow the regeneration command in `docs-fresh` and commit the result.
+The [workflow guide](../WORKFLOWS.md#checking-documentation-changes) explains how mixed changes, file moves and manual runs are handled.
+
+Keep publication dates and dataset identifiers with their citations. Move completed plans
+to [the archive](archive/README.md), update links to the moved files and point readers to
+the [evidence behind the decision](archive/README.md#following-a-research-decision).
 
 ## Important note
 
