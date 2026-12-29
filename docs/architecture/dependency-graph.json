@@ -4,7 +4,7 @@
     "version": "18.3.0",
     "totalFiles": 400,
     "totalModules": 14,
-    "totalExports": 2921
+    "totalExports": 2922
   },
   "entryPoints": [
     {
@@ -1641,24 +1641,6 @@
             ]
           },
           {
-            "file": "../composition/catalog-graph.js",
-            "imports": [
-              "CATALOG_GRAPH"
-            ]
-          },
-          {
-            "file": "../composition/canonical-graph.js",
-            "imports": [
-              "CANONICAL_GRAPH"
-            ]
-          },
-          {
-            "file": "../composition/discovery.js",
-            "imports": [
-              "rankDiscoveries"
-            ]
-          },
-          {
             "file": "../composition/consequence.js",
             "imports": [
               "describeDerivedClaim"
@@ -1667,7 +1649,7 @@
           {
             "file": "../composition/proposed-bridges.js",
             "imports": [
-              "deriveProposedBridges"
+              "combinedProposals"
             ]
           },
           {
@@ -3971,6 +3953,12 @@
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../canonical/registry.js",
+            "imports": [
+              "canonicalByTarget"
+            ]
+          },
           {
             "file": "../composition/chain-candidate.js",
             "imports": [
@@ -19904,6 +19892,7 @@
           "dedupByNormalForm",
           "promoteProposal",
           "toProposedEntry",
+          "combinedProposals",
           "proposedBridges",
           "NotAMonomialError",
           "MissingEvidenceError"
@@ -19926,6 +19915,7 @@
           "dedupByNormalForm",
           "promoteProposal",
           "toProposedEntry",
+          "combinedProposals",
           "proposedBridges"
         ]
       },
@@ -29560,11 +29550,11 @@
   "statistics": {
     "totalTypeScriptFiles": 400,
     "totalModules": 14,
-    "totalLinesOfCode": 93540,
-    "totalExports": 2921,
+    "totalLinesOfCode": 93543,
+    "totalExports": 2922,
     "totalClasses": 87,
     "totalInterfaces": 535,
-    "totalFunctions": 991,
+    "totalFunctions": 992,
     "totalTypeGuards": 17,
     "totalEnums": 0,
     "totalConstants": 411,

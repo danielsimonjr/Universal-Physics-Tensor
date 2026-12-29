@@ -18,6 +18,7 @@
  * @module atlas/proof-target
  */
 
+import { canonicalByTarget } from '../canonical/registry.js';
 import type { ChainCandidate } from '../composition/chain-candidate.js';
 import { describeDerivedClaim } from '../composition/consequence.js';
 import type { ProposedBridge } from '../composition/proposed-bridges.js';
@@ -169,9 +170,10 @@ function photonTarget(p: ProposedBridge): string {
       identification.dim !== '[energy]') {
     throw new Error('proof target: missing erasure-energy and photon-energy identification');
   }
-  if (sourceEquationIds.length !== 2 || sourceEquationIds[0] !== 'CE-landauer' ||
-      sourceEquationIds[1] !== 'CE-planck-einstein') {
-    throw new Error('proof target: expected source equations CE-landauer and CE-planck-einstein');
+  const sources = [identification.a, identification.b].map(canonicalByTarget);
+  if (sourceEquationIds.length !== sources.length ||
+      sources.some((matches, i) => matches.length !== 1 || matches[0].id !== sourceEquationIds[i])) {
+    throw new Error('proof target: require unique canonical source equations for erasure and photon energy in that order');
   }
   if (solvedFor !== 'nu' || p.target.name !== 'nu' || p.dimensionalSignature !== '[frequency]' ||
       !exactlyEquals(p.target.dim, FREQUENCY)) {

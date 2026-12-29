@@ -3,7 +3,7 @@ metadata:
   version: 18.3.0
   totalFiles: 400
   totalModules: 14
-  totalExports: 2921
+  totalExports: 2922
 entryPoints:
   - file: src/index.ts
     type: main
@@ -1083,21 +1083,12 @@ modules:
         - file: ../core/hash.js
           imports:
             - sha256Hex
-        - file: ../composition/catalog-graph.js
-          imports:
-            - CATALOG_GRAPH
-        - file: ../composition/canonical-graph.js
-          imports:
-            - CANONICAL_GRAPH
-        - file: ../composition/discovery.js
-          imports:
-            - rankDiscoveries
         - file: ../composition/consequence.js
           imports:
             - describeDerivedClaim
         - file: ../composition/proposed-bridges.js
           imports:
-            - deriveProposedBridges
+            - combinedProposals
         - file: ./oscillators/bridges-exact.js
           imports:
             - BRIDGE_DAMPED_RLC
@@ -2776,6 +2767,9 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: ../canonical/registry.js
+          imports:
+            - canonicalByTarget
         - file: ../composition/chain-candidate.js
           imports:
             - ChainCandidate
@@ -13449,6 +13443,7 @@ modules:
         - dedupByNormalForm
         - promoteProposal
         - toProposedEntry
+        - combinedProposals
         - proposedBridges
         - NotAMonomialError
         - MissingEvidenceError
@@ -13468,6 +13463,7 @@ modules:
         - dedupByNormalForm
         - promoteProposal
         - toProposedEntry
+        - combinedProposals
         - proposedBridges
     src/composition/quantities.ts:
       description: Graph quantity nodes, projected from the quantity registry.
@@ -20447,11 +20443,11 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 400
   totalModules: 14
-  totalLinesOfCode: 93540
-  totalExports: 2921
+  totalLinesOfCode: 93543
+  totalExports: 2922
   totalClasses: 87
   totalInterfaces: 535
-  totalFunctions: 991
+  totalFunctions: 992
   totalTypeGuards: 17
   totalEnums: 0
   totalConstants: 411

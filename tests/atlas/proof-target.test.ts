@@ -267,6 +267,7 @@ describe('emitProofTarget', () => {
     const body = codeWithoutComments(sourceText());
     expect(scanFileImports(sourceText()).sort()).toEqual(
       [
+        '../canonical/registry.js',
         '../composition/chain-candidate.js', '../composition/consequence.js', '../composition/proposed-bridges.js',
         '../dimensional/algebra.js', '../dimensional/types.js',
         '../relations/types.js', './physjs-ref.js',

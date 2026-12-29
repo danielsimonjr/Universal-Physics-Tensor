@@ -12,11 +12,8 @@
 
 import { catalogEntries, catalogEdgeKey } from '../bridges/catalog-load.js';
 import { sha256Hex } from '../core/hash.js';
-import { CATALOG_GRAPH } from '../composition/catalog-graph.js';
-import { CANONICAL_GRAPH } from '../composition/canonical-graph.js';
-import { rankDiscoveries } from '../composition/discovery.js';
 import { describeDerivedClaim } from '../composition/consequence.js';
-import { deriveProposedBridges } from '../composition/proposed-bridges.js';
+import { combinedProposals } from '../composition/proposed-bridges.js';
 import { BRIDGE_DAMPED_RLC, BRIDGE_SPRING_LC } from './oscillators/bridges-exact.js';
 import { composePendulumPeriod } from './translation-registry.js';
 import { emitProofTarget } from './proof-target.js';
@@ -140,15 +137,9 @@ function scope(id: string) {
   return { statement, fidelity: physjsFidelity(id) };
 }
 
-/** The same graph and default anchor used by the recorded discover --derive --source=both run. */
-function proposals() {
-  const candidates = rankDiscoveries([...CATALOG_GRAPH, ...CANONICAL_GRAPH]);
-  return deriveProposedBridges(candidates);
-}
-
 /** Render the scoped Lean example directly from a fresh proposal, refusing unknown ids. @internal */
 export function pilotLeanTarget(id: string): string {
-  const item = proposals().find(p => p.id === id);
+  const item = combinedProposals().find(p => p.id === id);
   if (!item) throw new Error('No proposal with that id in the combined discovery run: ' + id);
   return emitProofTarget(item);
 }
@@ -166,7 +157,7 @@ export function verificationPilot(previouslyReviewed: Readonly<Record<string, st
     references: entry.references, context: entry.context, dependencies: entry.dependencies,
     knownIssues: entry.known_issues, formal: entry.formalKey ? scope(entry.formalKey) : null,
   }));
-  const derived = proposals();
+  const derived = combinedProposals();
   const items = derived.map(p => ({
     id: p.id, status: p.status, formula: p.formulaLatex, source: p.derivedFrom,
     claim: describeDerivedClaim(p), alternatives: p.alsoDerivableFrom,
@@ -210,36 +201,41 @@ export function verificationPilot(previouslyReviewed: Readonly<Record<string, st
     next: 'Retain the regime, time horizon and approximation status.', source: composition,
   }, 'conditional');
 
+  // Resolve the reviewed statements through the manifest. Catalog numbers
+  // label the resulting tasks but never select a physical interpretation.
   const components = [
-    ['be-58', 'nyquist-limit', 'R, ℏ, k_B, T positive. One-sided thermal voltage PSD per Hz, ω = 2πf.',
-      'Derive the equilibrium fluctuation–dissipation spectrum and justify its measure.'],
-    ['be-61', 'sommerfeld-integral', 'Real dimensionless x on the full line. Electronic open-circuit heat conduction.',
+    ['PhysJS.JohnsonNyquist.tendsto_classical', 'nyquist-limit',
+      'Real R, ℏ, k_B, T with k_B T > 0 and ℏ ≠ 0. The wrong-sign control also requires R ≠ 0.',
+      'R, ℏ, k_B, T positive. One-sided thermal voltage PSD per Hz, ω = 2πf.',
+      'Derive the equilibrium fluctuation–dissipation spectrum and justify its measure.',
+      'PhysJS.JohnsonNyquist.tendsto_exp_sub_one_div', 'PhysJS.JohnsonNyquist.tendsto_div_exp_sub_one',
+      'PhysJS.JohnsonNyquist.wrong_dictionary_plus_one'],
+    ['PhysJS.Sommerfeld.integral_eq', 'sommerfeld-integral',
+      'Dimensionless integral over the whole real line, no transport hypothesis.',
+      'Real dimensionless x on the full line. Electronic open-circuit heat conduction.',
       'Derive the degenerate elastic transport model linking the integral to the Lorenz ratio.'],
-    ['be-11', 'channel-property', 'Finite matrices, Hermitian H and ρ, ℏ > 0. Physical channel rates must be nonnegative.',
+    ['PhysJS.Lindblad.preserve', 'channel-property',
+      'Finite matrices and real γ, ℏ. Trace zero. Hermitian derivative for Hermitian H and ρ.',
+      'Finite matrices, Hermitian H and ρ, ℏ > 0. Physical channel rates must be nonnegative.',
       'Derive bath coarse-graining and the rate law. Trace preservation alone leaves positivity open.'],
-    ['be-17', 'torsion-inversion', 'Real components, Euclidean sum of squares, κ ≠ 0. Assume Tᵢ = κ Sᵢ.',
+    ['PhysJS.EinsteinCartan.inversion', 'torsion-inversion',
+      'Real components and κ ≠ 0. Assume Tᵢ = κ Sᵢ. Sum of squares in the stated components.',
+      'Real components, Euclidean sum of squares, κ ≠ 0. Assume Tᵢ = κ Sᵢ.',
       'Derive the field relation with trace convention. Dimensions leave C in T = CκS free.'],
   ] as const;
-  const hypotheses = {
-    'be-58': 'Real R, ℏ, k_B, T with k_B T > 0 and ℏ ≠ 0. The wrong-sign control also requires R ≠ 0.',
-    'be-61': 'Dimensionless integral over the whole real line, no transport hypothesis.',
-    'be-11': 'Finite matrices and real γ, ℏ. Trace zero. Hermitian derivative for Hermitian H and ρ.',
-    'be-17': 'Real components and κ ≠ 0. Assume Tᵢ = κ Sᵢ. Sum of squares in the stated components.',
-  };
-  for (const [key, part, premise, blocker] of components) {
-    const source = catalog.find(row => row.id === key);
-    if (!source?.formal) throw new Error('missing catalog reference ' + key);
+  for (const [name, part, hypothesis, premise, blocker, ...lemmas] of components) {
+    const matches = catalog.filter(row => row.formal?.statement.theorem === name);
+    const source = matches[0];
+    if (matches.length !== 1 || !source?.formal) throw new Error('Expected one catalog reference for ' + name);
     const { statement } = source.formal;
     const imports = ['lean.' + statement.file.replace(/\.lean$/, '')];
-    const mathematics: string[] = [statement.theorem];
-    if (key === 'be-58') mathematics.push('PhysJS.JohnsonNyquist.tendsto_exp_sub_one_div',
-      'PhysJS.JohnsonNyquist.tendsto_div_exp_sub_one', 'PhysJS.JohnsonNyquist.wrong_dictionary_plus_one');
+    const mathematics = [statement.theorem, ...lemmas];
     add({
-      id: part, requires: [], claim: statement.covers, mathematics, imports, premises: [hypotheses[key]],
+      id: part, requires: [], claim: statement.covers, mathematics, imports, premises: [hypothesis],
       source: { pins, source }, next: 'Check only the stated ' + statement.kind + ' against its exact hypotheses.',
     });
     add({
-      id: key, requires: [part], claim: source.equation ?? source.name, mathematics: [], imports: [],
+      id: source.id, requires: [part], claim: source.equation ?? source.name, mathematics: [], imports: [],
       premises: [premise], blocker, next: blocker,
     }, 'open');
   }

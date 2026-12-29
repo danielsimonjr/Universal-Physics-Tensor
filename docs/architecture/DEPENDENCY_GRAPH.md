@@ -585,11 +585,8 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../bridges/catalog-load.js` | `catalogEntries, catalogEdgeKey` | Import |
 | `../core/hash.js` | `sha256Hex` | Import |
-| `../composition/catalog-graph.js` | `CATALOG_GRAPH` | Import |
-| `../composition/canonical-graph.js` | `CANONICAL_GRAPH` | Import |
-| `../composition/discovery.js` | `rankDiscoveries` | Import |
 | `../composition/consequence.js` | `describeDerivedClaim` | Import |
-| `../composition/proposed-bridges.js` | `deriveProposedBridges` | Import |
+| `../composition/proposed-bridges.js` | `combinedProposals` | Import |
 | `./oscillators/bridges-exact.js` | `BRIDGE_DAMPED_RLC, BRIDGE_SPRING_LC` | Import |
 | `./translation-registry.js` | `composePendulumPeriod` | Import |
 | `./proof-target.js` | `emitProofTarget` | Import |
@@ -1120,6 +1117,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../canonical/registry.js` | `canonicalByTarget` | Import |
 | `../composition/chain-candidate.js` | `ChainCandidate` | Import (type-only) |
 | `../composition/consequence.js` | `describeDerivedClaim` | Import |
 | `../composition/proposed-bridges.js` | `ProposedBridge` | Import (type-only) |
@@ -5365,7 +5363,7 @@ The codebase is organized into the following modules:
 
   ```text
   toMonomial, fromMonomial, latexFromMono, isolateLeaf, resolveSources, deriveProposedBridges,
-  dedupByNormalForm, promoteProposal, toProposedEntry, proposedBridges
+  dedupByNormalForm, promoteProposal, toProposedEntry, combinedProposals, proposedBridges
   ```
 
 
@@ -8025,12 +8023,12 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 400 |
 | Total Modules | 14 |
-| Total Lines of Code | 93540 |
-| Total Exports | 2921 |
+| Total Lines of Code | 93543 |
+| Total Exports | 2922 |
 | Total Re-exports | 1425 |
 | Total Classes | 87 |
 | Total Interfaces | 535 |
-| Total Functions | 991 |
+| Total Functions | 992 |
 | Total Type Guards | 17 |
 | Total Enums | 0 |
 | Type-only Imports | 547 |
