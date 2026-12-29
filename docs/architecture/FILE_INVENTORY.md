@@ -29,7 +29,7 @@ which reads the `src/` directory.
 | `config` | 1 | `vitest.config.ts` |
 | **Total** | **1297** | |
 
-## Investigating apparent orphans
+## The two orphans in the root package and two in the workbench
 
 **Read this table before you delete anything.** An orphan is a file that no import reaches.
 A file that no import reaches can still run.
