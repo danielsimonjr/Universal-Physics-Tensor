@@ -94,7 +94,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `atlas/export.ts` | `export.test.ts` | `barrel-completeness.test.ts` |
 | `atlas/families.ts` | `approximation-bound-properties.test.ts`, `atlas-json.test.ts`, `benchmark.test.ts`, `bound-machine-form.test.ts`, `bridge-seed-keys.test.ts`, `canonical-links.test.ts`, `delta-at-proven.test.ts`, `evidence-rule.test.ts`, `export.test.ts`, `families.test.ts`, `formal-ref-carriers.test.ts`, `formal-sanity.test.ts`, `formalref-kind.test.ts`, `lc-analogy-text.test.ts`, `link-prediction-intervals.test.ts`, `link-prediction.test.ts`, `make-regime.test.ts`, `oscillators-coarse.test.ts`, `path-bound.test.ts`, `pendulum-phase-translation.test.ts`, `physjs-lean-path.test.ts`, `physjs-manifest.test.ts`, `regime-admission.test.ts`, `relative-norm-convention.test.ts`, `spring-lc-phase-carriage.test.ts`, `transported-norm-demo.test.ts`, `witness-claims.test.ts`, `applied-cases.test.ts`, `atlas-command.test.ts`, `atlas-evidence.test.ts`, `norm-transport-fields.test.ts`, `proved-counterexample.test.ts`, `one-copy.test.ts`, `clone-helpers.test.ts`, `formalref-axiom-gate.test.ts` | `api-reference-symbols.test.ts`, `atlas-public-closure.test.ts`, `gm-sun-units-public.test.ts`, `hand-built-evaluator.test.ts`, `public-surface.test.ts`, `barrel-completeness.test.ts`, `one-evaluate-path.test.ts`, `public-api-stability.test.ts`, `shared-input-spellings.test.ts`, `kepler-rv.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `evaluate-relation.test.ts`, `bridge-gradient.test.ts`, `tutorials.test.ts`, `confrontation-golden.test.ts`, `tensor.test.ts` |
 | `atlas/family.ts` | `link-prediction-intervals.test.ts`, `link-prediction.test.ts`, `model.test.ts` | `api-reference-symbols.test.ts`, `atlas-public-closure.test.ts`, `gm-sun-units-public.test.ts`, `hand-built-evaluator.test.ts`, `public-surface.test.ts`, `barrel-completeness.test.ts`, `one-evaluate-path.test.ts`, `public-api-stability.test.ts`, `shared-input-spellings.test.ts`, `kepler-rv.test.ts`, `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `evaluate-relation.test.ts`, `bridge-gradient.test.ts`, `tutorials.test.ts`, `confrontation-golden.test.ts`, `tensor.test.ts` |
-| `atlas/formal-ref-carriers.ts` | `formal-ref-carriers.test.ts`, `formalref-kind.test.ts`, `physjs-generated-table.test.ts`, `physjs-manifest.test.ts`, `proof-target.test.ts`, `formalref-axiom-gate.test.ts` | — |
+| `atlas/formal-ref-carriers.ts` | `formal-ref-carriers.test.ts`, `formalref-kind.test.ts`, `physjs-generated-table.test.ts`, `physjs-manifest.test.ts`, `proof-target.test.ts`, `formalref-axiom-gate.test.ts` | `catalog-proof-status.test.ts`, `gr-spine-regime.test.ts`, `stokes-einstein-regime.test.ts`, `coax-radius-order.test.ts`, `domain-violations.test.ts`, `notice-record.test.ts`, `shared-input-spellings.test.ts`, `wkb-tunneling-rate.test.ts`, `carrier-sign.test.ts`, `applied-case-engine.test.ts`, `applied-physics-audit.test.ts`, `atlas-command.test.ts`, `atlas-evidence.test.ts`, `audit-9-cli-unverified.test.ts`, `audit-9-cli.test.ts`, `audit-improvements.test.ts`, `audit-prefactor-form.test.ts`, `axes-evidence.test.ts`, `binding-expressions.test.ts`, `canonical-audit-g-closure.test.ts`, `canonical-compare-cli.test.ts`, `chain-atlas-pointer.test.ts`, `chain-command.test.ts`, `cli-from-src.test.ts`, `cli-reference.test.ts`, `command-count-prose.test.ts`, `confront.test.ts`, `connectors-ledger.test.ts`, `derive-circuit-dims.test.ts`, `derive-exponent-difference.test.ts`, `derive-target-in-formula.test.ts`, `derive-unused-variable.test.ts`, `discover-derive-samples.test.ts`, `display-unit-rule.test.ts`, `equation-symbol-index.test.ts`, `eval-quantity-literal-hint.test.ts`, `eval-registered-constants.test.ts`, `eval-si-prefix-constants.test.ts`, `eval-temperature-binding.test.ts`, `evaluate-bridge-16-hint.test.ts`, `evaluate-bridge-42-hint.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-json-refusal.test.ts`, `evaluate-null-output-cause.test.ts`, `evaluate-sigma-alternate.test.ts`, `exit-codes.test.ts`, `explain-both-landauer.test.ts`, `explain-bridge-redirect.test.ts`, `explain-constants.test.ts`, `explain-flux-density-cyclotron.test.ts`, `explain-formula-factor.test.ts`, `explain-frontier-rank.test.ts`, `explain-no-inputs.test.ts`, `explain-not-covered.test.ts`, `explain-photon-names.test.ts`, `explain-quantity-format.test.ts`, `explain-sound-speed.test.ts`, `explain-synonym-monomial.test.ts`, `explain-temperature-binding.test.ts`, `explain-unit-dimension.test.ts`, `frontier.test.ts`, `gauss-unit-name.test.ts`, `help-covers-registry.test.ts`, `help-flags.test.ts`, `hyphen-formula.test.ts`, `internal-error-exit.test.ts`, `issue-551-extras.test.ts`, `json-contract.test.ts`, `magnitude-charge-sign.test.ts`, `main-dispatch.test.ts`, `malformed-token-exit-codes.test.ts`, `map-filters.test.ts`, `metric-guards.test.ts`, `new-commands.test.ts`, `norm-transport-fields.test.ts`, `numeric-flags.test.ts`, `path.test.ts`, `persona-0471-cli.test.ts`, `positional-arity.test.ts`, `probe-falsify-says-why.test.ts`, `probe-file-kind-noun.test.ts`, `probe-help-power-law.test.ts`, `probe-help-problem-format.test.ts`, `probe-study.test.ts`, `probe-subverb-messages.test.ts`, `probe.test.ts`, `proved-counterexample.test.ts`, `published-citation.test.ts`, `quantity-name-owner.test.ts`, `readme-hardening-quote.test.ts`, `record-replay.test.ts`, `recover-conventions.test.ts`, `regime-at-resolution.test.ts`, `regime-domain.test.ts`, `regime-search.test.ts`, `regime.test.ts`, `retrieve-expr.test.ts`, `retrieve-formula.test.ts`, `retrieve.test.ts`, `review-502.test.ts`, `search-domain.test.ts`, `search-formula-route.test.ts`, `search-noun-phrase.test.ts`, `search-short-and-possessive.test.ts`, `search-word-breaks.test.ts`, `signed-residual-label.test.ts`, `source-extension.test.ts`, `suggest-token-length.test.ts`, `synonym-conflict.test.ts`, `thomson-unit.test.ts`, `unbound-name-graph.test.ts`, `undeclared-e-charge.test.ts`, `unit-convention-binding.test.ts`, `unset-coefficient-audit.test.ts`, `upt-discover-opts.test.ts`, `version-fast-path.test.ts`, `canonical-prefactor-eval.test.ts`, `evaluate-boundary.test.ts`, `evaluation-result.test.ts`, `derive-grammar.test.ts`, `glued-product-allowlist.test.ts` |
 | `atlas/index.ts` | `barrel-completeness.test.ts` | — |
 | `atlas/link-prediction.ts` | `link-prediction-intervals.test.ts`, `link-prediction.test.ts` | `barrel-completeness.test.ts` |
 | `atlas/model.ts` | `applicability.test.ts`, `canonical-links.test.ts`, `link-prediction-intervals.test.ts`, `link-prediction.test.ts`, `model.test.ts` | `api-reference-symbols.test.ts`, `atlas-public-closure.test.ts`, `gm-sun-units-public.test.ts`, `hand-built-evaluator.test.ts`, `public-surface.test.ts`, `barrel-completeness.test.ts`, `one-evaluate-path.test.ts`, `public-api-stability.test.ts`, `shared-input-spellings.test.ts`, `kepler-rv.test.ts`, `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `evaluate-relation.test.ts`, `bridge-gradient.test.ts`, `tutorials.test.ts`, `confrontation-golden.test.ts`, `tensor.test.ts` |
@@ -124,9 +124,9 @@ The following 12 source files are reached by no test file, directly or through a
 | `atlas/public.ts` | — | `api-reference-symbols.test.ts`, `atlas-public-closure.test.ts`, `gm-sun-units-public.test.ts`, `hand-built-evaluator.test.ts`, `public-surface.test.ts`, `one-evaluate-path.test.ts`, `public-api-stability.test.ts`, `shared-input-spellings.test.ts`, `kepler-rv.test.ts`, `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `evaluate-relation.test.ts`, `bridge-gradient.test.ts`, `tutorials.test.ts`, `confrontation-golden.test.ts`, `tensor.test.ts` |
 | `atlas/regime.ts` | `approximation-bound-properties.test.ts`, `bound-machine-form.test.ts`, `closure.test.ts`, `diffusion.test.ts`, `gr-spine-regime.test.ts`, `oscillators-coarse.test.ts`, `regime-admission.test.ts`, `regime-derived-identities.test.ts`, `regime.test.ts`, `relations-shim.test.ts`, `stokes-einstein-regime.test.ts`, `waves.test.ts`, `witness-claims.test.ts` | `api-reference-symbols.test.ts`, `atlas-public-closure.test.ts`, `gm-sun-units-public.test.ts`, `hand-built-evaluator.test.ts`, `public-surface.test.ts`, `barrel-completeness.test.ts`, `one-evaluate-path.test.ts`, `public-api-stability.test.ts`, `shared-input-spellings.test.ts`, `kepler-rv.test.ts`, `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `evaluate-relation.test.ts`, `bridge-gradient.test.ts`, `tutorials.test.ts`, `confrontation-golden.test.ts`, `tensor.test.ts` |
 | `atlas/serialize.ts` | `atlas-json.test.ts`, `make-regime.test.ts`, `model.test.ts`, `serialize.test.ts`, `spring-lc-norm-transport.test.ts` | `api-reference-symbols.test.ts`, `atlas-public-closure.test.ts`, `gm-sun-units-public.test.ts`, `hand-built-evaluator.test.ts`, `public-surface.test.ts`, `barrel-completeness.test.ts`, `one-evaluate-path.test.ts`, `public-api-stability.test.ts`, `shared-input-spellings.test.ts`, `kepler-rv.test.ts`, `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `evaluate-relation.test.ts`, `bridge-gradient.test.ts`, `tutorials.test.ts`, `confrontation-golden.test.ts`, `tensor.test.ts` |
-| `atlas/statement.ts` | `poster.test.ts`, `statement-derivation.test.ts` | `barrel-completeness.test.ts` |
+| `atlas/statement.ts` | `poster.test.ts`, `statement-derivation.test.ts`, `transported-norm-demo.test.ts` | `barrel-completeness.test.ts` |
 | `atlas/text-overlap.ts` | `text-overlap.test.ts` | — |
-| `atlas/translation-registry.ts` | `pendulum-exact.test.ts`, `pendulum-phase-translation.test.ts`, `pendulum-position-translation.test.ts`, `spring-lc-phase-carriage.test.ts` | `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts` |
+| `atlas/translation-registry.ts` | `pendulum-exact.test.ts`, `pendulum-phase-translation.test.ts`, `pendulum-position-translation.test.ts`, `spring-lc-phase-carriage.test.ts`, `transported-norm-demo.test.ts` | `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts` |
 | `atlas/translation.ts` | — | `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts` |
 | `atlas/types.ts` | `applicability.test.ts`, `approximation-bound-properties.test.ts`, `bound-machine-form.test.ts`, `composition-table.test.ts`, `conventions.test.ts`, `coverage.test.ts`, `error-algebra.test.ts`, `evidence-rule.test.ts`, `families.test.ts`, `formal-sanity.test.ts`, `gr-spine-regime.test.ts`, `link-prediction-intervals.test.ts`, `link-prediction.test.ts`, `oscillators-coarse.test.ts`, `oscillators-limits.test.ts`, `overlay-types.test.ts`, `path-bound.test.ts`, `regime-admission.test.ts`, `regime-derived-identities.test.ts`, `regime.test.ts`, `statement-derivation.test.ts`, `transported-norm-demo.test.ts`, `witness-claims.test.ts`, `witness-results.test.ts`, `atlas-command.test.ts`, `atlas-evidence.test.ts`, `compose-relation.test.ts`, `graph-viz-filters.test.ts`, `round2-bridges-atlas.test.ts` | `api-reference-symbols.test.ts`, `atlas-public-closure.test.ts`, `gm-sun-units-public.test.ts`, `hand-built-evaluator.test.ts`, `public-surface.test.ts`, `audited-catalog.test.ts`, `barrel-completeness.test.ts`, `one-evaluate-path.test.ts`, `public-api-stability.test.ts`, `shared-input-spellings.test.ts`, `kepler-rv.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `evaluate-relation.test.ts`, `bridge-gradient.test.ts`, `tutorials.test.ts`, `confrontation-golden.test.ts`, `tensor.test.ts` |
 | `waves/bridges-closure.ts` | `closure.test.ts`, `formal-sanity.test.ts`, `path-bound.test.ts`, `regime-derived-identities.test.ts` | `barrel-completeness.test.ts` |
@@ -322,7 +322,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `probe/study.ts` | `batch-pins.test.ts`, `chi-square-cdf-mathts.test.ts`, `effective-sigma.test.ts`, `json-file-readers.test.ts`, `standard-errors.test.ts`, `study-inputs.test.ts`, `study-refusals.test.ts`, `study-replication.test.ts`, `study.test.ts`, `mathts-delegation.test.ts`, `mathts-gaps.test.ts` | `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `probe.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `expression-gaps.test.ts` |
 | `probe/t-tail.ts` | `batch-coverage.test.ts`, `structure-tests.test.ts`, `t-tail-mathts.test.ts`, `mathts-gaps.test.ts` | `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `probe.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `expression-gaps.test.ts` |
 | `probe/types.ts` | `generator-budget.test.ts`, `modules.test.ts`, `power-law.test.ts` | `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `probe.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `coverage-backfill.test.ts`, `expression-gaps.test.ts` |
-| `composition/proposed-bridges.ts` | `algebraic-equivalence.test.ts`, `discovery-own-equation.test.ts`, `exact-exponents.test.ts`, `import-cost.test.ts`, `monomial-builders.test.ts`, `proposed-bridges.test.ts` | `api-reference-symbols.test.ts`, `atlas-public-closure.test.ts`, `gm-sun-units-public.test.ts`, `hand-built-evaluator.test.ts`, `public-surface.test.ts`, `one-evaluate-path.test.ts`, `public-api-stability.test.ts`, `shared-input-spellings.test.ts`, `kepler-rv.test.ts`, `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `evaluate-relation.test.ts`, `bridge-gradient.test.ts`, `tutorials.test.ts`, `confrontation-golden.test.ts`, `tensor.test.ts` |
+| `composition/proposed-bridges.ts` | `proof-target.test.ts`, `algebraic-equivalence.test.ts`, `discovery-own-equation.test.ts`, `exact-exponents.test.ts`, `import-cost.test.ts`, `monomial-builders.test.ts`, `proposed-bridges.test.ts` | `api-reference-symbols.test.ts`, `atlas-public-closure.test.ts`, `gm-sun-units-public.test.ts`, `hand-built-evaluator.test.ts`, `public-surface.test.ts`, `one-evaluate-path.test.ts`, `public-api-stability.test.ts`, `shared-input-spellings.test.ts`, `kepler-rv.test.ts`, `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `evaluate-relation.test.ts`, `bridge-gradient.test.ts`, `tutorials.test.ts`, `confrontation-golden.test.ts`, `tensor.test.ts` |
 | `composition/quantities.ts` | `association.test.ts`, `attribute-audit.test.ts`, `quantities.test.ts` | — |
 | `composition/quantity-clusters.ts` | `unbound-name-graph.test.ts`, `quantity-clusters.test.ts` | `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts` |
 | `composition/quantity.ts` | `overlay-types.test.ts`, `unbound-name-graph.test.ts`, `axis-audit-evidence.test.ts`, `axis-gate.test.ts`, `bridge-analysis.test.ts`, `chain-regime.test.ts`, `discovery-magnitude.test.ts`, `discovery-own-equation.test.ts`, `frontier-account.test.ts`, `graph-structure.test.ts`, `graph-viz.test.ts`, `junction-dimension.test.ts`, `quantity-clusters.test.ts`, `user-equation.test.ts` | `api-reference-symbols.test.ts`, `atlas-public-closure.test.ts`, `gm-sun-units-public.test.ts`, `hand-built-evaluator.test.ts`, `public-surface.test.ts`, `association.test.ts`, `catalog-proved-evidence.test.ts`, `chain-pipeline-refusal.test.ts`, `chain-pipeline.test.ts`, `gr-spine-regime.test.ts`, `one-evaluate-path.test.ts`, `public-api-stability.test.ts`, `shared-input-spellings.test.ts`, `kepler-rv.test.ts`, `atlas-evidence.test.ts`, `atlas-route-errors.test.ts`, `audit-improvements.test.ts`, `chain-atlas-pointer.test.ts`, `decimal-literal-one-rule.test.ts`, `display-unit-rule.test.ts`, `evaluate-display-unit.test.ts`, `evaluate-null-output-cause.test.ts`, `evaluate-uncertainty-name.test.ts`, `explain-temperature-binding.test.ts`, `graphs.test.ts`, `ground.test.ts`, `map-atlas-results.test.ts`, `map-atlas-views.test.ts`, `norm-transport-fields.test.ts`, `recover-conventions.test.ts`, `regime-search.test.ts`, `retrieve-expr.test.ts`, `retrieve.test.ts`, `stored-results-module.test.ts`, `suggest-token-length.test.ts`, `attribute-audit.test.ts`, `bridge-prediction.test.ts`, `compose-properties.test.ts`, `compose-relation.test.ts`, `compose.test.ts`, `dimensionful-constant.test.ts`, `discovery.test.ts`, `enumerate-rethrow.test.ts`, `evaluate-relation.test.ts`, `explain.test.ts`, `identifiability-frontier-rank.test.ts`, `identifiability-rank.test.ts`, `identifiability.test.ts`, `link-candidates.test.ts`, `linkage-map.test.ts`, `orphan-connectors.test.ts`, `propagate.test.ts`, `quantities.test.ts`, `retrodiction.test.ts`, `bridge-gradient.test.ts`, `bridge-derivation-audit.test.ts`, `symbolic-exponent.test.ts`, `tutorials.test.ts`, `confrontation-golden.test.ts`, `tensor.test.ts` |
@@ -492,7 +492,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `atlas/bridge-seed-keys.test.ts` | 6 files |
 | `atlas/canonical-links.test.ts` | 6 files |
 | `atlas/catalog-formal-ref.test.ts` | 10 files |
-| `atlas/catalog-proof-status.test.ts` | 44 files |
+| `atlas/catalog-proof-status.test.ts` | 45 files |
 | `atlas/catalog-proved-evidence.test.ts` | 31 files |
 | `atlas/chain-pipeline-catalog.test.ts` | 10 files |
 | `atlas/chain-pipeline-refusal.test.ts` | 30 files |
@@ -517,7 +517,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `atlas/formal-ref-carriers.test.ts` | 11 files |
 | `atlas/formal-sanity.test.ts` | 14 files |
 | `atlas/formalref-kind.test.ts` | 13 files |
-| `atlas/gr-spine-regime.test.ts` | 68 files |
+| `atlas/gr-spine-regime.test.ts` | 69 files |
 | `atlas/hybrid-retrieval.test.ts` | 9 files |
 | `atlas/import-graph.test.ts` | 0 files |
 | `atlas/lc-analogy-text.test.ts` | 1 files |
@@ -544,7 +544,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `atlas/physjs-lean-path.test.ts` | 9 files |
 | `atlas/physjs-manifest.test.ts` | 15 files |
 | `atlas/poster.test.ts` | 6 files |
-| `atlas/proof-target.test.ts` | 11 files |
+| `atlas/proof-target.test.ts` | 12 files |
 | `atlas/quantum-support.test.ts` | 1 files |
 | `atlas/regime-admission.test.ts` | 9 files |
 | `atlas/regime-derived-identities.test.ts` | 12 files |
@@ -557,9 +557,9 @@ The following 12 source files are reached by no test file, directly or through a
 | `atlas/spring-lc-norm-transport.test.ts` | 9 files |
 | `atlas/spring-lc-phase-carriage.test.ts` | 6 files |
 | `atlas/statement-derivation.test.ts` | 4 files |
-| `atlas/stokes-einstein-regime.test.ts` | 40 files |
+| `atlas/stokes-einstein-regime.test.ts` | 41 files |
 | `atlas/text-overlap.test.ts` | 1 files |
-| `atlas/transported-norm-demo.test.ts` | 9 files |
+| `atlas/transported-norm-demo.test.ts` | 11 files |
 | `atlas/waves.test.ts` | 6 files |
 | `atlas/witness-claims.test.ts` | 6 files |
 | `atlas/witness-dominance.test.ts` | 1 files |
@@ -578,7 +578,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `bridges/catalog-physjs-import.test.ts` | 0 files |
 | `bridges/catalog-record.test.ts` | 6 files |
 | `bridges/catalog-reference-golden.test.ts` | 4 files |
-| `bridges/coax-radius-order.test.ts` | 37 files |
+| `bridges/coax-radius-order.test.ts` | 38 files |
 | `bridges/confrontation-coverage.test.ts` | 1 files |
 | `bridges/confrontation-registry.test.ts` | 8 files |
 | `bridges/confrontation-rigor.test.ts` | 2 files |
@@ -588,14 +588,14 @@ The following 12 source files are reached by no test file, directly or through a
 | `bridges/derived-domains.test.ts` | 5 files |
 | `bridges/descriptor-consistency.test.ts` | 8 files |
 | `bridges/dimensional-signature-catalog.test.ts` | 10 files |
-| `bridges/domain-violations.test.ts` | 47 files |
+| `bridges/domain-violations.test.ts` | 48 files |
 | `bridges/evaluator-extra-outputs.test.ts` | 2 files |
 | `bridges/evaluators.test.ts` | 6 files |
 | `bridges/expected-dimension-census.test.ts` | 7 files |
 | `bridges/expr-parse-memo.test.ts` | 1 files |
 | `bridges/expression-names.test.ts` | 4 files |
 | `bridges/membership.test.ts` | 7 files |
-| `bridges/notice-record.test.ts` | 44 files |
+| `bridges/notice-record.test.ts` | 45 files |
 | `bridges/observation-types.test.ts` | 1 files |
 | `bridges/one-evaluate-path.test.ts` | 121 files |
 | `bridges/one-grammar.test.ts` | 9 files |
@@ -605,16 +605,16 @@ The following 12 source files are reached by no test file, directly or through a
 | `bridges/public-api-stability.test.ts` | 117 files |
 | `bridges/round9-quantity-names.test.ts` | 3 files |
 | `bridges/sensitivity.test.ts` | 1 files |
-| `bridges/shared-input-spellings.test.ts` | 153 files |
+| `bridges/shared-input-spellings.test.ts` | 154 files |
 | `bridges/spec-vs-index.test.ts` | 0 files |
 | `bridges/tensor-index.test.ts` | 7 files |
 | `bridges/wkb-reference-point.test.ts` | 4 files |
-| `bridges/wkb-tunneling-rate.test.ts` | 43 files |
+| `bridges/wkb-tunneling-rate.test.ts` | 44 files |
 | `tests/bridges-index.test.ts` | 5 files |
 | `canonical/atomic.test.ts` | 6 files |
 | `canonical/canonical-count-prose.test.ts` | 1 files |
 | `canonical/canonical-domains.test.ts` | 6 files |
-| `canonical/carrier-sign.test.ts` | 47 files |
+| `canonical/carrier-sign.test.ts` | 48 files |
 | `canonical/condensed-matter.test.ts` | 6 files |
 | `canonical/constant-spellings.test.ts` | 5 files |
 | `canonical/dimensional-classics.test.ts` | 2 files |
@@ -642,7 +642,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `canonical/structural-classifier.test.ts` | 16 files |
 | `canonical/textbook-coverage.test.ts` | 7 files |
 | `canonical/thermo-nuclear-cosmo.test.ts` | 6 files |
-| `cases/applied-case-engine.test.ts` | 47 files |
+| `cases/applied-case-engine.test.ts` | 48 files |
 | `cases/applied-case-output-identity.test.ts` | 6 files |
 | `cases/applied-cases-catalog.test.ts` | 7 files |
 | `cases/applied-cases-output-wiring.test.ts` | 4 files |
@@ -661,159 +661,159 @@ The following 12 source files are reached by no test file, directly or through a
 | `cases/skin-depth.test.ts` | 3 files |
 | `cases/unit-table-constants.test.ts` | 4 files |
 | `cli/applied-cases.test.ts` | 2 files |
-| `cli/applied-physics-audit.test.ts` | 37 files |
+| `cli/applied-physics-audit.test.ts` | 38 files |
 | `cli/args.test.ts` | 2 files |
-| `cli/atlas-command.test.ts` | 46 files |
-| `cli/atlas-evidence.test.ts` | 226 files |
+| `cli/atlas-command.test.ts` | 47 files |
+| `cli/atlas-evidence.test.ts` | 227 files |
 | `cli/atlas-route-errors.test.ts` | 194 files |
-| `cli/audit-9-cli-unverified.test.ts` | 40 files |
-| `cli/audit-9-cli.test.ts` | 39 files |
-| `cli/audit-improvements.test.ts` | 228 files |
-| `cli/audit-prefactor-form.test.ts` | 37 files |
-| `cli/axes-evidence.test.ts` | 41 files |
-| `cli/binding-expressions.test.ts` | 38 files |
-| `cli/canonical-audit-g-closure.test.ts` | 37 files |
-| `cli/canonical-compare-cli.test.ts` | 37 files |
-| `cli/chain-atlas-pointer.test.ts` | 61 files |
-| `cli/chain-command.test.ts` | 37 files |
+| `cli/audit-9-cli-unverified.test.ts` | 41 files |
+| `cli/audit-9-cli.test.ts` | 40 files |
+| `cli/audit-improvements.test.ts` | 229 files |
+| `cli/audit-prefactor-form.test.ts` | 38 files |
+| `cli/axes-evidence.test.ts` | 42 files |
+| `cli/binding-expressions.test.ts` | 39 files |
+| `cli/canonical-audit-g-closure.test.ts` | 38 files |
+| `cli/canonical-compare-cli.test.ts` | 38 files |
+| `cli/chain-atlas-pointer.test.ts` | 62 files |
+| `cli/chain-command.test.ts` | 38 files |
 | `cli/cli-api-commands.test.ts` | 0 files |
 | `cli/cli-boundary.test.ts` | 5 files |
 | `cli/cli-export-hygiene.test.ts` | 5 files |
-| `cli/cli-from-src.test.ts` | 37 files |
-| `cli/cli-reference.test.ts` | 39 files |
+| `cli/cli-from-src.test.ts` | 38 files |
+| `cli/cli-reference.test.ts` | 40 files |
 | `cli/closed-form-range.test.ts` | 3 files |
 | `cli/closed-stdout.test.ts` | 0 files |
-| `cli/command-count-prose.test.ts` | 37 files |
-| `cli/confront.test.ts` | 37 files |
-| `cli/connectors-ledger.test.ts` | 37 files |
+| `cli/command-count-prose.test.ts` | 38 files |
+| `cli/confront.test.ts` | 38 files |
+| `cli/connectors-ledger.test.ts` | 38 files |
 | `cli/decimal-literal-one-rule.test.ts` | 193 files |
-| `cli/derive-circuit-dims.test.ts` | 37 files |
-| `cli/derive-exponent-difference.test.ts` | 37 files |
-| `cli/derive-target-in-formula.test.ts` | 37 files |
-| `cli/derive-unused-variable.test.ts` | 37 files |
+| `cli/derive-circuit-dims.test.ts` | 38 files |
+| `cli/derive-exponent-difference.test.ts` | 38 files |
+| `cli/derive-target-in-formula.test.ts` | 38 files |
+| `cli/derive-unused-variable.test.ts` | 38 files |
 | `cli/discover-cache.test.ts` | 0 files |
-| `cli/discover-derive-samples.test.ts` | 38 files |
+| `cli/discover-derive-samples.test.ts` | 39 files |
 | `cli/discover-magnitude-p.test.ts` | 2 files |
 | `cli/discover-own-equation.test.ts` | 0 files |
 | `cli/discover-tiers.test.ts` | 0 files |
-| `cli/display-unit-rule.test.ts` | 226 files |
-| `cli/equation-symbol-index.test.ts` | 43 files |
+| `cli/display-unit-rule.test.ts` | 227 files |
+| `cli/equation-symbol-index.test.ts` | 44 files |
 | `cli/eval-binding-dimensions.test.ts` | 1 files |
 | `cli/eval-functions.test.ts` | 1 files |
-| `cli/eval-quantity-literal-hint.test.ts` | 37 files |
-| `cli/eval-registered-constants.test.ts` | 38 files |
+| `cli/eval-quantity-literal-hint.test.ts` | 38 files |
+| `cli/eval-registered-constants.test.ts` | 39 files |
 | `cli/eval-result-unit.test.ts` | 3 files |
-| `cli/eval-si-prefix-constants.test.ts` | 38 files |
-| `cli/eval-temperature-binding.test.ts` | 38 files |
-| `cli/evaluate-bridge-16-hint.test.ts` | 39 files |
-| `cli/evaluate-bridge-42-hint.test.ts` | 39 files |
+| `cli/eval-si-prefix-constants.test.ts` | 39 files |
+| `cli/eval-temperature-binding.test.ts` | 39 files |
+| `cli/evaluate-bridge-16-hint.test.ts` | 40 files |
+| `cli/evaluate-bridge-42-hint.test.ts` | 40 files |
 | `cli/evaluate-dimensionful-units.test.ts` | 1 files |
-| `cli/evaluate-display-unit.test.ts` | 226 files |
-| `cli/evaluate-json-refusal.test.ts` | 37 files |
-| `cli/evaluate-null-output-cause.test.ts` | 225 files |
+| `cli/evaluate-display-unit.test.ts` | 227 files |
+| `cli/evaluate-json-refusal.test.ts` | 38 files |
+| `cli/evaluate-null-output-cause.test.ts` | 226 files |
 | `cli/evaluate-repro-built-cli.test.ts` | 0 files |
-| `cli/evaluate-sigma-alternate.test.ts` | 37 files |
+| `cli/evaluate-sigma-alternate.test.ts` | 38 files |
 | `cli/evaluate-uncertainty-name.test.ts` | 26 files |
-| `cli/exit-codes.test.ts` | 37 files |
-| `cli/explain-both-landauer.test.ts` | 38 files |
-| `cli/explain-bridge-redirect.test.ts` | 37 files |
-| `cli/explain-constants.test.ts` | 37 files |
-| `cli/explain-flux-density-cyclotron.test.ts` | 38 files |
-| `cli/explain-formula-factor.test.ts` | 39 files |
-| `cli/explain-frontier-rank.test.ts` | 37 files |
-| `cli/explain-no-inputs.test.ts` | 37 files |
-| `cli/explain-not-covered.test.ts` | 39 files |
-| `cli/explain-photon-names.test.ts` | 37 files |
-| `cli/explain-quantity-format.test.ts` | 39 files |
-| `cli/explain-sound-speed.test.ts` | 39 files |
-| `cli/explain-synonym-monomial.test.ts` | 41 files |
-| `cli/explain-temperature-binding.test.ts` | 225 files |
-| `cli/explain-unit-dimension.test.ts` | 38 files |
+| `cli/exit-codes.test.ts` | 38 files |
+| `cli/explain-both-landauer.test.ts` | 39 files |
+| `cli/explain-bridge-redirect.test.ts` | 38 files |
+| `cli/explain-constants.test.ts` | 38 files |
+| `cli/explain-flux-density-cyclotron.test.ts` | 39 files |
+| `cli/explain-formula-factor.test.ts` | 40 files |
+| `cli/explain-frontier-rank.test.ts` | 38 files |
+| `cli/explain-no-inputs.test.ts` | 38 files |
+| `cli/explain-not-covered.test.ts` | 40 files |
+| `cli/explain-photon-names.test.ts` | 38 files |
+| `cli/explain-quantity-format.test.ts` | 40 files |
+| `cli/explain-sound-speed.test.ts` | 40 files |
+| `cli/explain-synonym-monomial.test.ts` | 42 files |
+| `cli/explain-temperature-binding.test.ts` | 226 files |
+| `cli/explain-unit-dimension.test.ts` | 39 files |
 | `cli/formula-usage-error.test.ts` | 2 files |
-| `cli/frontier.test.ts` | 37 files |
-| `cli/gauss-unit-name.test.ts` | 38 files |
+| `cli/frontier.test.ts` | 38 files |
+| `cli/gauss-unit-name.test.ts` | 39 files |
 | `cli/graphs.test.ts` | 194 files |
 | `cli/ground.test.ts` | 194 files |
 | `cli/hardening.test.ts` | 0 files |
-| `cli/help-covers-registry.test.ts` | 38 files |
+| `cli/help-covers-registry.test.ts` | 39 files |
 | `cli/help-fast-path.test.ts` | 0 files |
-| `cli/help-flags.test.ts` | 38 files |
-| `cli/hyphen-formula.test.ts` | 37 files |
+| `cli/help-flags.test.ts` | 39 files |
+| `cli/hyphen-formula.test.ts` | 38 files |
 | `cli/inprocess-golden.test.ts` | 0 files |
-| `cli/internal-error-exit.test.ts` | 37 files |
-| `cli/issue-551-extras.test.ts` | 38 files |
-| `cli/json-contract.test.ts` | 37 files |
+| `cli/internal-error-exit.test.ts` | 38 files |
+| `cli/issue-551-extras.test.ts` | 39 files |
+| `cli/json-contract.test.ts` | 38 files |
 | `cli/known-relation.test.ts` | 0 files |
-| `cli/magnitude-charge-sign.test.ts` | 39 files |
-| `cli/main-dispatch.test.ts` | 40 files |
-| `cli/malformed-token-exit-codes.test.ts` | 37 files |
+| `cli/magnitude-charge-sign.test.ts` | 40 files |
+| `cli/main-dispatch.test.ts` | 41 files |
+| `cli/malformed-token-exit-codes.test.ts` | 38 files |
 | `cli/map-atlas-results.test.ts` | 193 files |
 | `cli/map-atlas-views.test.ts` | 192 files |
-| `cli/map-filters.test.ts` | 38 files |
+| `cli/map-filters.test.ts` | 39 files |
 | `cli/map-structure.test.ts` | 0 files |
-| `cli/metric-guards.test.ts` | 37 files |
+| `cli/metric-guards.test.ts` | 38 files |
 | `cli/models-file-lazy.test.ts` | 0 files |
 | `cli/name-registry.test.ts` | 4 files |
-| `cli/new-commands.test.ts` | 38 files |
-| `cli/norm-transport-fields.test.ts` | 226 files |
-| `cli/numeric-flags.test.ts` | 41 files |
+| `cli/new-commands.test.ts` | 39 files |
+| `cli/norm-transport-fields.test.ts` | 227 files |
+| `cli/numeric-flags.test.ts` | 42 files |
 | `cli/output.test.ts` | 3 files |
-| `cli/path.test.ts` | 37 files |
-| `cli/persona-0471-cli.test.ts` | 37 files |
-| `cli/positional-arity.test.ts` | 38 files |
+| `cli/path.test.ts` | 38 files |
+| `cli/persona-0471-cli.test.ts` | 38 files |
+| `cli/positional-arity.test.ts` | 39 files |
 | `cli/probe-empty-warning.test.ts` | 1 files |
-| `cli/probe-falsify-says-why.test.ts` | 37 files |
-| `cli/probe-file-kind-noun.test.ts` | 37 files |
-| `cli/probe-help-power-law.test.ts` | 37 files |
-| `cli/probe-help-problem-format.test.ts` | 38 files |
-| `cli/probe-study.test.ts` | 37 files |
-| `cli/probe-subverb-messages.test.ts` | 37 files |
-| `cli/probe.test.ts` | 65 files |
-| `cli/proved-counterexample.test.ts` | 39 files |
-| `cli/published-citation.test.ts` | 38 files |
+| `cli/probe-falsify-says-why.test.ts` | 38 files |
+| `cli/probe-file-kind-noun.test.ts` | 38 files |
+| `cli/probe-help-power-law.test.ts` | 38 files |
+| `cli/probe-help-problem-format.test.ts` | 39 files |
+| `cli/probe-study.test.ts` | 38 files |
+| `cli/probe-subverb-messages.test.ts` | 38 files |
+| `cli/probe.test.ts` | 66 files |
+| `cli/proved-counterexample.test.ts` | 40 files |
+| `cli/published-citation.test.ts` | 39 files |
 | `cli/quantity-name-collision.test.ts` | 0 files |
-| `cli/quantity-name-owner.test.ts` | 38 files |
-| `cli/readme-hardening-quote.test.ts` | 37 files |
+| `cli/quantity-name-owner.test.ts` | 39 files |
+| `cli/readme-hardening-quote.test.ts` | 38 files |
 | `cli/record-hardening.test.ts` | 1 files |
 | `cli/record-inputs.test.ts` | 0 files |
-| `cli/record-replay.test.ts` | 37 files |
-| `cli/recover-conventions.test.ts` | 226 files |
-| `cli/regime-at-resolution.test.ts` | 37 files |
-| `cli/regime-domain.test.ts` | 37 files |
-| `cli/regime-search.test.ts` | 226 files |
-| `cli/regime.test.ts` | 37 files |
-| `cli/retrieve-expr.test.ts` | 228 files |
-| `cli/retrieve-formula.test.ts` | 37 files |
-| `cli/retrieve.test.ts` | 227 files |
-| `cli/review-502.test.ts` | 37 files |
+| `cli/record-replay.test.ts` | 38 files |
+| `cli/recover-conventions.test.ts` | 227 files |
+| `cli/regime-at-resolution.test.ts` | 38 files |
+| `cli/regime-domain.test.ts` | 38 files |
+| `cli/regime-search.test.ts` | 227 files |
+| `cli/regime.test.ts` | 38 files |
+| `cli/retrieve-expr.test.ts` | 229 files |
+| `cli/retrieve-formula.test.ts` | 38 files |
+| `cli/retrieve.test.ts` | 228 files |
+| `cli/review-502.test.ts` | 38 files |
 | `cli/round9-unit-pins.test.ts` | 0 files |
-| `cli/search-domain.test.ts` | 38 files |
-| `cli/search-formula-route.test.ts` | 37 files |
-| `cli/search-noun-phrase.test.ts` | 37 files |
-| `cli/search-short-and-possessive.test.ts` | 37 files |
-| `cli/search-word-breaks.test.ts` | 37 files |
-| `cli/signed-residual-label.test.ts` | 40 files |
+| `cli/search-domain.test.ts` | 39 files |
+| `cli/search-formula-route.test.ts` | 38 files |
+| `cli/search-noun-phrase.test.ts` | 38 files |
+| `cli/search-short-and-possessive.test.ts` | 38 files |
+| `cli/search-word-breaks.test.ts` | 38 files |
+| `cli/signed-residual-label.test.ts` | 41 files |
 | `cli/source-anchor.test.ts` | 2 files |
-| `cli/source-extension.test.ts` | 37 files |
+| `cli/source-extension.test.ts` | 38 files |
 | `cli/statuses.test.ts` | 1 files |
 | `cli/stored-results-module.test.ts` | 194 files |
 | `cli/suggest-ranking-cli.test.ts` | 0 files |
-| `cli/suggest-token-length.test.ts` | 226 files |
+| `cli/suggest-token-length.test.ts` | 227 files |
 | `cli/symbolic-latex.test.ts` | 9 files |
-| `cli/synonym-conflict.test.ts` | 37 files |
-| `cli/thomson-unit.test.ts` | 37 files |
-| `cli/unbound-name-graph.test.ts` | 46 files |
-| `cli/undeclared-e-charge.test.ts` | 40 files |
-| `cli/unit-convention-binding.test.ts` | 39 files |
-| `cli/unset-coefficient-audit.test.ts` | 37 files |
+| `cli/synonym-conflict.test.ts` | 38 files |
+| `cli/thomson-unit.test.ts` | 38 files |
+| `cli/unbound-name-graph.test.ts` | 47 files |
+| `cli/undeclared-e-charge.test.ts` | 41 files |
+| `cli/unit-convention-binding.test.ts` | 40 files |
+| `cli/unset-coefficient-audit.test.ts` | 38 files |
 | `cli/upt-derive.test.ts` | 0 files |
-| `cli/upt-discover-opts.test.ts` | 37 files |
+| `cli/upt-discover-opts.test.ts` | 38 files |
 | `cli/upt-eval-inputs.test.ts` | 0 files |
 | `cli/upt-explain-inputs.test.ts` | 0 files |
 | `cli/upt-map-format.test.ts` | 0 files |
 | `cli/upt-parse.test.ts` | 0 files |
 | `cli/upt-probe-hardening.test.ts` | 0 files |
-| `cli/version-fast-path.test.ts` | 37 files |
+| `cli/version-fast-path.test.ts` | 38 files |
 | `composition/adjudication-annotate.test.ts` | 2 files |
 | `composition/adjudication-id.test.ts` | 1 files |
 | `composition/adjudication-registry.test.ts` | 1 files |
@@ -832,7 +832,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `composition/canonical-graph-information-axis.test.ts` | 4 files |
 | `composition/canonical-graph.test.ts` | 13 files |
 | `composition/canonical-json.test.ts` | 1 files |
-| `composition/canonical-prefactor-eval.test.ts` | 39 files |
+| `composition/canonical-prefactor-eval.test.ts` | 40 files |
 | `composition/canonical-prefactors.test.ts` | 4 files |
 | `composition/chain-candidate.test.ts` | 1 files |
 | `composition/chain-class-index.test.ts` | 1 files |
@@ -854,9 +854,9 @@ The following 12 source files are reached by no test file, directly or through a
 | `composition/discovery-own-equation.test.ts` | 12 files |
 | `composition/discovery.test.ts` | 26 files |
 | `composition/enumerate-rethrow.test.ts` | 25 files |
-| `composition/evaluate-boundary.test.ts` | 40 files |
+| `composition/evaluate-boundary.test.ts` | 41 files |
 | `composition/evaluate-relation.test.ts` | 117 files |
-| `composition/evaluation-result.test.ts` | 44 files |
+| `composition/evaluation-result.test.ts` | 45 files |
 | `composition/exact-exponents.test.ts` | 7 files |
 | `composition/explain.test.ts` | 24 files |
 | `composition/exponent-difference.test.ts` | 1 files |
@@ -983,7 +983,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `dimensional/derivation-benchmark.test.ts` | 2 files |
 | `dimensional/derivative-strategy-field.test.ts` | 4 files |
 | `dimensional/derivative-strategy-propagation.test.ts` | 4 files |
-| `dimensional/derive-grammar.test.ts` | 41 files |
+| `dimensional/derive-grammar.test.ts` | 42 files |
 | `dimensional/dimension-inference.test.ts` | 7 files |
 | `dimensional/dimension-owners.test.ts` | 4 files |
 | `dimensional/dimension-spec-grouping.test.ts` | 2 files |
@@ -1001,7 +1001,7 @@ The following 12 source files are reached by no test file, directly or through a
 | `dimensional/fresh-label.test.ts` | 1 files |
 | `dimensional/friedmann-equation.test.ts` | 3 files |
 | `dimensional/gauge-field.test.ts` | 2 files |
-| `dimensional/glued-product-allowlist.test.ts` | 40 files |
+| `dimensional/glued-product-allowlist.test.ts` | 41 files |
 | `dimensional/hyphen-names-corpus.test.ts` | 5 files |
 | `dimensional/integral-bounds-validation.test.ts` | 6 files |
 | `dimensional/integral-derivative-tensor.test.ts` | 4 files |

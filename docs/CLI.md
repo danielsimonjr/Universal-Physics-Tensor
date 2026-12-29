@@ -141,6 +141,8 @@ upt atlas [<bridge-id>] [--run] [--json]
 
 | Flag | Value | Default | Description |
 |---|---|---|---|
+| `--verification` | no |  | Show the scoped proof queue, assumptions and physical blockers. JSON also includes both inventories. |
+| `--lean-target` | no |  | Emit the conditional Lean example for IC-erasure-energy--photon-energy--nu by proposal id. |
 | `--run` | no |  | Execute the in-process registered witnesses. Exit 3 if one is refuted. |
 | `--evidence` | no |  | With no bridge id, list every bridge's derived evidence and the witness results it observes. |
 | `--stored` | no |  | Read witness results from https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/master/data/atlas/witness-results.json. When the file is absent (a checkout or install without data/), the command names --run. |

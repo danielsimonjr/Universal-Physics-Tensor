@@ -141,6 +141,11 @@ by the two routes of BE-42 (`be-42` and `be-42-via-rs`). `upt evaluate be-63 mu_
 1.456 solar masses at M_sun = 1.989e30 kg. `upt search pendulum` names `CE-pendulum-period`,
 `model-pendulum`, and `ab-pendulum-linear`, each with the command that opens its record. Every flag of every command is in [`docs/CLI.md`](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/CLI.md).
 
+Run `upt atlas --verification` to inspect the pilot claims, their assumptions and the
+remaining physical questions. Add `--json` for the source records and dependency versions.
+The [verification procedure](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/WORKFLOWS.md#checking-the-verification-pilot)
+explains how to check a Lean audit against those sources.
+
 ## Commands
 
 <!-- cli-reference:commands -->

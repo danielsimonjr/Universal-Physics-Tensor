@@ -3,7 +3,7 @@ metadata:
   version: 18.3.0
   totalFiles: 400
   totalModules: 14
-  totalExports: 2915
+  totalExports: 2921
 entryPoints:
   - file: src/index.ts
     type: main
@@ -1076,12 +1076,54 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: ../bridges/catalog-load.js
+          imports:
+            - catalogEntries
+            - catalogEdgeKey
+        - file: ../core/hash.js
+          imports:
+            - sha256Hex
+        - file: ../composition/catalog-graph.js
+          imports:
+            - CATALOG_GRAPH
+        - file: ../composition/canonical-graph.js
+          imports:
+            - CANONICAL_GRAPH
+        - file: ../composition/discovery.js
+          imports:
+            - rankDiscoveries
+        - file: ../composition/consequence.js
+          imports:
+            - describeDerivedClaim
+        - file: ../composition/proposed-bridges.js
+          imports:
+            - deriveProposedBridges
+        - file: ./oscillators/bridges-exact.js
+          imports:
+            - BRIDGE_DAMPED_RLC
+            - BRIDGE_SPRING_LC
+        - file: ./translation-registry.js
+          imports:
+            - composePendulumPeriod
+        - file: ./proof-target.js
+          imports:
+            - emitProofTarget
+        - file: ./physjs-reviewed.js
+          imports:
+            - PILOT_REVIEW
+        - file: ./physjs-entries.generated.js
+          imports:
+            - PHYSJS_ENTRIES
+            - LEAN_TOOLCHAIN
+            - LEAN_MATHLIB
+            - LEAN_PHYSLIB
         - file: ../bridges/index.js
           imports:
             - BRIDGE_EQUATIONS
         - file: ../canonical/registry.js
           imports:
             - CANONICAL_EQUATIONS
+            - canonicalById
         - file: ../relations/types.js
           imports:
             - FormalRef
@@ -1096,10 +1138,17 @@ modules:
           imports:
             - physjsFormalRef
             - physjsTheorem
+            - physjsFidelity
       exports:
         - formalRefCarriers
+        - orderObligations
+        - pilotLeanTarget
+        - verificationPilot
       functions:
         - formalRefCarriers
+        - orderObligations
+        - pilotLeanTarget
+        - verificationPilot
     src/atlas/index.ts:
       description: Atlas Phase 0 barrel — the oscillator pilot.
       externalDependencies: []
@@ -2607,9 +2656,11 @@ modules:
       exports:
         - PHYSJS_SANITY_LEMMA_KEYS
         - PHYSJS_REVIEWED_ROWS
+        - PILOT_REVIEW
       constants:
         - PHYSJS_SANITY_LEMMA_KEYS
         - PHYSJS_REVIEWED_ROWS
+        - PILOT_REVIEW
     src/atlas/poster/associations.ts:
       description: Atlas Phase 3 — the poster's two association-only lines.
       externalDependencies: []
@@ -2721,7 +2772,7 @@ modules:
         - POSTER_ALL_STATEMENTS
         - POSTER_REGISTRY
     src/atlas/proof-target.ts:
-      description: Lean statement skeleton for one chain candidate.
+      description: Lean targets for the conditional Landauer photon proposal and chain drafts.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -2729,12 +2780,31 @@ modules:
           imports:
             - ChainCandidate
           typeOnly: true
+        - file: ../composition/consequence.js
+          imports:
+            - describeDerivedClaim
+        - file: ../composition/proposed-bridges.js
+          imports:
+            - ProposedBridge
+          typeOnly: true
+        - file: ../dimensional/algebra.js
+          imports:
+            - divide
+            - exactlyEquals
+        - file: ../dimensional/types.js
+          imports:
+            - ACTION
+            - DIMENSIONLESS
+            - ENERGY
+            - FREQUENCY
+            - TEMPERATURE
         - file: ../relations/types.js
           imports:
             - FormalRefKind
           typeOnly: true
         - file: ./physjs-ref.js
           imports:
+            - physjsLeanFile
             - physjsTheorem
       exports:
         - PROOF_TARGET_DRAFT_BEGIN
@@ -2745,6 +2815,8 @@ modules:
         - ProofTargetDraft
       functions:
         - proofTargetDraft
+        - emitProofTarget
+        - emitProofTarget
         - emitProofTarget
       constants:
         - PROOF_TARGET_DRAFT_BEGIN
@@ -3057,6 +3129,29 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: ./oscillators/bridges-limits.js
+          imports:
+            - AB_PENDULUM_LINEAR
+        - file: ./oscillators/bridges-exact.js
+          imports:
+            - BRIDGE_SPRING_LC
+        - file: ./oscillators/norm-transport.js
+          imports:
+            - W1TAU_FIXTURE
+        - file: ./oscillators/norms.js
+          imports:
+            - RELATIVE_PERIOD_NORM
+        - file: ./path-bound.js
+          imports:
+            - boundPath
+            - horizonOnRoute
+        - file: ./regime.js
+          imports:
+            - regimeHolds
+        - file: ./statement.js
+          imports:
+            - contextUnion
+            - Context
         - file: ./oscillators/phase-carriage.js
           imports:
             - SPRING_LC_PHASE_CARRIAGE
@@ -3088,10 +3183,16 @@ modules:
         - translationsOf
         - carriageOf
         - runTranslationCheck
+        - pendulumPeriodPilot
+        - composePendulumPeriod
+      interfaces:
+        - PendulumPeriodRequest
       functions:
         - translationsOf
         - carriageOf
         - runTranslationCheck
+        - pendulumPeriodPilot
+        - composePendulumPeriod
       constants:
         - OBSERVABLE_TRANSLATIONS
         - OBSERVABLE_CARRIAGES
@@ -5916,6 +6017,7 @@ modules:
         - file: ../errors.js
           imports:
             - CliError
+            - UsageError
             - EXIT_CHECK_FAILED
         - file: ../output.js
           imports:
@@ -5930,6 +6032,10 @@ modules:
         - file: ../published-url.js
           imports:
             - publishedUrl
+        - file: ../../atlas/formal-ref-carriers.js
+          imports:
+            - "*"
+          sideEffect: true
       exports:
         - command
         - summarizeWitnessRuns
@@ -20341,16 +20447,16 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 400
   totalModules: 14
-  totalLinesOfCode: 93002
-  totalExports: 2915
+  totalLinesOfCode: 93540
+  totalExports: 2921
   totalClasses: 87
-  totalInterfaces: 534
-  totalFunctions: 984
+  totalInterfaces: 535
+  totalFunctions: 991
   totalTypeGuards: 17
   totalEnums: 0
-  totalConstants: 410
+  totalConstants: 411
   totalReExports: 1425
-  totalTypeOnlyImports: 546
+  totalTypeOnlyImports: 547
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
   unusedFilesCount: 0

@@ -9,6 +9,11 @@ nothing validates prose and the next reader cannot tell.
 
 ---
 
+## As of 2026-12-29 (verification pilot, #903)
+
+- Separate AI reviewers checked the physical interpretations and formal statements against the [pilot sources and controls](docs/planning/Unproven-Bridges-Lean-Feasibility.md). This was an internal review. No external physicist endorsement or blind benchmark result is claimed.
+- The four catalog components leave the parent laws open. The conditional frequency result leaves photon emission open and preserves the [PE-1 adjudication](docs/research/proposed-equations-adjudication.md). Use the [verification procedure](WORKFLOWS.md#checking-the-verification-pilot) to validate the executed audit for a given checkout.
+
 ## As of 2026-12-04 (slow tests)
 
 - **Cause of each file, measured by timing each file alone (3 runs, before and after).** `tests/examples/tutorials.test.ts` started each distinct command twice, and one process start costs 2 to 4 s. `tests/composition/clean-prefactor.test.ts` spent its time in the 720-step scan that `rationalize` ran 30 times for each refused number (the 20000-draw pin test fell from 7.7 to 9.7 s to 0.45 to 1.3 s). The point witnesses of the phase and position translations integrated the same RK4 motions twice, once for the check and once for its control.

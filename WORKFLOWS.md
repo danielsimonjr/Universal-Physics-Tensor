@@ -66,6 +66,14 @@ count of the old file.
 - **Review tier:** design, plan and physics-correctness checks go to the Adam+Eve adversarial pair.
   The model mapping and invocation conventions live in `todo.md` §Conventions.
 
+## Checking the verification pilot
+
+1. Build with `bun run build`. Read `node bin/upt.mjs atlas --verification` and its `--json` output alongside the [pilot review](docs/planning/Unproven-Bridges-Lean-Feasibility.md). The queue orders work by prerequisites, blockers, maturity, reuse and effort. Ready means the result can be checked. The definition status compares the row and its ancestors with the last review. It cannot establish that the Lean build ran.
+2. Run `node bin/upt.mjs atlas IC-erasure-energy--photon-energy--nu --lean-target`. Check the SI dictionary and every hypothesis against the source laws. The test in `tests/atlas/proof-target.test.ts` compares the example with the one built inside `lean/Landauer.lean`. Keep the energy identification explicit. The proposal remains outside the manifest.
+3. After changes, have separate reviewers check the Lean statement, physical interpretation, controls and dependent claims. Revisit every stale row. Only after review, copy each reviewed row’s `version` from the JSON into `PILOT_REVIEW.versions` in `src/atlas/physjs-reviewed.ts`. Use `bun scripts/lean-index.ts --review-inputs` on the reviewed **commit** for `PILOT_REVIEW.inputs` and commit the pins. The input hash covers the full source tree conservatively except the pin file itself, plus the workflow, Lean sources, dependencies, catalog, proposal snapshot, review document and verifier. A source edit can require a new review even when the serialized queue is unchanged.
+4. With an authenticated GitHub CLI and a clean checkout, fetch the audited revision with `git fetch origin master`. Select a successful CI push, scheduled run or manual run on master. Run `bun scripts/lean-index.ts --verify-run=RUN_ID` with its numeric Actions id. The index check and the **Build and axiom audit** step of the matching attempt must pass. An earlier run is usable only if every Lean input is identical. If the step was skipped, use an executed matching run or dispatch CI on master.
+5. Cite the receipt’s review revision, audit URL and statements with their hypotheses. It covers those Lean declarations only. The physical review and open mechanisms are separate. These controls are development examples and give no benchmark score.
+
 ## Adding or changing a Lean `formalRef` (`lean4-physjs`)
 
 The Lean proofs are this repository's `lean/`, and CI builds and axiom-audits them (`MEMORY.md`, Where things live). `NOTES.md` records the reviewed count. Each reference is `system: 'lean4-physjs'` (the `PhysJS.*` theorem names are Lean namespaces kept from before the move). The procedure below is how one of those references is added or retargeted. The count itself stays in `NOTES.md`.

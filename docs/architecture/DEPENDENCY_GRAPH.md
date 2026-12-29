@@ -583,15 +583,27 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../bridges/catalog-load.js` | `catalogEntries, catalogEdgeKey` | Import |
+| `../core/hash.js` | `sha256Hex` | Import |
+| `../composition/catalog-graph.js` | `CATALOG_GRAPH` | Import |
+| `../composition/canonical-graph.js` | `CANONICAL_GRAPH` | Import |
+| `../composition/discovery.js` | `rankDiscoveries` | Import |
+| `../composition/consequence.js` | `describeDerivedClaim` | Import |
+| `../composition/proposed-bridges.js` | `deriveProposedBridges` | Import |
+| `./oscillators/bridges-exact.js` | `BRIDGE_DAMPED_RLC, BRIDGE_SPRING_LC` | Import |
+| `./translation-registry.js` | `composePendulumPeriod` | Import |
+| `./proof-target.js` | `emitProofTarget` | Import |
+| `./physjs-reviewed.js` | `PILOT_REVIEW` | Import |
+| `./physjs-entries.generated.js` | `PHYSJS_ENTRIES, LEAN_TOOLCHAIN, LEAN_MATHLIB, LEAN_PHYSLIB` | Import |
 | `../bridges/index.js` | `BRIDGE_EQUATIONS` | Import |
-| `../canonical/registry.js` | `CANONICAL_EQUATIONS` | Import |
+| `../canonical/registry.js` | `CANONICAL_EQUATIONS, canonicalById` | Import |
 | `../relations/types.js` | `FormalRef` | Import (type-only) |
 | `./catalog-formal-ref.js` | `catalogFormalRef` | Import |
 | `./families.js` | `ATLAS_FAMILIES` | Import |
-| `./physjs-ref.js` | `physjsFormalRef, physjsTheorem` | Import |
+| `./physjs-ref.js` | `physjsFormalRef, physjsTheorem, physjsFidelity` | Import |
 
 **Exports:**
-- Functions: `formalRefCarriers`
+- Functions: `formalRefCarriers`, `orderObligations`, `pilotLeanTarget`, `verificationPilot`
 
 ---
 
@@ -1051,7 +1063,7 @@ The codebase is organized into the following modules:
 ### `src/atlas/physjs-reviewed.ts` - The reviewed Lean manifest rows (`formal/lean/manifest.json`), pinned per key.
 
 **Exports:**
-- Constants: `PHYSJS_SANITY_LEMMA_KEYS`, `PHYSJS_REVIEWED_ROWS`
+- Constants: `PHYSJS_SANITY_LEMMA_KEYS`, `PHYSJS_REVIEWED_ROWS`, `PILOT_REVIEW`
 
 ---
 
@@ -1103,18 +1115,22 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/atlas/proof-target.ts` - Lean statement skeleton for one chain candidate.
+### `src/atlas/proof-target.ts` - Lean targets for the conditional Landauer photon proposal and chain drafts.
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
 | `../composition/chain-candidate.js` | `ChainCandidate` | Import (type-only) |
+| `../composition/consequence.js` | `describeDerivedClaim` | Import |
+| `../composition/proposed-bridges.js` | `ProposedBridge` | Import (type-only) |
+| `../dimensional/algebra.js` | `divide, exactlyEquals` | Import |
+| `../dimensional/types.js` | `ACTION, DIMENSIONLESS, ENERGY, FREQUENCY, TEMPERATURE` | Import |
 | `../relations/types.js` | `FormalRefKind` | Import (type-only) |
-| `./physjs-ref.js` | `physjsTheorem` | Import |
+| `./physjs-ref.js` | `physjsLeanFile, physjsTheorem` | Import |
 
 **Exports:**
 - Interfaces: `ProofTargetDraft`
-- Functions: `proofTargetDraft`, `emitProofTarget`
+- Functions: `proofTargetDraft`, `emitProofTarget`, `emitProofTarget`, `emitProofTarget`
 - Constants: `PROOF_TARGET_DRAFT_BEGIN`, `PROOF_TARGET_DRAFT_END`
 
 ---
@@ -1236,6 +1252,13 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./oscillators/bridges-limits.js` | `AB_PENDULUM_LINEAR` | Import |
+| `./oscillators/bridges-exact.js` | `BRIDGE_SPRING_LC` | Import |
+| `./oscillators/norm-transport.js` | `W1TAU_FIXTURE` | Import |
+| `./oscillators/norms.js` | `RELATIVE_PERIOD_NORM` | Import |
+| `./path-bound.js` | `boundPath, horizonOnRoute` | Import |
+| `./regime.js` | `regimeHolds` | Import |
+| `./statement.js` | `contextUnion, Context` | Import |
 | `./oscillators/phase-carriage.js` | `SPRING_LC_PHASE_CARRIAGE` | Import |
 | `./oscillators/phase-translation.js` | `PENDULUM_PHASE_TRANSLATION` | Import |
 | `./oscillators/position-translation.js` | `PENDULUM_POSITION_TRANSLATION` | Import |
@@ -1245,7 +1268,8 @@ The codebase is organized into the following modules:
 | `./witness-result.js` | `WitnessRunResult` | Import (type-only) |
 
 **Exports:**
-- Functions: `translationsOf`, `carriageOf`, `runTranslationCheck`
+- Interfaces: `PendulumPeriodRequest`
+- Functions: `translationsOf`, `carriageOf`, `runTranslationCheck`, `pendulumPeriodPilot`, `composePendulumPeriod`
 - Constants: `OBSERVABLE_TRANSLATIONS`, `OBSERVABLE_CARRIAGES`
 
 ---
@@ -2520,10 +2544,11 @@ The codebase is organized into the following modules:
 | `../args.js` | `FlagSpec` | Import (type-only) |
 | `../command.js` | `registerCommand, Command, CommandCtx` | Import |
 | `../flag-help.js` | `commandHelp, JSON_FLAG` | Import |
-| `../errors.js` | `CliError, EXIT_CHECK_FAILED` | Import |
+| `../errors.js` | `CliError, UsageError, EXIT_CHECK_FAILED` | Import |
 | `../output.js` | `emitJson` | Import |
 | `./_atlas-map.js` | `atlasEvidenceText, buildAtlasEvidenceView, loadStoredResults, runResults, WitnessResults` | Import |
 | `../published-url.js` | `publishedUrl` | Import |
+| `../../atlas/formal-ref-carriers.js` | `*` | Import |
 
 **Exports:**
 - Functions: `summarizeWitnessRuns`
@@ -8000,15 +8025,15 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 400 |
 | Total Modules | 14 |
-| Total Lines of Code | 93002 |
-| Total Exports | 2915 |
+| Total Lines of Code | 93540 |
+| Total Exports | 2921 |
 | Total Re-exports | 1425 |
 | Total Classes | 87 |
-| Total Interfaces | 534 |
-| Total Functions | 984 |
+| Total Interfaces | 535 |
+| Total Functions | 991 |
 | Total Type Guards | 17 |
 | Total Enums | 0 |
-| Type-only Imports | 546 |
+| Type-only Imports | 547 |
 | Runtime Circular Deps | 0 |
 | Type-only Circular Deps | 0 |
 
