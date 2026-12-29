@@ -8,7 +8,7 @@
  */
 import { describe, it } from 'vitest';
 import { validityDomain } from '../../src/composition/edge.js';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   composeEdges,
   minConfidence,

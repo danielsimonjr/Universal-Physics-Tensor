@@ -9,7 +9,7 @@
  * structure the dimension-functor claim in Part-X rests on.
  */
 import { describe, it } from 'vitest';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   divide,
   equals,
