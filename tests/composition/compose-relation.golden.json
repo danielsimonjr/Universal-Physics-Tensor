@@ -3986,7 +3986,7 @@
     "id": "be-42>>be-23",
     "beId": null,
     "kind": "bridge",
-    "label": "Hawking temperature T_H = ℏc³/(8πGMk_B) ∘ SYK Planckian resistivity ρ(T) = ρ_0 + (m* k_B T)/(n_e e² ℏ)·α_SYK",
+    "label": "Hawking temperature T_H = ℏc³/(8πGMk_B) ∘ Effective Drude–Planckian resistivity ρ(T) = ρ_0 + (m* k_B T)/(n_e e² ℏ)·α_SYK",
     "sources": [
       "mass:M:{\"L\":0,\"M\":1,\"T\":0,\"I\":0,\"Theta\":0,\"N\":0,\"J\":0}",
       "residual-resistivity:ρ_0:{\"L\":3,\"M\":1,\"T\":-3,\"I\":-2,\"Theta\":0,\"N\":0,\"J\":0}",
@@ -3997,7 +3997,7 @@
     "target": "resistivity:ρ",
     "confidence": "highly-speculative",
     "domainDescription": "(isFinite(mass) and mass > 0) AND, on the piped temperature, (isFinite(residual-resistivity) and residual-resistivity >= 0 and isFinite(effective-mass) and effective-mass > 0 and isFinite(carrier-density) and carrier-density > 0 and isFinite(temperature) and temperature >= 0 and isFinite(syk-coefficient))",
-    "citation": "Hawking 1975 CMP 43:199 | Sachdev & Ye 1993 PRL 70:3339; Hartnoll 2015 Nature Phys. 11:54",
+    "citation": "Hawking 1975 CMP 43:199 | Legros et al. 2019 Nature Phys. 15:142 Eq. (1), Hartnoll 2015 Nature Phys. 11:54 Eqs. (12)–(14) for the distinct diffusion argument",
     "identificationUsed": "hawking-temperature->temperature",
     "aliasDispositionsUsed": [],
     "extraKeys": [
@@ -5111,7 +5111,7 @@
     "id": "be-42-via-rs>>be-23",
     "beId": null,
     "kind": "bridge",
-    "label": "Hawking temperature T_H = ℏc/(4π k_B r_s) ∘ SYK Planckian resistivity ρ(T) = ρ_0 + (m* k_B T)/(n_e e² ℏ)·α_SYK",
+    "label": "Hawking temperature T_H = ℏc/(4π k_B r_s) ∘ Effective Drude–Planckian resistivity ρ(T) = ρ_0 + (m* k_B T)/(n_e e² ℏ)·α_SYK",
     "sources": [
       "schwarzschild-radius:r_s:{\"L\":1,\"M\":0,\"T\":0,\"I\":0,\"Theta\":0,\"N\":0,\"J\":0}",
       "residual-resistivity:ρ_0:{\"L\":3,\"M\":1,\"T\":-3,\"I\":-2,\"Theta\":0,\"N\":0,\"J\":0}",
@@ -5122,7 +5122,7 @@
     "target": "resistivity:ρ",
     "confidence": "highly-speculative",
     "domainDescription": "(isFinite(schwarzschild-radius) and schwarzschild-radius > 0) AND, on the piped temperature, (isFinite(residual-resistivity) and residual-resistivity >= 0 and isFinite(effective-mass) and effective-mass > 0 and isFinite(carrier-density) and carrier-density > 0 and isFinite(temperature) and temperature >= 0 and isFinite(syk-coefficient))",
-    "citation": "Hawking 1975 CMP 43:199 (r_s parameterization) | Sachdev & Ye 1993 PRL 70:3339; Hartnoll 2015 Nature Phys. 11:54",
+    "citation": "Hawking 1975 CMP 43:199 (r_s parameterization) | Legros et al. 2019 Nature Phys. 15:142 Eq. (1), Hartnoll 2015 Nature Phys. 11:54 Eqs. (12)–(14) for the distinct diffusion argument",
     "identificationUsed": "hawking-temperature->temperature",
     "aliasDispositionsUsed": [],
     "extraKeys": [
@@ -144698,7 +144698,7 @@
     "id": "be-57>>be-23",
     "beId": null,
     "kind": "bridge",
-    "label": "Unruh temperature T = ℏ a / (2π c k_B) ∘ SYK Planckian resistivity ρ(T) = ρ_0 + (m* k_B T)/(n_e e² ℏ)·α_SYK",
+    "label": "Unruh temperature T = ℏ a / (2π c k_B) ∘ Effective Drude–Planckian resistivity ρ(T) = ρ_0 + (m* k_B T)/(n_e e² ℏ)·α_SYK",
     "sources": [
       "unruh-acceleration:a:{\"L\":1,\"M\":0,\"T\":-2,\"I\":0,\"Theta\":0,\"N\":0,\"J\":0}",
       "residual-resistivity:ρ_0:{\"L\":3,\"M\":1,\"T\":-3,\"I\":-2,\"Theta\":0,\"N\":0,\"J\":0}",
@@ -144709,7 +144709,7 @@
     "target": "resistivity:ρ",
     "confidence": "speculative",
     "domainDescription": "(isFinite(unruh-acceleration) and unruh-acceleration >= 0) AND, on the piped temperature, (isFinite(residual-resistivity) and residual-resistivity >= 0 and isFinite(effective-mass) and effective-mass > 0 and isFinite(carrier-density) and carrier-density > 0 and isFinite(temperature) and temperature >= 0 and isFinite(syk-coefficient))",
-    "citation": "Unruh 1976 Phys. Rev. D 14:870 | Sachdev & Ye 1993 PRL 70:3339; Hartnoll 2015 Nature Phys. 11:54",
+    "citation": "Unruh 1976 Phys. Rev. D 14:870 | Legros et al. 2019 Nature Phys. 15:142 Eq. (1), Hartnoll 2015 Nature Phys. 11:54 Eqs. (12)–(14) for the distinct diffusion argument",
     "identificationUsed": "unruh-temperature->temperature",
     "aliasDispositionsUsed": [],
     "extraKeys": [

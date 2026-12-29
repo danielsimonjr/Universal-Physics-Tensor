@@ -315,3 +315,32 @@ describe('upt confront <be-NN> — the id explain prints', () => {
     expect(cap.lines.join('')).not.toMatch(/be-53/);
   });
 });
+
+it('reports material inferences individually, outside precision tests', async () => {
+  const cap = captureMerged();
+  expect(await runCli(['confront', 'be-23'], cap.io)).toBe(0);
+  const text = cap.lines.join('');
+  expect(text).toMatch(/Nd-LSCO .*inferred 0.7 ± 0.4 .*0.75 error bars/);
+  expect(text).toContain('no compatibility decision');
+  expect(text).not.toContain('within 1σ');
+  const json = captureMerged();
+  expect(await runCli(['confront', 'be-23', '--json'], json.io)).toBe(0);
+  const report = JSON.parse(json.lines.join(''));
+  expect(report.statisticDistribution).toMatchObject({ sigmaTests: 0, encodedReferences: 1 });
+  expect(report.result[0].rows).toHaveLength(7);
+});
+
+it.each(['be-16', 'be-38'])('keeps the %s reproduction out of the confrontation registry', async id => {
+  const cap = captureMerged();
+  expect(await runCli(['confront', id], cap.io)).toBe(1);
+  expect(cap.lines.join('')).toContain('no confrontation registered');
+});
+
+it('reports the inferred Planckian sample as a model-dependent table in testplan', async () => {
+  const cap = captureMerged();
+  expect(await runCli(['testplan', 'be-23'], cap.io)).toBe(0);
+  const text = cap.lines.join('');
+  expect(text).toContain('7 model-dependent inferences');
+  expect(text).toContain('no compatibility decision');
+  expect(text).not.toContain('qualitative or aggregate');
+});

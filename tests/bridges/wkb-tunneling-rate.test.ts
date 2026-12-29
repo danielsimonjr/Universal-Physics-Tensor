@@ -152,3 +152,33 @@ describe('paired Bohr-width review', () => {
     expect(result.uncertainty.comparedCount).toBe(1);
   });
 });
+
+it('isolates a frozen-prefactor splitting sensitivity from transmission, kinetics and input rounding', () => {
+  const review = fileURLToPath(new URL('../../tools/bohr-width-review.mjs', import.meta.url));
+  const cases = fileURLToPath(new URL('../../docs/research/bohr-width-validation/malonaldehyde-input.json', import.meta.url));
+  const run = spawnSync(process.execPath, [review, cases], { encoding: 'utf8' });
+  expect(run.status, run.stderr).toBe(0);
+  const [, result] = JSON.parse(run.stdout).cases;
+  expect(result.nominal.actual.exponent).toBeCloseTo(16.22, 7);
+  const split = result.splittingSensitivity;
+  expect(split.actualCmInverse).toBeCloseTo(50.7, 6);
+  expect(split.bohrCmInverse).toBeCloseTo(50.7 * Math.sqrt(result.nominal.comparison.transmissionRatio), 7);
+  expect(split.bohrCmInverse).not.toBeCloseTo(50.7 * result.nominal.comparison.transmissionRatio, 1);
+  expect(split.observedCmInverse).toBeCloseTo(647046.208e6 / 29979245800, 9);
+  expect(split.quotedErrorCmInverse).toBeCloseTo(0.019 / 29979.2458, 12);
+  // The 2025 abstract's MHz and cm⁻¹ figures differ well beyond rounding.
+  expect(Math.abs(647046.1640 / 29979.2458 - 21.583208818)).toBeGreaterThan(0.000000133);
+  expect(split.bohrMinusObservedCmInverse).toBeCloseTo(split.bohrCmInverse - split.observedCmInverse, 10);
+  expect(result.independentRate.status).toBe('unresolved');
+  expect(result.uncertainty.fractionMeaning).toContain('rounding');
+  expect(result.uncertainty.comparedFraction).toBe(1);
+  const guard = spawnSync(process.execPath, [review], { encoding: 'utf8', input: JSON.stringify({ cases: [
+    { ...result.nominal.inputs, mode: 'transmission', id: 'thin', actualWidthM: 1e-12,
+      splitting: { prefactorCmInverse: 1, observedCmInverse: 1, quotedErrorCmInverse: 0.01 } },
+  ] }) });
+  expect(guard.status, guard.stderr).toBe(0);
+  const [thin] = JSON.parse(guard.stdout).cases;
+  expect(thin.nominal.actual.status).toBe('refused');
+  expect(thin.nominal.bohr.status).toBe('admitted');
+  expect(thin.splittingSensitivity).toEqual({ status: 'refused' });
+});

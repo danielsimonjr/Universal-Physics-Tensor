@@ -61,23 +61,25 @@ where:
 
 **Bridge Equation 23: Strange Metal - Black Hole Duality (SYK Planckian dissipation)**
 
-> **Proof status as of 2026-10-01.** There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. The missing piece is the SYK Planckian linear-in-T resistivity.
-
-- **Status**: Speculative. **Reformulated 2026-05-06.** Replaced the algebraically-vacuous `ρ(T) = ρ_0 + AT + B √(ℏ/(k_B T τ_P))` form (where the third term collapses to `B · 1` under the definitional identity `τ_P · k_B T = ℏ`) with the canonical SYK / Planckian-dissipation linear-in-T resistivity. The `m*` carrier effective-mass prefactor is required by the canonical Drude+Planckian decomposition; without it SI dimensional analysis yields `m³/(s·C²)` rather than the required `Ω·m = kg·m³/(s·C²)`. The remaining `phenomenological-ansatz` known_issue is for the *bridge-equation framing* (using SYK Planckian dissipation as the condensed-matter ↔ holography duality), not for the linear-in-T phenomenology itself, which is empirically established (Bruin 2013 *Science* 339:804; Legros 2019 *Nature Phys.* 15:142). Maldacena-Stanford 2016 (arXiv:1604.07818) gives the emergent SL(2,R) conformal symmetry; the explicit Green's function form follows standard SYK textbook references.
-- **Context**: Planckian dissipation in strange metals: linear-in-T resistivity from a SYK / holographic relaxation rate `ℏ/τ ~ k_B T` (Sachdev-Ye-Kitaev limit; Hartnoll-Hofman holographic strange-metal phenomenology).
-- **Mathematical Formulation** (canonical Drude + SYK Planckian-dissipation form):
+The [catalog expression](../../data/bridge-catalog.json) assumes a normal metal
+with an additive residual resistivity and a linear transport rate. The proposed
+connection to holography is speculative. The transport parameterization is
 
 <img src="https://i.upmath.me/svg/%5Crho(T)%20%3D%20%5Crho_0%20%2B%20%5Cfrac%7Bm%5E*%20k_B%20T%7D%7Bn_e%20e%5E2%20%5Chbar%7D%20%5Ccdot%20%5Calpha_%7B%5Ctext%7BSYK%7D%7D" alt="\rho(T) = \rho_0 + \frac{m^* k_B T}{n_e e^2 \hbar} \cdot \alpha_{\text{SYK}}" />
 
-where:
+Here ρ₀ is the residual resistivity, m* the effective mass, n_e the carrier
+density and e the magnitude of the electronic charge. The Drude factor
+m*/(n_e e²) converts the rate α_SYK k_B T/ℏ to resistivity in Ω·m.
+The dimensionless α_SYK is an input. In particular, k_B T/ℏ sets a rate
+scale. The [chaos bound](https://arxiv.org/abs/1503.01409) constrains growth
+of an out-of-time-order correlator and contains a factor 2π. It does not fix
+the charge relaxation rate.
 
-- <img src="https://i.upmath.me/svg/%5Crho_0" alt="\rho_0" /> is the residual resistivity
-- <img src="https://i.upmath.me/svg/m%5E*" alt="m^*" /> is the carrier effective mass (Drude prefactor; required for SI dimensional consistency `[ρ] = Ω·m`)
-- <img src="https://i.upmath.me/svg/k_B%20T%2F%5Chbar" alt="k_B T/\hbar" /> is the Planckian relaxation rate (saturating the Maldacena–Shenker–Stanford chaos bound `λ_L ≤ 2π k_B T / ℏ`)
-- <img src="https://i.upmath.me/svg/n_e" alt="n_e" /> is the carrier density and `e` the electric charge
-- <img src="https://i.upmath.me/svg/%5Calpha_%7B%5Ctext%7BSYK%7D%7D" alt="\alpha_{\text{SYK}}" /> is a SYK-model dimensionless coefficient (~ O(1)) depending on the chosen SYK-q variant; for q=4 the conformal two-point function is `G(τ) ∝ |τ|^{-1/2}`
-
-This form (i) recovers the empirical linear-in-T strange-metal resistivity, (ii) commits to a specific microscopic origin (SYK Schwinger-Dyson at strong coupling) consistent with the Hartnoll-Hofman 2010 holographic momentum-relaxed strange-metal model (arXiv:0912.0008), and (iii) connects to black-hole physics via Maldacena-Stanford's emergent near-extremal-AdS₂ dual.
+[Hartnoll (2015), Eqs. 12–14](https://arxiv.org/pdf/1405.3651) uses a
+diffusion argument and describes the limits of a Drude interpretation.
+See the [scientific review](../research/Catalog-Judgments-Record.md#transport-and-scrambling)
+and [material data](../research/phase3-dataset-verification.md#transport-coefficients-for-be-23)
+for the distinction between scaling, measured slopes and microscopic mechanisms.
 
 ### Category G: Quantum Biology Bridges
 
@@ -122,22 +124,24 @@ where:
 
 **Bridge Equation 31: Causal Set - Continuum Limit**
 
-> **Proof status as of 2026-10-01.** There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. The missing piece is the Benincasa–Dowker d = 4 discrete Ricci scalar.
+The [catalog relation](../../data/bridge-catalog.json) estimates the four-dimensional
+Ricci scalar at an element p. For each past element y, count the elements strictly
+between y and p. N_k(p) is the number of y with exactly k such elements.
 
-<img src="https://i.upmath.me/svg/R%28p%29%20%3D%20%5Cfrac%7B4%7D%7B%5Csqrt%7B6%7D%7D%20%5Cell_P%5E%7B-2%7D%20%5Cleft%5B1%20-%20N_0%28p%29%20%2B%209%20N_1%28p%29%20-%2016%20N_2%28p%29%20%2B%208%20N_3%28p%29%5Cright%5D%20%5Cquad%20%28d%3D4%29" alt="R(p) = \frac{4}{\sqrt{6}} \ell_P^{-2} \left[1 - N_0(p) + 9 N_1(p) - 16 N_2(p) + 8 N_3(p)\right] \quad (d=4)" />
+<img src="https://i.upmath.me/svg/R%28p%29%20%3D%20%5Cfrac%7B8%7D%7B%5Csqrt%7B6%7D%7D%20%5Cell_P%5E%7B-2%7D%20%5Cleft%5B1%20-%20N_0%28p%29%20%2B%209%20N_1%28p%29%20-%2016%20N_2%28p%29%20%2B%208%20N_3%28p%29%5Cright%5D%20%5Cquad%20%28d%3D4%29" alt="R(p) = \frac{8}{\sqrt{6}} \ell_P^{-2} \left[1 - N_0(p) + 9 N_1(p) - 16 N_2(p) + 8 N_3(p)\right] \quad (d=4)" />
 
-- **Status**: Speculative. Benincasa-Dowker (arXiv:1001.2725) established discrete-to-continuum limits for causal set action and Ricci scalar. **Reformulated 2026-05-05:** replaced the originally-stated `R = (2/√π)(N/V^{2/4} - k_1 - k_2(ρ²ℓ_P⁴)^{1/4})` form — which contained both a `V^{2/4}→V^{1/2}` typo and a dimensional mismatch in the `(ρ²ℓ_P⁴)^{1/4}` term against Ricci-scalar dimensions `[L^{-2}]` — with the canonical Benincasa-Dowker d=4 inclusion-exclusion formula. The published Benincasa-Dowker (2010 *Phys. Rev. Lett.* 104:181301) form is additive (no sprinkling-density division). Status remains *speculative* because (a) the d≠4 generalization requires re-deriving coefficients and (b) using BD's discrete Ricci scalar as a *bridge equation* between causal-set discreteness and continuum spacetime — i.e., committing to causal-set dynamics as UPT's microstructure — is original to this catalog and is not in BD itself.
-- **Context**: Discrete to continuous spacetime transition
+[Benincasa and Dowker (2010), Eq. 2](https://arxiv.org/pdf/1001.2725#page=2)
+define the discrete wave operator B. Its continuum target is □ − R/2.
+Applying it to the constant field −2 gives the local estimator for R.
+[Dowker and Glaser (2013), Eqs. 2 and 40](https://arxiv.org/pdf/1305.2588)
+give the same factor. The coefficient 4/√6 belongs to B(−1), used in the
+action. See the [normalization review](../research/Catalog-Judgments-Record.md#curvature-and-regime-labels).
 
-- **Mathematical Formulation** (Benincasa-Dowker 2010, d=4):
-
-<img src="https://i.upmath.me/svg/R(p)%20%3D%20%5Cfrac%7B4%7D%7B%5Csqrt%7B6%7D%7D%20%5Cell_P%5E%7B-2%7D%20%5Cleft%5B1%20-%20N_0(p)%20%2B%209%20N_1(p)%20-%2016%20N_2(p)%20%2B%208%20N_3(p)%5Cright%5D" alt="R(p) = \frac{4}{\sqrt{6}} \ell_P^{-2} \left[1 - N_0(p) + 9 N_1(p) - 16 N_2(p) + 8 N_3(p)\right]" />
-
-where:
-
-- <img src="https://i.upmath.me/svg/N_k(p)" alt="N_k(p)" /> counts causal-set inclusive intervals of cardinality `k+2` below point `p` (dimensionless integer counts)
-- <img src="https://i.upmath.me/svg/%5Cell_P" alt="\ell_P" /> is the Planck length; the prefactor `4/√6` is the d=4 dimension-specific coefficient (different in d=2)
-- The d=2 form has different coefficients; numerical convergence studied in Glaser-Surya 2014 *Class. Quantum Grav.* 31:045007
+The source spacing ℓ sets the sprinkling density ℓ⁻⁴. The catalog uses the
+Planck length for this spacing by assumption. Recovering smooth curvature
+requires a suitable sprinkling mean and control of boundary contributions.
+Individual unsmeared samples may fluctuate strongly. Inferring cosmological
+dynamics or a specific underlying quantum theory remains speculative.
 
 The original form (preserved here as historical record):
 
