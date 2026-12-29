@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 400,
-    "totalTestFiles": 786,
+    "totalTestFiles": 787,
     "testedCount": 388,
     "directlyTestedCount": 354,
     "untestedCount": 12,
@@ -33510,6 +33510,7 @@
       "src/bridges/evaluation-errors.ts",
       "src/bridges/catalog-load.ts"
     ],
+    "tests/tools/site.test.ts": [],
     "tests/tools/test-coverage-columns.test.ts": [],
     "tests/tools/untracked-gate-inputs.test.ts": [],
     "tests/tools/unused-export-consumers.test.ts": [],

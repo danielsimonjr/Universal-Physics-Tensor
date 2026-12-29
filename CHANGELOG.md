@@ -14,6 +14,8 @@ from v0.1.0 onward.
 
 ### Documentation
 
+- Add a project website and a searchable API reference so readers can find the source for each public entry. Build both pages with `bun run docs:site` and deploy the checked artifact through GitHub Pages.
+
 - Archive the 6.0.0 integration design with its completed phases. Link the [tools guide](tools/README.md) to the scripts and their inputs.
 - Move completed plans, older task ledgers and frozen audits into the [documentation archive](docs/archive/README.md). Check local links, archived hashes and executable examples in a [focused workflow](.github/workflows/docs-only.yml) on changes confined to `docs/`.
 - Reconcile the poster with Appendix A of *Physics Equation Atlas: Blueprint v2*. The manuscript identifies fourteen checks. UPT’s additional integration check remains independent.

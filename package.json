@@ -57,6 +57,7 @@
     "physjs:table": "bun scripts/generate-physjs-table.ts",
     "docs:cli": "bun scripts/cli-reference.ts",
     "docs:api": "bun scripts/api-reference.ts",
+    "docs:site": "bun scripts/generate-site.mjs",
     "audit:plans": "bun tools/plan-doc-audit/audit.ts",
     "layer:check": "bun tools/layer-order/check.ts",
     "atlas:formal-gate": "bun tools/formalref-axiom-gate/gate.ts",

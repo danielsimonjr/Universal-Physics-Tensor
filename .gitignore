@@ -4,6 +4,7 @@ node_modules/
 # two lockfiles disagree; CI uses `bun install --frozen-lockfile`.
 
 # Build outputs
+/site/
 dist/
 *.tsbuildinfo
 # Orphan tsc emits in tests/ — guard against re-emission if a src/ module

@@ -15,6 +15,8 @@ See the [completed engineering tasks](docs/archive/engineering.md) and the
 
 No unassigned implementation tasks.
 
+- [x] Build a project website with a searchable public API reference and a support link.
+
 ## Tracked follow-ups
 
 The linked issues record the questions, evidence and limitations. A completed review can leave the underlying physical claim unresolved.
