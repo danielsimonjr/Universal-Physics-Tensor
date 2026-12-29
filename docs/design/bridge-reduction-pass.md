@@ -1,14 +1,9 @@
 # Bridge reduction pass
 
-Design for a recurring pass that looks for a smaller generating set of the
-bridge catalog: the equations from which the others follow by algebra, and
-which of those generators are the cross-domain ones. This note is the
-design. It changes no code, no catalog row, no canonical entry, no
-composition edge, and no cell of the composition table. Approval, and any
-later implementation, are recorded outside this file. Landing the note does
-not authorize the pass. A run becomes work when the owner accepts this note
-and an `ACTIVE.md` task names that run. Publishing the package is the
-owner's job.
+**Archived proposal.** The design-only assignment in `ACTIVE.md` covers
+the search for a smaller generating set of bridge equations and the
+classification of cross-domain generators. No run is authorized. The
+algorithm, report and schema extensions below are proposals.
 
 ## Decisions this note joins
 
@@ -239,13 +234,9 @@ derivation theorem, stays unmarked.
 
 ## Catalog and schema
 
-`type` is required on every catalog record. The JSON schema is
-`schemaVersion` 3. `derivedFrom` and `basis` stay off the record until a
-derivation theorem is pinned. A consumer that ignores unknown fields still
-reads a record that carries `type`.
-
-`CatalogEntry` carries `type`. `derivedFrom` and `basis` are optional on
-that type. `basis: false` is not a state the record carries.
+The catalog requires `type`. The proposed extension would allow
+`derivedFrom` and `basis` only after verification of the corresponding
+derivation. It would never store `basis: false`.
 
 | Field | Type | Who writes it |
 |---|---|---|
@@ -356,8 +347,7 @@ minimum. Counts live in that report and, when a run is accepted, in
 One UPT pull request follows an accepted report, and only then: the
 derivation theorems in `lean/` and their manifest entries (no `sorry`),
 the regenerated index and table, the generated `derivedFrom` and `basis`
-fields, and the report. No hand-written derivation field. Before 11.0.0
-these were two pull requests, PhysJS and then UPT.
+fields, and the report. Generate derivation fields from the reviewed source.
 
 This note does not open that pull request.
 
@@ -550,33 +540,16 @@ False friends a latex scan picks up and this table leaves out:
    `derivedFrom`?
 9. **Direct proofs.** Does the equation theorem stay beside the derivation
    theorem, as this note says, or does a pinned derivation replace it?
-10. **Schema.** `type` is required at `schemaVersion` 3. Do `derivedFrom`
-    and `basis` stay optional, and does the manifest stay
-    `physjs-bridge-manifest/v1` with one new nested object? Is `derivedFrom`
-    the `be-<n>` key, rather than the integer spelling `dependencies`
-    already uses?
+10. **Schema.** Should the proposed `derivedFrom` field use the
+    `be-<n>` key or the integer spelling of `dependencies`? Would a
+    nested object require a change to `upt-lean-manifest/v1`?
 11. **Avogadro.** Confirm that Avogadro's number and the Faraday constant
     stay outside the linking-constant graph until a catalog formula
     displays them.
 
-## API and version
+## Proposed API boundary
 
-No public name is added or removed by this note. `package.json` is
-unchanged.
-
-`CatalogEntry` requires `type` and leaves `derivedFrom` and `basis`
-optional. A reader treats a missing `derivedFrom` or `basis` as unclassified.
-A missing `type` is a rejected record. `deriveEvidence`, `catalogEvidenceInput`,
-and the evidence tags are unchanged, because a derivation is a reduction and
-a reduction lights no tag. `type` does not light a tag.
-
-The catalog file is `data/bridge-catalog.json` at `schemaVersion` 4.
-`derivedFrom` and `basis` remain optional in that schema.
-
-No new CLI command is part of this note. A report file is the output.
-If a later task exports a TypeScript type for the report, that export is
-additive and is named in that task.
-
-The release that first ships the fields is the owner's tag, after the
-UPT pull request that contains the generated fields has merged. This note
-does not choose the version number.
+Preserve the required `type` in `data/bridge-catalog.schema.json`.
+Treat an absent `derivedFrom` or `basis` as unclassified. Neither
+field may change `deriveEvidence`, `catalogEvidenceInput` or evidence
+tags. The proposed output is a report file. It requires no CLI command.

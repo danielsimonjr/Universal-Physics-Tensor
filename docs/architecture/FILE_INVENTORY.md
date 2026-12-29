@@ -12,10 +12,9 @@ The census is the set of source files that git tracks. Build output, `node_modul
 ignored scratch files are absent because git does not track them. The tool does not guess
 from a directory name.
 
-The scope of this document is the **whole repository**: 1297 source files. The library
-alone is smaller. `src/` holds 400 TypeScript files, and `bun run docs:deps` counts the same
-400. The zone `src` below counts 405 files: the 400 files under `src/`, the launcher
-`bin/upt.mjs`, the smoke entry `test-example.js` and three workbench files.
+The census covers the **whole repository**. The `src` zone includes the library, workbench
+and executable entry points. To count the library alone, use `bun run docs:deps`,
+which reads the `src/` directory.
 
 ## By zone
 
@@ -23,15 +22,12 @@ alone is smaller. `src/` holds 400 TypeScript files, and `bun run docs:deps` cou
 |---|---|---|
 | `tests` | 828 | The vitest suite under `tests/` |
 | `src` | 405 | The library, the CLI and the physics catalog code, plus the workbench, `bin/upt.mjs` and `test-example.js` |
-| `tools` | 44 | Repository tooling: 23 files under `tools/` and 21 files under `scripts/` |
+| `tools` | 44 | Repository tooling under `tools/` and `scripts/` |
 | `benchmarks` | 17 | `bench/*.bench.ts` and their fixture, run by `npm run bench` |
 | `examples` | 1 | `examples/basic-usage.ts` |
 | `docs` | 1 | One script under `docs/persona-sessions/` |
 | `config` | 1 | `vitest.config.ts` |
 | **Total** | **1297** | |
-
-**Tests outnumber source files: 828 against 405.** The ratio fits a repository whose claims
-are physical: a wrong number is a wrong prediction, not a cosmetic defect.
 
 ## The two orphans in the root package and two in the workbench
 
@@ -45,8 +41,7 @@ A file that no import reaches can still run.
 | `workbench/build.mjs` | The `workbench` script runs this offline page generator. | **Live.** |
 | `workbench/explorer.ts` | The generator passes this entry point to the browser bundler. | **Live.** |
 
-**All four are live.** Two reading errors would make the count much worse, and
-the tool avoids both:
+Check how the scanner treats entry points and benchmarks before classifying a file.
 
 - If the launcher's entry cannot be resolved, the whole `src/cli/` subtree looks orphaned. The
   tool recovers `src/cli/main.ts` as a root from `bin/upt.mjs` (see the `bin/upt.mjs` row above).

@@ -77,6 +77,6 @@ Severity: **W** = wrong or silently misleading about physics;
 - Fixing W4–W7 in this note (docs only; Mothership triage).
 - npm-package / published tarball contents.
 
-## Disposition
+## Severity assessment
 
-Open for Mothership triage. Suggested severity order: **W4 → W5 → W6 → W7**, then L5–L8.
+The review ranked the findings in this order. **W4 → W5 → W6 → W7**, then L5–L8.

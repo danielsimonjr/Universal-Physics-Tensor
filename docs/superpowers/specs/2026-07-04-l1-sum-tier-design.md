@@ -1,7 +1,6 @@
 # L1-Sum Canonical Tier — Design
 
-**Date:** 2026-07-04 · **Status:** ✅ **BUILT (5 laws, `28ea229`).** Vet YELLOW
-→ pilot passed → shipped. Honest outcome recorded below.
+See the pilot measurements at `28ea229`.
 
 ## Outcome (2026-07-04)
 
@@ -23,8 +22,8 @@
   sum/transcendental-aware — but no catalog bridge is Bernoulli/decay-shaped;
   scan-hits are dimensional-only). So the honest value is **reference-
   completeness**, NOT bridge-validation. Stated without inflation in the CHANGELOG.
-- **Scope shipped:** 5 famous non-monomial laws (Bernoulli, radioactive decay,
-  photoelectric, Carnot efficiency, Boltzmann factor). Registry 93 → 98.
+- **Pilot scope:** five non-monomial laws (Bernoulli, radioactive decay,
+  photoelectric, Carnot efficiency, Boltzmann factor).
 - **L2 field-equation tier NOT built** (Einstein-only node + read-by-nothing =
   E-layer trap), per the grounding.
 
@@ -37,8 +36,7 @@ OUT of scope** — grounding proved it's inert (FieldEquationNode is Einstein-on
 
 ## Goal
 
-Encode the NON-monomial backlog laws — the sums and transcendentals the v0.34.0
-L0 expansion deliberately excluded — as `CanonicalEquation` entries carrying a
+Encode the NON-monomial backlog laws — the sums and transcendentals the L0 expansion deliberately excluded — as `CanonicalEquation` entries carrying a
 full **L1 scalar-AST** (`scalarAst`) with `dimensional.monomial = null`. This
 extends the canonical reference beyond monomials to the famous algebraic laws
 (Bernoulli, Carnot, decay, photoelectric, …) that dimensional analysis alone

@@ -64,7 +64,7 @@ The catalog **is checked by the dimensional validator for the AST-encoded subset
 
 ## II. Cross-domain bridges
 
-> **Scope note:** The specification writes up the 40 cross-domain bridges in the catalog. This section holds the ones in categories A–E. A standard bridge is a catalog record in `data/bridge-catalog.json` and has no heading here. Bridge Equations 1–10 are the diagonal laws (Schrödinger, Newton's laws, Maxwell's equations, Einstein field equations, the Standard Model Lagrangian) and are not catalogued individually.
+> **Scope note:** The specification writes up the cross-domain bridges in the catalog. This section holds the ones in categories A–E. A standard bridge is a catalog record in `data/bridge-catalog.json` and has no heading here. Bridge Equations 1–10 are the diagonal laws (Schrödinger, Newton's laws, Maxwell's equations, Einstein field equations, the Standard Model Lagrangian) and are not catalogued individually.
 
 > **Status labels used in this document:**
 > - **Established:** Well-known result from mainstream physics literature, correctly stated.

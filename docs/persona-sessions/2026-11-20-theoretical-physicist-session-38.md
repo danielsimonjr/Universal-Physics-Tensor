@@ -3,7 +3,6 @@
 Persona: Theoretical physicist (outside the rotation)
 Area: quantum, field-theory and statistical-mechanics bridges
 Package under test: universal-physics-tensor@16.0.0 (installed from npm)
-Next persona: Condensed-matter physicist (rotation position 2 of 7, after session 19)
 
 A model persona ran this round against the published package, not a human reviewer. The persona works in closed forms, limits and conventions. It learns the package from the README, the help text and the error messages only. It ran in an empty directory: `npm i universal-physics-tensor@16.0.0`. `npm ls` and `upt version` printed 16.0.0. Node was v26.13.0. Sessions 33 to 38 ran in parallel, one subject area each. Each bug below was reproduced on a second, separate install before its issue was filed. Known issues #684, #736 to #760 and #762 to #779 were not reported again.
 

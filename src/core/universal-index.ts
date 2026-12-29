@@ -26,9 +26,8 @@
  */
 
 /**
- * The four physics-axis namespaces v0.7.0 ships in the `Axes`
- * registry. Plus two integer axes (`dimension`, `topology`) that
- * are not enumerable (see Phase 0 axis census).
+ * Axis names include the physics namespaces in `Axes` and two
+ * non-enumerable integer axes, `dimension` and `topology`.
  *
  * @public
  */

@@ -1,6 +1,5 @@
 # BE-35 × 3D Ising — Conformal-Bootstrap Confrontation: Design
 
-**Date:** 2026-07-04 · **Status:** r2 — vet-confirmed GREEN (Adam + Eve). BUILD.
 Predicted ν = 0.629971(4) (KPSV16 bootstrap, via Δ_ε = 1.412625). Observed
 ν = 0.630(2) EXPERIMENTAL (Pelissetto & Vicari 2002, fluid critical points) — both
 reviewers required the experimental value, NOT Monte-Carlo (bootstrap-vs-MC is
@@ -27,9 +26,8 @@ not a precision stress-test.
   measurement of a real critical system — but experiment cannot resolve the
   bootstrap's 5-digit precision, so it is a consistency confirmation.
 
-## (original draft below)
+## Archived proposal for comparison with the review
 
-**Status:** r1 — DRAFT, awaiting Adam/Eve data-confirmation vet.
 **Program:** grow the evidence spine (the "better option" — real data over decoy
 connectors). Confronts an OPEN established bridge (BE-35) on a famous, precisely-
 measured result. Mirrors the BE-21/BE-23 pattern (a cited theory value as the
@@ -84,8 +82,7 @@ honest stance as BE-21 citing 1/4π), not a number I computed from the AST.
 
 Mirror `be21-kss-confrontation.ts`: `src/bridges/be35-bootstrap-confrontation.ts`
 (OBSERVED const + predicted const + `confrontBE35()` returning a value-kind result),
-register in `confrontations.ts` (kind `value`; DATA_CONFRONTED_IDS auto-projects
-7 → 8), add a test, add to the public surface, regenerate catalog-json +
+register the value outcome, check the `DATA_CONFRONTED_IDS` projection, and regenerate catalog-json +
 confront/coverage goldens. Gate + DGT.
 
 ## Go/no-go

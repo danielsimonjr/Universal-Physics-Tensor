@@ -44,10 +44,9 @@ cycle: `src/canonical/linkage.ts` to `src/composition/expr-eval.ts`, and
 `src/numerical/tensor-engine.ts`.
 
 Evidence tags stay derived. `deriveEvidence` is the only way a tag appears.
-No step calls it on a chain candidate. A chain stays provisional until a
-PhysJS proof exists. UPT does not run Lean. A bridge is proved when the
-proof is in PhysJS and the formal-reference procedure in `WORKFLOWS.md` has
-vendored it.
+Keep a chain candidate provisional. The [verification procedure](../../WORKFLOWS.md)
+checks local Lean declarations against the [manifest](../../formal/lean/manifest.json).
+Require a reviewed formal reference for the exact statement before deriving evidence.
 
 The composition table stays the under-approximation in
 `src/relations/composition-table.ts`. A silent cell stays silent. Widening a
@@ -427,8 +426,8 @@ removes it.
 
 ### 8. Tests cover the pieces and do not cover the joint
 
-About 600 test files. Atlas, bridges, composition, CLI, dimensional, and
-numerical each have a large suite. The chain has
+Exercise the boundaries across atlas, bridges, composition, CLI, dimensional and
+numerical modules. The source comparison uses
 `tests/atlas/chain-pipeline.test.ts`,
 `tests/atlas/chain-pipeline-catalog.test.ts`,
 `tests/composition/chain-regime.test.ts`,

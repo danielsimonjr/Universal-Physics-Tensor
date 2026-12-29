@@ -24,6 +24,7 @@ The document holds no source counts. `DEPENDENCY_GRAPH.md`, `TEST_COVERAGE.md` a
 | `relations` | Shared relation vocabulary that the atlas shims re-export | the types `RelationContract` and `Conventions` from `src/index.ts`; the values through atlas and `cli-api` |
 | `cases` | Applied-case evaluators (`upt evaluate case-*`) | `APPLIED_CASES` through `cli-api`. The package root does not export it |
 | `core` | `UniversalTensor`, SI constants, labeled tensors, hashing | constants and tensor types |
+| `visualization` | SciEngJS formats numerical results as LaTeX | `formatQuantityLatex` on `./visualization/notation` |
 | `diff` | Bridge gradients: the exact derivative of the right-hand-side tree through MathTS `compileScalarGradient`, and central finite differences | gradient helpers that the root exports |
 
 `MathTSEngine` (`src/numerical/mathts-engine.ts`) is the only class in `src/` that implements `TensorEngine`.
@@ -221,13 +222,13 @@ The canonical target is `erasure-energy`. The graph quantity is `landauer-erasur
 
 ### Names that more than one file declares
 
-Three groups of names have more than one declaration:
+Read repeated names according to their role.
 
 - `command` is one declaration for each CLI command module, by the registration convention.
-- `sha256Hex` is a function in `src/composition/canonical-json.ts` and in `src/core/hash.ts`.
-- Ten type names are forwarding aliases between `src/atlas/{types,composition-table,regime}.ts` and the files in `src/relations/`.
+- `src/composition/canonical-json.ts` re-exports `sha256Hex` from `src/core/hash.ts`.
+- Type aliases forward declarations between `src/atlas/{types,composition-table,regime}.ts` and the files in `src/relations/`.
 
-`duplicate-symbols.md` is the generated list.
+[Duplicate symbols](duplicate-symbols.md) explains how to interpret the generated name groups.
 
 ---
 

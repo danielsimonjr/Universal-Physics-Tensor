@@ -1,9 +1,7 @@
-# Discovery-Hardening Phase 2 (v0.32.0): Axis-Compatibility Falsifier + Honest Connectivity — Design
+# Discovery-Hardening Phase 2: Axis-Compatibility Falsifier + Honest Connectivity — Design
 
-**Date:** 2026-07-02 · **Status:** r3 — r2 was Adam GREEN, but the Phase-2
-Task-0 verification gate measured a substrate that invalidates r2's premises
-(see "Corrected substrate"); r3 pivots D2 from tag-ADDITION to tag-AUDIT and
-reorders audit-before-gate. Pending Adam+Eve re-vet.
+Audit the substrate before applying the axis gate. Use the Task-0 measurements below.
+
 **Program:** `2026-07-02-discovery-hardening-program-design.md` Phase 2 (P1 + P6)
 **Substrate recon:** r1 recon verified at `b8e97cb`; r3 corrections measured
 by Task 0 (`.superpowers/sdd/phase2/task-0-report.md`) and controller-verified
@@ -150,11 +148,8 @@ agree: one quantity cannot be both `scale:'quantum'` and
   Dirac-style coincidence survives for physicist eyes.
 - **Union-growth caveat (Eve #2, accepted as documentation + ordering):**
   adding `'axis-clash'` to `VettedCandidate['verdict']` breaks downstream
-  exhaustive switches at type-check time. 0.x minor per repo practice, but
-  the CHANGELOG carries an explicit TypeScript exhaustive-switch note, and
-  the union-growth commit precedes the D5 root co-export commit. Major bump
-  / feature flag rejected as disproportionate at 0.x (grounds: precedent —
-  v0.13/v0.14 grammar unions grew the same way).
+  exhaustive switches at type-check time. Document the compatibility risk and
+  update the affected switches before exposing the expanded union.
 
 ### D2 — Attribute AUDIT tranche (r3 pivot: the tags exist; review them)
 
@@ -351,5 +346,4 @@ PHYSICS_MAP/help-text fallout checklist (Eve #4). Rejected with grounds:
 Eve #1's mechanics (the ledger stores human verdicts only; no funnel-verdict
 string exists to go stale — the folded residue is the golden/benchmark
 same-commit check); Eve #3's sidecar registry (attributes field is the
-single source of truth); major-bump/feature-flag for the union growth
-(0.x precedent).
+single source of truth) and adding a feature flag for union growth.

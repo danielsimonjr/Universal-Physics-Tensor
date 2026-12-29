@@ -8,7 +8,7 @@
 
 **Target:** Universal Physics Tensor Framework, v0.6.0 → v1.0.
 
-**Status of this revision:** Replaces the prior `UPT-v0.7-Proposals.md` (May 22, 2026, earlier in this session). The earlier draft was written without direct knowledge of MathTS internals and underestimated what was already shipped — particularly around AD, expression compilation, and the workbook runtime. This revision is grounded in the MathTS CHANGELOG and reflects what is actually available to UPT today.
+Use the cited MathTS sources to check support for automatic differentiation, expression compilation and the workbook runtime before choosing an adapter.
 
 **Honest scope note:** I read the MathTS CHANGELOG end to end but was unable to fetch individual source files directly (GitHub `/tree/` URLs are robots-blocked; raw URLs require prior appearance in fetch results). Where this revision quotes function signatures, they are from the CHANGELOG’s “Added” entries, which name signatures precisely (e.g. `reverseGrad(fn, x, cotangent?) → { value, gradient }`). Where this revision sketches TypeScript code consuming MathTS APIs, the code is illustrative and would need light adjustment against the real `src/index.ts` exports of each package.
 
@@ -149,11 +149,11 @@ The point: UPT contributes *identity* and *physical meaning* on top of MathTS’
 
 ### 2.4 Acceptance criteria
 
-- [ ] `UniversalIndex<Axis>` type with branded ID.
-- [ ] `Axes` registry populated with current v0.6 scales (4), forces (5), symmetries (4 + placeholder for `galilean`/`susy` cleanup), information measures (4), dimensional categories, topological classes.
-- [ ] `LabeledTensor` class with `contract()`, `transpose(axisMap)`, `reshape()` operations that compose down to MathTS `Tensor.einsum` / `Tensor.transpose` / `Tensor.reshape`.
-- [ ] All 42 v0.6 bridges re-register through Index objects.
-- [ ] Codemod in `tools/migrate-strings-to-indices.ts` for downstream consumers.
+- `UniversalIndex<Axis>` type with branded ID.
+- `Axes` registry populated with current v0.6 scales (4), forces (5), symmetries (4 + placeholder for `galilean`/`susy` cleanup), information measures (4), dimensional categories, topological classes.
+- `LabeledTensor` class with `contract()`, `transpose(axisMap)`, `reshape()` operations that compose down to MathTS `Tensor.einsum` / `Tensor.transpose` / `Tensor.reshape`.
+- All 42 v0.6 bridges re-register through Index objects.
+- Codemod in `tools/migrate-strings-to-indices.ts` for downstream consumers.
 
 -----
 
@@ -226,10 +226,10 @@ Three v0.7 flux rules:
 
 ### 3.5 Acceptance criteria
 
-- [ ] `UniversalTensor` with `Map`-backed sparse catalog.
-- [ ] All 42 v0.6 bridges fit through the three v0.7 flux rules.
-- [ ] `populatedCells()`, `populatedCount()`, `unpopulatedNeighborhoods()`, `fluxDiagnostics()` exposed.
-- [ ] Query benchmarks: single-coordinate lookup O(1) average; full iteration O(populated).
+- `UniversalTensor` with `Map`-backed sparse catalog.
+- All 42 v0.6 bridges fit through the three v0.7 flux rules.
+- `populatedCells()`, `populatedCount()`, `unpopulatedNeighborhoods()`, `fluxDiagnostics()` exposed.
+- Query benchmarks: single-coordinate lookup O(1) average; full iteration O(populated).
 
 -----
 
@@ -305,9 +305,9 @@ function compose(L: LawEntry[], B: BridgeEntry[], E: EmergenceEntry[]): Universa
 
 ### 4.3 Acceptance criteria
 
-- [ ] `Cell` discriminated union defined; switch-exhaustive at every consumption site (lint-enforced via `@typescript-eslint/switch-exhaustiveness-check`).
-- [ ] No public API exposes `cell1 + cell2`.
-- [ ] README footnote about “+” reframed: “the type system encodes this — see `src/core/cell.ts`.”
+- `Cell` discriminated union defined; switch-exhaustive at every consumption site (lint-enforced via `@typescript-eslint/switch-exhaustiveness-check`).
+- No public API exposes `cell1 + cell2`.
+- README footnote about “+” reframed: “the type system encodes this — see `src/core/cell.ts`.”
 
 -----
 
@@ -383,10 +383,10 @@ The earlier draft proposed building an `eq` template literal parser as new UPT w
 
 ### 5.4 Acceptance criteria
 
-- [ ] `BridgeSum.add()` + `compile()` operational.
-- [ ] `liftToUptAst()` round-trips every operator class used in the v0.6 42-bridge catalog.
-- [ ] Dimensional check at compile time, with errors pointing to the source location.
-- [ ] Round-trip test: every v0.6 bridge can be re-expressed as a `BridgeDraft`, compiled, and shown equivalent under `evaluate` to its current hand-built AST form.
+- `BridgeSum.add()` + `compile()` operational.
+- `liftToUptAst()` round-trips every operator class used in the v0.6 42-bridge catalog.
+- Dimensional check at compile time, with errors pointing to the source location.
+- Round-trip test: every v0.6 bridge can be re-expressed as a `BridgeDraft`, compiled, and shown equivalent under `evaluate` to its current hand-built AST form.
 
 -----
 
@@ -447,10 +447,10 @@ Internally, `defineRegime` adds to the `Axes.scale` namespace at module load tim
 
 ### 6.3 Acceptance criteria
 
-- [ ] `defineRegime`, `defineSymmetry`, `defineInformationMeasure`, `defineDimensionalCategory`, `defineTopologicalClass` operational.
-- [ ] Example downstream package in `examples/extending-uptf/`.
-- [ ] All v0.6 placeholder cases (`galilean`, `susy`) re-expressed as built-in extensions via the same API the third-party extensions use.
-- [ ] Provenance recorded and surfaced on the cells that consume the extension.
+- `defineRegime`, `defineSymmetry`, `defineInformationMeasure`, `defineDimensionalCategory`, `defineTopologicalClass` operational.
+- Example downstream package in `examples/extending-uptf/`.
+- All v0.6 placeholder cases (`galilean`, `susy`) re-expressed as built-in extensions via the same API the third-party extensions use.
+- Provenance recorded and surfaced on the cells that consume the extension.
 
 -----
 
@@ -486,10 +486,10 @@ One small refinement: if bridges with numerical content can be *evaluated* (via 
 
 Research acceptance criteria, not engineering:
 
-- [ ] Composition rule defined and published as a UPT internal spec document.
-- [ ] Calibration on ≥3 known cross-scale derivations.
-- [ ] Stress-test on ≥2 known-subtle cases.
-- [ ] Public RFC milestone post inviting physicist commentary before promoting any composite bridge to the catalog.
+- Composition rule defined and published as a UPT internal spec document.
+- Calibration on ≥3 known cross-scale derivations.
+- Stress-test on ≥2 known-subtle cases.
+- Public RFC milestone post inviting physicist commentary before promoting any composite bridge to the catalog.
 
 -----
 
@@ -589,10 +589,10 @@ These remain useful but become a `tools/export-sympy/` script that walks compile
 
 ### 8.7 Acceptance criteria
 
-- [ ] All 42 v0.6 bridges re-expressed as `.mtsw` workbooks.
-- [ ] CI runs `mtsw run` on every bridge workbook; build + verify pass.
-- [ ] SymPy exporter ships in `tools/export-sympy/`.
-- [ ] Documentation: “Authoring a bridge: a workbook walkthrough” tutorial.
+- All 42 v0.6 bridges re-expressed as `.mtsw` workbooks.
+- CI runs `mtsw run` on every bridge workbook; build + verify pass.
+- SymPy exporter ships in `tools/export-sympy/`.
+- Documentation: “Authoring a bridge: a workbook walkthrough” tutorial.
 
 -----
 
@@ -657,10 +657,10 @@ This is roughly 1-2 weeks of work: the wrapping, the parameter packing/unpacking
 
 ### 9.5 Acceptance criteria
 
-- [ ] `differentiableEvaluator()` operational on the v0.6 catalog.
-- [ ] Forward-mode gradients verified against analytic derivatives on ≥3 bridges with known closed forms.
-- [ ] Reverse-mode gradients verified on the same set.
-- [ ] Tutorial: “Bridge parameter inference with mathts-autograd.”
+- `differentiableEvaluator()` operational on the v0.6 catalog.
+- Forward-mode gradients verified against analytic derivatives on ≥3 bridges with known closed forms.
+- Reverse-mode gradients verified on the same set.
+- Tutorial: “Bridge parameter inference with mathts-autograd.”
 
 -----
 
@@ -700,42 +700,12 @@ Per the v0.6 README’s own framing: “Collaboration with physics researchers �
 
 ## 11. Sequencing
 
-### v0.7 — “Foundation Consolidation”
-
-All proposals at this version are UPT-internal, with no MathTS upstream dependencies:
-
-- Proposal 1: Intelligent Index layer wrapping einsum-style tensors.
-- Proposal 2: Sparse semantic catalog (`Map<IndexTuple, Cell>`) with three flux rules.
-- Proposal 3: Typed `Cell` discriminated union.
-- Proposal 4: Bridge DSL building on `mathts-expression.compileExpr`.
-
-**Theme:** every existing capability still works, but the architecture is now what it should be. No new physics, structural rigor and contribution-readiness.
-
-### v0.8 — “Extension Surface Expansion”
-
-- Proposal 5: `RegimeType` extension system.
-- Proposal 6 Phase A: define what bridge composition means.
-- Promote v0.7 flux rules from warning to error after a catalog audit pass.
-
-**Theme:** third-party regimes become possible; composition research begins.
-
-### v0.9 — “Authoring and Calibration”
-
-- Proposal 7: Bridges-as-workbooks. All v0.6 bridges re-expressed in `.mtsw`.
-- Proposal 8: Bridge parameter differentiation via `mathts-autograd`.
-- Proposal 6 Phases B-C: calibration on known derivations, stress-test on known-subtle cases.
-
-**Theme:** physicists can author bridges in workbooks; bridges can be parameter-differentiated; composition is calibrated.
-
-### v1.0 — “Methodological Publication”
-
-- Proposal 6 Phase D: hypothesis generation enabled.
-- White paper: “UPT as a Compositional Framework for Cross-Regime Physics Claims.”
-- First targeted outreach to a sympathetic physics group.
-
-**Theme:** UPT moves from “interesting engineering project” to “candidate methodological contribution.”
-
------
+| Design area | Dependencies and review criteria |
+|---|---|
+| Foundations | Proposals 1–4 connect intelligent indices, sparse cell storage, a typed cell union, and a bridge DSL. Preserve runtime behavior when changing the representation. |
+| Extension points | Proposal 5 depends on well-defined index and cell types. Audit the catalog before making a flux rule mandatory. Define composition in Proposal 6 Phase A before testing it. |
+| Authoring and calibration | Evaluate Proposal 7 workbooks and Proposal 8 automatic differentiation on independent examples. Calibrate composition on known derivations, then test known failure cases in Proposal 6 Phases B–C. |
+| Research | Require the Phase D hypothesis-generation criteria before making a methodological claim. Publication and external outreach require a separate decision. |
 
 ## 12. The MathTS:UPT Layering Insight (Standalone Section)
 

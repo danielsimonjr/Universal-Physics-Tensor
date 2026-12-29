@@ -1,5 +1,5 @@
 /**
- * Scalar `ExprNode` value evaluator (v0.12 symbolic composition).
+ * Scalar `ExprNode` value evaluator.
  *
  * Numerically evaluates a SCALAR `ExprNode` (the `symbol` / `op` /
  * `transcendental` / `abs` arms) given leaf values. The dimensional validator infers

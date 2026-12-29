@@ -16,15 +16,10 @@ norm — an error invisible in the arithmetic, which is why `boundPath` gates it
 by comment. A hyperedge has the same exposure with more inputs: a Derivation over four premises has
 four chances to pool an incompatible context and one composite number that will look fine.
 
-**⚠ THE PLAN'S COUNT CLAIM IS A HYPOTHESIS, NOT A FACT.** The plan states that no test pins the
-canonical count at 103 and that the number lives only in `CHANGELOG.md`, `ROADMAP.md` and the
-architecture docs. **That list of places is unverified, and this repo has twice been bitten by a
-number restated in several places where the stated list was incomplete** — the CLI command count
-was in FOUR locations, two of which disagreed with each other by four. The count to trust is the one
-MEASURED against the live registry, together with every literal found by grep. Whatever it turns
-out to be, adding L1 entries must be gated the way the command count now is: a test that asserts
-each prose figure against the LIVE registry, never against a literal, because a literal in the test
-is one more place to rot.
+Measure canonical coverage against the live registry. When adding L1 entries,
+check prose counts with the [registry consistency test](../../tests/canonical/canonical-count-prose.test.ts).
+Review any newly introduced counts for inclusion in the test so that it compares
+each figure to the registry without maintaining a second expected total.
 
 ---
 

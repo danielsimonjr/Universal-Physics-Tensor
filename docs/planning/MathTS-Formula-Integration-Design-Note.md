@@ -9,7 +9,7 @@
 > working assembly. Written against a live investigation of the installed
 > MathTS packages (versions and the exact blocker are recorded below).
 >
-> Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`. The implementation is `src/numerical/formula-mathts.ts` and
+> The implementation is `src/numerical/formula-mathts.ts` and
 > `src/numerical/formula-registry.ts`; dimensional checking of user formulas (§5) is
 > `Formula-Dimensional-Check-Design-Note.md`.
 

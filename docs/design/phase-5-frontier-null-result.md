@@ -1,10 +1,7 @@
 # Frontier and null-result output
 
 Design for one readable account of what the catalog does not connect and
-of what was examined and did not become a connection. The release slot is
-recorded in `todo.md`. This note is the design. No implementation follows
-from the file existing. Approval and what has landed are recorded outside
-this file.
+of what was examined and did not become a connection.
 
 This is the discovery-program item whose output is a coincidence-rejection
 catalog and a frontier map. It is not the atlas invalid-bridge benchmark,
@@ -90,8 +87,6 @@ change.
 - Marking an established bridge as a null result fails the first
   test. Omitting the empty-list text fails the third.
 
-## 5. Approval
+## 5. Implementation references
 
-Approval of this note accepts the two lists, the refusal to invent an
-observation, and the refusal to change a score. It does not accept an
-implementation, an adjudication of a contested bridge, or a release.
+See `src/cli/commands/frontier.ts` and `tests/cli/frontier.test.ts`.

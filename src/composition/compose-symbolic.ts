@@ -1,5 +1,5 @@
 /**
- * Symbolic bridge composition (v0.12 — the Observable contract).
+ * Symbolic bridge composition through a shared observable.
  *
  * Resolves the Part-IX §4 "Observable contract" deferral with a fourth
  * option the spec did not enumerate: an OPTIONAL `symbolic` ExprNode on a

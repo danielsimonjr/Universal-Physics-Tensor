@@ -1,10 +1,20 @@
 # Documentation
 
-Index of this repository's documents. A count that moves is recorded in `NOTES.md`. This page names the document.
+Choose a starting point by the question you want to answer.
+
+| Question | Where to look |
+|---|---|
+| How do I evaluate or inspect an equation? | [Getting started](user/getting-started.md) and the [CLI reference](CLI.md) |
+| What physical claim does a bridge make? | [Catalog guide](user/catalog.md), [specification](specification/README.md) and [research notes](research/README.md) |
+| What does a proof actually cover? | [Verification pilot](planning/Unproven-Bridges-Lean-Feasibility.md), [Lean manifest](../formal/lean/manifest.json) and [audit procedure](../WORKFLOWS.md#checking-the-verification-pilot) |
+| How does the implementation work? | [Architecture](architecture/OVERVIEW.md), [designs](design/) and [decisions](decisions/) |
+| Where can I check the original observations? | [Audits](audit/README.md), [persona reports](persona-sessions/README.md) and [archived reviews](architecture/archive/README.md) |
+
+The [changelog](../CHANGELOG.md) records releases. See [Notes](../NOTES.md) for project status and measurements. [Active work](../ACTIVE.md) tracks authorized tasks. A date or package identifier in a research report identifies the source, dataset or environment behind that result.
 
 ## Formal specification (`specification/`)
 
-Eleven parts. The reader's map, including which claims are speculative, is [`specification/README.md`](specification/README.md).
+The [reader’s map](specification/README.md) distinguishes formal statements, hypotheses and [speculative application essays](essays/README.md).
 
 - **[Part I](specification/Part-I.md)** — foundation, and the cross-domain bridges in categories A–E.
 - **[Part II](specification/Part-II.md)** — the remaining cross-domain bridge write-ups.
@@ -14,18 +24,15 @@ Eleven parts. The reader's map, including which claims are speculative, is [`spe
 - **[Part VI](specification/Part-VI.md)** — implementation framing and the Status-Promotion Protocol.
 - **[Parts VII–XI](specification/README.md)** — tensor algebra, the metric layer, composition, curvature and field equations, and proposed equations (Part XI is non-normative).
 
-The catalog is `data/bridge-catalog.json`. The specification writes up the cross-domain bridges. A standard bridge is a catalog record and has no heading in Parts I–II. The count is in `NOTES.md`.
+The [catalog](../data/bridge-catalog.json) includes both standard and cross-domain bridges. Only cross-domain bridges have individual write-ups in Parts I–II.
 
-## Atlas, roadmap, and formal references
+## Atlas and formal references
 
-- **[ROADMAP.md](../ROADMAP.md)** — atlas phases.
-- **[ACTIVE.md](../ACTIVE.md)** — the authorization ledger. The last promoted sprint heading is Sprint 6.
-- **[docs/design/](design/)** — designs written after the roadmap's DONE mark (Lean milestones, tiers, frontier, BE-53, bridge reduction).
-- **Reviewed `formalRef`s.** Each is `system: 'lean4-physjs'`, naming a theorem in this repository's [`lean/`](../lean/), which CI builds and axiom-audits. The record of each statement is [`formal/lean/manifest.json`](../formal/lean/manifest.json). The count is [`NOTES.md`](../NOTES.md).
+The [roadmap](../ROADMAP.md) describes the atlas design. For an individual bridge, read its dictionary, conventions, assumptions and validity domain alongside the [Lean declaration](../lean/) named in the manifest. Use `upt atlas --verification` to follow proof dependencies and identify unresolved physical assumptions.
 
 ## Research (`research/`)
 
-Physicist-facing notes: [`research/README.md`](research/README.md). Dated notes keep the counts they were written with. The live confrontation registry has 19 entries.
+The [research guide](research/README.md) links to evidence, source checks and negative results. Reproduce a measurement with the inputs specified in its report.
 
 ## Architecture (`architecture/`)
 
@@ -42,20 +49,7 @@ For users of the CLI and the npm package:
 
 ## Planning (`planning/`)
 
-Historical plans and design notes. Three plans from 2026-05-04 are **superseded**. They describe a v0.1.0 formalization phase (TypeScript 5.x, ESLint, npm, a catalog of about 40 bridges):
-
-- **[Development Plan](planning/Development-Plan.md)** — superseded.
-- **[Implementation Plan](planning/Implementation-Plan.md)** — superseded.
-- **[System Requirements](planning/System-Requirements.md)** — superseded.
-
-Later planning lives in [`ROADMAP.md`](../ROADMAP.md), [`ACTIVE.md`](../ACTIVE.md) (the live ledger and authorization gate), and [`planning/Future-Production-Hardening.md`](planning/Future-Production-Hardening.md); `todo.md` is the historical ledger. The other files under `planning/` are design and review records. Their unchecked boxes preserve those documents.
-
-## Purpose
-
-This documentation serves two purposes:
-
-1. **Theoretical foundation** — the specification, for review by physicists.
-2. **Engineering context** — the plans and the code that implement it.
+Read the [planning notes](planning/), [implementation plans](plans/) and [design briefs](superpowers/specs/) for constraints, rationale and acceptance criteria. The proposals dated 2026-05-04 in the [development plan](planning/Development-Plan.md), [implementation plan](planning/Implementation-Plan.md) and [system requirements](planning/System-Requirements.md) describe the original formalization proposal. Use the [workflows](../WORKFLOWS.md) for repository procedures.
 
 ## Important note
 

@@ -1,5 +1,5 @@
 /**
- * Per-kind validation for the v0.6.0 WeylTensorNode.
+ * Per-kind validation for the WeylTensorNode.
  *
  * The Weyl tensor C^ρ_{σμν} is the trace-free part of the Riemann tensor.
  * In 4D (n=4) expanded (non-antisymmetrized-bracket) form:

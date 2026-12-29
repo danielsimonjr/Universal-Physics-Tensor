@@ -4,8 +4,6 @@
 equations (laws / bridges / proposed) as junctions — as Mermaid and Graphviz DOT
 **source text**, emitted by the existing `upt` CLI from live graph data.
 
-**Status:** approved 2026-06-19 (brainstorming). Implements via dev-workflow.
-
 ---
 
 ## Problem & framing
@@ -14,7 +12,7 @@ UPT's physics "map" already exists as data: a directed **hypergraph** where node
 are quantities (`mass`, `temperature`, `photon-energy`, …) and edges are equations
 that take *n* source quantities → 1 target (`BridgeEdge`, `kind: 'bridge' | 'law'`).
 Three layers are available: `CANONICAL_GRAPH` (textbook L-layer), `CATALOG_GRAPH`
-(the 44→41-edge bridge catalog), and `PROPOSED_BRIDGES` (machine-derived,
+(the bridge catalog), and `PROPOSED_BRIDGES` (machine-derived,
 unadjudicated). `linkageMap()` already computes the connected components, and the
 map is **genuinely disjointed** (catalog ≈ 23 components: one anchored cluster of
 ~16, two small, ~20 isolated). There is no visual export today — `upt map` only
@@ -51,8 +49,7 @@ upt map  --source=catalog|canonical|both    (existing flag, reused)
 - `--format=mermaid` / `--format=dot` print the diagram source to stdout, or to
   `--out=PATH` when given.
 - `--proposed` is opt-in; proposed junctions render visually quarantined
-  (gray, dashed) and never appear without the flag (preserves the v0.24.0
-  epistemic firewall).
+  (gray, dashed) and never appear without the flag (preserves the epistemic firewall).
 - Unknown `--format=` value → friendly error + exit 1 (mirrors `--source`).
 
 ## Architecture

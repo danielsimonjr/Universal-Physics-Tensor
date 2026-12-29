@@ -1,5 +1,5 @@
 /**
- * Einstein field equation residual evaluator (v0.6.0 Phase 2, Task 2.4).
+ * Einstein field equation residual evaluator.
  *
  * Computes the **scale-normalized** max residual of
  *

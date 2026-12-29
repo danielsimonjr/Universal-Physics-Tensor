@@ -1,12 +1,10 @@
 # Unproven catalog bridges: Lean feasibility
 
-> Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`. Which catalog ids carry a reference, and of which kind, is `formal/lean/manifest.json` (the theorems are this repository's `lean/`). The sections below are the triage as written against the baseline pin each row names; a section is not a claim that the id is still unproved. The be-42 feasibility finding stands on its own: PhysJS #53 (`docs/feasibility/be-42.md` in PhysJS) records that the Hawking temperature is not proved, because PhysLean has no Schwarzschild surface gravity and no KMS condition; `PhysJS.HawkingUnruh.dictionary` remains the manifest theorem; a units monomial `T = C ℏ c³ / (G M k_B)` leaves C unfixed, and assuming surface gravity together with the KMS factor repeats the dictionary, so neither partial was taken. What is still missing is [`Bridge-Gap-Inference.md`](Bridge-Gap-Inference.md). This note's row text is unchanged.
+Use this feasibility analysis to distinguish a mathematical component from its physical parent. Read each target alongside its assumptions, negative control, missing primitive and source reference. The [manifest](../../formal/lean/manifest.json) and [Lean files](../../lean/) determine exact coverage. [Run the verification procedure](../../WORKFLOWS.md#checking-the-verification-pilot) to check the declaration, dependency pins and executed audit.
 
-This note is a triage. It names, for each catalog bridge that has no Lean 4 proof of its own, the statement a proof could honestly target, what Mathlib and Physlib already contain, how hard that statement is, the negative control, and one bucket. It authorizes nothing. It changes no code, no catalog entry, no manifest, and no cell of the composition table.
+For example, the BE-42 dictionary equates two temperature expressions under a specified acceleration. Dimensional reasoning leaves C in T = C ℏ c³ / (G M k_B) free. A physical derivation requires surface gravity and the KMS condition. Assuming both factors simply repeats the dictionary. See PhysJS #53 (`docs/feasibility/be-42.md`) and the [gap analysis](Bridge-Gap-Inference.md).
 
-Approval of any row is an owner decision. The pointer is `ACTIVE.md`. What has already landed is `NOTES.md` and `formal/lean/manifest.json`. This note does not repeat those as a live count.
-
-The schedule it sits beside is [`docs/design/roadmap-lean-proven-bridges.md`](../design/roadmap-lean-proven-bridges.md). The keying and coverage rules are [`docs/planning/Catalog-FormalRef-Design-Note.md`](Catalog-FormalRef-Design-Note.md). The library search those documents inherit is [`docs/research/phase-4-formalref-scoping.md`](../research/phase-4-formalref-scoping.md). The dimensional audit is [`docs/research/Bridge-Equation-Dimensional-Audit.md`](../research/Bridge-Equation-Dimensional-Audit.md). That audit is not a credibility ranking and it is not this order.
+Related sources include the [Lean design](../design/roadmap-lean-proven-bridges.md), [coverage rules](Catalog-FormalRef-Design-Note.md), [library search](../research/phase-4-formalref-scoping.md) and [dimensional audit](../research/Bridge-Equation-Dimensional-Audit.md).
 
 ## Verification pilot for [#903](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/903)
 
@@ -100,30 +98,27 @@ Two photons at half that frequency give the same total energy. Energy conservati
 alone cannot select a channel. T = 0 gives ν = 0 algebraically and supplies no
 positive-frequency photon witness.
 
-### Next sprint in dependency order
+### Verification workflow and controls
 
-Effort estimates are engineering days, excluding review and build wait time.
+The [implementation of the pilot](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/908) follows the [conditional proof and scientific review](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/907). Inspect the tasks with `upt atlas --verification --json`. The reviewed claim, prerequisite versions and dependency pins determine when a new review is required.
 
-| Priority and effort | Work and prerequisites | Acceptance check or blocker |
-|---|---|---|
-| P0 · 2 days | Freeze the above meanings, model maps, domains and source references in the existing statement and context records. | Equal dimensions alone cannot identify energies. Keep named-only statements readable and report missing structure for executable targets. |
-| P0 · 3 days | After that review, extend [emitProofTarget](../../src/atlas/proof-target.ts) for the conditional proposal. | Elaborate the implication with explicit real variables and energy equality. Refuse a missing premise or a restatement. Keep drafts separate from reviewed references. |
-| P1 · 2 days | From the frozen records, show prerequisites and affected targets in the existing report. | Separate lemma dependencies, physical assumptions and imports. Flag missing references and circular justification. A change to the shared time map must reopen both oscillator controls. |
-| P1 · 3 days | Use the dependency view to replay the controls and compose `ab-pendulum-linear` → `ab-spring-lc`. | Carry [relative period error with K = 1](../../src/atlas/oscillators/norm-transport.ts), θ₀ ≤ 0.5 rad and the [mapped time horizon](../../src/atlas/oscillators/bridges-limits.ts). Reject unmatched damping or an unsupported norm. For `be-58`, reuse the exponential limit and `wrong_dictionary_plus_one` with R ≠ 0. |
-| P1 · 2 days | After elaboration and replay, require separate statement and physical reviews plus provenance. | Bind the reviewed declaration, source revision and dependency pins to an executed Lake build and axiom audit. A skipped build alone cannot certify changed inputs. Invalidate affected downstream evidence on change. |
+| Step | Dependency and acceptance check |
+|---|---|
+| Define the claim | Bind observables, domains, model maps and units. Keep missing context unknown. Equal dimensions cannot identify the energies. |
+| Generate the proposition | [Emit the target](../../src/atlas/proof-target.ts) with the explicit energy equality. Reject missing premises and known-law restatements. |
+| Order obligations | Separate mathematical dependencies, physical premises and imports. Reject cycles. Changing the shared time map invalidates both oscillator controls. |
+| Compose | Carry [relative period error with K = 1](../../src/atlas/oscillators/norm-transport.ts), the amplitude restriction and the [mapped time horizon](../../src/atlas/oscillators/bridges-limits.ts). Refuse unsupported norms and incompatible regimes. |
+| Verify and review | Check the exact declaration and its dependencies against a completed Lake build and axiom audit. Retain the physical review separately. |
 
-Defer the parent mechanisms above and the separate perihelion, Casimir, Unruh and BCS
-projects (`be-52`, `be-56`, `be-57`, `be-62`) to individual feasibility reviews.
+See [the four physical parent questions](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/915) and [separate formalization projects](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/916) for the scientific work outside the pilot. An assumption of equal energies still gives no emission mechanism. The [PE-1 adjudication](../research/proposed-equations-adjudication.md) explains the rejection.
 
 ## Historical baseline
 
-The checkout this triage is written against is PhysJS `57a9ecbc851952d539882400a7176926d2990d34`, toolchain `leanprover/lean4:v4.34.1`, Mathlib `v4.34.1`, Physlib `af484f78ee0701290595f8bf892b157b10d64940`. A later library can move a row. This note does not track that move.
+The following assessments refer to PhysJS `57a9ecbc851952d539882400a7176926d2990d34`, toolchain `leanprover/lean4:v4.34.1`, Mathlib `v4.34.1` and Physlib `af484f78ee0701290595f8bf892b157b10d64940`. These pins identify the sources inspected for this study. For a different checkout use its manifest, dependency lockfile and CI evidence.
 
-A statement is real, in PhysJS's sense, when the proof has no `sorry` and `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound`. UPT does not run Lean. Mathlib lemma names are not pinned. Physlib paths below were read at that commit.
+A checked statement requires an executed build without `sorry` and an axiom audit allowing only `propext`, `Classical.choice` and `Quot.sound`. The kind and `covers` fields distinguish properties, reductions, limits, derivation steps and cross-checks. When a cross-check mentions two identifiers, the partner receives no second key merely by being named.
 
-**Already proved, and outside this list.** Ten atlas bridges, and catalog ids BE-11, 13, 16, 19, 24, 29, 34, 38, 42, 51, 53, 58, 61, 64, 65. Nine of those catalog ids are counted reductions, limits, or derivation-steps: BE-13, 34, 38, 51, 53, 58, 61, 64, 65. Six more occupy a catalog `formalRef` of another kind: properties BE-16, BE-29, and BE-11, and cross-checks BE-42, BE-24, and BE-19. The covers word is the kind, so those six stay separate from the nine counted references. Neither kind lights `formally-proved`. A cross-check of two ids is one entry. `be-42` names BE-57, and `be-19` names BE-54. The named partner does not get a second key for that cross-check.
-
-**Three ids on this list are already named inside a proof.**
+**References nested in other statements**
 
 | Id | Where it already appears | What a standalone proof would add |
 |---|---|---|
@@ -135,7 +130,7 @@ A statement is real, in PhysJS's sense, when the proof has no `sorry` and `#prin
 
 The target is the encoded scalar, or the smallest settled identity that scalar actually states. The bridge framing (a duality, a consciousness claim, a dark sector) is left out unless the encoding is that claim. A proof of one part certifies that part. The coverage words are the design note's: `reduction`, `limit`, `derivation-step`, `property`, `cross-check`.
 
-Difficulty, against this checkout:
+Difficulty relative to the cited library snapshot follows these bands.
 
 | Band | Meaning |
 |---|---|
@@ -150,7 +145,7 @@ Buckets:
 
 | Bucket | Meaning |
 |---|---|
-| A | Provable now, from Mathlib and Physlib as they stand, by a new PhysJS lemma |
+| A | Derivable from the named library snapshot using a local lemma |
 | B | Provable after a named library gap is filled |
 | C | An owner or physics ruling has to fix the equation before a statement exists |
 | D | The written claim is a conjecture, an empirical number, or an unsolved problem. A fragment may still be formalizable |
@@ -873,6 +868,4 @@ Ranks 3 and 4 of the atlas table are a different list. This note does not insert
 | BE-62 | B | hard | `2π e^{−γ}`; gap is the gap-equation integral |
 | BE-63 | A | medium | polytropic prefactor; `ω₃⁰` stays symbolic |
 
-**Counts against this checkout.** A 22, B 5, C 5, D 8. Those four numbers are this triage. They are not a count of proofs, and they are not a milestone.
-
-Of the 22 in A, two are medium (BE-30, BE-63) and the rest are easy. Of the 5 in B, two are research-level (BE-31, BE-57) and three are hard (BE-52, BE-56, BE-62). The five C rows are BE-23, BE-39, BE-44, BE-45, BE-47. The eight D rows are BE-18, BE-25, BE-26, BE-36, BE-41, BE-46, BE-48, BE-49.
+Use the rows above as a feasibility assessment for the cited sources. For a coverage report, read the manifest through `upt atlas --verification --json`. Bucket membership gives neither a proof nor a physical validation.

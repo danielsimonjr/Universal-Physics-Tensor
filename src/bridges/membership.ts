@@ -1,5 +1,5 @@
 /**
- * Bridge-membership criterion (v0.8.0 G-2) — the computable form.
+ * Determine bridge membership from endpoint regime attributes.
  *
  * **Criterion:** *a bridge is an edge whose endpoint quantities differ
  * in at least one regime attribute; a law is an edge whose endpoints

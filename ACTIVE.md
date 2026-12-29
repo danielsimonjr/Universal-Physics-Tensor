@@ -20,15 +20,42 @@ Code review is a standing gate. ~~The owner's rule (2026-10-06): Tom deep-review
 - [x] **Sprint 3 — Hyperedges, models, and the poster index.** Closed 2026-09-22.
 - [x] **Sprint 4 — Verification workflow and checked bridges.** Closed. Twenty bridges, six relation types, ten reviewed formal references.
 - [x] **Sprint 5 — The invalid-bridge benchmark.** Code complete. Closed 2026-10-01 when the owner dropped the human study named above. The harness stays.
-- [x] **Sprint 6 — Study, scoped release, discovery hypothesis.** Closed 2026-10-01 except the public-API remainder below. The scoring study named above was dropped. The harness stays. `upt atlas`, the governance note, and the versioned export are already in the tree.
+- [x] **Sprint 6 — Study, scoped release, discovery hypothesis.** The owner retired the scoring study on 2026-10-01. The [API review](docs/planning/Atlas-API-Review.md) describes the Tier 1 and Tier 2 scope of the [public atlas namespace](src/atlas/public.ts). The harness, `upt atlas`, governance policy and versioned export are retained.
+
+## Documentation
+
+- [x] Review all documents under docs for durable content, route mutable status to its authoritative home and preserve historical evidence.
 
 ## Open tasks, easiest first
+
+No unassigned implementation tasks.
+
+## Tracked follow-ups
+
+Use the linked issue for scope, evidence requirements and disposition. Promote work to the open list above when authorized. Research questions can close with a documented negative result.
+
+- [#909 · Verify the Bérut measurement for BE-16](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/909)
+- [#910 · Verify per-material Planckian data for BE-23](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/910)
+- [#911 · Assess an independent SPARC comparison for BE-38](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/911)
+- [#912 · Test the BE-26 width substitution with matched data](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/912)
+- [#913 · Expose opt-in symbolic CLI rendering](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/913)
+- [#914 · Review contested membership and source judgments](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/914)
+- [#915 · Separate parent physics from the four component proofs](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/915)
+- [#916 · Assess the four pending established Lean derivations](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/916)
+- [#917 · Reassess formula authoring and workbook proposals](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/917)
+- [#918 · Resolve missing Blueprint sources for the poster and pilot](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/918)
+- [#919 · Compare predictions in overlapping regimes](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/919)
+- [#920 · Keep the Part VIII coverage check independent of its example](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/920)
+
+## Completed engineering archive
+
+- [x] Rank otherwise equivalent verification tasks by the risk of overstating the claim, keeping the ranking separate from evidence (#903).
 
 - [x] Implement the scoped verification pilot for #903, check Lean declarations and physical assumptions independently, and exercise dependency tracking, composition, provenance and reporting.
 
 - [x] Prove the scoped PE-1 identity, exhibit a positive witness and a counterexample without the energy identification, and review the verification pilot (#903).
 
-- [x] Map the verification pilot to existing theorem and proposal identifiers and sequence the work for #903. The proof, review and certification work remains open on the issue.
+- [x] Map the verification pilot to existing theorem and proposal identifiers and sequence the work for #903. The proof and verification implementation are recorded in [#907](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/907) and [#908](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/908).
 - [x] Correct the interpretation of the PE-3 energy match in Part XI and verify the reaction thresholds against the cited sources (#904).
 - [x] Code-docs gate: put the exported constants of `src/` in the scope of `repo-tools docs check src`, so that the pre-push hook fails on an exported constant with no doc comment. Document the constants the checker reports, and raise every repo-tools pin to 2.11.0.
   Done: `src/.code-docs.json` holds `{ "constants": true }`. The checker reads that file at the root argument of its command, so a file at the repository root does nothing. The checker now counts 2205 exported symbols, was 1795, and reports 0 MUST issues. The 60 constants that it reported (51 with no doc comment, 9 with a comment that has a tag and no summary line) have a doc comment, and the diff of `src/` holds comment lines only. The hook also fails when the `scope:` line does not name constants, and it names 2.11.0 as its minimum. Every repo-tools pin is 2.11.0. No CI job runs `docs check src`: the in-repo ratchet compares each changed export, constants included, with its base ref.

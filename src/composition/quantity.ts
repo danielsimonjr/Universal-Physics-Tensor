@@ -1,6 +1,6 @@
 /**
- * Composition graph — quantity nodes (v0.8.0 T2, per
- * docs/planning/v0.8.0-Design.md §3).
+ * Quantity nodes in the composition graph.
+ * See docs/planning/v0.8.0-Design.md §3.
  *
  * A `Quantity` is a node in the composition graph: a named physical
  * quantity with an exact SI dimension (the ℤ⁷ exponent vector) and a
@@ -101,7 +101,7 @@ export function regimeAttributesOf(record: AttributeRecord, where = 'attributes'
 }
 
 /**
- * Graph-native membership criterion primitive (v0.8.0 G-2): two
+ * Graph membership criterion. Two
  * attribute sets "differ" iff at least one registry axis is stated on
  * BOTH sides with different values. Axes stated on only one side are
  * inconclusive and do not count as a difference. The axes are the

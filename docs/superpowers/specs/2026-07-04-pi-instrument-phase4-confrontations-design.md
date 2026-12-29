@@ -1,8 +1,7 @@
 # PI-Instrument Program · Phase 4 — Evidence-Spine Confrontations (BE-21, BE-53): Design
 
-**Date:** 2026-07-04 · **Status:** r2 — vet-confirmed (Adam + Eve, 2026-07-04).
-**BE-21 BUILDS** (clean `consistency`-kind, QGP η/s approaches/saturates the KSS
-bound; BMB19). **BE-53 DEFERRED** (honest): the vet rejected the numeric b₀
+Use BE-21 for a `consistency` check (QGP η/s approaches or saturates the KSS
+bound, BMB19). For BE-53, the review rejected numeric b₀
 extraction as fabrication (flavor thresholds + higher-loop); the endorsed
 sign-of-running is real physics but does not map to the value/bound/consistency
 outcome kinds without a proper multi-threshold QCD running code or misusing the
@@ -86,18 +85,9 @@ misremembered number (the be-51 lesson: the vet corrected my draft's error bars)
   down) against the measured fact that α_s(high) < α_s(M_Z) — honest, less
   precise, no invented error bars.
 
-## Architecture (per confrontation, after vet confirms data)
+## Confrontation boundaries
 
-Mirror be-51: `src/bridges/be21-kss-confrontation.ts` / `be53-running-confrontation.ts`
-(OBSERVED const + `confrontBEnn()`), register in `confrontations.ts`
-(DATA_CONFRONTED_IDS auto-projects 6 → 8), test each, add to the public surface,
-regenerate catalog-json + confront/coverage goldens.
-
-## Go/no-go
-
-BE-21 is buildable now (clean bound-satisfaction, open data) pending the vet
-confirming a representative η/s + citation. BE-53 proceeds ONLY if the vet
-confirms a defensible, non-fabricated observed comparison (the b₀-extraction OR
-the sign-of-running fallback); if neither is defensible without invented
-precision, BE-53 is deferred (honest) and Phase 4 ships BE-21 alone. No fabricated
-number ships.
+Use the registered BE-21 observations and their source uncertainties. For BE-53,
+`src/bridges/caller-table.ts` requires a caller-supplied measured table and running
+procedure. `src/cli/commands/confront.ts` reports the missing-input refusal.
+Check that the refusal never presents the one-loop coefficient as a measurement.

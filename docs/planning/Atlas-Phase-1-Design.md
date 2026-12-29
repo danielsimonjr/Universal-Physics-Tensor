@@ -1,15 +1,12 @@
 # Atlas Phase 1 — design note (Sprint 1: relation contracts as an additive overlay)
 
-**Status:** draft for Adam vet A1. Authorized by the Sprint 1 promotion in
-[`ACTIVE.md`](../../ACTIVE.md).
-
 **Goal.** Carry the Sprint 0 pilot's relation vocabulary onto the existing records as optional
 overlay fields (`relation`, `conventions`, `counterexamples`, `regime`), without changing the
 behaviour of any record that does not opt in. The overlay does not change `status`. The catalog
 stays 55 rows and 41 edges.
 
 **The one-sentence contract of this sprint:** a `BridgeEdge` or `BridgeEquationEntry` with no
-overlay field must behave byte-identically to today. If that is ever false, the sprint has failed,
+overlay field must behave byte-identically to the unannotated control. If that is ever false, the sprint has failed,
 whatever else passes.
 
 ---
@@ -61,7 +58,7 @@ Adding `norm?` does not define the cell. "Unknown `K`" would have suggested the 
 
 **Adam: attack this anyway.** I reversed myself once here already. The specific question is
 whether norm-relativity is a real obstruction or whether the Phase 0 bridges happen to state a
-common norm, in which case the cell is definable today with a documented precondition.
+common norm, in which case the cell is definable with a documented precondition.
 
 ---
 
@@ -260,24 +257,19 @@ Scout SC1 went unresponsive, so the blocking items were verified directly. Every
 carries the command that produced it; the scout's eventual answer is a second method, not the
 only one.
 
-| Risk | Finding | Verdict |
-|---|---|---|
-| Schema rejects new fields | `data/bridge-catalog.schema.json` contains **zero** occurrences of `additionalProperties` (`grep -c` → 0), so there is no `additionalProperties: false`. New optional fields validate. | **Safe** |
-| A test pins the edge key set | No test matches `Object.keys(edge)`. The only `Object.keys(...).sort()` snapshots are `public-api-stability.test.ts:68,107`, over the `numerical` and `metric` **module exports**, not over edges. | **Safe** |
-| A serializer emits the new fields | No `JSON.stringify` anywhere in `src/composition/*.ts`. | **Safe** |
-| Catalog deep-equal | `tests/bridges/catalog-json.test.ts:84` runs `expect(artifact.entries).toEqual(live)` — the committed `data/bridge-catalog.json` against the live registry. | **THE ONE REAL RISK** |
+| Risk | Check before setting optional fields |
+|---|---|
+| Schema rejects new fields | Check the relevant object schema and its additional-property policy. |
+| A test pins the edge key set | Compare edge snapshots separately from module export snapshots. |
+| A serializer emits new fields | Compare the encoded record with the unannotated control. |
+| Catalog drift | Check the committed artifact against its owner and use the repository generation procedure. |
 
-**The rule that follows:** adding the fields to the *interface* is safe, because an absent optional
-field is absent on both sides of the deep-equal. Setting `relation`, `conventions`,
-`counterexamples`, or `regime` on an existing row is allowed. It changes the live registry
-relative to the committed artifact, and `catalog-json.test.ts` fails until `bun run catalog:json`
-regenerates it. What stays fixed is the count — `BRIDGE_EQUATIONS` stays 55 rows, `CATALOG_GRAPH`
-stays 41 edges — and `status` is not changed by the overlay.
+Omitting the optional fields must preserve the serialized representation.
 
 ## 5. What this sprint explicitly does NOT do
 
 - Optional overlay fields (`relation`, `conventions`, `counterexamples`, `regime`) may be set on
-  existing rows. `BRIDGE_EQUATIONS` stays 55 rows; `CATALOG_GRAPH` stays 41 edges. `status` is
+  existing rows. Preserve the catalog and graph memberships. `status` is
   not changed by the overlay.
 - This sprint adds no new export on `src/index.ts`. Phase 6's API review
   ([`Atlas-API-Review.md`](Atlas-API-Review.md)) later promotes Tier 1 as the `atlas` namespace
@@ -291,7 +283,7 @@ stays 41 edges — and `status` is not changed by the overlay.
 1. **§0 is the priority, and I have already been wrong there once.** `exact-equivalence`
    contributes `IDENTITY_BOUND` only in the norm a bridge states. Is that a real obstruction to
    composing with an `approximation`, or do the Phase 0 bridges in fact share a norm, making the
-   cell definable today behind a stated precondition? A wrong answer here either adds a false
+   cell definable behind a stated precondition? A wrong answer here either adds a false
    claim or needlessly silences a true one.
 2. Does the §2.1 table leave exactly one overlay, with no path from `RelationKind` to
    `RelationType`?

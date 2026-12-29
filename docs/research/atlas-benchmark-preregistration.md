@@ -1,13 +1,10 @@
 # Atlas invalid-bridge benchmark — pre-registration
 
-> **Status as of 2026-10-02.** This file keeps the counts, names, and pins it was written with. The live split is [`NOTES.md`](../../NOTES.md): ten atlas bridges and fourteen catalog ids (be-12, 16, 21, 27, 33, 37, 40, 43, 50, 54, 55, 59, 60, 63) are Lean kind `bridge` at PhysJS `2e09357f9674bc60b60b378155a1623c27dc7b04`. `formally-proved` means that kind only. BE-13's catalog name is Einstein trace reduction. The gap list is [`docs/planning/Bridge-Gap-Inference.md`](../planning/Bridge-Gap-Inference.md). Criterion 1 still says `formally-proved` is derived from `formalRef.fidelity`, and Amendment 10 still reports the reviewed-formalRef count as 1 of 5.
+The registration of 2026-09-22 ([protocol snapshot](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/5948bc282eccc357a2576f8b346c8a3f997cd9b4/docs/research/atlas-benchmark-preregistration.md)) fixed the thresholds before scoring, when the item set was empty. The conditions, data hashes and dated [amendments](#8-amendments) form the scientific record. Interpret each result under its registered conditions. The timing of an amendment determines whether a comparison was pre-specified or exploratory.
 
-**Status: REGISTERED 2026-09-22, thresholds FROZEN, item set EMPTY. No condition has been run.**
+Give each change to a threshold, the held-out family, the raters or the frozen item set its own dated amendment in §8 and its own commit. Preserve the text of the earlier protocol.
 
-This note is written before any condition is scored. It fixes what counts as success. After
-registration, a change to a threshold, the held-out family, the raters or the frozen item set is
-an AMENDMENT: it gets its own dated section below and its own commit, and it never silently
-edits the text above it. Design: `docs/planning/Atlas-Phase-5-Design.md`.
+Read the [study results](atlas-study-results.md) separately from the [formal evidence rules](../../WORKFLOWS.md#checking-the-verification-pilot). The references to fidelity in criterion 1 and the count in Amendment 10 describe the protocol under study. See the [benchmark design](../planning/Atlas-Phase-5-Design.md).
 
 ## 1. The frozen item set
 

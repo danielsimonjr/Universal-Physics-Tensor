@@ -1,6 +1,6 @@
 # Layering refactor
 
-> Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`. The gap list is [`Bridge-Gap-Inference.md`](Bridge-Gap-Inference.md). Stage 4 says a catalog reference passed into `deriveEvidence` lights `formally-proved`, including a property and a cross-check, and the fifteen `physjsFormalRef` keys are this note's starting allowlist; what the code does today is `src/atlas/derive-evidence.ts`.
+> The gap list is [`Bridge-Gap-Inference.md`](Bridge-Gap-Inference.md). Stage 4 says a catalog reference passed into `deriveEvidence` lights `formally-proved`, including a property and a cross-check, and the fifteen `physjsFormalRef` keys are this note's starting allowlist; check the rule against `src/atlas/derive-evidence.ts`.
 
 This note specifies a staged refactor of import direction. It changes no
 code, no public export, and no cell of the composition table. Approval is
@@ -238,7 +238,7 @@ classes stay on `src/atlas/public.ts` through the existing re-export.
 
 Move these modules, again with shims at the old paths:
 
-| Module | Imports today | Note |
+| Module | Imports at the source baseline | Note |
 |---|---|---|
 | `conventions.ts` | `Conventions` only | `checkConventions` moves with it. |
 | `composition-table.ts` | `RelationType` only | The 8×8 table. It does not import `src/composition/`. |
@@ -284,7 +284,7 @@ Destination: `cli`. Both modules exist to feed `upt map`. `poster-source.ts`
 imports `VizJunction` from `graph-viz.ts`. Placing it in `atlas` would make
 `atlas` depend on the composition view type, and `deriveEdgeEvidence` reads
 `BRIDGE_EQUATIONS` and `adjudicateBridgeEntry`, which `atlas` does not
-import today. `cli` may import `atlas`, `bridges`, and `composition`. The
+import under this design. `cli` may import `atlas`, `bridges`, and `composition`. The
 fill-colour table stays in `graph-viz.ts`.
 
 The relation filter can stay in `composition` once `RelationType` lives in

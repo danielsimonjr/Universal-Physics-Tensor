@@ -19,8 +19,6 @@ export class UPTError extends Error {
 
 /**
  * Thrown by add/sub and equation-level checks when dimensions disagree.
- * (Moved from src/dimensional/algebra.ts as part of the v0.2.0 UPTError
- * refactor. Behavior unchanged.)
  */
 export class DimensionMismatchError extends UPTError {
   public readonly expected: Dimension;
@@ -260,9 +258,8 @@ export class PartialDerivativeIndexVarianceError extends UPTError {
  * handling. By default the collision throws `MetricSignatureError` (soundness
  * over friendliness — silent wrong results are the worst failure mode).
  *
- * Lives here (dimensional/errors.ts) rather than numerical/index.ts to avoid
- * a dimensional → numerical import cycle; re-exported from numerical/index.ts
- * for the public API surface per v0.4.0-Implementation-Plan Task 13.
+ * The dimensional layer owns this warning to avoid a dependency cycle.
+ * The numerical entry point re-exports it.
  *
  * A plain `class extends Error` under the ES2022 target: `instanceof` holds without a prototype reset.
  *

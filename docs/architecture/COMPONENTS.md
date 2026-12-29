@@ -23,9 +23,9 @@
 
 ## Overview
 
-UPT follows a layered architecture. The TypeScript files under `src/` fall into thirteen modules. Each module keeps a separate responsibility. Each module section below describes the main files of the module. The generated `dependency-graph.json` lists every file of `src/` with its description and its imports.
+UPT follows a layered architecture. Use the module roles below to locate an operation. Each module section below describes the main files of the module. The generated `dependency-graph.json` lists every file of `src/` with its description and its imports.
 
-`atlas` holds typed relations between physical models (see Atlas Module). `bridges` catalogs, evaluates, and adjudicates established equations, and confronts them against real data through the evidence-spine registry. `canonical` is the textbook L-layer registry that bridges are validated against. The registry has 109 equations, spanning a monomial L0 tier, a non-monomial L1-sum tier, and a condensed-matter domain. `composition` is the graph-lite bridge-composition layer. The layer holds the catalog graph (one typed edge for each catalog relation), the canonical-only graph, the discovery-hardening funnel, and the epistemic-grounding ledger. `INTEGRATION_MAP.md` maps the parallel implementations. `dimensional` provides the symbolic layer, including the connection and curvature AST. `numerical` provides the compute layer, including the GR integrators and evaluators. `core` holds `UniversalTensor` (the rank-6 sparse store of law, bridge and emergence cells), the flat constants, and the intelligent-index / regime layer. `diff` is the bridge-gradient layer. `relations` holds the shared relation vocabulary. `cases` holds qualified applied-case evaluators. `cli` is the typed CLI command tree behind the `bin/upt.mjs` shim. The generator names `src/index.ts` the module `entry`. That file is the public re-export surface of the package root. The generator names `src/cli-api.ts` the module `root`. That file is the barrel of the CLI.
+`atlas` holds typed relations between physical models (see Atlas Module). `bridges` catalogs, evaluates, and adjudicates established equations, and confronts them against real data through the evidence-spine registry. `canonical` is the textbook L-layer registry that bridges are validated against. The registry has 109 canonical equations, checked by `tests/canonical/canonical-count-prose.test.ts`. It spans a monomial L0 tier, a non-monomial L1-sum tier, and a condensed-matter domain. `composition` is the graph-lite bridge-composition layer. The layer holds the catalog graph (one typed edge for each catalog relation), the canonical-only graph, the discovery-hardening funnel, and the epistemic-grounding ledger. `INTEGRATION_MAP.md` maps the parallel implementations. `dimensional` provides the symbolic layer, including the connection and curvature AST. `numerical` provides the compute layer, including the GR integrators and evaluators. `core` holds `UniversalTensor` (the rank-6 sparse store of law, bridge and emergence cells), the flat constants, and the intelligent-index / regime layer. `diff` computes bridge gradients. `visualization` formats numerical quantities for display. `relations` holds the shared relation vocabulary. `cases` holds qualified applied-case evaluators. `cli` is the typed CLI command tree behind the `bin/upt.mjs` shim. The generator names `src/index.ts` the module `entry`. That file is the public re-export surface of the package root. The generator names `src/cli-api.ts` the module `root`. That file is the barrel of the CLI.
 
 ```
 ┌────────────────────────────────────────────────────────────────┐
@@ -53,7 +53,7 @@ UPT follows a layered architecture. The TypeScript files under `src/` fall into 
 │  canonical/        │  Canonical L-layer registry + entries +   │
 │                    │  dimensional fields + normal-form hash +  │
 │                    │  bridge↔canonical linkage (F4 guard) +    │
-│                    │  tensor seeder (109 equations incl. the   │
+│                    │  tensor seeder (including the             │
 │                    │  L1-sum non-monomial tier + condensed-    │
 │                    │  matter domain)                           │
 ├────────────────────────────────────────────────────────────────┤
@@ -121,7 +121,7 @@ The computable bridge-membership criterion has two cases. *A bridge is an edge w
 
 ### `REJECTED_BRIDGE_ADJUDICATIONS` / `REJECTED_BRIDGE_IDS` (`src/bridges/rejected.ts`)
 
-The negative catalog — entries adjudicated NOT-A-BRIDGE with per-id reasons: BE-28, BE-29, BE-32, BE-35, BE-40. BE-42 (Hawking temperature) is adjudicated a bridge (`['gravity','quantum']`); BE-44/46/50 are contested/unadjudicated. Full disposition: `docs/architecture/v0.8.0-catalog-adjudication.md`.
+The negative catalog records exclusions and their reasons. To distinguish a rejection from an unresolved case, inspect the adjudication for the specific id. See [the membership analysis](v0.8.0-catalog-adjudication.md) for worked cases.
 
 ### `CONFRONTATIONS` / `runConfrontation` / `listConfrontations` (`src/bridges/confrontations.ts`)
 
@@ -155,7 +155,7 @@ Each confrontation stores a bridge's prediction and a sourced observation, and c
 - be-64 × Eddington luminosity (Rybicki-Lightman)
 - be-65 × Jeans mass (Binney-Tremaine)
 
-Together, be-52 (Mercury perihelion), be-51 (light deflection) and be-37 (Shapiro delay) agree with their observations within 1σ (residuals of 0.29σ, 0.67σ and 0.91σ). They are not three equal confirmations: the records of be-51 and be-37 each confront the same parameter, PPN γ.
+Run `upt confront` for the residuals against the cited observations. Mercury perihelion (be-52) tests the advance of an orbit. Light deflection (be-51) and Shapiro delay (be-37) both constrain the PPN parameter γ. Account for that shared parameter when weighing the results.
 
 ### Other files (`src/bridges/`)
 
@@ -239,7 +239,7 @@ A meta/analysis layer, like the catalog adjudicator, that combines the dimension
 
 Deliberately NOT re-exported from `src/index.ts`. **Explicitly a review/confrontation-priority ranking, NOT a credibility score** — the signals are orthogonal to whether a bridge is true (the docstring and `docs/research/Bridge-Priority-Scorecard.md` carry the caveat). Surfaced by `upt priority`, which `npm run bridge-priority` runs.
 
-The module also hosts `linkageMap(edges)`, the connected-component map of the catalog graph (edges linked by shared quantities, honoring `QUANTITY_IDENTIFICATIONS`). The map has three parts. The parts are: clusters (largest first, each with its status mix, link hubs, and an `anchored` flag), the isolated tail, and the composition count. The map shows the hub-and-spoke structure of the catalog. The catalog has one dominant anchored cluster with the `mass` and `temperature` hubs, smaller clusters, and a tail of isolated edges. `upt map` surfaces the map, and `tests/composition/linkage-map.test.ts` pins the live split. This map is structural, NOT a credibility signal.
+The module also hosts `linkageMap(edges)`, the connected-component map of the catalog graph (edges linked by shared quantities, honoring `QUANTITY_IDENTIFICATIONS`). The map has three parts. The parts are: clusters (largest first, each with its status mix, link hubs, and an `anchored` flag), the isolated tail, and the composition count. Run `upt map` to inspect the hubs, smaller components and isolated edges of the selected graph. `tests/composition/linkage-map.test.ts` checks the partition. Connectivity alone says nothing about credibility.
 
 `proposeLinkCandidates(edges)` uses the map to propose candidate identifications. A candidate is every pair of quantities in DIFFERENT clusters that share a non-dimensionless dimension — the kind of link that the Hawking-temperature ≡ temperature identification is. Each candidate is tagged with `touchesCore` and `sameKind` (shared name token).
 
@@ -296,7 +296,7 @@ The assembled array plus the accessors `canonicalById` (over the index `CANONICA
 - `condensed-matter.ts`
 - `nonmonomial.ts` (the L1-sum tier's 13 non-monomial entries)
 
-Nine of the ten entry modules build on the shared `_l1-build.ts` helper. `dimensional-classics.ts` has its own L0 helper. L0 fields are derived from the Buckingham engine in `dimensional-fields.ts`.
+L1 entries use the shared `_l1-build.ts` helper. `dimensional-classics.ts` has its own L0 helper. L0 fields are derived from the Buckingham engine in `dimensional-fields.ts`.
 
 ### `normalForm` / `structurallyEqual` (`src/canonical/normal-form.ts`)
 
@@ -865,7 +865,7 @@ The shared `--source=catalog|canonical|both` graph resolver. Ten commands take `
 
 ### Per-command modules (`src/cli/commands/*.ts`)
 
-28 commands exist. The first group is `atlas`, `audit`, `axes`, `candidates`, `canonical`, `chain`, `confront`, `connectors`, `coverage` and `derive`. The second group is `discover`, `eval`, `evaluate`, `explain`, `frontier`, `ground`, `map`, `metric`, `path` and `predict`. The third group is `priority`, `probe`, `recover`, `regime`, `retrieve`, `search`, `symbolic` and `testplan`. `listCommandNames()` returns these names. Each command is a self-contained `Command` that calls `registerCommand` at module load. `commands/index.ts` is the side-effect barrel that `main.ts` imports once, to register them all. `upt chain` is registered so that its name is not unknown. `upt help` leaves it off the list, and the command names the chain orchestrator and does not run it. `frontier` prints the null results and the frontier connections as two lists apart. `metric` (alias `curvature`) prints Christoffel symbols and curvature scalars for a named metric. `retrieve` searches the atlas by structure and can ask a local Ollama model for a proposal order. `search` finds a law, model, bridge or quantity by words. `testplan` prints the measurement plan that a case or a confrontation stores. Three files in `commands/` are helpers, not commands. `_discovery-opts.ts` parses `--max-orders` and `--anchor` for `discover`, `ground` and `map --proposed`. `_atlas-map.ts` draws the focused atlas maps of `map --route` and `map --family`. `_atlas-route.ts` finds the atlas route between two models and what composing it yields, for `path` and `map --route`. The experimental `upt probe` is Product B expression/residual search and is not a rename of `upt discover`.
+Use `listCommandNames()` for registered commands and [the generated CLI reference](../CLI.md) for usage. Each command is a self-contained `Command` that calls `registerCommand` at module load. `commands/index.ts` is the side-effect barrel that `main.ts` imports once, to register them all. `upt chain` is registered so that its name is not unknown. `upt help` leaves it off the list, and the command names the chain orchestrator and does not run it. `frontier` prints the null results and the frontier connections as two lists apart. `metric` (alias `curvature`) prints Christoffel symbols and curvature scalars for a named metric. `retrieve` searches the atlas by structure and can ask a local Ollama model for a proposal order. `search` finds a law, model, bridge or quantity by words. `testplan` prints the measurement plan that a case or a confrontation stores. Helper files in `commands/` support the registry. `_discovery-opts.ts` parses `--max-orders` and `--anchor` for `discover`, `ground` and `map --proposed`. `_atlas-map.ts` draws the focused atlas maps of `map --route` and `map --family`. `_atlas-route.ts` finds the atlas route between two models and what composing it yields, for `path` and `map --route`. The experimental `upt probe` is Product B expression/residual search and is not a rename of `upt discover`.
 
 ### `cli-api.ts` (`src/cli-api.ts`)
 
@@ -901,7 +901,7 @@ Not part of `src/cli/` itself. The barrel is the seam every command reaches inte
 
 The root API. Every symbol in `ARCHITECTURE.md §Key Types and Entry Points` flows through here. The file is the source of truth for what is and is not part of the root API; the snapshot test `tests/api/public-surface.test.ts` enforces its stability. The public atlas names reach the root as `export * as atlas from './atlas/public.js'`.
 
-The `exports` map of `package.json` names four entries: `.` (`dist/index.js`), `./numerical/mathts-engine` (`dist/numerical/mathts-engine.js`), `./probe` (`dist/composition/probe/index.js`) and `./atlas` (`dist/atlas/index.js`). `MathTSEngine` is intentionally absent from `src/index.ts`. The engine is available only through the `./numerical/mathts-engine` subpath. The `bin` entry `upt` is `bin/upt.mjs`.
+Use the [package export map](../../package.json) to resolve import paths. Import `MathTSEngine` through `./numerical/mathts-engine` and `formatQuantityLatex` through `./visualization/notation`. The `bin` entry `upt` points to `bin/upt.mjs`.
 
 ---
 

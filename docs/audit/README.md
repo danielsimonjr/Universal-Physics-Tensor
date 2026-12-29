@@ -1,15 +1,14 @@
 # CLI applied-physics audit archive
 
-> **Status as of 2026-10-02.** This file keeps the counts, names, and pins it was written with. The live split is [`NOTES.md`](../../NOTES.md): ten atlas bridges and fourteen catalog ids (be-12, 16, 21, 27, 33, 37, 40, 43, 50, 54, 55, 59, 60, 63) are Lean kind `bridge` at PhysJS `2e09357f9674bc60b60b378155a1623c27dc7b04`. `formally-proved` means that kind only. BE-13's catalog name is Einstein trace reduction. The gap list is [`docs/planning/Bridge-Gap-Inference.md`](../planning/Bridge-Gap-Inference.md). The report's formal-reference lines, including fidelity `sanity-lemmas` and `formally-proved`, are that 2026-09-26 session.
+The [applied-physics report](Universal_Physics_Tensor_CLI_Audit.md) records an AI model persona’s CLI session on 2026-09-26 with UPT 0.47.1 at `c2c9dfce905f14f2cce48526bab1417b38c62541`. Section 14 gives the reasoning and acceptance examples behind the recommendations. The audit supplies neither human peer review nor experimental validation.
 
-This is an **AI model-persona audit**, not an independent human physicist review,
-peer review, or experimental validation. It records a CLI-only exploration of
-UPT 0.47.1 at commit `c2c9dfce905f14f2cce48526bab1417b38c62541` on 2026-09-26.
+Read the transcript’s formal-reference labels in the context of that session. For the scope of a theorem, use the [manifest](../../formal/lean/manifest.json) and the [physical gap analysis](../planning/Bridge-Gap-Inference.md). The catalog calls BE-13 the Einstein trace reduction.
 
-Start with [the detailed report](Universal_Physics_Tensor_CLI_Audit.md).
-Section 14 contains 20 prioritized improvement recommendations with rationale,
-acceptance examples, and applied-physics benefits. These are recommendations,
-not implemented changes or a new commitment to extend the completed project.
+## Other reviews
+
+- [Codebase audit](2026-10-09-codebase-audit-9.0.0.md) · 2026-10-09
+- [MathTS usage review](2026-10-15-mathts-usage-review.md) · 2026-10-15
+- [MathTS integration gaps](2026-11-05-mathts-integration-gaps.md) · 2026-11-05
 
 ## Evidence
 

@@ -1,6 +1,6 @@
 # Plasma and space physicist — bridge dogfood of published 8.0.0, 2026-10-06
 
-Model-persona session against the published package `universal-physics-tensor@8.0.0`, not a clone of `src/` and not an independent human review. Persona: plasma and space physicist. The previous plasma round is `2026-10-04-plasma-space-bridges-session-6.md`; its 23 candidates are now catalog ids be-103 to be-125 and are not proposed again. Nothing below is a code change. A candidate is **unproven** until Lean 4 in [PhysJS](https://github.com/danielsimonjr/PhysJS) states it and a reviewed `formalRef` of kind `bridge` exists. A units-only match is **partial**.
+Model-persona session against the published package `universal-physics-tensor@8.0.0`, not a clone of `src/` and not an independent human review. Persona: plasma and space physicist. The previous plasma round is `2026-10-04-plasma-space-bridges-session-6.md`; its 23 candidates corresponded to catalog ids be-103 to be-125 and are not proposed again. Nothing below is a code change. A candidate is **unproven** until Lean 4 in [PhysJS](https://github.com/danielsimonjr/PhysJS) states it and a reviewed `formalRef` of kind `bridge` exists. A units-only match is **partial**.
 
 ## 1. Package version proved
 
@@ -139,7 +139,7 @@ All are **unproven**. No measurement was opened for any of them.
 
 No src changes. Awaiting owner review before any fix/PhysJS agents. No release, tag, publish, merge, per-equation module, catalog edit, or specification write-up was made. Bare `e` is the elementary charge and Euler's number is `exp(x)` throughout.
 
-## 7. Second pass, 2026-11-01
+## 7. Replication checks (2026-11-01)
 
 Same published package, a later install. This section does not replace sections 1–6. Candidates already in the table above are not proposed again. Nothing here changes `src/`.
 

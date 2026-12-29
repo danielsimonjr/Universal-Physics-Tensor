@@ -1,17 +1,11 @@
 # UPT ↔ MathTS integration gaps, 2026-11-05
 
-A read of UPT `master` at `6c5a904c` (post-#578 / #580 unit thin layer) against the
-**published npm latest** of `@danielsimonjr/mathts-*` on 2026-11-05 (America/Chicago).
-This file is the review. Status that will move lives in `NOTES.md` or `ACTIVE.md`;
-this document is the contract of what was measured today.
-
-It does not authorize work. `ACTIVE.md` is the gate. It implements nothing, merges
-nothing, and does not publish MathTS.
+This comparison uses UPT commit `6c5a904c` and the npm versions of `@danielsimonjr/mathts-*` measured on 2026-11-05 (America/Chicago). All availability claims refer to those inputs. See [ACTIVE.md](../../ACTIVE.md) for implementation decisions.
 
 **Starting points, not rubber stamps.**
 `docs/audit/2026-10-15-mathts-usage-review.md` and
 `docs/plans/MATHTS_UNITS_AND_CASES_PLAN.md` named earlier gaps. Several of those
-numeric items are **closed** on current npm (upper-tail `gammaincp`, `findRoot`
+numeric requirements held in the sampled packages (upper-tail `gammaincp`, `findRoot`
 `xtol`, `quad` `atol`, day symbol `d`, refusal registry). Several unit-grammar
 items are **still true** on latest core `0.21.1`. Discovery APIs (scalar search)
 exist in MathTS now and did not when the October review was written.
@@ -104,7 +98,7 @@ second method.
 
 ### 1.5 Expression / composition / discovery (already MathTS-backed)
 
-UPT discovery is **not** symbolic regression today. `upt discover` vets quantity
+In this audit, UPT discovery used candidate testing. `upt discover` vets quantity
 identifications (`src/composition/discovery.ts`) with graph structure,
 identifiability, and retrodiction; `normalCDF` is the only MathTS call in that
 file. Formula-candidate search is the probe enumerator
@@ -227,7 +221,7 @@ SR lives in `expression` + `functions` by MathTS design (their
 
 ## 4. Gaps MathTS must close
 
-Each row: UPT contract today, MathTS on **npm latest** (probed 2026-11-05
+Each row: UPT contract under test, MathTS on **npm latest** (probed 2026-11-05
 unless noted), impact on the discovery engine, suggested MathTS PR shape,
 priority.
 
@@ -275,7 +269,7 @@ rows.
 UPT’s discovery engine has three layers that could stand on MathTS. None of
 them should become “call SR and believe the string.”
 
-| Need | UPT today | MathTS latest | Gap | MathTS PR shape | P |
+| Need | UPT sample | MathTS sample | Gap | MathTS PR shape | P |
 |---|---|---|---|---|---|
 | D1 bounded expression search | `probe/generator.ts`: Buckingham monomials + optional `2π`; power-law `F = C Π π^a` via `ols` | `enumerateScalars` is a **value** on expression 0.11.1 and 0.12.1. `ScalarGrammar` is a **type**, not a runtime export. `searchScalars` is on functions **0.70.1 and 0.72.0**; `runScalarSearch` is on **0.72.0 only**. Grammar on 0.12.1: `+ - * / ^`, `exp`, `log`/`ln`, `log2`, `log10`, `sin`/`cos`/`tan`, `sinh`/`cosh`/`tanh`, `abs`, `sqrt`, `atan`. 0.11.1 stops at `abs`. Formula **strings** are rejected. `scalarToTex` / `nodeToScalar` / `scalarToNode` already exist on 0.70.1. Problem columns and `observed` are `Float64Array` | No UPT import of `searchScalars`. Trees are a different type than `ExprNode`. No holdout protocol, no catalog-graph vetting. A bump is required only for `sqrt`/`atan` and `runScalarSearch`, not for the first call | Keep SR string-free. `grammar.admit` (present on 0.72 `searchScalars`) is the hook for UPT `validate`. Do not ask MathTS for a new printable form; one already ships | P1 |
 | D2 dimensional admit | `dimensionallyDetermines` / 7-vector `Dimension` | On **0.72.0** (not on locked 0.70.1): `unitToRationalDimension` and opt-in `searchScalars` `dimensions` (`symbols`, `target`, `onUnderdetermined`). `inferScalarDimension` and `solveParameterDimensions` exist on **both** 0.70.1 and 0.72.0. The filter uses MathTS’s length-10 vector (angle, bit, solid angle). MathTS `main`’s unreleased changelog still lists later SR options; this row is what npm 0.72.0 exports, not that unreleased section | Bit/angle mismatch (U8/U9) makes a raw MathTS dimension filter disagree with UPT admission. Calling `dimensions` needs the 0.72 bump; calling `searchScalars` without it does not | Accept a caller-supplied dimension equality (UPT passes the 7-vector after the `bit` override), or a `mapUnit` hook. Do not hard-code axis-8 `bit` | P1 |
@@ -388,7 +382,7 @@ Open MathTS-must-close gaps with a priority assigned above:
 | P2 | U2, U10, N5, D4, D5, D6, D7 — **7** |
 | policy (not counted) | U8 (`bit` override stays; optional MathTS parity only) |
 
-Closed since the October review / units plan, re-verified today: U1 refusals,
+Verified in the comparison with the October review and units plan were U1 refusals,
 U12 day `d`, N1 `gammaincp`, N2 `xtol`, N3 `atol`. Psi/torr prefixes and A5
 delegation are UPT-side closures (#578/#580), not MathTS gaps.
 

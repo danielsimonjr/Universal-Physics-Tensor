@@ -1,16 +1,15 @@
 # Condensed-Matter Bridge Cluster + Honest Axis Measurement (Approach C): Design
 
-**Date:** 2026-07-05 · **Status:** r2 — Adam/Eve vet COMPLETE (2026-07-05). Adam (gemini-2.5-pro)
-all GREEN; Eve (o3) BE-59/60 GREEN, BE-61/62 YELLOW (statistics tags). Primary-source verified:
+**Physics review (2026-07-05).** Material spread limits the interpretation of BE-61/62.
 BCS ratio real range 3.5–5 (Al below, Pb above) — loose consistency; WF Cu@0°C=2.23e-8 (~9% low),
 pure Ag@low-T matches L₀ — degenerate-limit consistency. **Resolution:** BE-59 bosonic, BE-60
 anyonic+chern (both kept); **BE-61/62 statistics STRIPPED** (contested, per attribute-audit
 discipline); BE-61/62 confrontations carry honest caveats (material spread). Graph electron-gas
-quantities get the unambiguous fermionic tag. Owner-approved to execute.
+quantities get the unambiguous fermionic tag.
 
 ## Motivation
 
-The v0.41.0 axis expansion typed the Topology and Quantum-Statistics axes but left them
+The axis expansion typed the Topology and Quantum-Statistics axes but left them
 **ungated** — no graph coverage. This is the first branch-physics expansion that tests
 whether they earn a gate, anchored where be-55 (quantum Hall) already sits: condensed
 matter. The design has two deliverables, and the honesty is in keeping them separate:
@@ -48,8 +47,7 @@ bosonic Cooper condensate of fermionic electrons); **strip to no-tag under vet d
 per the attribute-audit discipline. Every bridge runs the Adam/Eve physics vet before encoding
 (the BE-55…58 precedent; reviewer-supplied numbers verified against the primary source).
 
-Catalog **48 → 52**; established **12 → 16**; evidence spine **12 → 16** (all four are
-data-confrontable, unlike be-57 Unruh). Metrology narrative: be-55 (R_K=h/e²) + be-58 (k_B via
+Metrology narrative: be-55 (R_K=h/e²) + be-58 (k_B via
 JNT) + **be-59 (K_J=2e/h)** are the three quantum electrical standards — the cluster completes
 the triangle.
 
@@ -77,10 +75,7 @@ the note records that instead. **No gate flips without measured firing.**
 
 - Per-bridge: `tests/bridges/be-59…62-*.test.ts` (evaluator + confrontation + catalog entry),
   the closed-form-bridge test-file requirement.
-- Invariant count updates (the BE-55…58 checklist, re-applied): catalog 48→52, established
-  12→16, `DATA_CONFRONTED_IDS` 12→16, membership 40→44 bridges, `EXPECTED_DIMENSION_BY_BRIDGE`
-  46→50, orphan allowlist +4, IDs 11→62 contiguous, catalog-json + goldens + public-surface
-  snapshot regen.
+- Check catalog integrity, `DATA_CONFRONTED_IDS`, membership, `EXPECTED_DIMENSION_BY_BRIDGE`, signature exceptions and generated snapshots.
 - Axis-audit test: new `checked` counts pinned; `fires=0` invariant for statistics/topology
   preserved (or a gate flip if measured).
 - Full gate + DGT clean.

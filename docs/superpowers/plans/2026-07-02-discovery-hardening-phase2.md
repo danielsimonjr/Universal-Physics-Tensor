@@ -1,6 +1,6 @@
-# Discovery-Hardening Phase 2 (v0.32.0): Axis Falsifier + Honest Connectivity — Implementation Plan
+# Archived plan — Discovery-Hardening Phase 2: Axis Falsifier + Honest Connectivity
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+Check the implementation against `tests/composition/axis-gate.test.ts` and `tests/composition/axis-audit.test.ts`.
 
 **Goal:** The discovery funnel gains its first mechanism-proxy falsifier (axis-compatibility over stated `RegimeAttributes`, with abstention), a conservatively-adjudicated tag tranche makes it bite, and `map`/`connectors` default to the honest combined graph.
 
@@ -27,14 +27,14 @@
 **Read:** `src/composition/discovery.ts` (all of `vetInContext`, :289-417), `src/composition/quantity.ts`, 2-3 files under `src/composition/quantities/`, `src/composition/canonical-graph.ts:80-170`, `src/cli/commands/{map,connectors,discover}.ts`, `tests/composition/discovery-calibration.test.ts`, `tests/cli/golden-cases.mjs`.
 
 **Measure and record (report file, no commit):**
-- [ ] Current funnel counts at HEAD (expect catalog 132/12/100/20/0 — verify).
-- [ ] The quantity names appearing in current cross-cluster candidate pairs (catalog + both sources) — the tranche's candidate scope — and each one's CURRENT `attributes` (most will be empty; list which already state scale/force).
-- [ ] **Pre-tranche gate impact:** which candidate pairs would ALREADY axis-clash from existing sparse tags alone (both-stated + different on scale or force). This parameterizes Task 2's benchmark delta.
-- [ ] Canonical projected edge kinds pre-D4 (count of `law` vs `bridge` from `canonicalToEdges`) — Task 1 re-measures after the mapping to report the delta (design expects zero).
-- [ ] Golden cases invoking `map` and `connectors` (from `golden-cases.mjs` args, the Phase-1 lesson — grep of golden text is misleading) and the discover cases (for Task 4).
-- [ ] The exact generic-quantity list to exclude from tagging (start: mass, radius, time, temperature, energy; add any similarly generic names found in the pair scope).
-- [ ] Draft tranche table: for each non-generic, non-contestable quantity in scope, the proposed scale/force assignment + one-line rationale + "untagged (ambiguous)" rows. **Deliver this table in the report — the controller runs the design-mandated Adam+Eve adjudication pass on it before Task 3 dispatches.**
-- [ ] Confirm `VettedCandidate` is NOT currently root-exported (expected: true — Task 5 co-exports it; if it already is, the surface-snapshot update moves to Task 2).
+- Current funnel counts at HEAD (expect catalog 132/12/100/20/0 — verify).
+- The quantity names appearing in current cross-cluster candidate pairs (catalog + both sources) — the tranche's candidate scope — and each one's CURRENT `attributes` (most will be empty; list which already state scale/force).
+- **Pre-tranche gate impact:** which candidate pairs would ALREADY axis-clash from existing sparse tags alone (both-stated + different on scale or force). This parameterizes Task 2's benchmark delta.
+- Canonical projected edge kinds pre-D4 (count of `law` vs `bridge` from `canonicalToEdges`) — Task 1 re-measures after the mapping to report the delta (design expects zero).
+- Golden cases invoking `map` and `connectors` (from `golden-cases.mjs` args, the Phase-1 lesson — grep of golden text is misleading) and the discover cases (for Task 4).
+- The exact generic-quantity list to exclude from tagging (start: mass, radius, time, temperature, energy; add any similarly generic names found in the pair scope).
+- Draft tranche table: for each non-generic, non-contestable quantity in scope, the proposed scale/force assignment + one-line rationale + "untagged (ambiguous)" rows. **Deliver this table in the report — the controller runs the design-mandated Adam+Eve adjudication pass on it before Task 3 dispatches.**
+- Confirm `VettedCandidate` is NOT currently root-exported (expected: true — Task 5 co-exports it; if it already is, the surface-snapshot update moves to Task 2).
 
 ---
 
@@ -42,9 +42,9 @@
 
 **Files:** Modify `src/composition/canonical-graph.ts` (`attributesOf`); Test `tests/composition/canonical-graph-information-axis.test.ts` (new).
 
-- [ ] **Step 1 (RED):** test that a canonical equation whose `regime` carries an information measure yields projected endpoint `attributes.information` in kebab form (`vonNeumann`→`'von-neumann'`, `shannon`→`'shannon'`, `kolmogorov`→`'kolmogorov'`, `quantumDiscord`→`'discord'`); pick a real registry equation stating one (Task 0 read identifies one; if none exists in the registry, construct a minimal `CanonicalEquation` literal inline).
-- [ ] **Step 2:** implement the 4-entry mapping in `attributesOf` (a `const INFO_MAP: Record<InformationMeasure, RegimeAttributes['information']>`), preserving existing scale/force copying. Record in the module docstring the design-r3 fact: `toEdge` hardcodes `kind:'law'` and `regimesDiffer` has no call sites — this fix is annotation-correctness only (Task 0 verified law=66/bridge=0; no kind path exists, no delta to measure).
-- [ ] **Step 3:** scoped test green; both tsc gates; commit: `fix(composition): canonical projection carries the information axis (enum reconciliation)`
+- **Step 1 (RED):** test that a canonical equation whose `regime` carries an information measure yields projected endpoint `attributes.information` in kebab form (`vonNeumann`→`'von-neumann'`, `shannon`→`'shannon'`, `kolmogorov`→`'kolmogorov'`, `quantumDiscord`→`'discord'`); pick a real registry equation stating one (Task 0 read identifies one; if none exists in the registry, construct a minimal `CanonicalEquation` literal inline).
+- **Step 2:** implement the 4-entry mapping in `attributesOf` (a `const INFO_MAP: Record<InformationMeasure, RegimeAttributes['information']>`), preserving existing scale/force copying. Record in the module docstring the design-r3 fact: `toEdge` hardcodes `kind:'law'` and `regimesDiffer` has no call sites — this fix is annotation-correctness only (Task 0 verified law=66/bridge=0; no kind path exists, no delta to measure).
+- **Step 3:** scoped test green; both tsc gates; commit: `fix(composition): canonical projection carries the information axis (enum reconciliation)`
 
 ---
 
@@ -54,13 +54,13 @@
 
 **Files:** Modify files under `src/composition/quantities/` (the `attributes` fields per the adjudicated table ONLY); Test `tests/composition/attribute-audit.test.ts` (new integrity test) + a new `upt predict` EXPECTED-style pin test (design r4, Eve #1); NO changes to discovery.ts or the CLI (the gate does not exist yet — funnel counts do NOT move in this commit).
 
-- [ ] **Step 1 (consumer enumeration, design r4):** grep-enumerate every runtime consumer of quantity `attributes` (known: `bridge-prediction.ts`/`upt predict`; `canonical-graph.ts` projection; check whether `src/bridges/membership.ts` COMPUTES membership from attributes or merely documents the criterion — if computed, pin its outputs before stripping). Record findings in the report.
-- [ ] **Step 2 (RED):** integrity test — every quantity in the adjudicated table carries exactly the table's attributes; every generic-list member carries NO attributes; all values within the `RegimeAttributes` unions. Plus the predict pin test: capture current `upt predict`-level placements (via the library: `placeQuantity`/`buildRegimeTensor` outputs for the affected quantities) as the BEFORE state in the test file's comment, assert the AFTER state per the table.
-- [ ] **Step 3:** apply the table — strips (mass, temperature, and the adjudicated generics), changes, keeps (annotate keeps with `// audit 2026-07-02: kept — <rationale>` where the table gives one), the 6 completions with `// rationale: …` comments.
-- [ ] **Step 4 (GREEN + blast radius):** integrity + predict-pin tests green; run any predict/regime goldens found in Step 1 and re-pin in this commit if they move; run the calibration benchmark — its counts must be UNCHANGED (no gate exists; if counts move, something unexpected consumes attributes in the funnel — STOP, report).
-- [ ] **Step 5 (would-clash re-measurement, design r4):** re-run Task-0's would-be-gate measurement against the audited attributes; record "would-clash 90 → N (catalog) / 332 → M (both)" + the exact pair lists in the report and commit message. Task 3's benchmark delta MUST match this prediction.
-- [ ] **Step 6:** append the dated audit section to `docs/research/discovery-precision-calibration.md` (the adjudicated table + strips + the would-clash movement).
-- [ ] **Step 7:** scoped `tests/composition/` + both tsc gates; commit: `feat(composition): adjudicated regime-attribute audit (strip generics, resolve conflicts, complete axes)`
+- **Step 1 (consumer enumeration, design r4):** grep-enumerate every runtime consumer of quantity `attributes` (known: `bridge-prediction.ts`/`upt predict`; `canonical-graph.ts` projection; check whether `src/bridges/membership.ts` COMPUTES membership from attributes or merely documents the criterion — if computed, pin its outputs before stripping). Record findings in the report.
+- **Step 2 (RED):** integrity test — every quantity in the adjudicated table carries exactly the table's attributes; every generic-list member carries NO attributes; all values within the `RegimeAttributes` unions. Plus the predict pin test: capture current `upt predict`-level placements (via the library: `placeQuantity`/`buildRegimeTensor` outputs for the affected quantities) as the BEFORE state in the test file's comment, assert the AFTER state per the table.
+- **Step 3:** apply the table — strips (mass, temperature, and the adjudicated generics), changes, keeps (annotate keeps with `// audit 2026-07-02: kept — <rationale>` where the table gives one), the 6 completions with `// rationale: …` comments.
+- **Step 4 (GREEN + blast radius):** integrity + predict-pin tests green; run any predict/regime goldens found in Step 1 and re-pin in this commit if they move; run the calibration benchmark — its counts must be UNCHANGED (no gate exists; if counts move, something unexpected consumes attributes in the funnel — STOP, report).
+- **Step 5 (would-clash re-measurement, design r4):** re-run Task-0's would-be-gate measurement against the audited attributes; record "would-clash 90 → N (catalog) / 332 → M (both)" + the exact pair lists in the report and commit message. Task 3's benchmark delta MUST match this prediction.
+- **Step 6:** append the dated audit section to `docs/research/discovery-precision-calibration.md` (the adjudicated table + strips + the would-clash movement).
+- **Step 7:** scoped `tests/composition/` + both tsc gates; commit: `feat(composition): adjudicated regime-attribute audit (strip generics, resolve conflicts, complete axes)`
 
 ---
 
@@ -72,13 +72,13 @@ The library verdict and its CLI rendering are one behavior change: a 5-verdict f
 
 **Interfaces (Produces):** `VettedCandidate` gains `readonly axisChecked: boolean` and `readonly axisClashes: readonly string[]`; verdict union gains `'axis-clash'`.
 
-- [ ] **Step 1 (RED):** `tests/composition/axis-gate.test.ts` — drive `vetLinkCandidate`/`rankDiscoveries` with an injected minimal graph (the existing tests in `tests/composition/` show the fixture pattern — mirror it) covering: (a) both-stated scale clash → verdict `'axis-clash'`, score −1, `axisClashes: ['scale: quantum ≠ cosmological']`; (b) both-stated agreement → not clashed, `axisChecked: true`; (c) one side silent → abstain (`axisChecked: false` for that axis; verdict unaffected); (d) both silent → abstain; (e) a candidate that is BOTH numerically contradictory AND axis-clashed → verdict `'contradictory'` (precedence) but `axisClashes` still populated; (f) force-axis clash; (g) information mismatch → NO clash (annotation-only), but recorded via `axisChecked`/annotation fields exactly as the design specifies (information never enters `axisClashes`); (h) fold-conflict abstention — a node whose folded contributors disagree on an axis (fixture: the temperature fold, design r4/Eve #5) counts that axis as UNSTATED.
-- [ ] **Step 2:** implement in `vetInContext`: effective attributes come from ONE exported resolver living with the QUANTITY_IDENTIFICATIONS fold data (design r4 single-resolver mandate) — it resolves a candidate name through the fold and drops any axis its contributors disagree on; the gate imports it, never reimplements it. Compute per-axis comparison over `scale` and `force`; build `axisClashes` sorted; slot the verdict per the precedence chain at :371-376 (magnitude → contradictory → axis-clash → …); score −1 for axis-clash (the falsified-score branch at :381). Update every internal exhaustive switch over the verdict union.
-- [ ] **Step 3 (GREEN):** scoped run of the new test + the Phase-1 files (`tests/composition/adjudication-*.test.ts`).
-- [ ] **Step 4 (benchmark):** run `tests/composition/discovery-calibration.test.ts`. The EXPECTED block changes NOW (the gate re-verdicts against the audited tags): update counts in THIS commit, and the delta MUST match Task 2 Step 5's would-clash prediction pair-for-pair — any mismatch means the gate or the resolver is wrong; STOP and investigate, never adjust the prediction. Pin the new `axis-clash` count AND the machine-readable LIST of pairs that flipped verdict (design r4, Eve #6). Add the canonical-only `axis-clash = 0` invariant ("for the current audit" comment + update protocol, verbatim from the design).
-- [ ] **Step 5 (CLI surfacing):** `discover.ts` — funnel line gains the `· N axis-clash` segment in the existing counts' style; new `AXIS-CLASH` section mirroring `MAGNITUDE-CLASH`'s exact format (per-candidate row listing the clashing axis values), printed whenever ≥1 candidate carries the verdict; caption uses the pinned wording "identification falsified (stated regimes differ)". `--json`: verify `axisChecked`/`axisClashes` ride the sanitizer; funnel summary object gains the axis-clash count; add json-contract assertions.
-- [ ] **Step 6 (goldens, same commit):** `npm run build`, then re-pin the discover goldens per `tests/cli/golden-capture.mjs`. Every diff must be exactly: the funnel-line segment (+ count movements if pre-tranche clashes exist, cross-checked against Step 4's delta) + the new section where applicable. Phase-1 no-resurface benchmark test must still pass.
-- [ ] **Step 7:** scoped `npx vitest run tests/composition/axis-gate.test.ts tests/composition/discovery-calibration.test.ts tests/cli/`; both tsc gates; commit: `feat(composition): axis-compatibility falsifier with abstention (verdict 'axis-clash')`
+- **Step 1 (RED):** `tests/composition/axis-gate.test.ts` — drive `vetLinkCandidate`/`rankDiscoveries` with an injected minimal graph (the existing tests in `tests/composition/` show the fixture pattern — mirror it) covering: (a) both-stated scale clash → verdict `'axis-clash'`, score −1, `axisClashes: ['scale: quantum ≠ cosmological']`; (b) both-stated agreement → not clashed, `axisChecked: true`; (c) one side silent → abstain (`axisChecked: false` for that axis; verdict unaffected); (d) both silent → abstain; (e) a candidate that is BOTH numerically contradictory AND axis-clashed → verdict `'contradictory'` (precedence) but `axisClashes` still populated; (f) force-axis clash; (g) information mismatch → NO clash (annotation-only), but recorded via `axisChecked`/annotation fields exactly as the design specifies (information never enters `axisClashes`); (h) fold-conflict abstention — a node whose folded contributors disagree on an axis (fixture: the temperature fold, design r4/Eve #5) counts that axis as UNSTATED.
+- **Step 2:** implement in `vetInContext`: effective attributes come from ONE exported resolver living with the QUANTITY_IDENTIFICATIONS fold data (design r4 single-resolver mandate) — it resolves a candidate name through the fold and drops any axis its contributors disagree on; the gate imports it, never reimplements it. Compute per-axis comparison over `scale` and `force`; build `axisClashes` sorted; slot the verdict per the precedence chain at :371-376 (magnitude → contradictory → axis-clash → …); score −1 for axis-clash (the falsified-score branch at :381). Update every internal exhaustive switch over the verdict union.
+- **Step 3 (GREEN):** scoped run of the new test + the Phase-1 files (`tests/composition/adjudication-*.test.ts`).
+- **Step 4 (benchmark):** run `tests/composition/discovery-calibration.test.ts`. The EXPECTED block changes NOW (the gate re-verdicts against the audited tags): update counts in THIS commit, and the delta MUST match Task 2 Step 5's would-clash prediction pair-for-pair — any mismatch means the gate or the resolver is wrong; STOP and investigate, never adjust the prediction. Pin the new `axis-clash` count AND the machine-readable LIST of pairs that flipped verdict (design r4, Eve #6). Add the canonical-only `axis-clash = 0` invariant ("for the current audit" comment + update protocol, verbatim from the design).
+- **Step 5 (CLI surfacing):** `discover.ts` — funnel line gains the `· N axis-clash` segment in the existing counts' style; new `AXIS-CLASH` section mirroring `MAGNITUDE-CLASH`'s exact format (per-candidate row listing the clashing axis values), printed whenever ≥1 candidate carries the verdict; caption uses the pinned wording "identification falsified (stated regimes differ)". `--json`: verify `axisChecked`/`axisClashes` ride the sanitizer; funnel summary object gains the axis-clash count; add json-contract assertions.
+- **Step 6 (goldens, same commit):** `npm run build`, then re-pin the discover goldens per `tests/cli/golden-capture.mjs`. Every diff must be exactly: the funnel-line segment (+ count movements if pre-tranche clashes exist, cross-checked against Step 4's delta) + the new section where applicable. Phase-1 no-resurface benchmark test must still pass.
+- **Step 7:** scoped `npx vitest run tests/composition/axis-gate.test.ts tests/composition/discovery-calibration.test.ts tests/cli/`; both tsc gates; commit: `feat(composition): axis-compatibility falsifier with abstention (verdict 'axis-clash')`
 
 ---
 
@@ -86,10 +86,10 @@ The library verdict and its CLI rendering are one behavior change: a 5-verdict f
 
 **Files:** Modify `src/cli/commands/map.ts` + `connectors.ts` (per-command default — NOT `graphs.ts:20`); their help text; `cli/README.md` (per-command default table + rationale); `README.md` (examples that imply catalog default for these two); regenerate `docs/architecture/PHYSICS_MAP.md` per its documented generation procedure; re-pin map/connectors goldens (Task 0's list).
 
-- [ ] **Step 1:** flip the two defaults; banner lines already print the resolved source (verify in goldens).
-- [ ] **Step 2:** docs per the design's fallout checklist. PHYSICS_MAP.md regeneration commit message states the content change is the intended honest-connectivity default; keep a catalog-only rendering alongside if the doc's existing structure shows variants. **If the documented regeneration procedure is missing or fails, repairing/creating it is IN this task's scope** (plan-vet r1 fold) — report what was repaired.
-- [ ] **Step 3:** rebuild; re-pin goldens; every diff explained by the source change alone.
-- [ ] **Step 4:** scoped `tests/cli/` green; both tsc gates; commit: `feat(cli)!: map and connectors default to --source=both (honest connectivity)`
+- **Step 1:** flip the two defaults; banner lines already print the resolved source (verify in goldens).
+- **Step 2:** docs per the design's fallout checklist. PHYSICS_MAP.md regeneration commit message states the content change is the intended honest-connectivity default; keep a catalog-only rendering alongside if the doc's existing structure shows variants. **If the documented regeneration procedure is missing or fails, repairing/creating it is IN this task's scope** (plan-vet r1 fold) — report what was repaired.
+- **Step 3:** rebuild; re-pin goldens; every diff explained by the source change alone.
+- **Step 4:** scoped `tests/cli/` green; both tsc gates; commit: `feat(cli)!: map and connectors default to --source=both (honest connectivity)`
 
 ---
 
@@ -97,19 +97,19 @@ The library verdict and its CLI rendering are one behavior change: a 5-verdict f
 
 **Files:** Modify `src/index.ts` (+ public-surface snapshot per protocol); Modify `src/cli/commands/discover.ts`.
 
-- [ ] **Step 1:** co-export `VettedCandidate` (type) + `rankDiscoveries` (value) from `src/index.ts`, matching section conventions; `npx vitest run tests/api/ -u`-style snapshot update ONLY if the api tests' documented protocol says so (mirror the Phase-1 fix's procedure recorded in `.superpowers/sdd/phase1/task-5-report.md`).
-- [ ] **Step 2:** `discover.ts`: move `annotateAdjudications(ranked)` inside the non-`--derive` branch; assert via the existing json-contract `--derive` test still green.
-- [ ] **Step 3:** scoped `tests/api/ tests/cli/` green; both tsc gates; commit: `feat(composition): co-export VettedCandidate + rankDiscoveries; annotate only on non-derive path`
+- **Step 1:** co-export `VettedCandidate` (type) + `rankDiscoveries` (value) from `src/index.ts`, matching section conventions; `npx vitest run tests/api/ -u`-style snapshot update ONLY if the api tests' documented protocol says so (mirror the Phase-1 fix's procedure recorded in `.superpowers/sdd/phase1/task-5-report.md`).
+- **Step 2:** `discover.ts`: move `annotateAdjudications(ranked)` inside the non-`--derive` branch; assert via the existing json-contract `--derive` test still green.
+- **Step 3:** scoped `tests/api/ tests/cli/` green; both tsc gates; commit: `feat(composition): co-export VettedCandidate + rankDiscoveries; annotate only on non-derive path`
 
 ---
 
 ### Task 6: Wrap — docs, CHANGELOG, todo, release gate
 
-- [ ] `CHANGELOG.md` `[Unreleased]`: Added (axis falsifier + tranche + co-exports), Changed (map/connectors both-default HEADLINE; discover funnel line + AXIS-CLASH section; the TypeScript exhaustive-switch note for the verdict union growth), Fixed (information-axis projection).
-- [ ] `todo.md`: Phase-2 entry updated; Phase-3 queued next.
-- [ ] `npm run docs:deps` regen.
-- [ ] Release gate: `npm run build && npm test && npm run smoke` + `npm audit`/`npm outdated` snapshot. Any failure → BLOCKED with verbatim output, no commit.
-- [ ] Commit `docs: phase 2 wrap — axis falsifier + honest connectivity recorded`; release ritual (bump 0.32.0 → tag → publish) remains owner-triggered.
+- `CHANGELOG.md` `[Unreleased]`: Added (axis falsifier + tranche + co-exports), Changed (map/connectors both-default HEADLINE; discover funnel line + AXIS-CLASH section; the TypeScript exhaustive-switch note for the verdict union growth), Fixed (information-axis projection).
+- `todo.md`: Phase-2 entry updated; Phase-3 queued next.
+- `npm run docs:deps` regen.
+- Release gate: `npm run build && npm test && npm run smoke` + `npm audit`/`npm outdated` snapshot. Any failure → BLOCKED with verbatim output, no commit.
+- Commit `docs: phase 2 wrap — axis falsifier + honest connectivity recorded`; release ritual (bump 0.32.0 → tag → publish) remains owner-triggered.
 
 ---
 

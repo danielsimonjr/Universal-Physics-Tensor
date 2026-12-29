@@ -6,10 +6,6 @@ nodes), and rewire `upt map --equation` to dimensionally validate the user's
 equation and give a dimension-based "did you mean?" via single-unknown
 dimensional inference.
 
-**Status:** approved 2026-06-20 (brainstorming). Phase 1 of the
-parser-consolidation program; Phase 2 (AST consolidation) is a later spec.
-Implements via dev-workflow.
-
 ## Background (verified)
 
 `formula-dimension.ts` already parses physics text with BOTH front-ends

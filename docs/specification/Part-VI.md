@@ -22,7 +22,7 @@ The hypothetical full-scale deployment of the tensor framework described in this
 
 **Mathematical Specification of Resource Requirements**:
 
-<img src="https://i.upmath.me/svg/R_%7B%5Ctext%7Btotal%7D%7D%20%3D%20%5Csum_%7Bi%20%5Cin%20W%7D%20R_i%20%5Ccdot%20w_i%20%5Ccdot%20%5Cparallel_i" alt="R_{\text{total}} = \sum_{i \in W} R_i \cdot w_i \cdot \parallel_i" /> (the sum runs over the 40 cross-domain bridges this specification writes up; equations 1–10 are implicit diagonal laws and are not individually catalogued; a standard bridge is a catalog record and is not a term here)
+<img src="https://i.upmath.me/svg/R_%7B%5Ctext%7Btotal%7D%7D%20%3D%20%5Csum_%7Bi%20%5Cin%20W%7D%20R_i%20%5Ccdot%20w_i%20%5Ccdot%20%5Cparallel_i" alt="R_{\text{total}} = \sum_{i \in W} R_i \cdot w_i \cdot \parallel_i" /> (the sum runs over the cross-domain bridges this specification writes up; equations 1–10 are implicit diagonal laws and are not individually catalogued; a standard bridge is a catalog record and is not a term here)
 
 where:
 
@@ -267,7 +267,7 @@ operand — so promotions must be governed. The protocol:
 
 Through six parts, this specification has outlined:
 
-1. **An organizational schema**: the specification writes up the 40 cross-domain bridges in the catalog, with status labels indicating their established / speculative nature. A standard bridge stays a catalog record and has no heading here.
+1. **An organizational schema**: the specification writes up the cross-domain bridges in the catalog, with status labels indicating their established / speculative nature. A standard bridge stays a catalog record and has no heading here.
 2. **Algorithmic specifications**: ~23 algorithm pseudocode blocks across all six parts (Part-I: 3, Part-III: 6, Part-IV: 3, Part-V: 8, Part-VI: 3). Of these, 12 are formally numbered (Algorithms 1, 2, 3A, 3B, 4, 5, 6, 7, 8, 9, 10, 11); the remainder are unnumbered blocks in Parts IV-VI — none yet implemented, and several (particularly SOLVE_TENSOR_COMPLETE_PROBLEM) without proven tractability bounds. The 3A/3B split (Algorithm 3A in Part-I §IV, Algorithm 3B in Part-III §VII) creates 12 distinct numbered sections, not 11.
 3. **Experimental pathways**: Proposed validation protocols for bridge equations that admit testing, spanning near-term to far-future timescales.
 4. **Speculative applications**: Consciousness engineering (Section 28.2) and cosmic engineering (Section 28.3), both explicitly flagged as highly speculative extrapolations, not engineering proposals.
@@ -292,7 +292,7 @@ This framework is a **work in progress by a systems engineer, not a theoretical 
 **Framework Statistics (honest):**
 
 - Total document size: ~498,000 characters / ~28,000 prose words across 6 parts (the character count is dominated by URL-encoded LaTeX image tags, not prose; the earlier "~75,000 words" figure was an overcount)
-- Bridge equations specified: the 40 cross-domain bridges in the catalog. Equations 1–10 are the implicit diagonal laws and are not individually catalogued. A standard bridge is a catalog record and has no heading here.
+- Bridge equations specified: the cross-domain bridges in the catalog. Equations 1–10 are the implicit diagonal laws and are not individually catalogued. A standard bridge is a catalog record and has no heading here.
 - Algorithm pseudocode blocks across all six parts: ~23 (counts include blocks physically relocated to docs/essays/ per G-4, 2026-06-11) (Part-I: 3, Part-III: 6, Part-IV: 3, Part-V: 8, Part-VI: 3; 0 implemented). Earlier drafts stated '11 algorithms', a count that reflected Parts I-III only.
 - Bridge equations with structured `known_issues[]` records: roughly two-thirds of the 40 entries; **the authoritative list is `src/bridges/index.ts`** (filter on non-empty `known_issues[]`); query the index directly rather than a hard-coded list here, which would drift out of date.
 - Bridge equations with no primary-literature citation in the spec body: a written-up equation whose Status line names a result and whose References list is empty. The catalog record remains the source for a standard bridge.

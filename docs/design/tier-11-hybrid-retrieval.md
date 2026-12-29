@@ -2,12 +2,9 @@
 
 Design for a hybrid retriever: an embedding model proposes canonical
 relations for a claim, and the atlas decides whether a proposal is the
-same relation. The release slot is recorded in `todo.md`. This note is
-the design. No implementation follows from the file existing. Approval
-and what has landed are recorded outside this file.
+same relation.
 
-ROADMAP §8 asks for this and records that no design existed when that
-section was written. The study that motivated it, the model digest, the
+See ROADMAP §8. The study that motivated it, the model digest, the
 query instruction, and the frozen vector file are registered in
 `docs/research/atlas-benchmark-preregistration.md`. This note does not
 restate that study's scores.
@@ -42,16 +39,13 @@ sit behind that function.
   last-token pooling and L2-normalizes the vectors. The tokenizer must pad
   on the left; another padding side is a failed session. The library is
   an optional peer. The embedder loads the library by a dynamic import
-  on the first call. The
-  embedder reads the model from the local cache only. `upt retrieve
+  on the first call. The embedder reads the model from the local cache only. `upt retrieve
   --fetch-model` downloads the model and prints the SHA-256 of each
   ONNX weight file.
 - **Ollama.** A local process, spoken to over its HTTP API, selected
   with `--embed-backend=ollama`. The model and the host come from the
   `embed` role of `models.yaml` (package root; `UPT_MODELS_FILE` names
-  another file), unless `--embed-model` or `--ollama-url` gives them. The
-  shipped file names `qwen3-embedding:0.6b`, the same model as the ONNX
-  default. A missing or invalid file is an error that names its path. The
+  another file), unless `--embed-model` or `--ollama-url` gives them. A missing or invalid file is an error that names its path. The
   package does not depend on that binary, on a client library, or on a
   GPU.
 
@@ -149,8 +143,6 @@ replace the frozen file and it does not decide a study criterion.
   untouched.
 - The study's frozen scores are not recomputed here.
 
-## 6. Approval
+## 6. Implementation references
 
-Approval of this note accepts the seam, the fallback reasons, and the
-split between a proposal and an atlas check. It does not accept an
-implementation, a live GPU run, or a change to a published verdict.
+See `src/atlas/benchmark/hybrid-retrieval.ts` and `tests/atlas/hybrid-retrieval.test.ts`.

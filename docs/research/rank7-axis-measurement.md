@@ -5,8 +5,8 @@ with `node bin/upt.mjs coverage` + the `auditAxisDiscrimination` API.
 
 ## The question
 
-v0.41.0 typed two new tensor axes — **Topology** and **Quantum Statistics** — and wired
-them into the discovery falsifier as UNGATED attributes, with a discrimination audit
+The measurement treats **Topology** and **Quantum Statistics** as classification axes.
+They enter the discovery falsifier as ungated attributes, with a discrimination audit
 (`axis-audit.ts`) as the gate: an axis earns `gated: true` only when it MEASURABLY fires
 (clashes) on the candidate funnel. The condensed-matter cluster (BE-59 Josephson, BE-60
 fractional QH, BE-61 Wiedemann-Franz, BE-62 BCS gap) is the first branch expansion that
@@ -50,7 +50,7 @@ never separate a candidate the scale/force axes miss).
 
 ## The honest conclusion
 
-The rank-7 framing is real as a **classification** — the catalog now spans classical Hall
+The rank-7 framing is real as a **classification** — the sample spans classical Hall
 (CE-hall-coefficient) and quantum/fractional Hall (BE-55/60), integer and fractional
 topology, fermionic and (via BE-59) bosonic-condensate physics. But its **falsification**
 payoff is nil on a monomial catalog: the axes that would enrich the discovery gate are
@@ -64,7 +64,7 @@ data-confrontable bridges (evidence spine 12 → 16), including the completed qu
 metrology triangle (BE-55 ohm + BE-58 kelvin/k_B + BE-59 volt) — with the axis outcome
 recorded as an honest null.
 
-## Addendum (2026-07-05): the Symmetry axis, tested and null — for a *different* reason
+## Symmetry axis control (2026-07-05)
 
 Statistics and topology could not fire because their physics is closed-form and isolated
 (no same-dimension cross-attribute pair enters the funnel). The **Symmetry** axis looked

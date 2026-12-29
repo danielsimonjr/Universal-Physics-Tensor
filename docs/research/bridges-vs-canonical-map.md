@@ -1,22 +1,8 @@
 # Bridges vs. Standard Physics — a Location Map
 
-**Snapshot:** codebase HEAD (post the bridges-vs-canonical follow-up program),
-2026-06-20. Point-in-time research finding (re-derive with the commands at the
-end; numbers move as the catalog/canonical registry evolve).
+The 2026-06-20 sample maps the catalog against 66 canonical equations. The attachment counts below refer to that sample. Use `upt recover` and `upt map --source=both` for a different input set.
 
-> **⟳ Refreshed 2026-07-04 (v0.36.0).** The analysis below overlays the catalog
-> onto a **66-equation** canonical L-layer (its 2026-06-20 state). The L-layer
-> has since grown to **103 equations** (v0.34.0 monomial expansion 66→93 + the
-> v0.35–0.36 L1-sum tier 93→103), so the specific attachment counts below are
-> stale — but the **qualitative finding holds**: bridges dock overwhelmingly at
-> the `mass`/`temperature` hubs, and most isolated bridges are orphaned even from
-> other bridges. Current CLI ground truth (`upt recover`, `upt map --source=both`):
-> **192 non-unrelated bridge↔canonical links → 3 restates-canonical · 0 recovers
-> · 189 dimensional-only**; the both-source graph is **144 junctions over 37
-> components** (one anchored core of 99). The L1-sum additions produced two new
-> canonical↔canonical clusters (`radioactive-decay ↔ half-life` on `decay-constant`;
-> `thomson-cross-section ↔ classical-electron-radius`), not new bridge attachments.
-> Regenerated visual maps: `docs/architecture/maps/{canonical,both}.{dot,svg}`.
+**Comparison sample, 2026-07-04.** With 103 canonical equations the search classified 192 pairs as related. Three were restatements and 189 were dimensional matches. None was a recovery. The combined graph had 144 junctions in 37 components, with 99 junctions in the anchored core. The radioactive-decay/half-life and Thomson-cross-section/classical-electron-radius clusters connected canonical equations to each other. See the [graph exports](../architecture/maps/).
 
 ## Question
 

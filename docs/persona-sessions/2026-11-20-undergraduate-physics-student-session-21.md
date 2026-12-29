@@ -2,7 +2,6 @@
 
 Persona: Undergraduate physics student (outside the rotation)
 Package under test: universal-physics-tensor@16.0.0 (installed from npm)
-Next persona: Condensed-matter physicist (rotation position 2 of 7, after session 19)
 
 A model persona ran this round against the published package, not a human reviewer. The persona is new to the package. It learns the package from the README, the help text and the error messages only. It ran in an empty directory: `npm i universal-physics-tensor@16.0.0`. `npm ls` and `upt version` printed 16.0.0. Node was v26.13.0. The MathTS packages installed were `mathts-core@0.28.0`, `mathts-functions@0.86.0` and `mathts-expression@0.14.1`. The round covers the CLI and the library API. Each bug below was reproduced on a second, separate install before its issue was filed.
 

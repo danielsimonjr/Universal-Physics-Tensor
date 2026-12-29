@@ -1,15 +1,8 @@
-# Discovery-Hardening Phase 3 (v0.33.0) — Evidence Channels: Design
+# Discovery-Hardening Phase 3 — Evidence Channels: Design
 
-**Date:** 2026-07-02 · **Status:** r3 — **Adam GREEN + Eve YELLOW** on r2 (all
-r1 HIGHs resolved, no new HIGHs). r2 corrected two grep-confirmed design-time
-physics errors; r3 folds Eve's two residual MEDIUMs (one real, one
-grep-refuted mechanism with a real adjacent fix). **READY FOR PLANNING.**
 **Program:** Phase 3 of `2026-07-02-discovery-hardening-program-design.md`
 (P3 pinned-dataset confrontations + P7 deciding-measurement sensitivity).
-**Premise:** the scorecard concedes the data column is "the only real
-credibility signal"; 3 of 44 bridges are confronted (BE-23/36/52). This phase
-widens that channel from 3 → 8 bridges and makes every confrontation
-machine-runnable behind one CLI verb.
+Extend calibration beyond BE-23/36/52. Make each confrontation reproducible through a single CLI command.
 
 ## Non-negotiables (inherited + phase-specific)
 
@@ -118,7 +111,7 @@ are MOVED into this registry behind re-exports so no consumer breaks
   but it makes the scorecard's consumption order provably stable). A test
   pins `DATA_CONFRONTED_IDS === registry keyset`.
 - `upt confront [--bridge=be-XX] [--sensitivity] [--json]`: new command
-  module per the v0.30 CLI architecture (FlagSpec, `ctx.api` only, `--json`
+  module per the CLI architecture (FlagSpec, `ctx.api` only, `--json`
   envelope additive, goldens for text output). No `--source` (not
   graph-parameterized). Default: run all registered confrontations, print a
   table (bridge, predicted, observed, residual/σ or bound verdict, citation),
@@ -167,10 +160,7 @@ formula — reproduction, not confrontation, which `confrontation-coverage.ts`'s
 G-3 note explicitly excludes). No honest real-data confrontation of be-12's
 encoded content is available this phase; it is deferred, recorded in todo.
 
-**Confrontation count (post Task-0): 3 → 6 firm** (be-16, be-37, be-48, +
-be-23 extended to a table), **or 3 → 7 if be-38 clears its contingency.** The
-r1 "3 → 8" was inflated by the two mis-formulated targets; Task-0's "broaden"
-sweep replaced them with be-37/Cassini (verified strong) and confirmed be-42
+The dataset audit supports be-37/Cassini. It also explains why be-42
 Hawking / be-27 effective-temperature are unconfrontable (no measured
 observable / free parameter absorbs the residual). Full per-number
 verification, citation corrections, and drop rationales:
@@ -224,7 +214,7 @@ sweep — YAGNI).
 - `--bridge=be-XX` — run one. An unregistered/unknown bridge id is a bad flag
   **value** → **exit 1**, matching the established convention (`bad --source
   value` is exit 1; *unknown flags* are exit 2 — see `cli/README.md` and the
-  v0.30 args parser). The two reviewers read this as an inconsistency; it is
+   args parser). The two reviewers read this as an inconsistency; it is
   the existing, documented split. No change.
 - `--sensitivity` — appends the elasticity ranking under each value-kind
   confrontation. Combined with `--bridge`, ranks that one; without `--bridge`,
@@ -245,7 +235,7 @@ sweep — YAGNI).
    confrontation (ship fewer, honestly). **Specifically for be-38:** confirm
    whether the deep-MOND-limit confrontation is computable from `a_0` alone
    or needs SPARC's binned `(g_bar, g_obs)` data — if the latter isn't
-   tractably pinnable, drop be-38 (→ 3→5).
+   tractably pinnable, exclude be-38.
 2. Verify the bridge-side closed forms against the catalog encodings
    (`BRIDGE_EQUATIONS` RHS / evaluators) — the confrontation must use the
    bridge's OWN formulation, not a textbook lookalike (the BE-28 lesson).
@@ -347,8 +337,7 @@ change.
 **Net effect of the vet:** it caught two design-time physics errors (the
 exact "textbook lookalike ≠ bridge's own formulation" trap my Task-0 gate #2
 targets — applied at design time is cheaper than at implementation) and one
-uncomputable feature. Honest scope dropped from an inflated 3→8 to a
-defensible **3→6 (or 3→5)**.
+uncomputable feature.
 
 ## Re-vet — Adam GREEN + Eve YELLOW (r2), r3 dispositions
 
@@ -370,15 +359,4 @@ union, in-place import) were all accepted as sound by both. Residuals:
   requirement.
 - **Eve LOW #3 — elasticity ≠ uncertainty-budget semantic.** FOLDED r3:
   help/JSON docs state the distinction explicitly; variance-budget is Phase 5.
-- **Adam new MED #1 / Eve LOW #4 — scope: be-38 contingent, 3→6 or 3→5.**
-  Both classify this as a steering/PM call, NOT a design fault (Adam: "not a
-  flaw in the submitted design"). **Steering position:** the phase ships
-  be-16 + be-48 + be-23-table as the committed floor (3→6 — a doubling of the
-  confronted set, plus the first per-material table); be-38 is a fourth iff
-  Task-0 confirms the deep-MOND-limit confrontation is tractably pinnable.
-  Even the floor is a worthwhile minor version. Accepting this scope is the
-  owner's call at plan time; the design is sound either way.
-
-**Verdict: design GREEN/YELLOW, no open HIGH — ready to write the
-implementation plan.** (Precedent: Phase 1 and Phase 2 both proceeded from an
-Adam-GREEN/Eve-YELLOW state with findings folded.)
+- **Adam MED #1 / Eve LOW #4 — conditional scope.** Require an independently sourced, tractable deep-MOND-limit comparison for be-38. Apply the dataset audit to be-16 and the be-23 table before treating them as confrontations.

@@ -8,7 +8,14 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Documentation
+
+- Organize the documentation and research indexes by question. Separate completed work from the [tracked follow-ups](ACTIVE.md#tracked-follow-ups) and retain the original sources, dated measurements and negative results.
+- Generate API descriptions from durable source comments. The verification pilot review covers the revised guide and source comments with the same statement versions, Lean inputs and scientific scope.
+
 ### Formal verification
+
+- Use the risk of overstating a claim to order otherwise equal verification tasks. Both CLI views name the risk. Reordering review work leaves proof scope and evidence unchanged.
 
 - Prove the PE-1 frequency relation conditional on the equality of two energies. The positive witness and counterexample separate algebraic consistency from single-photon emission. The pilot review records physical assumptions and counterexamples. No catalog row or evidence tag changed.
 

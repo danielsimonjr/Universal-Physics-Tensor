@@ -1,6 +1,5 @@
 /**
- * Atlas Phase 4 — the five diffusion-family bridges added to close Sprint 4's
- * "≥ 20 bridges" exit criterion.
+ * Diffusion limits and restrictions for Langevin, telegraph and heat equations.
  *
  * Design note: `docs/planning/Atlas-Phase-4-Design.md` §4 (Sprint 4 closure).
  *

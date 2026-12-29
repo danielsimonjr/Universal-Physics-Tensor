@@ -4,7 +4,6 @@ Persona: Optics and photonics (rotation position 6 of 7)
 
 Package under test: universal-physics-tensor@18.1.0 (installed from npm), Node v24.22.3. Model-led session. Filed findings reproduced on two clean installs.
 
-Next persona: Acoustics and continuum mechanics.
 
 ## What was run
 

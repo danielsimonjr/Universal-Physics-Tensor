@@ -2,7 +2,7 @@
 
 ## Document Overview
 
-This document specifies system requirements for UPT during its current **formalization phase** (single-developer TypeScript library at v0.1.0). Requirements are split into:
+These requirements describe formalizing bridge equations in a TypeScript library.
 
 - **MVP Requirements** — what UPT must / should do as a single-user formalization tool. These drive the work in `Development-Plan.md` Phase A.
 - **Future Requirements** — what UPT might do if it later grows into a multi-user research platform. These are aspirational; corresponding architecture work is parked in `Future-Production-Hardening.md`.
@@ -10,7 +10,7 @@ This document specifies system requirements for UPT during its current **formali
 **Priority labels (within MVP):**
 - **MUST (P0)** — failure blocks formalization phase progress.
 - **SHOULD (P1)** — significant value, can be deferred without blocking.
-- **MAY (P2)** — nice-to-have inside the current phase.
+- **MAY (P2)** — nice-to-have inside the formalization phase.
 
 **Priority label (Future):**
 - **FUTURE (P3)** — long-term aspiration; honesty caveats apply.
@@ -27,7 +27,7 @@ This document specifies system requirements for UPT during its current **formali
 
 ### 1.2 Secondary Goals (MVP, P1)
 
-- **Dimensional auditing.** Catch and document the dimensional issues already flagged in Part-I (Bridge Equations 11, 13, 16, 17 known cases).
+- **Dimensional auditing.** Preserve the Part-I audit cases (BE-11, BE-13, BE-16 and BE-17) as checks on the original formulas.
 - **Status-driven prioritization.** Use per-equation status labels to drive what gets implemented first.
 
 ### 1.3 Future Aspirations (P3)
@@ -46,7 +46,7 @@ These items propagate the same honesty caveat: they are direction, not commitmen
 ### 2.1 Tensor Core
 
 * **FR-T1-P0: Basic tensor framework** — UPT MUST implement a rank-3+ `UniversalTensor` supporting addition, multiplication, contraction, and dimensional consistency validation, with memory-efficient storage for tensors up to 10^6 elements.
-  *Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`; the implementation is `src/core/tensor.ts`.*
+  *The implementation is `src/core/tensor.ts`.*
 
 * **FR-T2-P0: Essential bridge equations** — UPT MUST provide a minimum of 10 bridge equations as typed catalog entries, drawn from the spec's Established or Standard-extension tier. Implementation status need not be complete; metadata + dimensional check are sufficient for the catalog entry to count.
 
@@ -81,11 +81,9 @@ These items propagate the same honesty caveat: they are direction, not commitmen
 
 ### 2.4 User Interface
 
-UPT itself has no UI in this phase. The visualization layer (interactive 6D tensor viz, equation editor with LaTeX, discovery workbench) will live in a **separate future repo**, not in `universal-physics-tensor`. See `Future-Production-Hardening.md` § "Visualization Layer (Separate Future Repo)".
-
-The current "interface" is the TypeScript API exported from `src/index.ts` and the test suite. That is sufficient for formalization-phase work.
-
----
+The TypeScript API and its tests must support formalization independently of a user
+interface. The [workbench proposal](Workbench-Stack-Proposal.md) describes how interactive
+views can reuse the same computations.
 
 ## 3. MVP Non-Functional Requirements
 
@@ -104,12 +102,12 @@ The current "interface" is the TypeScript API exported from `src/index.ts` and t
 
 The following NFRs from earlier drafts have moved to `Future-Production-Hardening.md`:
 
-- Concurrent-user scalability (UPT has one developer, not 10 simultaneous users).
+- Concurrent-user scalability.
 - Horizontal scaling.
 - 99% uptime SLA (no service to keep up).
 - Dataset size limits beyond a single dev machine.
-- Authentication, authorization, RBAC (no users to authenticate).
-- API rate limiting (no API).
+- Authentication, authorization, RBAC.
+- API rate limiting.
 - Audit trails (no compliance regime).
 - Backup / recovery (Git is sufficient for source; no persistent runtime state exists).
 
@@ -123,12 +121,9 @@ TypeScript / Node.js / Vitest. Single concrete stack. See `Implementation-Plan.m
 
 ### 4.2 Evolution Strategy
 
-- **v0.1.x (current):** Tensor core complete. Bridge catalog as prose only.
-- **v0.2.x (Phase A target):** Bridge catalog as typed metadata; dimensional tool live; one bridge end-to-end.
-- **v0.3.x and beyond:** TBD based on what Phase A reveals.
-- **v1.0:** approximately when all 40 bridges have valid metadata and ≥10 have working implementations.
-
-The "Version 2.0 / Version 3.0" milestones from earlier drafts (advanced visualization, AI discovery, distributed computing) are no longer on the UPT roadmap directly — they are in the parking lot.
+Build from tensor indexing to typed metadata and dimensional checks. Validate one
+bridge end to end before generalizing. Use the coverage requirements in §2 to evaluate
+the wider catalog. Release timing and publication are separate decisions.
 
 ---
 
@@ -149,8 +144,8 @@ The "Version 2.0 / Version 3.0" milestones from earlier drafts (advanced visuali
 ### 5.3 What Is Not Validated Here
 
 - Performance benchmarks against arbitrary loads — out of scope until there is a profile.
-- Cross-browser compatibility — no browser target.
-- Multi-user behavior — no users.
+- Cross-browser compatibility for optional views.
+- Multi-user behavior for a hosted service.
 
 ---
 
@@ -159,10 +154,10 @@ The "Version 2.0 / Version 3.0" milestones from earlier drafts (advanced visuali
 | Risk | Probability | Impact | Mitigation |
 |------|------------|--------|------------|
 | Dimensional tool reveals many flagged equations | High | Medium | That is the tool's job; triage by status label. |
-| Bridge Eq 16 self-refutation | Confirmed | Medium | Decision artifact: retain corrected / demote to annex / remove. Owner: the repository owner. |
+| A reformulation changes the claim (e.g. BE-16) | Case dependent | Medium | Retain the original objection and review the revised assumptions independently. |
 | Speculative bridges accumulate issues | High | Low | Status label already signals exploratory nature. |
 | Physics validation against published values is harder than expected | Medium | High | Start with one bridge (Ryu-Takayanagi, BE-14, Established and dimensionally clean) before scaling. |
-| Catalog metadata schema needs revision after first implementation | High | Low | Co-evolve schema with first implementation; pre-1.0 versioning permits breakage. |
+| Catalog metadata schema needs revision after first implementation | High | Low | Co-evolve schema with first implementation; review compatibility explicitly. |
 
 Risks tied to scaling, security, multi-user operation, and cloud deployment are in `Future-Production-Hardening.md`.
 

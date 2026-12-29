@@ -4,9 +4,8 @@
 graphic in one step, via a lazy-loaded pure-WASM Graphviz, without breaking the
 package's zero-hard-dependency / no-`child_process` posture.
 
-**Status:** approved 2026-06-19 (brainstorming). Builds on the
+Build on the
 [physics-map visualization](./2026-06-19-physics-map-visualization-design.md).
-Implements via dev-workflow.
 
 ## Decision
 

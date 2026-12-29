@@ -1,10 +1,6 @@
-# Discovery-Hardening Phase 5 (v0.35.0) — Confidence-Weighted Magnitude Gate: Design
+# Discovery-Hardening Phase 5 — Confidence-Weighted Magnitude Gate: Design
 
-**Date:** 2026-07-03 · **Status:** ❌ **GATE-CHANGE REJECTED — vet-confirmed
-(Adam YELLOW + Eve RED, 2026-07-03).** The statistical/confidence-weighted
-*magnitude-gate change* is NOT built; the salvageable, genuinely-valuable piece
-is an OPTIONAL annotation-only `logWidth` surfacing (low priority). See the
-adjudication record at the end.
+**Scope (Adam and Eve, 2026-07-03).** Allow optional `logWidth` annotations only. The adjudication below explains why confidence weighting cannot justify changing the magnitude gate.
 
 ---
 

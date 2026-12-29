@@ -37,9 +37,7 @@ import {
 } from 'universal-physics-tensor';
 import { MathTSEngine } from 'universal-physics-tensor/numerical/mathts-engine';
 
-// The engine is the MathTS one, on its own subpath (`getActiveEngine()` returns the same
-// class). `Float64ReferenceEngine`, which this walkthrough imported until 2026-10-15, no
-// longer exists: see API.md, "Engine classes".
+// Import the engine from its dedicated subpath to choose MathTS explicitly.
 const engine = new MathTSEngine();
 
 // 1. Build a labeled tensor — pick axes from the Axes registry.
@@ -105,40 +103,28 @@ off-registry index construction. When that happens, `contract`
 throws `AxisMismatchError` before it calls `engine.einsum`. The
 error names the shared index id and both axes.
 
-### Bridge-level demo
+### Checking a contraction
 
-`src/bridges/perihelion-precession-labeled.ts` is the
-single-bridge demonstration. The file adds an alternative entry point,
-`evaluatePerihelionPrecessionLabeled(inputs, engine)`, that wraps
-the three perihelion-advance quantities in a rank-1 `LabeledTensor`
-tagged with `Axes.scale.classical`. The original
-`evaluatePerihelionPrecession` evaluator is left untouched —
-Decision #1's adapter-on-top discipline is preserved.
+For the matrices in the walkthrough, the `i,k` entry in the first row and
+first column is `1 × 5 + 2 × 7 = 19`. Inspect the result with
+`engine.toNested(c.tensor)`. The expected rows are `[19, 22]` and
+`[43, 50]`. Verify the surviving labels too. The matrix shape alone
+cannot identify which axis the engine summed over.
 
-See `tests/bridges/perihelion-precession-labeled.test.ts` for
-end-to-end examples including cross-bridge contraction via the
-singleton identity.
+[Contraction tests](../../tests/core/labeled-tensor.test.ts) exercise both
+shared and independent identities.
 
 ## Decisions and non-goals
 
-The full design is in
-`docs/planning/v0.7-Proposal-1-Design.md`. Highlights:
+The [index design](../planning/v0.7-Proposal-1-Design.md) explains these constraints.
 
-- **Decision #1 (adapter on top).** The wrapper does NOT replace
-  the existing `TensorSymbolNode.indices` or rewire
-  `computeContraction`. AST and engine layers stay intact;
-  `LabeledTensor` sits as the catalog-facing surface.
-- **Decision #2 (field set).** `UniversalIndex` has only the §2.2 sketch
-  fields (`id`, `axis`, `name`, `tags?`, `limits?`, `notes?`).
-  `prime` and `arrow` (ITensor-style) are not implemented.
-- **Decision #3 (identity matching).** `contract` matches by
-  `UniversalIndexId` equality only. The same `name` with different
-  `id`s throws `IndexNameMismatchError` and the message names both
-  ids. Distinct names stay free axes (an outer product).
-- **Decision #7 (runtime axis-mismatch).** Caught by
-  `AxisMismatchError` at runtime; compile-time detection via
-  template literal types is not implemented.
-
-Non-goals: bulk-migrating every catalog bridge, the
-`migrate-strings-to-indices` codemod, AST-level integration, and
-QN-aware sector storage (ITensor §8.2).
+- **Adapter.** `LabeledTensor` wraps engine data. The AST uses
+  `TensorSymbolNode.indices` and `computeContraction` independently.
+- **Field set.** `UniversalIndex` carries `id`, `axis`, `name` and optional
+  `tags`, `limits` and `notes`. Do not infer direction from the display name.
+- **Identity matching.** `contract` compares `UniversalIndexId`. Matching
+  names with distinct ids cause `IndexNameMismatchError`. Distinct names
+  stay free axes when their ids differ.
+- **Runtime checks.** `AxisMismatchError` reports conflicting axes
+  for a shared id before numerical contraction. TypeScript alone cannot
+  establish the identity of two indices supplied at runtime.

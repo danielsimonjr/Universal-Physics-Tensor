@@ -1,6 +1,6 @@
-# UPT optimization, reduction, MathTS units, and user docs
+# Archived design — UPT optimization, reduction, MathTS units, and user docs
 
-Design for a sequence of small pull requests. It authorizes nothing. `ACTIVE.md` is the gate. The ordered work, the commands, and the measured baseline are in [`docs/superpowers/plans/2026-11-21-upt-optimization-docs.md`](../plans/2026-11-21-upt-optimization-docs.md). A number in this file would be a second copy of that baseline, so this file states the decisions and points at that table.
+The [profile and benchmark baseline](../plans/2026-11-21-upt-optimization-docs.md) defines the input tree for the measurements below. Check the resulting CLI behavior in `tests/cli/version-fast-path.test.ts` and `tests/cli/help-fast-path.test.ts`.
 
 No sprint here bumps `package.json`, tags, or publishes. The public names `parseUnit`, `convertValue`, `evaluateRelation`, `evaluateBridge`'s callers, and the CLI verbs stay. A sprint that would change a printed value, an error class, or a golden stops.
 

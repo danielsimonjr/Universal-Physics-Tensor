@@ -13,11 +13,11 @@ For one specified proton-transfer system, does substituting the Bohr radius for 
 - Compare against an independent rate only when it describes the same physical process, regime, and units. Spectroscopic tunneling splittings characterize eigenvalue differences. Interpretation as a kinetic rate requires an independently justified dynamical model.
 - State a tolerance before assigning an agreement or rejection based on independent observations. Without a comparable independent observable and admissible width, retain an unresolved evidence disposition.
 
-## Build and verification plan
+## Independent verification
 
 1. Select a primary source and record each available quantity, its definition, and its uncertainties. Freeze the width extraction rule before examining agreement.
-2. Build a JSON review tool that calls the existing WKB evaluator with paired scenarios. Include positive controls, a threshold-straddling case, and a record with missing width.
-3. Evaluate the selected source at its documented evidence level, and keep the synthetic controls separate. Independently review the calculations, scope, and disposition before sharing results.
+2. Use the [paired JSON review](../../tools/bohr-width-review.mjs) with the catalog WKB evaluator. Include positive controls, a threshold-straddling case, and a record with missing width.
+3. Compare against the [malonaldehyde review](../research/bohr-width-validation/README.md) at its documented evidence level, and keep the synthetic controls separate. Independently review the calculations, scope, and disposition before sharing results.
 
 ## Input and reproducibility
 

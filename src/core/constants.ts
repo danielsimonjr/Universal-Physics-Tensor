@@ -122,7 +122,7 @@ export const H0_SI = 67.4 * exactScaleNumber('km/s/Mpc');
 /**
  * Solar mass (kg). IAU 2015 nominal value rounded to the
  * repo-conventional literal (used by the BE-42 docstring, the
- * bridge-gradient tests, and the v0.8.0 calibration edges).
+ * bridge-gradient tests, and the calibration edges).
  * @public
  */
 export const M_SUN_SI = 1.989e30;
@@ -172,9 +172,8 @@ export const GM_SUN_SI = 1.3271244e20;
 export const M_SUN_IAU_SI = GM_SUN_SI / G_SI;
 
 /**
- * Electron mass (kg), CODATA 2022. Added for the v0.11 namespacing
- * gate's criterion-3 pin (λ_T of an electron at the Hawking
- * temperature — see the Adam vet A-5).
+ * Electron mass (kg), CODATA 2022. The thermal-wavelength example at the
+ * Hawking temperature uses this mass (Adam vet A-5).
  * @public
  */
 export const M_E_SI = codata('electronMass');

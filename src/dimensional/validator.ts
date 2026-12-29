@@ -860,8 +860,7 @@ export function validate(expr: ExprNode): ValidationResult {
 /**
  * Opt-in symbolic InverseMetricInconsistencyWarning check. Given a
  * lower/upper metric pair, returns a deduplicated (at most one) warning-
- * severity Violation set. v0.3.5 §7. (Deliberately not folded into
- * validate() — that is the hot path for the whole test suite.)
+ * severity Violation set. Call separately from validate() when both metrics are available.
  */
 export function validateInverseMetricPair(
   gLower: MetricTensorNode,

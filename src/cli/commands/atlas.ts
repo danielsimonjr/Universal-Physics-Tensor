@@ -233,7 +233,7 @@ async function run(ctx: CommandCtx): Promise<number> {
     out(`Snapshot: ${result.proposals.command} · ${result.proposals.digest}`);
     for (const row of result.queue) {
       out(`
-${row.id} [${row.state}, ${row.maturity}, ${row.effort}, definition ${row.review}] ${row.claim}`);
+${row.id} [${row.state}, ${row.maturity}, ${row.effort}, review risk: ${row.risk}, definition ${row.review}] ${row.claim}`);
       out('  Requires: ' + (row.requires.join(', ') || 'none'));
       out('  Assumptions: ' + row.premises.join(' · '));
       if (row.mathematics.length) out('  Lean: ' + row.mathematics.join(', '));

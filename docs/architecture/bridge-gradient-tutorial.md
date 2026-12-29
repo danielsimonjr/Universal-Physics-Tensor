@@ -53,7 +53,7 @@ const { value, gradient } = bridgeGradientNumerical(
 // gradient → { M_kg: -3.10e-38 }   (dT/dM is negative — bigger BH = colder)
 ```
 
-## Shipped specs
+## Choosing a differentiable relation
 
 | Spec | Differentiable params | Output |
 |---|---|---|
@@ -62,9 +62,9 @@ const { value, gradient } = bridgeGradientNumerical(
 | `HAWKING_TEMPERATURE_DIFF` | `M_kg` | Temperature (K) |
 | `PERIHELION_ADVANCE_DIFF` | `M_kg`, `a_m`, `eccentricity` (`T_yr` optional) | Perihelion advance (rad/orbit) |
 
-All four spec exports and the aggregate `DIFFERENTIABLE_RELATIONS`
-array are `@public`. Each spec's `bridgeId` is its relation's catalog
-id; a relation with no catalog id cannot be made a spec.
+Look up a spec in `DIFFERENTIABLE_RELATIONS` by its `bridgeId`. The id
+identifies the catalog relation. Use the spec’s parameter names when
+supplying values to `bridgeGradientNumerical`.
 
 ## Limitations
 
@@ -79,7 +79,6 @@ id; a relation with no catalog id cannot be made a spec.
   typed stub (a transcendental absorbed into one symbol) differentiates
   with respect to the stub, not the physics inside it. Only a fully
   expanded encoding differentiates exactly.
-  Every encoded bridge RHS lies in the differentiable grammar, so the only
-  limit is a semantic stub: a leaf that stands for physics the row's sources
-  fix no closed form for (an ensemble average, a phenomenological prefactor).
+  Check for leaves representing an ensemble average or a phenomenological
+  prefactor whose dependence on the input is unspecified.
   `tests/diff/ad-stub-census.test.ts` pins which rows keep one, with the reason.
