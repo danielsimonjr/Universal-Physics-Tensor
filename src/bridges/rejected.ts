@@ -26,9 +26,9 @@ export interface RejectedBridgeAdjudication {
 }
 
 /**
- * The negative catalog, in ledger order. See the 2026-06-11 adjudication
- * (`docs/architecture/v0.8.0-catalog-adjudication.md`) for the reversal
- * of BE-42 and the contested cases BE-44, BE-46 and BE-50.
+ * The negative catalog, in ledger order. The 2026-06-11 adjudication
+ * (`docs/architecture/v0.8.0-catalog-adjudication.md`) reinstated BE-42.
+ * BE-44/46/50 remain contested.
  *
  * @public
  */

@@ -278,7 +278,7 @@ Convert a scalar between SI and geometrized units (G = c = 1). The dimension exp
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
-| `REJECTED_BRIDGE_ADJUDICATIONS` | `const` | `export const REJECTED_BRIDGE_ADJUDICATIONS: ReadonlyArray<RejectedBridgeAdjudication> = catalogRejections().map(` | The negative catalog, in ledger order. See the 2026-06-11 adjudication (`docs/architecture/v0.8.0-catalog-adjudication.md`) for the reversal of BE-42 and the contested cases BE-44, BE-46 and BE-50. |
+| `REJECTED_BRIDGE_ADJUDICATIONS` | `const` | `export const REJECTED_BRIDGE_ADJUDICATIONS: ReadonlyArray<RejectedBridgeAdjudication> = catalogRejections().map(` | The negative catalog, in ledger order. The 2026-06-11 adjudication (`docs/architecture/v0.8.0-catalog-adjudication.md`) reinstated BE-42. BE-44/46/50 remain contested. |
 | `REJECTED_BRIDGE_IDS` | `const` | `export const REJECTED_BRIDGE_IDS: ReadonlySet<number> = new Set(` | The rejected ids as a Set, for overlay lookups. |
 | `adjudicateBridgeEntry` | `function` | `export function adjudicateBridgeEntry(entry: BridgeEquationEntry): BridgeVerdict {` | Apply the membership criterion to one catalog entry (tuple proxy + rejected-registry overlay). |
 | `adjudicateCatalog` | `function` | `export function adjudicateCatalog(` | Adjudicate every entry of a catalog under the membership criterion. |
