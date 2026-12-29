@@ -8,6 +8,10 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Formal verification
+
+- Prove the PE-1 frequency relation conditional on the equality of two energies. The positive witness and counterexample separate algebraic consistency from single-photon emission. The pilot review records physical assumptions and counterexamples. No catalog row or evidence tag changed.
+
 ### Added
 
 - The private FourJS workbench displays two axes of a numerical tensor and identifies each selected component. The offline example computes a sixth moment with MathTS and embeds its equation as SciEngJS MathML. The optional notation entry point renders equations and scientific or engineering quantities to SVG and MathML.

@@ -22,8 +22,39 @@ scope review only. Leave unrecorded model ids, conventions and assumptions unkno
 |---|---|---|
 | `be-58` | [JohnsonNyquist.tendsto_classical](../../lean/JohnsonNyquist.lean), limit of the defined one-sided spectrum as ω → 0⁺, for real R, ℏ, k_B, T with k_B T > 0 and ℏ ≠ 0. The limit is 4 k_B T R. | Derive the equilibrium fluctuation–dissipation parent and justify the spectral convention. Distinguish the ω argument from density per Hz and check the conversion before interpreting the result. |
 | `be-61` | [Sommerfeld.integral_eq](../../lean/Sommerfeld.lean), coefficient integral π²/3 over the entire real line. The positive half gives π²/6. | Derive the transport model linking that integral to the Lorenz number. |
-| `be-11` | [Lindblad.preserve](../../lean/Lindblad.lean), one finite matrix channel has zero trace and gives a Hermitian derivative for Hermitian H and ρ. | Justify Born–Markov coarse-graining and the catalog rate law. |
+| `be-11` | [Lindblad.preserve](../../lean/Lindblad.lean), the derivative under a single finite matrix generator has zero trace and is Hermitian for Hermitian H and ρ. | Justify Born–Markov coarse-graining and the catalog rate law. |
 | `be-17` | [EinsteinCartan.inversion](../../lean/EinsteinCartan.lean), S·S = T·T/κ² given κ ≠ 0 and Tᵢ = κ Sᵢ for every component. | Derive the field relation and its normalization. Dimensional homogeneity leaves C in T = C κ S free. |
+
+**Independent physical checks for the catalog targets**
+
+- **`be-58`.** For an equilibrium resistor with R, T, ℏ, k_B positive, interpret the
+  encoded spectrum as the one-sided thermal contribution per Hz at ω = 2πf. The
+  symmetrized quantum spectrum also contains zero-point noise. For variance integrated
+  against dω, divide the per-Hz density by 2π. Integration against dω/(2π) already
+  accounts for that factor. At 300 K and 1 kΩ the classical result is
+  1.6567788 × 10⁻¹⁷ V²/Hz. Replacing exp(x) − 1 by exp(x) + 1 gives zero in the
+  limit, a discriminating check only for R ≠ 0. See [Nyquist](https://doi.org/10.1103/PhysRev.32.110)
+  and [Clerk et al., appendix D.3](https://arxiv.org/pdf/0810.4729).
+- **`be-61`.** [Sommerfeld’s free-electron calculation](https://doi.org/10.1007/BF01391052)
+  motivates the low-temperature limit for degenerate carriers with elastic scattering
+  and a smooth transport function near the chemical potential. Use the electronic
+  thermal conductivity at zero electric current. Multiplying the dimensionless
+  integral by (k_B/e)² gives 2.44300451 × 10⁻⁸ W Ω K⁻². Adding phonon heat conduction
+  at fixed electrical conductivity changes the measured ratio without changing the integral.
+- **`be-11`.** With H = 0, L = |0⟩⟨1|, ρ = |1⟩⟨1| and γ = −1, the derivative
+  diag(−1, 1) passes both checks but drives the first population negative immediately.
+  Require ℏ > 0 and nonnegative rates in the diagonal dissipator for the
+  [Gorini–Kossakowski–Sudarshan](https://doi.org/10.1063/1.522979) and
+  [Lindblad](https://doi.org/10.1007/BF01608499) semigroup interpretation. A microscopic
+  derivation must specify the bath, coupling, time scales and secular approximation
+  or its alternative. The generator properties alone establish neither a λ² rate
+  nor measurement collapse.
+- **`be-17`.** The Lean dot product sums squares of real components. A Lorentzian
+  contraction would require a metric. [Trautman, equations 24–25](https://arxiv.org/pdf/gr-qc/0606062)
+  includes spin traces in the solution for torsion. In those conventions, taking
+  only s¹₁₂ = 1 and s¹₂₁ = −1 gives Q¹₁₂ = 4π where bare proportionality predicts
+  8π. Specify a trace-free spin source or absorb the traces into a defined source
+  and check signs and units before identifying the catalog tensors.
 
 **Atlas controls.** Match [the oscillator records](../../src/atlas/oscillators/bridges-exact.ts)
 to [OscillatorDictionary](../../lean/OscillatorDictionary.lean). For `ab-spring-lc`
@@ -33,6 +64,22 @@ unforced trajectories under q(t) = β x(ω_target t / ω_source), β ≠ 0, L,C 
 Keep the lossless restriction for spring → LC. For damped spring → RLC require matched
 damping ratios and keep the atlas restriction b,R > 0 even though Lean admits R = 0.
 
+For m,k > 0 write α = 1/(√(LC) √(k/m)). Differentiation gives current
+i(t) = βα x′(αt). Substitution into the series circuit equation requires R/L = α b/m.
+In SI with m = L = 1, k = 4, C = 1/16 and b = 1, α = 2 requires R = 2.
+Setting R = 1 instead matches the unscaled decay coefficients but gives damping
+ratios 1/4 and 1/8. Matching trajectories does not identify their energies.
+
+For `ab-pendulum-linear` → `ab-spring-lc`, use turning amplitude 0 < θ₀ ≤ 0.5 rad,
+linear period T₀ > 0 and source times 0 ≤ t < 4T₀/θ₀². Zero amplitude requires
+a separate limit since the equilibrium trajectory has no fundamental period.
+Divide both periods and the time cutoff by α on the circuit clock. The relative error
+δ = T/T₀ − 1 survives this scaling with transport constant 1. Independent midpoint
+quadrature of (2/π) ∫₀^{π/2} du / √(1 − sin²(θ₀/2) sin² u) gives
+δ ≈ 0.0158525311 at 0.5 rad, exceeding the leading term 0.015625. The 16T₀ cutoff
+approximates the quarter-cycle drift time T₀(1 + δ)/(4δ) ≈ 16.02035T₀ there.
+The relative period bound gives no uniform trajectory bound.
+
 **Proposal only.** Select `IC-erasure-energy--photon-energy--nu` from the committed
 [`upt discover --derive --source=both` snapshot](../../tests/cli/golden/discover-derive.txt).
 Use [CE-landauer](../../src/canonical/entries/thermo-nuclear-cosmo.ts) at the isothermal,
@@ -41,6 +88,17 @@ For real T ≥ 0 in kelvin and positive k_B and h in SI, **if** those energies c
 ν = k_B T ln(2)/h in Hz. A common physical system realizing the identification is
 unspecified. Neither the sample value nor the alternate route via `be-16` establishes
 photon emission. Retain the novelty and literature review gate before promotion.
+
+[Landauer’s bound](https://doi.org/10.1147/rd.53.0183) concerns average heat
+delivered to the bath for resetting an unbiased bit initially independent of it.
+Equality is an ideal reversible limit. [Reeb and Wolf](https://arxiv.org/pdf/1306.4352)
+derive finite-reservoir corrections. [Bérut et al.](https://doi.org/10.1038/nature10872)
+measure dissipation in a colloidal memory without requiring a single radiative mode.
+At 300 K the bound is 2.870978885 × 10⁻²¹ J. Assigning all of that energy to
+[one photon](https://doi.org/10.1002/andp.19053220607) yields 4.332853139 THz.
+Two photons at half that frequency give the same total energy. Energy conservation
+alone cannot select a channel. T = 0 gives ν = 0 algebraically and supplies no
+positive-frequency photon witness.
 
 ### Next sprint in dependency order
 
