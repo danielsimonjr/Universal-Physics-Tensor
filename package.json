@@ -28,7 +28,12 @@
       "import": "./dist/atlas/index.js",
       "default": "./dist/atlas/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./visualization/notation": {
+      "types": "./dist/visualization/notation.d.ts",
+      "import": "./dist/visualization/notation.js",
+      "default": "./dist/visualization/notation.js"
+    }
   },
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || exit 0",
@@ -45,6 +50,7 @@
     "test:coverage": "vitest run --coverage --coverage.include='src/**/*.ts' --coverage.exclude='src/**/index.ts' --coverage.exclude='src/**/*.ambient.d.ts' --coverage.reporter=text-summary",
     "test:watch": "vitest",
     "prepublishOnly": "npm run validate",
+    "workbench": "bun run build && tsc -p workbench && node workbench/build.mjs",
     "bench": "vitest bench",
     "bench:ci": "vitest bench --run --reporter=default --reporter=json --outputFile.json=bench/results.json",
     "docs:deps": "bun tools/create-dependency-graph/create-dependency-graph.ts --root=. --include-tests",
@@ -101,12 +107,12 @@
   },
   "homepage": "https://github.com/danielsimonjr/Universal-Physics-Tensor#readme",
   "dependencies": {
-    "@danielsimonjr/mathts-autograd": "^0.7.1",
-    "@danielsimonjr/mathts-core": "^0.30.3",
-    "@danielsimonjr/mathts-expression": "^0.14.0",
-    "@danielsimonjr/mathts-functions": "^0.89.22",
-    "@danielsimonjr/mathts-matrix": "^0.13.2",
-    "@danielsimonjr/mathts-tensor": "^0.5.0",
+    "@danielsimonjr/mathts-autograd": "0.7.4",
+    "@danielsimonjr/mathts-core": "0.33.3",
+    "@danielsimonjr/mathts-expression": "0.16.1",
+    "@danielsimonjr/mathts-functions": "0.94.2",
+    "@danielsimonjr/mathts-matrix": "0.16.3",
+    "@danielsimonjr/mathts-tensor": "0.6.1",
     "yaml": "2.9.1"
   },
   "devDependencies": {
@@ -118,11 +124,13 @@
     "tree-sitter": "0.25.1",
     "tree-sitter-typescript": "0.23.2",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "@danielsimonjr/sciengjs": "1.5.0"
   },
   "peerDependencies": {
     "@huggingface/transformers": "^4.3.2",
-    "@viz-js/viz": "^3.28.0"
+    "@viz-js/viz": "^3.28.0",
+    "@danielsimonjr/sciengjs": "1.5.0"
   },
   "peerDependenciesMeta": {
     "@huggingface/transformers": {
@@ -130,7 +138,13 @@
     },
     "@viz-js/viz": {
       "optional": true
+    },
+    "@danielsimonjr/sciengjs": {
+      "optional": true
     }
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.4.2",
+  "workspaces": [
+    "workbench"
+  ]
 }

@@ -33,6 +33,7 @@ const TIER: Readonly<Record<string, number>> = {
   diff: 3,
   composition: 4,
   atlas: 5,
+  visualization: 6,
   cli: 6,
 };
 

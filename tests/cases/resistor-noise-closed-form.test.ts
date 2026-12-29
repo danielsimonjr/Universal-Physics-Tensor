@@ -5,8 +5,7 @@
  * With C_in = 0 the Planck-weighted band integrates exactly:
  *   V² = 4k_BT R_eff (k_BT/h) [F(x_hi) − F(x_lo)],  x = hf/(k_BT),
  *   F(X) = X ln(1 − e^{−X}) − Li₂(e^{−X}) + π²/6     (F(0) = 0),
- * with Li₂ MathTS `polylog(2, ·)`, a plain series accurate for its argument
- * e^{−X} ≲ e^{−0.01}. Classically (Planck factor 1) the RC-shaped band is
+ * with Li₂ MathTS `polylog(2, ·)`, real on the interval (0, 1). Classically (Planck factor 1) the RC-shaped band is
  *   V² = 4k_BT R_eff [atan(2πf R_eff C)]_{f_lo}^{f_hi} / (2π R_eff C),
  * which differs from the parent by the dropped Planck factor, x/2 ≈ 8e-10 in
  * power at 300 K and 10 kHz: the difference is measured, not zero.
@@ -21,7 +20,9 @@ const rEffOf = (R: number, Rin: number): number => (R * Rin) / (R + Rin);
 
 /** F(X) = X ln(1 − e^{−X}) − Li₂(e^{−X}) + π²/6. */
 function F(X: number): number {
-  return X * Math.log(-Math.expm1(-X)) - polylog(2, Math.exp(-X)) + Math.PI ** 2 / 6;
+  const li2 = polylog(2, Math.exp(-X));
+  if (typeof li2 !== "number") throw new TypeError("Expected a real dilogarithm on (0, 1)");
+  return X * Math.log(-Math.expm1(-X)) - li2 + Math.PI ** 2 / 6;
 }
 
 function quantumBandPower(T: number, rEff: number, fLo: number, fHi: number): number {
@@ -62,10 +63,11 @@ describe('case-resistor-noise — the parent integral against the closed forms',
     expect(Math.abs(o.V_rms_parent_V! / flat - 1)).toBeGreaterThan(0.1);
   });
 
-  it('F matches ∫₀^X x/(eˣ − 1) dx = X − X²/4 + X³/36 − … at X = 0.05, within the series’ reach; at X = 1e-9 polylog(2, e^{−X}) is 1e-4 off (its limit near z = 1)', () => {
+  it('F matches ∫₀^X x/(eˣ − 1) dx = X − X²/4 + X³/36 − … at X = 0.05 and near zero', () => {
     expect(Math.abs(F(0.05) - (0.05 - 0.05 ** 2 / 4 + 0.05 ** 3 / 36))).toBeLessThan(2e-7);
     expect(F(2)).toBeGreaterThan(F(1));
-    // Negative result: the plain series behind polylog is accurate only for z ≲ e^{−0.01}; F(0) = 0 cannot be reached through it.
-    expect(Math.abs(F(1e-9))).toBeGreaterThan(1e-5);
+    // Near zero, cancellation in F limits absolute precision. The previous series missed by 1e-4.
+    const x = 1e-9;
+    expect(Math.abs(F(x) - (x - x ** 2 / 4))).toBeLessThan(2e-15);
   });
 });

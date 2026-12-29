@@ -1,6 +1,6 @@
 /**
  * `numerical/statistics`: `meanOf`, `ratioSpread` and `logChoose`, the scalar statistics read
- * from MathTS (`mean`, `std`, `lgamma`). Their importers (link prediction, retrodiction, the probe
+ * from MathTS (`mean`, `std`, `lgamma`, `betaln`). Their importers (link prediction, retrodiction, the probe
  * structure tests, the fixed-point recovery, the lattice walk) reached them only through their own
  * tests; this file tests them directly against closed forms and exact integer logarithms.
  */
@@ -54,11 +54,17 @@ describe('logChoose', () => {
     [5, 2, 2.30258509299404568401799145468436420760110148862877297603333],
     [100, 50, 66.7838416520174260090056056678965911836001696823621765384875],
     [1000, 500, 689.467261567851180075508855112722429814321564607817442004458],
+    [1024, 512, 706.090941497353347926663286670884590407712342899090696362386],
+    [1025, 512, 706.783113543755086945536805567718942623960105142259656266089],
     [10000, 5000, 6926.64081906082031703858830072413135650524737034866716799383],
     [100000, 50000, 69308.7357994094011001224707362276651226274093087733386498827],
+    [100000, 3, 32.7469869254326272594148938018739273236712715],
+    [100000, 5, 52.7770355805690627719837260984375020931044409],
+    [100000, 9, 90.8141416944501541476706619917309722177614299],
+    [100000, 10, 100.024392062376093867338946741888095697181630],
     [100000, 1, 11.5129254649702284200899572734218210380055074431438648801666],
   ];
-  /** The tolerance: lgamma's largest error over EXACT is 4.4e-11 (n = 10⁵); a sum of logs is 1.5e-9 there. */
+  /** Keep the original accuracy requirement across MathTS versions. */
   const TOL = 1e-10;
   /** The retired route, Σ ln(n−k+i) − ln i, kept only as the control below. */
   const sumOfLogs = (n: number, k: number): number => {
@@ -72,7 +78,7 @@ describe('logChoose', () => {
   });
 
   it('control: the sum of logs fails the same tolerance at n = 10⁵, so the tolerance discriminates', () => {
-    const [n, k, exact] = EXACT[4]!;
+    const [n, k, exact] = EXACT.find(([size, count]) => size === 100000 && count === 50000)!;
     expect(Math.abs(sumOfLogs(n, k) - exact)).toBeGreaterThan(10 * TOL);
   });
 

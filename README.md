@@ -61,6 +61,31 @@ A bare `e` is the elementary charge, `E` is energy, and Euler's number is only `
 example `exp(1)`. The name `euler` is refused. `upt eval --debug` names the parser. `upt version`
 stays a bare semver line. `@viz-js/viz` (`upt map --format=svg`) stays an optional peer.
 
+### Render a tensor slice or equation
+
+From a checkout, run `bun install --frozen-lockfile` and `bun run workbench`. Open
+`workbench/dist.html` locally. The page works offline. Choose four fixed indices and
+use the arrow keys on the plot to inspect the other two. This example computes the sixth
+moment of a direction, a numerical example distinct from the catalog Π. Each slice uses
+its own symmetric colour scale. Read the displayed scale when comparing slices.
+
+For your own tensor, import `createTensorSlice` and `SvgRenderer` from
+[`workbench/fourjs.ts`](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/workbench/fourjs.ts). Pass the engine, its tensor and one selector
+per axis, for example `[0, 'row', 2, 'column', 0, 1]`. The [explorer](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/workbench/explorer.ts)
+shows rendering, picking and disposal. FourJS stays in the private workspace.
+
+For a Node application using this checkout, install the optional peer
+`npm install @danielsimonjr/sciengjs@1.5.0` to render trusted LaTeX or numeric values.
+Plain LaTeX formatting works without the peer.
+
+```typescript
+import { formatQuantityLatex, renderNotation } from 'universal-physics-tensor/visualization/notation';
+
+const label = formatQuantityLatex(0.0000125, { notation: 'engineering' });
+const svg = await renderNotation(0.0000125, { significantDigits: 3 });
+const mathml = await renderNotation({ equation: 'E = mc^2' }, { format: 'mathml' });
+```
+
 ### Configure the models file
 
 The file `models.yaml` in the package root names the models and the hosts that the Ollama embedding path and the atlas benchmark runner use. No source file holds a default for them. The Hugging Face id of the in-process ONNX embedder is the one other model name, and it stays in the source.

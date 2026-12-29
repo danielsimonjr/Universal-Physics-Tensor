@@ -27,10 +27,11 @@ This document provides a comprehensive dependency graph of all files, components
 12. [Entry Dependencies](#entry-dependencies)
 13. [Numerical Dependencies](#numerical-dependencies)
 14. [Relations Dependencies](#relations-dependencies)
-15. [Dependency Matrix](#dependency-matrix)
-16. [Circular Dependency Analysis](#circular-dependency-analysis)
-17. [Visual Dependency Graph](#visual-dependency-graph)
-18. [Summary Statistics](#summary-statistics)
+15. [Visualization Dependencies](#visualization-dependencies)
+16. [Dependency Matrix](#dependency-matrix)
+17. [Circular Dependency Analysis](#circular-dependency-analysis)
+18. [Visual Dependency Graph](#visual-dependency-graph)
+19. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -51,6 +52,7 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **numerical**: 44 files
 - **relations**: 8 files
+- **visualization**: 1 file
 
 ---
 
@@ -7632,7 +7634,7 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `@danielsimonjr/mathts-functions` | `lgamma, mean, std` |
+| `@danielsimonjr/mathts-functions` | `betaln, lgamma, mean, std` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7784,6 +7786,21 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `FormalRef`, `RegimeInequality`, `Regime`, `ApproximationBound`, `Counterexample`, `Conventions`
 - Constants: `ALL_EVIDENCE_TAGS`, `FORMAL_REF_KINDS`
+
+---
+
+## Visualization Dependencies
+
+### `src/visualization/notation.ts` - Display quantities and tensor equations without changing the values used by solvers.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../core/cell.js` | `CellBase` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `QuantityNotation`
+- Functions: `formatQuantityLatex`, `renderNotation`
 
 ---
 
@@ -7939,6 +7956,10 @@ graph TD
         N64[...3 more]
     end
 
+    subgraph Visualization
+        N65[notation]
+    end
+
     N0 --> N49
     N0 --> N48
     N3 --> N49
@@ -7977,17 +7998,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total TypeScript Files | 399 |
-| Total Modules | 13 |
-| Total Lines of Code | 92957 |
-| Total Exports | 2913 |
+| Total TypeScript Files | 400 |
+| Total Modules | 14 |
+| Total Lines of Code | 93002 |
+| Total Exports | 2915 |
 | Total Re-exports | 1425 |
 | Total Classes | 87 |
-| Total Interfaces | 533 |
-| Total Functions | 982 |
+| Total Interfaces | 534 |
+| Total Functions | 984 |
 | Total Type Guards | 17 |
 | Total Enums | 0 |
-| Type-only Imports | 545 |
+| Type-only Imports | 546 |
 | Runtime Circular Deps | 0 |
 | Type-only Circular Deps | 0 |
 

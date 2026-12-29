@@ -2,8 +2,8 @@
  * The code fences in the root `README.md` run as a user would run them.
  *
  * TypeScript fences import from `universal-physics-tensor` (the built package,
- * linked into a scratch `node_modules`), so a fence that names a non-root
- * export fails to import. The composing and unit fences also print the values
+ * linked into a scratch `node_modules`). Only the optional notation example
+ * uses the dedicated rendering subpath. The composing and unit fences also print the values
  * their comments state, and the test reads those back.
  *
  * The bash fence under "First five minutes" is run line by line against the
@@ -39,10 +39,15 @@ function runFence(source: string): { status: number; stdout: string; stderr: str
 }
 
 describe('README.md TypeScript fences', () => {
-  it('every fence imports only from the package root', () => {
+  it('only the rendering fence imports the optional notation entry point', () => {
     expect(fences.length).toBeGreaterThanOrEqual(3);
+    const rendering = fence('renderNotation');
     for (const source of fences) {
-      for (const match of source.matchAll(/from '([^']+)'/g)) expect(match[1]).toBe('universal-physics-tensor');
+      const entry = source === rendering
+        ? 'universal-physics-tensor/visualization/notation'
+        : 'universal-physics-tensor';
+      expect(source).toContain(`from '${entry}'`);
+      for (const match of source.matchAll(/from '([^']+)'/g)) expect(match[1]).toBe(entry);
     }
   });
 
