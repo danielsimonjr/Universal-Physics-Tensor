@@ -1,9 +1,9 @@
-# CLI overhaul — design (approved 2026-07-01)
+# CLI overhaul — design
 
 **Scope decision (user):** all four workstreams — fix + harden, TypeScript
 structural refactor, `--json` output mode, `--source` everywhere — landed as
 **one big-bang port** (Approach A), made safe by a pre-port golden-output
-corpus. Target release: **v0.30.0** (minor bump).
+corpus.
 
 ## Motivation (verified at HEAD, 2026-07-01)
 
@@ -169,7 +169,7 @@ stdout:
 - `cli/README.md`: full refresh — flags table (`--json`, `--version`, extended
   `--source`), unknown-flag rejection under a "hardening" note, JSON envelope +
   sanitizer docs, exit-code table.
-- `CHANGELOG.md [Unreleased]` → **v0.30.0** (minor). Unknown-flag rejection is
+- Unknown-flag rejection is
   called out as the one behavior change.
 - `CLAUDE.md` CLI source-map row + `todo.md` updated at the wrap (standing
   stale-docs gate).

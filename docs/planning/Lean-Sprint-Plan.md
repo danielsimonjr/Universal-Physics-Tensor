@@ -1,24 +1,13 @@
 # Lean Sprint — simplify / minimize / optimize
 
-**Date:** 2026-06-14 · **Branch:** `claude/bridge-equations-specs-review-4mfy38`
-· **Scope:** post-v0.8–v0.11 codebase-lean pass. No behavior change; the full
-suite (2477 passing) is the gate, unchanged before and after.
+## Scope and evaluation
 
-## Motivation & deep-dive findings
+Deduplicate graph construction and analysis helpers without altering observable
+behavior. Compare the same tests and benchmarks on both implementations. Use
+the dependency graph to find candidates, then check public types, test imports,
+built CLI consumers and documented entry points before removing an export.
 
-Ran the dependency-graph tool (`npm run docs:deps`) and read the resulting
-`unused-analysis.md` / `DEPENDENCY_GRAPH.md`. The structure is already clean:
-
-- **0 potentially-unused files**, **0 import cycles**.
-- Hot paths already optimized and benched (29.8× Kretschmann, 1.56× flat-metric).
-
-So there is almost no *algorithmic* headroom. The real lean wins are
-**deduplication** (the same construct rebuilt in many places) and **surface
-trimming** (exports nothing outside their module imports). The dep tool flagged
-**37** potentially-unused exports — a mix of genuine internals, `@public`
-symbols, and false positives (test/CLI-via-dist consumers the tool can't see).
-
-## Items (all implemented)
+## Refactoring choices
 
 | ID | Kind | Change |
 |----|------|--------|
@@ -46,11 +35,8 @@ symbols, and false positives (test/CLI-via-dist consumers the tool can't see).
   `GeodesicIntegratorInputs/Result`, `GravitationalLensingInputs/Result`,
   `CurvatureKindSpec`, `BE50_TIME_SYMMETRY_PREDICATE_STRUCTURAL`).
 
-## Outcome
+## Evidence
 
-- Unused-export count (dep tool): **37 → 27**. Source files **147 → 148**
-  (one new module, `catalog-graph.ts`). Total exports **1135 → 1130**.
-- Gates: `tsc --noEmit` ✓, `tsc -p tsconfig.tests.json` ✓, full vitest
-  **2477 passing** (unchanged), build + smoke ✓, `upt candidates` / `upt
-  explain` ✓. Public-surface snapshot updated for the one intentional
-  addition (`CATALOG_GRAPH`).
+Use the public-surface snapshot to review `CATALOG_GRAPH` explicitly. Compare
+unused-export reports only with identical analysis settings. The [original measurement](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/f94153960ef02275bc3ef2058f5eaf893b12b5f3/docs/planning/Lean-Sprint-Plan.md#L49-L56)
+records the comparison and checks for the reference tree.

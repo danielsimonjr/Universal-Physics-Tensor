@@ -25,7 +25,8 @@ The npm package ships `dist/`, `bin/`, `data/`, the README and the licence, so
 full usage and flags (not a one-line list). `upt help <command>` (or
 `upt <command> --help`) prints that one command. An `e.g.` line appears only
 when that command's help text has one.
-Nothing else is needed: Node >=22.12.0 is the only requirement.
+Use a Node release that satisfies the package’s `engines.node` range.
+Check it before installing with `npm view universal-physics-tensor engines.node`.
 
 ## First five minutes
 
@@ -107,17 +108,17 @@ atlas bridges:
 
 ## Run the CLI from a clone
 
-The npm package is enough for `upt`. To work on the library itself, clone the
-repository: the package manager is Bun (`package.json` pins `bun@1.4.2`; Node
-does not install it — get it from <https://bun.sh/install>), then
+For development, clone the repository and [install Bun](https://bun.sh/install).
+Use the version that `packageManager` specifies in [package.json](../../package.json).
+From the repository root,
 
 - `bun install` installs the dependencies,
 - `bun run build` compiles TypeScript to `dist/`,
 - and `node bin/upt.mjs <command>` runs the CLI from the clone exactly as
   `npx upt <command>` runs the installed package.
 
-On a machine that has Node but not Bun, `npm install --no-package-lock` and
-`npm run build` also work for a clone (the lockfile is `bun.lock` only).
+Use `bun install --frozen-lockfile` to reproduce the dependency graph in
+`bun.lock`, including the private workbench package.
 
 ## Where to go next
 

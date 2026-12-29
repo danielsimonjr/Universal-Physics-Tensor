@@ -263,20 +263,17 @@ export interface Counterexample {
 /**
  * The relation a record asserts, as a DISCRIMINATED UNION over `RelationType`.
  *
- * This is the Phase 1 overlay (design note §1.2, "One overlay, not two"). Its
- * purpose is to move `AtlasBridge`'s two CONDITIONAL requirements — written
- * there only as doc comments — into the type system:
+ * The discriminant enforces the conditional requirements of an atlas bridge
+ * (design note §1.2).
  *
  *   - `approximation` REQUIRES `bound`, and `ApproximationBound` itself
  *     mandates `horizon` + `horizonHolds`. So an approximation without a
  *     machine horizon is a COMPILE error, not a runtime one.
  *   - `exact-equivalence` REQUIRES `inverse`.
  *
- * Deliberately conservative elsewhere. The design note §2.2 names the fields
- * the other members WOULD need (an analyticity domain, a checkable
- * `preserves` set, an ħ-order) and records that none of them exists before
- * Phase 2. Inventing them here would encode claims the data cannot support,
- * so every other member carries only `transformation`.
+ * The other variants require only `transformation`. Do not infer an
+ * analyticity domain, preserved quantity or ħ-order from the
+ * relation type alone (design note §2.2).
  *
  * @internal
  */

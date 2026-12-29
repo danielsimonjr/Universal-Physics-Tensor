@@ -1,33 +1,34 @@
 # Candidate bridges from the applied-physicist dogfood
 
 This note records the decisions, the composition refusals, the Lean targets,
-and the open notes for three candidates named in
+and the research questions for three candidates named in
 [`docs/persona-sessions/2026-10-03-applied-physicist-bridges.md`](../persona-sessions/2026-10-03-applied-physicist-bridges.md).
 The catalog text is Part II §V-C. Part XI is the machine-derived coincidence
 list and is the wrong home for a literature candidate.
 
-The three statements are unproven. None has a PhysJS key, a `formalRef`, or
-a `leanProof`. Kind is not `bridge`. Passing a units result to
-`deriveEvidence` does not light `formally-proved`. The sketches below are
+Use the [manifest](../../formal/lean/manifest.json) for theorem identity, scope
+and axiom records. The sketches preserve the original draft objects, including
+the absent proof fields. They illustrate how to state an obligation without
+claiming evidence from dimensional agreement. The sketches were
 written against PhysJS `2e09357f9674bc60b60b378155a1623c27dc7b04`, toolchain
 `leanprover/lean4:v4.34.1`, Mathlib `v4.34.1`, and Physlib
 `af484f78ee0701290595f8bf892b157b10d64940`. The PhysJS lakefile at that pin
 calls Physlib the library the owner calls PhysLean, and it requires Mathlib and
 Physlib directly. A later library can move a dependency. This note does not
-track that move. UPT does not run Lean.
+track that move. See [the verification procedure](../../WORKFLOWS.md) for the local Lean build.
 
 ## What this reuses
 
 | Piece | Role here |
 |---|---|
-| [`Bridge-Discovery-Pipeline-Design.md`](Bridge-Discovery-Pipeline-Design.md), decisions (a), (b), and (c) | A new chain stays provisional (`chain-` plus the ordered edge ids) until a vendored PhysJS proof exists. `parseBridgeId` rejects that id. A units-only result is kind `derivation-step`: the covers line begins `derivation-step:` and names the unfixed `f(1,…,1)` of `PhysJS.Dimensional.monomial_form`. Kind `bridge` requires Lean 4, axioms only `propext`, `Classical.choice`, and `Quot.sound`, `leanProof` complete, and no `sorry`. |
+| [`Bridge-Discovery-Pipeline-Design.md`](Bridge-Discovery-Pipeline-Design.md), decisions (a), (b), and (c) | A new chain stays provisional (`chain-` plus the ordered edge ids) until a reviewed reference supports its precise claim. `parseBridgeId` rejects that id. A units-only result is kind `derivation-step`: the covers line begins `derivation-step:` and names the unfixed `f(1,…,1)` of `PhysJS.Dimensional.monomial_form`. Kind `bridge` requires Lean 4, axioms only `propext`, `Classical.choice`, and `Quot.sound`, `leanProof` complete, and no `sorry`. |
 | [`src/bridges/tensor-index.ts`](../../src/bridges/tensor-index.ts) | The §VI.6.1 component is `tensorIndexComponent` of the catalog category letter. The `bridges` tuple, the formula rank, and the dimensional signature do not select it. A letter outside A–O throws. This note does not add a letter. |
 | [`Regime-Aware-Join-Gate-Design.md`](Regime-Aware-Join-Gate-Design.md) | The domain facet is that component. Scale and force are `GATE_AXES`. Silence on a facet abstains. The same component is not permission to chain. |
 | `proofTargetDraft` in `src/atlas/proof-target.ts` | The field list of a draft: `key`, `bridgeId`, `theorem`, `covers`, `coverage`, `leanProof`, `axioms`. `leanProof` is `absent`. The object is not a manifest entry. The sketches below are written by hand. They are not chain candidates, so `emitProofTarget` is not the producer. |
 | Seeds | Kind `bridge` only. `be-64` is `derivation-step` (`PhysJS.Eddington.balance_iff`) and is not a seed. `be-42` is `cross-check` (`PhysJS.HawkingUnruh.dictionary`) and is not a seed. `CE-poynting-flux` and `CE-plasma-frequency` are canonical equations and are not seeds. |
 
-A chain whose endpoints meet does not become a catalog id. The proposed
-`be-*` ids below are names for a future catalog row. They are not `chain-`
+A chain whose endpoints meet does not become a catalog id. The
+`be-*` ids below identify the associated catalog rows. They are not `chain-`
 ids, and they are not assigned by this note.
 
 ## Ids
@@ -110,17 +111,17 @@ letter stays out of scope: `tensorIndexComponent` throws.
 
 ## Candidate sections
 
-The proof block records that the statement is unproven until Lean proves it.
+For each draft, compare the hypothesized dictionary with the exact hypotheses of the linked local declaration.
 
-### Radiation pressure — proposed be-66
+### Radiation pressure — be-66
 
 **Bridge Equation 66: Radiation pressure (optics to continuum)** *(Category D: Field Unification Bridges)* — catalog text is Part II.
 
-> **Unproven.** There is no PhysJS key. `leanProof` is `absent`. The axiom list is empty. Kind is not `bridge`. [`PhysJS.Dimensional.monomial_form`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Dimensional.lean) would give `P = C I / c` with `C = f(1,…,1)` unfixed. The absorber hypothesis `C = 1`, the normal-incidence reflector hypothesis `C = 2`, and the opaque-surface hypothesis `C = (1+R) \cos^2\theta` are not that monomial. [`PhysJS.Eddington.balance_iff`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Eddington.lean) is the `r²` cancellation of BE-64. [`PhysJS.Eddington.wrong_dictionary_factor_two`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Eddington.lean) doubles the luminosity and keeps the Thomson force. That factor of 2 is a different hypothesis from the mirror factor.
+> **Limits of dimensional evidence.** [`PhysJS.Dimensional.monomial_form`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Dimensional.lean) would give `P = C I / c` with `C = f(1,…,1)` unfixed. The absorber hypothesis `C = 1`, the normal-incidence reflector hypothesis `C = 2`, and the opaque-surface hypothesis `C = (1+R) \cos^2\theta` are not that monomial. [`PhysJS.Eddington.balance_iff`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Eddington.lean) is the `r²` cancellation of BE-64. [`PhysJS.Eddington.wrong_dictionary_factor_two`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Eddington.lean) doubles the luminosity and keeps the Thomson force. That factor of 2 is a different hypothesis from the mirror factor.
 
-> **Evaluator:** `evaluateRadiationPressure` in `src/bridges/be66-radiation-pressure.ts`.
+> **Original evaluator proposal** — `evaluateRadiationPressure` in `src/bridges/be66-radiation-pressure.ts`.
 
-- **Status**: The catalog row is established. The statement stays unproven until a vendored PhysJS proof exists.
+- Compare the physical assumptions with [`PhysJS.RadiationPressure.pressure_eq`](../../lean/RadiationPressure.lean).
 - **Context**: The time-averaged pressure of a beam on a surface. The bridges tuple is `optics` → `continuum`. The relation is the local force law BE-64 assumes, with factor 1. It is not the Eddington luminosity.
 - **Mathematical formulation**:
 
@@ -179,7 +180,7 @@ new regime family, unless a later task adds one.
 
 **Numeric sanity check**: Computed from `C_SI = 299792458`. Illustrative, not a measurement. `I = 10^6 W/m²` gives `I/c = 0.0033356409519815205 Pa` and `2I/c = 0.006671281903963041 Pa`. Those are the dogfood's printed stand-ins. They show the factor 2 in the arithmetic. They do not choose which surface the factor belongs to.
 
-**Composition edges**: `be-66` is on `CATALOG_GRAPH`. Kind `law`. Not a seed.
+**Composition edges**: `be-66` is on `CATALOG_GRAPH`. Kind `law`. Check seed eligibility against the manifest for the selected run.
 
 - `poynting-flux` has dimension intensity and attributes `{ scale: 'classical', force: 'electromagnetic' }`. `CE-poynting-flux` is `S = E B / μ0`, fully quantitative, regime classical and electromagnetic, and not a seed. The canonical name is not a `Quantity` node on `CATALOG_GRAPH`.
 - `c` is a constant, not a source. `R` and `θ` are hypotheses, not dimensional sources.
@@ -257,15 +258,15 @@ Draft object, not written to `formal/lean/manifest.json`:
 When a future proof is complete, the axiom list must be only `propext`,
 `Classical.choice`, and `Quot.sound`. This note does not claim that list.
 
-### Alfvén speed — proposed be-67
+### Alfvén speed — be-67
 
 **Bridge Equation 67: Alfvén speed (fluid to plasma)** *(Category D: Field Unification Bridges)* — catalog text is Part II.
 
-> **Unproven.** There is no PhysJS key. `leanProof` is `absent`. The axiom list is empty. Kind is not `bridge`. A unique monomial is `v = C B (μ0 ρ)^{-1/2}` with `C` unfixed. `C = 1` is the SI hypothesis. `ρ` is the total mass density. Proton-only is a named special case. The Gaussian factor `1/√(4π)` is a unit dictionary. None of those is an MHD theorem. `CE-plasma-frequency` is a dimensional canonical equation and is not this derivation.
+> **Limits of dimensional evidence.** A unique monomial is `v = C B (μ0 ρ)^{-1/2}` with `C` unfixed. `C = 1` is the SI hypothesis. `ρ` is the total mass density. Proton-only is a named special case. The Gaussian factor `1/√(4π)` is a unit dictionary. None of those is an MHD theorem. `CE-plasma-frequency` is a dimensional canonical equation and is not this derivation.
 
-> **Evaluator:** `evaluateAlfvenSpeed` in `src/bridges/be67-alfven-speed.ts`. `alfvenProtonOnlyDensity` is the named special case.
+> **Original evaluator proposal** — `evaluateAlfvenSpeed` in `src/bridges/be67-alfven-speed.ts`. `alfvenProtonOnlyDensity` is the named special case.
 
-- **Status**: The catalog row is established. The statement stays unproven until a vendored PhysJS proof exists.
+- Compare the physical assumptions with [`PhysJS.AlfvenSpeed.speed_eq`](../../lean/AlfvenSpeed.lean).
 - **Context**: The phase speed of an ideal-MHD wave along a uniform background field. The bridges tuple is `fluid` → `plasma`. The catalog gap sits beside `CE-plasma-frequency`, which is `ω_p ∝ √(n q² / (ε0 m))` and is not a wave speed.
 - **Mathematical formulation**:
 
@@ -321,7 +322,7 @@ so this note does not attribute a list of hypotheses to the 1942 symbols.
 
 **Numeric sanity check**: Computed. Not a measurement. Constants: `B = 12×10^{-9} T`, `n = 14×10^6 m^{-3}`, `m_p = 1.67262192369×10^{-27} kg` (the value the BE-64 evaluator stores), `μ0 = MU0_SI = 1/(EPS0_SI C_SI²) = 1.2566370621200546×10^{-6}`. Proton-only `ρ_p = 2.3416706931660002×10^{-20} kg/m³` and `v_A = 69954.13706220593 m/s = 69.954 km/s`. The dogfood prints 69.95 km/s. The paper's own sentence, in the dogfood's reading, is `V_a ∼ 60 km/s`. The density that yields exactly 60 km/s at this `B` and this `μ0` is `3.183098860104967×10^{-20} kg/m³`, a ratio 1.359 against `ρ_p`. The speed ratio 69.954/60 is 1.166. The inputs carry tildes, so rounding alone can move the result. This is not a precision test.
 
-**Composition edges**: `be-67` is on `CATALOG_GRAPH`. Kind `law`. Not a seed.
+**Composition edges**: `be-67` is on `CATALOG_GRAPH`. Kind `law`. Check seed eligibility against the manifest for the selected run.
 
 - The source of `B` is `magnetic-flux-density`, attributes `{ scale: 'classical', force: 'electromagnetic' }`. The canonical name exists on `CE-poynting-flux` and on the cyclotron row. It is not a `Quantity` node. The dogfood records that `upt explain` accepts `magnetic-field` and does not accept `magnetic-flux-density` for the cyclotron path. This edge must not depend on that alias.
 - The density is a new quantity `plasma-mass-density`, same classical electromagnetic attributes. The default value is the total mass density. A proton-only input is the named special case and is a different number. The graph node `mass-density` has attributes `{ scale: 'cosmological', force: 'gravitational' }` because it is the BE-19 input. Reusing it would put a plasma density on a cosmological gravitational port. The regime gate would then reject a join on scale and on force if the other port states classical and electromagnetic, and it would abstain if the other port is silent. Abstention is not a reason to reuse the node.
@@ -387,15 +388,15 @@ Draft object, not written to the manifest:
 }
 ```
 
-### Tolman–Ehrenfest — proposed be-68
+### Tolman–Ehrenfest — be-68
 
 **Bridge Equation 68: Tolman–Ehrenfest (gravitation to thermodynamics)** *(Category I: Emergent Spacetime)* — catalog text is Part II.
 
-> **Unproven.** There is no PhysJS key. `leanProof` is `absent`. The axiom list is empty. Kind is not `bridge`. The statement is not a monomial. `{d ln T, g, c, dr}` has two invariants, so `buckinghamFilter` must not emit this row as a unique-monomial survivor. [`PhysJS.HawkingUnruh.dictionary`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/HawkingUnruh.lean) assumes the Hawking and Unruh temperatures and does not derive this equilibrium criterion. BE-57 does not receive a second key for that cross-check, and this row does not either.
+> **Limits of dimensional evidence.** The statement is not a monomial. `{d ln T, g, c, dr}` has two invariants, so `buckinghamFilter` must not emit this row as a unique-monomial survivor. [`PhysJS.HawkingUnruh.dictionary`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/HawkingUnruh.lean) assumes the Hawking and Unruh temperatures and does not derive this equilibrium criterion. BE-57 does not receive a second key for that cross-check, and this row does not either.
 
-> **Evaluator:** `evaluateTolmanEhrenfest` in `src/bridges/be68-tolman-ehrenfest.ts`. `tolmanTemperatureAt` recovers `T` from the invariant.
+> **Original evaluator proposal** — `evaluateTolmanEhrenfest` in `src/bridges/be68-tolman-ehrenfest.ts`. `tolmanTemperatureAt` recovers `T` from the invariant.
 
-- **Status**: The catalog row is established. The statement stays unproven until a vendored PhysJS proof exists.
+- Compare the physical assumptions with [`PhysJS.TolmanEhrenfest.hydrostatic_constant`](../../lean/TolmanEhrenfest.lean).
 - **Context**: Proper temperature in static thermal equilibrium. The bridges tuple is `gravitation` → `thermodynamics`. UPT has the Hawking temperature at infinity on be-42, a cross-check. This row does not chain through it.
 - **Mathematical formulation**:
 
@@ -425,7 +426,7 @@ The index form of the later stationary statement, opened on arXiv:1005.2985 and 
 
 **Numeric sanity check**: No laboratory gradient was opened. Computed weak-field scale at `R = 6.957×10^8 m`, the radius the dogfood used. The IAU resolution PDF was not opened. `GM_SUN_SI / (R C_SI²) = 2.1225025701453566×10^{-6}`. `G_SI M_SUN_SI / (R C_SI²) = 2.1231324960869663×10^{-6}`. `GM_SUN_SI` is the IAU 2015 nominal parameter and is not `G_SI * M_SUN_SI`. Both figures are the fractional scale of the linearization `ΔT/T ~ GM/(R c²)`. They are not a measured `ΔT/T`. The dogfood prints the same two numbers (the last digit of the `GM_SUN_SI` figure rounds to the digit the dogfood shows).
 
-**Composition edges**: `be-68` is on `CATALOG_GRAPH`. Kind `law`. Not a seed. No identification row was added.
+**Composition edges**: `be-68` is on `CATALOG_GRAPH`. Kind `law`. Check seed eligibility against the manifest for the selected run. No identification row was added.
 
 - The temperature port is `proper-temperature`, dimension temperature, attributes `{ scale: 'classical', force: 'gravitational' }`. The target of the edge is `tolman-invariant`, the same attributes.
 - Do not use `hawking-temperature`. That node is `{ scale: 'quantum', force: 'gravitational' }`.
@@ -551,7 +552,7 @@ The formalRef is `PhysJS.KelvinRelation.peltier_eq`.
 
 The ports are `seebeck-coefficient`, `peltier-temperature`, and `peltier-coefficient`. `peltier-coefficient` is a voltage. It is not the Josephson `voltage` node. The evaluator is `evaluateKelvinPeltier({ S_V_per_K, T_K })`. `S` is finite. `T` is finite and nonzero.
 
-## Open notes
+## Questions beyond these claims
 
 These are not specification sections. They stay unresolved. The dogfood is
 the record. This note does not re-open the PDFs named there unless the line
@@ -607,8 +608,7 @@ thermopower) stay in that report. They are not sections of this note.
 ## Decisions
 
 The owner decided these five points. They are the catalog text in Part II
-§V-C. The three statements stay unproven until a vendored PhysJS proof
-exists. The bridges tuples are `optics` → `continuum`, `fluid` → `plasma`,
+§V-C. The bridges tuples are `optics` → `continuum`, `fluid` → `plasma`,
 and `gravitation` → `thermodynamics`, so the membership criterion counts
 them as bridges. The composition edges are kind `law` because the quantity
 attributes match.
@@ -624,4 +624,4 @@ attributes match.
 It does not write `formal/lean/manifest.json`. It does not call
 `deriveEvidence` to light `formally-proved`. It does not treat a `chain-`
 id as a catalog id. It does not treat a units monomial as a proof. The
-open notes below stay notes.
+research questions require separate evidence.

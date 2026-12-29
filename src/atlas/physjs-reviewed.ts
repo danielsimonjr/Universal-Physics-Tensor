@@ -208,7 +208,7 @@ export const PHYSJS_REVIEWED_ROWS: Readonly<Record<string, string>> = {
 
 /** Review fingerprints for the bounded verification queue. Never a formal reference. @internal */
 export const PILOT_REVIEW = {
-  inputs: '1e64ade467061abd380cbf066b0678ba02dfd173773580f467e0b7a0f00f90be',
+  inputs: 'eabec234fb063e01fe5d00fca189de19c37a55f24d8d6992f4b707107dda3884',
   versions: {
     'time-map': '022ea69058650305a946b1c418a0135233fb5bdfa1d63bc1e1e63fc61974fa20',
     'ab-spring-lc': '77361de4f74db82fb3df8410a0e226532bac45240f09fc645ec23c0488dae1ea',

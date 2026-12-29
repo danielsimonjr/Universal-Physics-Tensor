@@ -1,5 +1,5 @@
 /**
- * Killing-equation numerical verification (v0.6.0 Phase 1, Task 1.3).
+ * Killing-equation numerical verification.
  *
  * F-3 reconciliation (hybrid impl):
  *   - Uses EXACT symbolic Christoffels for all Γ terms.
@@ -76,11 +76,9 @@ export type KillingMetricFn = (x: ReadonlyArray<number>) => number[][];
 /**
  * Layout-agnostic Christoffel accessor.
  *
- * P-3 fix: both nested (number[4][4][4]) and flat (Float64Array(64))
- * Christoffel producers can provide a ChristoffelAccess. This insulates
- * {@link verifyKillingEquation} from the Phase 2 BR-2 migration:
- * Task 2.9 changes how christoffelAt(x) is *constructed*, but consumers
- * only call `christoffelAt(x)(λ, μ, ν)`.
+ * Nested and flat arrays can both implement this accessor.
+ * Use `christoffelAt(x)(λ, μ, ν)` to read a component independently
+ * of the underlying storage layout.
  *
  * @public
  */

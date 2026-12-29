@@ -1,8 +1,5 @@
 /**
- * User-facing constructors and ergonomic helpers for v0.3.0 metric-layer
- * AST nodes. The substantive logic (alpha-conversion) lives in raise() /
- * lower() (added in Task 8 — this file's initial revision contains only
- * the trivial constructors).
+ * Metric AST constructors and helpers for raising and lowering indices.
  *
  * Per docs/specification/Part-VIII-Metric-Layer.md §VIII.5 (raise/lower
  * contract) and §VIII.1 (grammar).

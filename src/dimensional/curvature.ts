@@ -1,5 +1,5 @@
 /**
- * Curvature-derived helpers — Ricci and Einstein (v0.5.0 Phase 1d).
+ * Curvature-derived helpers — Ricci and Einstein.
  *
  * Module hosts the layer of GR objects derived by contraction of a
  * `RiemannTensorNode`:
@@ -198,7 +198,7 @@ export function validateRicciTensor(
  * The returned tree is a single `ricci-tensor` node wrapping the supplied
  * Riemann. Validator and numerical lowering each have a dedicated arm —
  * no AST rewrite into a `tensor-product`-of-Riemann happens here (the
- * RiemannTensorNode is not contractable in the v0.3.5 tensor-product
+ * RiemannTensorNode cannot contract through a general tensor-product
  * einsum sense; the contraction is a primitive operation walked directly).
  *
  * @public
@@ -303,12 +303,9 @@ export function validateEinsteinTensor(
  * **AST shape.** Single `einstein-tensor` node wrapping `R`, `gLower`,
  * `gInverse`. Validator and numerical lowering each have a dedicated arm;
  * no AST rewrite into `ricci(R) − ½ R g_μν` happens (the subtraction term
- * would need a tensor-valued scalar-multiply that the v0.3.5 tensor-product
- * einsum does not support directly). Same walk-directly pattern as Ricci.
- *
- * **Matter coupling is out of scope.** The vacuum / cosmological-constant
- * tests pin G_μν only; `G_μν = κ T_μν` (Einstein field equations with a
- * stress-energy source) is deferred to v0.6.0+.
+ * would require tensor-valued scalar multiplication). For the equation
+ * with a stress-energy source use `EinsteinFieldEquationNode` and
+ * `evaluateEinsteinEquationResidual`.
  *
  * @public
  */

@@ -1,6 +1,5 @@
 /**
- * Kretschmann scalar numerical contraction (v0.6.0 Phase 3, Task 3.6;
- * factored-raising optimization 2026-06-11).
+ * Kretschmann scalar contraction by successive index raising.
  *
  * Computes K = R_{ρσμν} R^{ρσμν} from the fully-lowered Riemann tensor and
  * the inverse metric by raising all four indices on the second Riemann factor.

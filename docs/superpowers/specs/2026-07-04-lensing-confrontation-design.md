@@ -1,7 +1,6 @@
 # BE-51 Gravitational-Lensing Confrontation — Design
 
-**Date:** 2026-07-04 · **Status:** r2 — **VET GREEN (Adam + Eve, 2026-07-04);
-Option B (modern VLBI) locked with vet-confirmed + self-verified numbers.**
+Use modern VLBI measurements (Adam and Eve review, 2026-07-04).
 
 ## Vet outcome — encode these EXACT values (self-verified arithmetic)
 
@@ -49,7 +48,7 @@ deflection. Consumed live by `upt confront` as a pass/fail residual.
   `ConfrontationEntry {bridgeId, title, kind, run()}`; `run()` → a `value`-kind
   outcome `{predicted, observed, sigma, residualInSigma, withinObserved, units,
   provenance}`. Add = a `confrontBE51()` module + hardcoded observation const,
-  wrapped and registered in the REGISTRY Map. `DATA_CONFRONTED_IDS` (5 → 6) is a
+  wrapped and registered in the REGISTRY Map. `DATA_CONFRONTED_IDS` is a
   projection of the keyset — no second list to edit.
 
 ## The confrontation-vs-reproduction guard (load-bearing)

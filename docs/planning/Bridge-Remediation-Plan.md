@@ -1,35 +1,24 @@
-# Bridge Equation Remediation Plan
+# Archived bridge equation remediation assessment
 
-> Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`. The gap list is [`Bridge-Gap-Inference.md`](Bridge-Gap-Inference.md). The BE-13 heading below names the equation as this plan called it; the catalog name is the record in `data/bridge-catalog.json`.
+> The gap list is [`Bridge-Gap-Inference.md`](Bridge-Gap-Inference.md). The BE-13 heading below names the equation as this plan called it; the catalog name is the record in `data/bridge-catalog.json`.
 
 > Source: the catalog at commit `c276282` (`src/bridges/index.ts` then) + `docs/specification/Part-I.md`, `Part-II.md` | Audit method: programmatic extract via the compiled catalog, tier classifier applied per the brief, narrative-concern (R4) gate verified by spot-reading `notes` text per equation.
 
-This document is a prioritized work queue for fixing or dispositioning each of
-the 40 bridge equations catalogued in the UPT specification. It does **not**
-modify the index itself — index updates are a separate PR (see "Suggested
-index updates" below).
-
-Honest-claude posture: tier assignments come from explicit fields in the index
-plus narrative status text preserved in each `notes` entry. Where the index is
-silent but the spec text raises a substantive concern (Tier R4), that is
-flagged. Where the spec text raises no concern beyond being labelled
-speculative, the entry lands in R5. No severities or fix-paths were invented.
+Classify a problem against the precise formula cited in the source. The specification
+set BE-11 through BE-50 provides worked cases. A new physical mechanism requires
+separate review even if it occupies the same catalog id. Use the [catalog](../../data/bridge-catalog.json)
+for the adopted equation and [changelog](../../CHANGELOG.md) for changes to it.
 
 ## Summary
 
-| Tier | Definition                                                    | Count | Cumulative effort estimate                            |
-|------|---------------------------------------------------------------|-------|-------------------------------------------------------|
-| R0   | Fix-blocking — `established` (or std-ext) WITH known issues   | 3     | ~6-12 hr (3×S/M spec-edits) — **all 3 resolved 2026-05-04** |
-| R1   | Fix-if-cheap — `speculative` with `spec-edit` fix only        | 0     | **All 7 resolved 2026-05-01** (3 fixed → R5; 4 re-tiered → R2) |
-| R2   | Reformulate — `reformulation`/`unknown` fix path              | 0     | **All R2 entries rescued under the Wave P pivot (2026-05-06)**: BE-12, 13, 15, 17, 23, 24, 25, 30, 33, 36, 43, 50 reformulated to canonical literature forms (Caldeira-Leggett, Jacobson, Hohenberg-Halperin, Einstein-Cartan, SYK, Förster, IIT, FLM, Hertz-Millis, TeVeS, Bekenstein-Hawking-on-ER-bridge, Wheeler-Feynman) and re-tiered as `speculative`. The earlier Wave J Tier B (2026-05-05) and Wave L Tier E (2026-05-05) intermediate dispositions promoted some of these R2→R3 (invalid); the Wave P pivot reverted those R3 promotions in favor of canonical-form reformulations where the literature provides one. |
-| R3   | Unfixable — recommend marking `invalid` or removing           | 0     | **All Wave-P-era R3 dispositions reversed under the Wave Z arc (2026-05-07 → 2026-05-11)**: BE-16 reformulated to Landauer's principle (Wave Z-E commit `29932bf`), BE-37 reformulated to Shapiro gravitational time delay (Wave Z-F commit `05900f3`). Both were lifted from `status: 'invalid'` to `status: 'speculative'` under canonical literature replacements. Earlier transient invalid promotions (BE-23, 25, 30, 43, 50) were already reverted in the Wave P pivot. **The catalog no longer carries any `invalid` entries.** |
-| R4   | Narrative-only concerns — extract structured Known Issues     | 0     | **All 16 R4 entries resolved.** 14 of the 16 were populated with structured `known_issues` arrays during the Wave-J → Wave-Z catalog rollout (each canonical reformulation included its own structured known-issue record). The final two (BE-19, BE-41) were polished in v0.2.0 Task 13 (commit `f808c66`) with structured `known_issues` entries derived from their existing prose. |
-| R5   | Healthy / ready to implement                                  | 11    | +3 from R1 fixes (BE-18, BE-29, BE-47) + BE-11 R0 → R5. (BE-40 demoted R5 → R2: dimensionally inhomogeneous; see `Tier-5-Encoding-Triage.md`.) |
-| **Total** |                                                          | **40**|                                                       |
-
-The status mix of the index after each wave, and the moves between tiers, are `CHANGELOG.md`; the live split is `NOTES.md`.
-
-**Final invalid count after Wave Z arc: 0.** The catalog is closed at 40 / 40 AST encodings with no entries marked `invalid`. The two surviving Wave P invalid entries (BE-16, BE-37) were reformulated to canonical literature forms (Landauer's principle, Shapiro delay) during Wave Z (commits `29932bf` and `05900f3` respectively, both 2026-05-11). See `Tier-5-Encoding-Triage.md` for the full Wave Z closure record.
+| Tier | Decision criterion |
+|---|---|
+| R0 | Correct an explicit defect before relying on an established claim. |
+| R1 | Repair a local transcription error without changing the model. |
+| R2 | Specify the model and justify a reformulation against literature. |
+| R3 | Reject a self-contradictory or operationally undefined expression. |
+| R4 | Extract a prose limitation into structured known issues. |
+| R5 | Require dimensional and physical validation before computational use. |
 
 ## Work order
 
@@ -38,13 +27,13 @@ estimated effort (smallest first) so quick wins surface ahead of deep
 reformulations. Effort estimates (XS <1hr, S 1-2hr, M 2-4hr, L 4-8hr,
 XL = needs research) are heuristic and explicitly rationaled per row.
 
-### Tier R0 — Fix-blocking (3)
+### Tier R0 — Fix-blocking
 
 These are catalog entries the spec marks `established` yet ships with explicit
 `Known issue` markers. Each needs either a spec edit to fix the issue or a
 status downgrade to `speculative` for honesty.
 
-- **BE-11 Decoherence Master Equation** (established, **S**) — **Resolved 2026-05-04 (branch `fix/be-11-decoherence-coupling`).**
+- **BE-11 Decoherence Master Equation** (established, **S**) — **Rate-law correction, 2026-05-04 (branch `fix/be-11-decoherence-coupling`).**
   - Issue: auxiliary rate `γ_k(T,λ) = γ_0 exp(-λ/λ_thermal)` was exponentially
     *decreasing* in coupling λ; standard decoherence rates *increase* with
     coupling (Caldeira-Leggett: γ ∝ λ²).
@@ -65,7 +54,7 @@ status downgrade to `speculative` for honesty.
   - Issue: substituting τ_P = ℏ/(k_B T) into √(ℏ/(k_B T τ_P)) gives √1 = 1
     identically — the third term of the resistivity expression collapses to
     constant B.
-  - **2026-05-01 update (branch `fix/be-23-strange-metal-transcription`):** the
+  - **Transcription source, 2026-05-01 (branch `fix/be-23-strange-metal-transcription`):** the
     original `spec-edit` recommendation in this audit (replace with
     `√(k_B T · τ_P / ℏ)`) is **also algebraically vacuous** under the same
     substitution. Since `τ_P · k_B T = ℏ` is the *definition* of `τ_P`, every
@@ -81,7 +70,7 @@ status downgrade to `speculative` for honesty.
     `spec-edit` → `reformulation`. Equation now sits in **Tier R2**.
   - Source: Part-II, Category F.
 
-- **BE-48 Objective Collapse Equation (GRW extension)** (established, **S**) — **RESOLVED 2026-05-04**
+- **BE-48 Objective Collapse Equation (GRW extension)** (established, **S**)
   - Original issue: localization operator `L_x = exp[-(r-x)² / (2σ²)]` is
     dimensionless as written; standard GRW carries a `(πσ²)^{-3/4}` prefactor
     so the master equation closes dimensionally and λ has units [1/time].
@@ -96,43 +85,12 @@ status downgrade to `speculative` for honesty.
     Bassi-Ghirardi 2003 Phys. Rep. 379:257 review (arXiv:quant-ph/0302164).
   - Source: Part-II, Category O.
 
-### Tier R3 — Unfixable, recommend mark invalid (13)
+### Tier R3 — Reject the original claim
 
-> **Updated 2026-05-06 (Wave N Tier C, then Wave P-A/P-B/P-C reformulations):**
-> Seven R3 dispositions originally applied in Wave N: BE-12 (Mesoscopic Coherence
-> Length, Wave N Tier C1), BE-13 (Landauer-Wheeler, Wave N Tier C2), BE-15
-> (Universal Emergence, Wave N Tier C3), BE-17 (EM-Gravitational Torsion,
-> Wave N Tier C4), BE-24 (Photosynthesis Coherence, Wave N Tier C5), BE-33 (QC
-> Critical Point Mapping, Wave N Tier C6), BE-36 (Hybrid linear blend MOND,
-> Wave N Tier C7). All seven subsequently reformulated under the Wave P pivot:
-> **BE-33 → speculative** (Wave P-A R-A2, canonical Hertz-Millis 3D Heisenberg);
-> **BE-12 → speculative** (Wave P-B R-B1, canonical Caldeira-Leggett dephasing
-> length); **BE-13 → speculative** (Wave P-B R-B2, Jacobson 1995 thermodynamic
-> derivation); **BE-17 → speculative** (Wave P-B R-B3, canonical Einstein-Cartan
-> torsion-spin coupling); **BE-24 → speculative** (Wave P-C R-C2, canonical
-> Förster FRET); **BE-36 → speculative** (Wave P-C R-C3, canonical Bekenstein
-> 2004 TeVeS relativistic MOND); **BE-15 → speculative** (Wave P-D R-D1,
-> canonical Hohenberg-Halperin Model A gradient flow). Reformulation pin
-> tests at `tests/bridges/be-{12,13,15,17,24,33,36}-reformulation.test.ts`.
-
-> **Updated 2026-05-05/06 (Wave J Tier B + Wave P-A/P-C/P-D):** Three additional
-> R3 dispositions applied since the 2026-05-01 BE-16 record: BE-37 (VSL,
-> applied 2026-05-05 per `BE-37-VSL-Disposition-Brief.md`), BE-23 (Strange
-> Metal, Wave J Tier B1), and BE-30 (ER=EPR, Wave J Tier B2). Subsequently
-> reformulated under the Wave P pivot: **BE-30 → speculative** (Wave P-A R-A1,
-> Faulkner-Lewkowycz-Maldacena δS_EE = ⟨δH_R⟩); **BE-23 → speculative** (Wave
-> P-C R-C1, SYK / Planckian-dissipation linear-in-T resistivity); **BE-25 →
-> speculative** (Wave P-D R-D2, canonical IIT Φ_max integrated information —
-> dropping the Tegmark-falsified Penrose-Hameroff Orch-OR form for the
-> substrate-agnostic IIT framework). BE-37 remains R3-invalid (Ellis-Uzan
-> operational-meaninglessness). The original pattern of these four
-> dispositions: (i) the displayed formula is mathematically self-refuting
-> or operationally ill-formed; (ii) the proposed-fix path requires a research
-> commitment, not a transcription edit; (iii) the canonical-replacement-equation
-> framing would be a *new* BE rather than a fix of the present transcription.
-> Status pin tests prevent silent re-promotion:
-> `tests/bridges/be-{16,37}-r3-disposition.test.ts` (still R3-invalid);
-> `tests/bridges/be-{23,25,30}-reformulation.test.ts` (Wave P reformulations).
+Check for internal contradiction, undefined measurements and repairs that would
+change the model. The examples below distinguish such a rejection from adoption
+of a replacement formula. For the original classifications and their reasons,
+see the [Wave N and Wave J assessments](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/f94153960ef02275bc3ef2058f5eaf893b12b5f3/docs/planning/Bridge-Remediation-Plan.md#L99-L136).
 
 - **BE-12 Mesoscopic Coherence Length** (~~speculative~~ → ~~invalid~~ → **speculative (canonical Caldeira-Leggett dephasing length)**, 2026-05-06, Wave P-B R-B1)
   - Reformulated 2026-05-06 (Wave P-B R-B1, per Math/Researcher iter-5
@@ -394,13 +352,11 @@ status downgrade to `speculative` for honesty.
 
 ### Tier R1 — Fix-if-cheap
 
-> Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`. Single
-> batch addressed all 7 originally-R1 entries: 3 received clean spec-edit
-> fixes and moved to R5; **4 were re-tiered R1 → R2** after the fix loop
-> revealed the audit's `spec-edit` classification was optimistic for those
-> entries. **STOP-style flag for audit accuracy**: 4 of 7 R1 entries
-> systematically over-promoted reformulation work as transcription fixes;
-> the audit's R1/R2 boundary should be revisited before further batches.
+> Distinguish transcription errors from changes to the underlying mechanism.
+> In the original R1 sample, three of seven entries admitted simple corrections
+> and four required reformulation. The high misclassification rate warrants
+> independent review of the R1/R2 boundary.
+
 > Per-entry resolutions:
 
 - **BE-12 Mesoscopic Coherence Length Equation** — **R1 → R2** (preserved).
@@ -455,15 +411,12 @@ passing tests across 7 atomic commits on branch `fix/r1-batch-spec-edits`.
 
 ### Tier R2 — Reformulate
 
-> Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`. Per-bridge structured
-> gap-records added to `src/bridges/index.ts` notes, `Part-{I,II}.md`
-> "R2 reformulation gap" blocks, and `tests/bridges/be-XX-r2-spec.test.ts`
-> regressions. No bridge was promoted to R5 or invalidated to R3 — all
-> nine require physics judgment from a domain expert. Originally 5 + 4
-> from R1 re-tier on 2026-05-01.
->
-> The "domain-expert question" produced for each bridge is the most
-> valuable artifact for collaboration; consolidated below.
+> Record the missing physical assumption and the domain-expert question for
+> each reformulation. The R2 sample combines five initial cases and four
+> reclassified on 2026-05-01. The source records are the
+> `src/bridges/index.ts` notes, the “R2 reformulation gap” blocks in
+> `Part-{I,II}.md` and the `tests/bridges/be-XX-r2-spec.test.ts` regressions.
+> A recorded question alone cannot validate or invalidate a bridge.
 
 #### Documented R2 (gap-specified)
 
@@ -480,33 +433,14 @@ passing tests across 7 atomic commits on branch `fix/r1-batch-spec-edits`.
 | 38 | Entropic Gravity Correction | speculative | Replace with canonical MOND (Milgrom 1983, recovers √(F_N a_0) by construction), Verlinde 2016 mass-correction (arXiv:1611.02269), or TeVeS relativistic MOND (Bekenstein 2004)? Cross-check with BE-36 (shared a_0). |
 | 40 | Composite Higgs Potential | established | `V(h)` mixes `[energy²]` and `[energy⁴]` terms as written — dimensionally inhomogeneous. Requires a homogeneous reformulation (postulate sin/cos dimensionless and absorb hidden `f²` powers into α/β, or introduce explicit `f²` factors). See `Tier-5-Encoding-Triage.md` `no-r2-gap` note. |
 
-**Reclassifications:** none auto-applied. Two flagged for owner attention:
+The [BE-37 assessment](BE-37-VSL-Disposition-Brief.md) concerns varying the speed
+of light. Its objection does not apply to the Shapiro-delay replacement.
 
-- **BE-37 (VSL)** — **R3 APPLIED 2026-05-05.** The owner accepted the
-  Wave-2 disposition brief recommendation (R3 mark-invalid, confidence 60).
-  Ellis-Uzan 2005 critique (operational meaninglessness of bare c(t))
-  combined with non-equivalence of the three canonical VSL frameworks
-  blocks every reformulation path. Status: `invalid`. Brief at
-  `docs/planning/BE-37-VSL-Disposition-Brief.md`.
-- All other 8 R2 entries have at least one literature-cited reformulation
-  path that is physically defensible; preserved as R2.
+### Tier R4 — Concerns identified in the accompanying prose
 
-### Tier R4 — Narrative-only concerns, needs Known Issue extraction
-
-> Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`. When this triage was first written
-> (2026-05-04), 16 bridges carried prose-only concerns in `notes` with empty
-> `known_issues: []` arrays. By the time Task 13 of v0.2.0 (2026-05-12,
-> commit `f808c66`) ran a fresh audit, only **2 of the 16** still needed work:
-> **BE-19** (Quantum Bounce — `ρ_crit` deviation from canonical LQC) and **BE-41**
-> (Swampland Distance Conjecture — active-research caveats). The other 14 had
-> already been polished to structured `known_issues` arrays during the Wave J →
-> Wave Z catalog rollout: each canonical reformulation (BE-23, 24, 25, 30, 33,
-> 36, 43, 50, etc.) shipped its own structured known-issue record as part of
-> the reformulation commit. Task 13 closed the remaining two with the same
-> structured-record idiom.
-
-The originally-listed 16 entries are preserved below for historical reference;
-each is now marked with its actual disposition.
+A structured `known_issues` entry must distinguish a quantitative discrepancy from
+a caveat about an active research question. Compare the BE-19 and BE-41 examples
+in commit `f808c66` (2026-05-12).
 
 - **BE-19 Quantum Bounce Equation** — `ρ_crit = 3c²/(8πGℓ_P²)` differs from canonical LQC ρ_crit. **Resolved 2026-05-12 (v0.2.0 Task 13, commit `f808c66`):** structured `known_issues` entry added recording the deviation from the canonical Ashtekar-Pawlowski-Singh LQC value. (S)
 - **BE-20 Vacuum Fluctuation Dark Energy Coupling** — naive evaluation reproduces the cosmological-constant problem (~120 orders of magnitude); spec acknowledges this. (S)
@@ -525,7 +459,7 @@ each is now marked with its actual disposition.
 - **BE-49 Quantum Darwinism Redundancy** — spec: specific decay form is phenomenological. (S)
 - **BE-50 Retrocausal QFT (Wheeler-Feynman half-retarded-plus-half-advanced)** — Reformulated 2026-05-06 (Wave P-A R-A4) to canonical W-F 1945 absorber-theory form `A_μ(x) = (1/2)[A_μ^ret(x) + A_μ^adv(x)]` (Wheeler-Feynman 1945 RMP 17:157; Wheeler-Feynman 1949 RMP 21:425; Cramer 1986 RMP 58:647 transactional interpretation; Hoyle-Narlikar 1995 RMP 67:113 cosmological-absorber). Status moved R3-invalid → highly-speculative (canonical W-F form, absorber boundary condition empirically untested in QFT). (S)
 
-### Tier R5 — Healthy / ready to implement (11)
+### Tier R5 — Formulations suitable for encoding
 
 No known issues recorded and no narrative concerns beyond status labelling.
 These are the **candidate pool for Tier 5 implementation work** (the Bridge Eq
@@ -588,44 +522,23 @@ divergent dependencies" is **not** met):
   entanglement entropy at finite T); coincidental symbol overlap, not a
   dependency.
 
-### Suggested index updates (separate PR — not modified in this branch)
+### Catalog review criteria
 
-1. **Eq 50** has an explicit `**Known issue with citations:**` marker in the
-   spec that the extractor (`scripts/extract.py`) missed because it only
-   scans `**Known issue:**`, `**Additional known issue:**`, and
-   `**Bound violation:**`. Update extractor to also catch `**Known issue with
-   citations:**` (and any other `**Known issue ...` variant), then
-   re-extract.
-2. **R4 entries (16 of them)** carry substantive physical concerns in their
-   prose that should be encoded as structured `KnownIssue` records. The
-   simplest path: a manual pass distilling each entry's notes into 1-3
-   `{severity, description, fixable}` records.
-3. The `BridgeEquationStatus` union currently includes `'standard-extension'`
-   but no entry uses it. Either populate it (some `established` entries are
-   really standard extensions of textbook physics) or remove it from the type
-   for honesty. Low priority.
-4. **Eq 16** likely needs a new status value `'invalid'` if the
-   "mark-invalid" disposition is chosen. Type union update + the entry's
-   status field flip + a `removed_reason` or `invalidation_note` field
-   describing the self-refuting algebra.
+- Include citation-bearing known issues in extraction. The original BE-50
+  marker `**Known issue with citations:**` escaped a literal search for
+  `**Known issue:**`.
+- For R4 concerns, compare the prose with the structured severity, description
+  and fixability fields. Record each concern against the formula it affects.
+- Check each status against the evidence for that particular formulation.
+  In BE-16 the invalidation applies to the self-refuting algebra. The
+  reformulated Landauer bridge requires its own assessment.
 
-## Recommended next steps
+## Remediation order
 
-1. **R0 + R3 first.** R0 are correctness bugs in equations the spec claims are
-   established — these damage the catalog's trust ceiling. R3 (BE-16) is a
-   policy decision that blocks any downstream consumer of complexity-entropy
-   coupling.
-2. **R4 cleanup pass.** 16 equations × ~1-2 hr each, batched. Mostly
-   mechanical: re-read spec section, encode existing prose as structured
-   `KnownIssue[]`. Extractor improvement (suggested-update #1) handles BE-50
-   automatically.
-3. **R5 → Tier 5 implementation pool.** Hand the 8 healthy equations to the
-   in-flight BE-14 pipeline as the candidate set; they're ready for
-   computational embedding work.
-4. **R1 batch.** Seven small spec-edits in a single PR; ~1 day of work total.
-5. **R2 reformulations.** Case-by-case research items (BE-13 and BE-15 are
-   the heaviest); not blocking the pipeline but should be tracked
-   individually.
+Prioritize R0 correctness defects and R3 decisions that block downstream use.
+Extract R4 caveats before relying on any associated evidence. Separate inexpensive
+R1 transcription repairs from R2 model changes. Recheck R5 candidates against
+the chosen computational representation.
 
 ## Verification
 
@@ -636,6 +549,3 @@ explicit), BE-16 (R3 — confirmed: spec text contains the verbatim
 the radical to 1), BE-48 (R0 — confirmed: GRW prefactor missing),
 BE-19 (R4 — confirmed: spec acknowledges ρ_crit deviation from canonical LQC).
 All five spot-checks consistent with assigned tier.
-
-`npm run build && npx vitest run` — verified passing before commit (no source
-modified; doc-only change).

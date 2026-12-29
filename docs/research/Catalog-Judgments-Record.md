@@ -1,6 +1,6 @@
 # Catalog judgments record
 
-Written against commit 2fa530ab. Each file and line is read at that commit. `CHANGELOG.md` grows at its head, so a line number in that file moves with each new entry.
+Written 2026-11-16 against commit `2fa530ab`. Each file and line is read at that commit. `CHANGELOG.md` grows at its head, so a line number in that file moves with each new entry.
 
 This file records the judgment that the repository already holds for each item of the `ACTIVE.md` row "Record catalog judgments".
 A judgment is not a gate. No code reads this file.
@@ -135,13 +135,6 @@ The v0.8 adjudication covers nine `['unknown','unknown']` entries (`CHANGELOG.md
 
 **State:** The repository holds the bridge 22 and 31 review as a deferred audit item and records no per-bridge result.
 
-## Tracker state
+## How to interpret this record
 
-`todo.md:2486` says: "Moved to `ACTIVE.md` on 2026-10-01. These judgments are not gates, and an agent does not invent the verdict."
-The ticked rows under that line are `todo.md:2488`, `:2491`, `:2494` and `:2496`.
-Commit 482a51d0 ticks them. Its subject is "Close the human-reviewer gates and make ACTIVE.md the live task list. (#244)".
-The ticks record the move to `ACTIVE.md`, not a completed judgment. This record does not edit `todo.md`.
-
-## Scope
-
-The bridge 42 membership reversal landed in the v0.8 adjudication (`CHANGELOG.md:8344-8347`). This file does not repeat it.
+The [assignment of 2026-10-01](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/244) concerns documenting judgments. A completed assignment does not establish a physical verdict. The [review questions](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/914) identify which cases require new evidence. BE-42 has a separate decision in the [adjudication table](../architecture/v0.8.0-catalog-adjudication.md).

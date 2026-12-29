@@ -1,5 +1,5 @@
 /**
- * Killing-vector machinery (v0.6.0 Phase 1, Tasks 1.1–1.2).
+ * Killing-vector machinery.
  *
  * A Killing vector ξ^μ generates an isometry of the metric. The defining
  * equation is the Killing equation

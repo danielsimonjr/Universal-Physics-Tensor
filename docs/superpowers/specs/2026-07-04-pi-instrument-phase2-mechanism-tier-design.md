@@ -1,7 +1,6 @@
 # PI-Instrument Program · Phase 2 — Mechanism Tier: Design
 
-**Date:** 2026-07-04 · **Status:** ❌ **NOT BUILT — grounding-confirmed.** A
-mechanism-proxy falsifier beyond axis-compatibility is not buildable at
+A mechanism-proxy falsifier beyond axis-compatibility is not buildable at
 meaningful yield without fabricating physics the catalog does not have. The
 `mechanismTested: false` ceiling on discovery candidates is documented as
 PERMANENT, not a placeholder.
@@ -28,8 +27,7 @@ A read-only substrate map (cited to source) established:
    provably cannot separate *same-kind, same-dimension* pairs, which is exactly
    what the funnel surfaces: all 7 live `promising` candidates are energy≟energy,
    mass≟mass, or length≟length, sharing rank and intensivity by construction.
-3. **New categorical attributes inherit the abstention problem.** The v0.32.0
-   axis audit (`discovery-precision-calibration.md:86-162`) deliberately STRIPPED
+3. **New categorical attributes inherit the abstention problem.** The axis audit (`discovery-precision-calibration.md:86-162`) deliberately STRIPPED
    the recurring generic endpoints (`mass`, `temperature`, the rate quantities)
    to `{}` under uncertainty discipline (reviewer split ⇒ abstain). Any new
    categorical axis (conserved, field/particle, "role") is as judgment-laden as
@@ -62,8 +60,7 @@ so.
 **The constructive redirect the grounding surfaced:** the one defensible
 mechanism proxy already in the code is `entailed`, currently starved of canonical
 coverage. Growing the canonical registry so `entailed` fires more is the honest
-mechanism investment — and the v0.34–0.36 L-layer expansion (66 → 103) was a step
-in exactly that direction (though the *coincidence* candidates the funnel surfaces
+mechanism investment (though the *coincidence* candidates the funnel surfaces
 will never be `entailed`, correctly — they are not real physics). This means the
 program's real mechanism-and-data leverage is **Phase 4 (grow the evidence
 spine)**, where mechanism and data actually live, not a candidate-space gate.

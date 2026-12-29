@@ -1,4 +1,6 @@
-# UPT TODO
+# UPT task archive
+
+This ledger preserves the original engineering and review records. Use [ACTIVE.md](ACTIVE.md) for authorized work and the [issue index](ACTIVE.md#tracked-follow-ups) for continuing research. Archived release instructions and estimates describe the original tasks.
 
 ## Relation overlay wording (2026-11-17)
 
@@ -644,7 +646,7 @@ warning-silencing, not debug logging).
 
 ---
 
-## Active queue
+## Archived engineering queue
 
 - [x] **0.47.1 CLI applied-physicist persona retest triage (2026-09-26).** After the W1–Q2 fix batch;
   findings in `docs/research/cli-physicist-persona-0.47.1-post-fix.md`. Open: W4 (Kepler/Schwarzschild
@@ -1070,7 +1072,7 @@ warning-silencing, not debug logging).
       excluded). Gate 3600/334; DGT clean; confront golden + catalog-json
       regenerated; 2 new confront tests (text caveat + `--json` field).
 
-- [~] 🟢 **KEEP GROUNDING — grow the evidence spine on open established bridges**
+- **Archived research program.** **KEEP GROUNDING — grow the evidence spine on open established bridges**
       (owner-directed 2026-07-04). Confront one open established bridge per
       increment with real published data (design → Adam/Eve number-vet → build →
       gate → DGT), the BE-21/BE-35/BE-51 pattern. Ships to `[Unreleased]`.
@@ -1156,7 +1158,7 @@ warning-silencing, not debug logging).
             (Phase 4). `dataTested:false` documented as permanent for candidates
             (`grounding.ts` comment). Not a code machine that always says
             "unconfrontable".
-      - [~] **Phase 4 — grow the evidence spine.** ✅ **BE-21 KSS η/s DONE**
+      - **Archived work package.** **Phase 4 — grow the evidence spine.** ✅ **BE-21 KSS η/s DONE**
             (data-confronted 6→7): the QGP (Bernhard-Moreland-Bass 2019) η/s
             ≈ 0.10 satisfies + nearly saturates the KSS bound 1/(4π)≈0.0796
             (~26% above); consistency-kind, DGT-clean, gate 3591/332. ❌ **BE-53
@@ -1359,20 +1361,8 @@ warning-silencing, not debug logging).
                   Phase 4 Unit-A consequence-propagation + DGT hardening (one
                   release — publishing identical code under two versions would
                   be dishonest).
-            - [ ] **be-16 Landauer/Bérut — QUEUED, data-pending.** The
-                  `consistency`-kind machinery is built; only the Fig-4 asymptote
-                  value from Bérut et al. 2012 (paywalled) is missing —
-                  transcribe at the next TDD cycle or owner supplies; never
-                  fabricate.
-            - [ ] **be-23 per-material α table — QUEUED, data-pending.** The
-                  aggregate be-23 confrontation already ships (3→5 above);
-                  upgrading to a `table`-kind entry needs
-                  `PLANCKIAN_CUPRATES.perMaterialAlphas` + Legros 2019's
-                  per-material rows (paywalled).
-            - [ ] **be-38 MOND/SPARC deep-limit — QUEUED, contingent.**
-                  Blocked on whether the deep-MOND-limit confrontation is a
-                  genuine test vs an a₀-reproduction tautology (Task-0 gate #1
-                  special case) — not a data-availability block.
+            - **Research handoff.** [BE-16](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/909), [BE-23](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/910) and [BE-38](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/911) retain their data and independence requirements in the [dataset review](docs/research/phase3-dataset-verification.md).
+
             - [x] **be-12 confrontation DEFERRED (design-time drop):** the
                   bridge encodes `λ_T=h/√(2πmkT)` (a length of m,T); the
                   BEC-onset criterion `nλ³≈2.612` needs density `n` the
@@ -2056,7 +2046,7 @@ warning-silencing, not debug logging).
         41 edges by design: 17 of the 55 bridges have no graph edge, 13 of them because they have no AST.
         The C2/C3 calibration targets remain on the standing physicist-review surface in NOTES.md.
 
-## Open & pending — consolidated 3-agent audit, 2026-06-11
+## Archived findings — consolidated 3-agent audit, 2026-06-11
 
 (Every line verified against HEAD `a18b64d`; stale claims from dated
 audit docs were dropped — e.g. "EXPECTED_DIMENSION_BY_BRIDGE missing

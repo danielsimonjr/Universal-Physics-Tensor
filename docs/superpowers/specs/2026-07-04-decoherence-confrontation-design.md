@@ -1,8 +1,6 @@
 # BE-11 × matter-wave interferometry — Decoherence Confrontation: Design
 
-**Date:** 2026-07-04 · **Status:** r2 — BUILD as a CONSISTENCY confrontation
-(experiment A, Hornberger 2003), after PRIMARY-SOURCE verification caught BOTH
-reviewers fabricating the numbers.
+Use experiment A (Hornberger 2003) as a consistency check with primary-source values.
 
 ## Vet outcome + primary-source verification (2026-07-04) — the honesty save
 
@@ -42,9 +40,8 @@ approaches (measured ratio) ≈ 1.0, fractionalGap = 0.15 (the experimental band
 within which the 9-gas agreement holds). Provenance records the full story incl.
 the parameter-free nature and the 9-gas span.
 
-## (original draft below)
+## Archived proposal for comparison with the review
 
-**Status:** r1 — DRAFT, awaiting Adam/Eve number-sourcing vet.
 **Program:** keep grounding the evidence spine (open established bridges). BE-11 is
 the Lindblad decoherence master equation (rate γ, `[frequency]`) — a general
 framework, so a confrontation needs a specific system where theory predicts a

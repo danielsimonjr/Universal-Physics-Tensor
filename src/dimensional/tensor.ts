@@ -1,5 +1,5 @@
 /**
- * Tensor AST node types and helpers — v0.2.0 algebra layer.
+ * Tensor AST node types and algebra helpers.
  *
  * Adds the two new ExprNode discriminated-union variants:
  *   - 'tensor-symbol': a named tensor with variance-typed indices

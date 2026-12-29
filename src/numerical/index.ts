@@ -1,5 +1,5 @@
 /**
- * Public surface of the UPT numerical-contraction backend (v0.3.5).
+ * Public surface of the UPT numerical-contraction backend.
  * See docs/planning/v0.3.5-Design.md §5.
  *
  * @module numerical

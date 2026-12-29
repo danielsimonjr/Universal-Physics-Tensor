@@ -1,31 +1,18 @@
-# Discovery-Hardening Phase 4 (v0.34.0) — Mechanism-Sensitive Signals: Design
+# Discovery-Hardening Phase 4 — Mechanism-Sensitive Signals: Design
 
-**Date:** 2026-07-03 · **Status:** r5 — **FINAL: build Unit A (v0.34.0),
-defer Unit B** (owner decision on the Task-0 measurement). Design vetted Adam
-GREEN + Eve YELLOW; Task-0 measured; `consequence-invalid` cut. Ready for the
-Unit A plan. (History: r3 — **Adam GREEN + Eve YELLOW** on r2, the r1 HIGH
-resolved, no new HIGH survives grep-check.) r3 folds Eve's residual
-precision/gating findings: benchmark-vs-golden wording, Task-0 as a hard
-GO/NO-GO on measured yield, `consequence-invalid` made provisional (cut if
-redundant), a negative control. **r4 — OWNER DECISION 2026-07-03: keep Unit A +
-Unit B BUNDLED**, run Task-0 FIRST. **r5 — POST-MEASUREMENT OWNER DECISION
-2026-07-03: build Unit A as v0.34.0; DEFER Unit B** until the
-representative-values table is widened with sourced magnitudes (Task-0 showed
-Unit B is data-blocked — 0/16,979 π-groups evaluable on the full pool). This
-is the vet's original split, now empirically confirmed. **`consequence-invalid`
-is CUT** (Task-0: contradictory=0, it fires on nothing). Unit A's final signal
-set is **`entailed` | `novel-consequence` | `inconclusive`**, annotation-only,
-with `entailed` validated by the synthetic positive control (real yield 0) and
-`novel-consequence` the live signal (4 candidates). Next action: the Unit A
-implementation plan.
+Use Unit A's `entailed`, `novel-consequence` and `inconclusive` annotations.
+Task 0 found four novel consequences, no contradictory case to justify
+`consequence-invalid`, and no evaluable π-group among 16,979. Validate
+`entailed` with the synthetic positive control. Keep Unit B outside this contract.
+
 **Program:** Phase 4 (P2 + P5) of
 `docs/superpowers/specs/2026-07-02-discovery-hardening-program-design.md`.
 **Premise:** the funnel's falsifiers to date (dimension, magnitude, axis) are
 all *structural proxies* — none follows what an identification a≡b actually
 *implies*. Every adjudication round scored 0/8 genuine; the missing capability
-is a signal that reads mechanism. This phase adds the first two.
+is a signal that reads mechanism. The consequence signal is an annotation.
 
-**Substrate verified at HEAD** (full capability map in the design record
+**Design inputs** (full capability map in the design record
 below; grounded, not assumed — the Phase-3 lesson): `deriveProposedBridges`
 already derives identity-consequences as validated `ProposedBridge` ASTs but
 only *dedups* them by `normalForm`; `normalForm`/`structurallyEqual` are the
@@ -35,39 +22,17 @@ exact-rational null-space enumerator with **no bounds of any kind**;
 
 ---
 
-## Scope recommendation (the key open decision)
+## Scope decision
 
-The program bundles Phase 4 as P2 (consequence propagation) **+** P5 (bounded
-Buckingham-π). The substrate map shows they share **no code**: Unit A builds on
+P2 (consequence propagation) and P5 (bounded
+Buckingham-π) share **no code**: Unit A builds on
 `deriveProposedBridges`+`normalForm`; Unit B needs a new dimension-spanning
 tuple generator over `buckinghamPi` plus a bounding primitive that does not
 exist. Unit A is a focused extension of a working path; Unit B's bounding is a
 distinct hard problem (the program vet already flagged it Eve-HIGH:
 "naive enumeration over 131 quantities is intractable").
 
-**Recommendation: ship Unit A as v0.34.0; split Unit B to its own design +
-release (v0.34.1 or Phase 4b).** Rationale: (1) they're independent
-subsystems — the writing-plans scope-check says split; (2) Unit A alone is a
-complete, valuable, benchmark-measurable release (the machine pre-classifier
-for the adjudication ledger); (3) Unit B's bounding deserves a focused design
-+ its own Adam/Eve vet rather than riding A's; (4) the Phase-3 precedent
-favors honest smaller scopes over an inflated one. **This is an owner/vet
-decision** — both units are designed below so either path is ready. If the
-owner keeps them bundled, the plan carries both with Unit B's bounding as the
-gating risk.
-
-**r2: the split was recommended (Adam LOW #7 + Eve concur).** **r4 — OWNER
-DECISION (2026-07-03): keep A + B BUNDLED in v0.34.0 per the program.** Unit B
-is back in scope. The vet's arbitrary-bound findings (K, tolerance, RREF load,
-single-invariant recall — Adam #3, Eve #8/#9/#10) are NOT waved away: they are
-**resolved by the Task-0 calibration** — the enumeration count, the actual
-distribution of single-invariant π-groups, and the constant-hit rate are
-MEASURED first (see the shared Task-0 below), and K/tolerance are set from that
-measurement, not picked. If Task-0 shows the bounded enumeration is not
-tractable or the constant-hit filter is unfalsifiable at any sane tolerance,
-Unit B is cut back to a documented negative result — the same go/no-go
-discipline as Unit A. Both units ship together or each ships as its measured
-result; the owner sees both Task-0 numbers before the build commits.
+Unit A classifies candidates for the adjudication ledger. Unit B is an independent negative result. Its calibration depends on the enumeration count, the distribution of single-invariant π-groups and the constant-hit rate.
 
 ---
 
@@ -241,14 +206,9 @@ output) lists the derived consequence + its canonical match/contradiction.
 
 ---
 
-## Unit B — Bounded Buckingham-π cross-cluster discovery (SPLIT — deferred to its own design)
+## Unit B — Bounded Buckingham-π cross-cluster discovery (rejected proposal)
 
-*r2: the split is accepted. This section is preserved as the STARTING POINT
-for Unit B's own design + Adam/Eve vet (a future release, v0.34.1 or Phase 4b),
-NOT part of v0.34.0. The arbitrary-bound findings below (K, tolerance, RREF
-load, single-invariant recall) are explicitly deferred to that design, where
-each bound gets a calibration methodology. Do not implement Unit B from this
-design.*
+See [bounded π discovery](./2026-07-03-discovery-hardening-phase4-unitB-design.md) for the negative result. Calibration would need to justify K, tolerance, RREF load and single-invariant recall. Do not implement this search.
 
 ### The idea
 
@@ -305,8 +265,7 @@ Unit B needs: a dimension-spanning tuple generator (generalizing
 `proposeLinkCandidates` from equal-dim pairs), a bounded enumeration primitive
 (none exists), the recognizable-constant table + tolerance calibration, and
 its own benchmark line. That is a full design + vet's worth of surface,
-independent of Unit A. Bundling risks Unit A's clean release on Unit B's
-bounding.
+independent of Unit A.
 
 ## Task-0 measurement results (2026-07-03 — REAL numbers, second-method-verified)
 
@@ -346,13 +305,7 @@ re-derives known physics.
   when covered it surfaces ~297 coincidence candidates at 1e-3 (the expected
   coincidence-heavy review volume).
 
-**Go/no-go read:** Unit A is buildable but the yield is THIN (4 novel, 0
-entailed; `consequence-invalid` cut). Unit B's algorithm + bound are validated
-but it is **BLOCKED on a representative-values expansion** (a sourced-physics-
-data task — magnitudes must be sourced, not fabricated) before it produces
-real signal. This empirically supports the vet's original split recommendation
-(Unit B is not ready to ship with Unit A). Owner decision required on the
-measured numbers (see the decision note appended by the controller).
+**Interpretation.** The Task-0 results support an annotation-only Unit A. The restricted pool establishes tractability for Unit B but does not demonstrate discrimination. The Unit B adjudication rules out the search.
 
 ## Program invariants (bind both units)
 
@@ -423,16 +376,13 @@ concretes grep-checked per calibration):
   measured at Task-0; low yield is an acceptable measured result, not a cut.
 - **New-label enum-break** (Eve #7, MEDIUM). `consequenceSignal` is a separate
   field; the `verdict` enum is unchanged — no consumer breaks.
-- **Scope split** (Adam #7 LOW + both). ACCEPTED — Unit A is v0.34.0; Unit B
-  gets its own design; its bound-calibration findings (Adam #3, Eve #8/#9/#10)
-  disposition there.
+- **Scope split** (Adam #7 LOW + both). Unit A stands alone. The Unit B design addresses the calibration concerns (Adam #3, Eve #8/#9/#10).
 
 **REJECTED (with grounds):**
 - **`normalForm` ordering false-fire** (Eve #2, HIGH). Substrate-refuted: the
   map states `normalForm` collapses product nesting and commutative `*`/`+`
   reordering, so `c²m` and `mc²` hash EQUAL. Fabricated concern; not folded.
-- **Split leaves a 404/half-feature** (Eve #11, LOW). No code in v0.34.0
-  references a bounded-π helper (it isn't built) — no dangling reference.
+- **Split leaves a 404/half-feature** (Eve #11, LOW). Unit A must not reference a bounded-π helper.
 
 **Net:** the vet caught a real logic error and the corrected design is
 SIMPLER — consequence-propagation is now a sound, annotation-only `entailed`/

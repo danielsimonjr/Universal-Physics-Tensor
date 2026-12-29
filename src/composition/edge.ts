@@ -26,7 +26,7 @@ import { formulaNames, formulaScope } from '../bridges/expr-parse.js';
 import { conditionDomain } from '../bridges/validity.js';
 
 /**
- * First-class validity domain (v0.8.0 G-8). The predicate receives the
+ * Validity domain for a bridge. The predicate receives the
  * same keyed inputs as `evaluate` and returns whether the edge's
  * formula applies there (e.g. weak-field, positive mass, bound orbit).
  *
@@ -268,11 +268,9 @@ export function assertCoefficientSet(edge: BridgeEdge, inputs: Record<string, nu
 }
 
 /**
- * Composition refused: the composed sources would contain a duplicate
- * quantity NAME across operands without a recorded disposition (v0.11
- * namespacing gate, Option D — pure name-collision rule per the Adam
- * vet A-1: object identity cannot distinguish wrong-physics aliasing
- * from deliberate sharing).
+ * The operands share a source name without a recorded disposition.
+ * Object identity alone cannot distinguish accidental aliasing from
+ * deliberate sharing (Adam vet A-1).
  *
  * @public
  */

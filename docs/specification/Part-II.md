@@ -2,7 +2,7 @@
 
 > **Status note:** Each written-up equation carries a Status line. Where one is missing, treat the equation as unvalidated. The formulations are drawn from the literature where cited, or are original proposals.
 
-> **Spec-scope note:** The specification writes up the 40 cross-domain bridges in the catalog `data/bridge-catalog.json`. Part I §II and this part hold those write-ups. A standard bridge stays a catalog record and has no heading here.
+> **Spec-scope note:** The specification writes up the cross-domain bridges in the catalog `data/bridge-catalog.json`. Part I §II and this part hold those write-ups. A standard bridge stays a catalog record and has no heading here.
 
 ## V. Cross-domain bridges
 
@@ -878,7 +878,7 @@ These additional equations fill crucial gaps in the tensor structure according t
 
 ### 6.1 Tensor Index Assignment
 
-Each written-up bridge maps to a tensor component. The component is the catalog category cluster, the letter on the catalog record, via [`src/bridges/tensor-index.ts`](../../src/bridges/tensor-index.ts). The `bridges` tuple does not select it. That tuple is advisory. The formula's tensor rank and its `dimensional_signature` do not open a further component. Bridge Equation 34 (`quantum` → `cosmological`, category J) stays in the quantum-classical component. Bridge Equation 17 is a scalar contraction of a rank-3 torsion tensor and stays in category D. The six patterns below are the clusters of the 40 cross-domain bridges this specification writes up. A standard record is not in these lists. No new pattern is introduced.
+Each written-up bridge maps to a tensor component. The component is the catalog category cluster, the letter on the catalog record, via [`src/bridges/tensor-index.ts`](../../src/bridges/tensor-index.ts). The `bridges` tuple does not select it. That tuple is advisory. The formula's tensor rank and its `dimensional_signature` do not open a further component. Bridge Equation 34 (`quantum` → `cosmological`, category J) stays in the quantum-classical component. Bridge Equation 17 is a scalar contraction of a rank-3 torsion tensor and stays in category D. The six patterns below are the clusters of the cross-domain bridges this specification writes up. A standard record is not in these lists. No new pattern is introduced.
 
 1. **Quantum-classical bridges (12, 34, 56)**:
    <img src="https://i.upmath.me/svg/%5Cboldsymbol%7B%5CPi%7D%5E%7B%5Ctext%7Bquantum%7D%2C%5Ctext%7Bclassical%7D%2C%5Cgamma%2C%5Cdelta%2C%5Cepsilon%2C%5Czeta%7D" alt="\boldsymbol{\Pi}^{\text{quantum},\text{classical},\gamma,\delta,\epsilon,\zeta}" />
@@ -942,7 +942,7 @@ The bridge equations form a consistency matrix <img src="https://i.upmath.me/svg
 
 #### 6.2.1 Entry-construction recipe — illustrative
 
-> **Why this is needed:** the balance-theoretic check that replaced `det(C) != 0 ∧ λ_k ≥ 0` is well-defined as a structural test (Harary 1953), but it is **operationally empty** without a recipe for assigning the actual `C_ij ∈ {-1, 0, +1}` to the 780 unordered pairs among the 40 cross-domain bridges this specification writes up. "Mutually reinforcing / independent / contradictory" is not an operational predicate — it requires per-pair physics judgment. The candidate recipe below applies to two worked example pairs and is **illustrative, not authoritative**: full population of that matrix requires the per-pair physics judgment of a domain expert, which is precisely the deep open question the framework is supposed to address.
+> **Why this is needed:** the balance-theoretic check that replaced `det(C) != 0 ∧ λ_k ≥ 0` is well-defined as a structural test (Harary 1953), but it is **operationally empty** without a recipe for assigning the actual `C_ij ∈ {-1, 0, +1}` to the `n(n−1)/2` unordered pairs among the cross-domain bridges this specification writes up. "Mutually reinforcing / independent / contradictory" is not an operational predicate — it requires per-pair physics judgment. The candidate recipe below applies to two worked example pairs and is **illustrative, not authoritative**: full population of that matrix requires the per-pair physics judgment of a domain expert, which is precisely the deep open question the framework is supposed to address.
 
 **Candidate recipe (illustrative).** Given two bridge equations `BE_i` and `BE_j`, assign:
 
@@ -972,7 +972,7 @@ The bridge equations form a consistency matrix <img src="https://i.upmath.me/svg
 | Mutual inconsistency? | None known; BE-22 is a special-case-of pattern of BE-14 in low dimension. |
 | **`C_{BE-22, BE-14}` (illustrative)** | **`+1`** (mutually reinforcing — both express the same area-scaling principle in different dimensional regimes). |
 
-**Caveat.** The two worked examples above demonstrate that the recipe can be applied operationally for at least some pairs, but they do not constitute a *proof* that the recipe is well-defined for all 780 unordered pairs among the 40 cross-domain bridges this specification writes up. In practice, populating the full matrix requires:
+**Caveat.** The two worked examples above demonstrate that the recipe can be applied operationally for at least some pairs, but they do not constitute a *proof* that the recipe is well-defined for all `n(n−1)/2` unordered pairs among the cross-domain bridges this specification writes up. In practice, populating the full matrix requires:
 - a per-pair physics judgment (domain expertise; not all pairs admit a clean verdict),
 - a tie-breaking convention for borderline cases (e.g., whether marginal symbol-family overlap counts as `+1` or `0`),
 - and a versioning convention for entries that change as bridge equations themselves are reformulated (e.g., BE-30 `R3 invalid` makes all `C_{30, *}` entries undefined; the matrix must be re-evaluated when canonical forms change).

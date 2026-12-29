@@ -1,8 +1,5 @@
-# Discovery-Hardening Program — Design (10 proposals → 6 releases)
+# Discovery hardening by dependency
 
-**Date:** 2026-07-02 · **Status:** r2 — Adam (gemini-2.5-pro) YELLOW + Eve (o3)
-YELLOW, all accepted findings folded (see the review record in the Phase-1
-plan; the plan carries the finding-by-finding disposition)
 **Premise served:** UPT's promise is *bridge-equation discovery through tensor
 formalism*. Three deficits are documented in the repo's own research corpus:
 
@@ -33,17 +30,17 @@ formalism*. Three deficits are documented in the repo's own research corpus:
   execution (todo.md §Conventions). Phase 1's executable plan is
   `docs/superpowers/plans/2026-07-02-discovery-hardening-phase1.md`.
 
-## Phase map (proposal № → release)
+## Phase map
 
-| Phase | Release | Proposals | Deliverable | Why this order |
-|---|---|---|---|---|
-| 1 | v0.31.0 | P9 | Adjudication ledger (stable candidate IDs, seeded with the 8 reviewed verdicts) + CI calibration benchmark | Build the measuring instrument **before** changing the engine; verdicts stop evaporating |
-| 2 | v0.32.0 | P1 + P6 | Axis-coordinate registry (scale/force/symmetry/information per quantity) + axis-compatibility scoring in `vetLinkCandidate`; `--source=both` default for connectivity analyses + definitional law-edges | The direct attack on the precision ceiling, measured against Phase 1's benchmark; connectivity becomes honest |
-| 3 | v0.33.0 | P3 + P7 | `data/` pinned-dataset registry + `upt confront` + new confrontations (be-16 Bérut 2012, be-12 cold-atom, be-48 LISA-Pathfinder bound, be-38 SPARC, be-23 per-material α) + sensitivity-ranked "deciding measurement" output via `src/diff/` | Widens the only real credibility channel; scorecard Tier-1 names the targets |
-| 4 | v0.34.0 | P2 + P5 | Consequence propagation (substitute a≡b through `composeSymbolic`, check consequences vs canonical `normal-form`) + Buckingham-π cross-cluster discovery mode (`buckingham.ts` over cluster boundaries, surface π ≈ 1/2π/ln2/α). **π-search MUST be bounded** (vet r1, Eve HIGH): cluster-frontier pairs only, max group size ≤4, dimension-space rank cutoff — exact bounds set in this phase's own design; naive enumeration over 131 quantities is intractable | First mechanism-sensitive signals; needs Phase 2's axis data and Phase 1's benchmark |
-| 5 | v0.35.0 | P4 | `RepresentativeValue` gains log-space uncertainty; magnitude-clash becomes statistical (σ-level, not a knob); chain propagation reuses existing `propagateUncertainty`. **Caveat (vet r1):** σ on order-of-magnitude estimates is a subjective prior — the statistical gate ships opt-in and its docs must say so until calibrated against the confrontation data from Phase 3 | Data-model change touching many quantities — isolated release; `uncertainty.ts` (v0.10.0) already does edge-level propagation |
-| 6 | v0.36.0 | P8 | E-layer: 3–5 canonical coarse-graining relations as *directed limit-edges* (N→∞, ℏ→0, long-wavelength metadata); funnel learns the edge type | Largest physics-judgment surface; mandatory own design + physicist review |
-| ∥ | ongoing | P10 | Machine-readable release artifact (catalog + candidates + adjudications, extends `data/bridge-catalog.json`) after Phase 1; research note; GitHub issue templates for CONTRIBUTING review tasks; **user-only:** Zenodo DOI + physicist outreach (queued since v0.10) | Code parts unblock after Phase 1; outreach is the user's call |
+| Phase | Proposals | Deliverable | Why this order |
+|---|---|---|---|
+| 1 | P9 | Adjudication ledger (stable candidate IDs, seeded with the 8 reviewed verdicts) + CI calibration benchmark | Build the measuring instrument **before** changing the engine; verdicts stop evaporating |
+| 2 | P1 + P6 | Axis-coordinate registry (scale/force/symmetry/information per quantity) + axis-compatibility scoring in `vetLinkCandidate`; `--source=both` default for connectivity analyses + definitional law-edges | The direct attack on the precision ceiling, measured against Phase 1's benchmark; connectivity becomes honest |
+| 3 | P3 + P7 | `data/` pinned-dataset registry + `upt confront` + new confrontations (be-16 Bérut 2012, be-12 cold-atom, be-48 LISA-Pathfinder bound, be-38 SPARC, be-23 per-material α) + sensitivity-ranked "deciding measurement" output via `src/diff/` | Widens the only real credibility channel; scorecard Tier-1 names the targets |
+| 4 | P2 + P5 | Annotate consequence propagation via `composeSymbolic` and canonical normal form. Exclude the bounded π search. | The constant filter does not discriminate. |
+| 5 | P4 | Allow optional `logWidth` annotations. Keep the magnitude gate independent of them. | Widths on estimates are subjective priors. |
+| 6 | P8 | Exclude coarse-graining metadata from discovery scoring. | A directed limit alone cannot discriminate candidates. |
+| ∥ | P10 | Machine-readable catalog, candidates and adjudications extending `data/bridge-catalog.json`, research note and issue templates | Requires the adjudication ledger. Zenodo and physicist outreach are owner decisions. |
 
 ## Design decisions already grounded in source
 
@@ -60,7 +57,7 @@ formalism*. Three deficits are documented in the repo's own research corpus:
   (`landauer-erasure-energy`); Phase 1 Task 0 verifies each pair against the
   live graph before seeding.
 - `VettedCandidate` (`src/composition/discovery.ts:73-141`) is the integration
-  point; CLI stays thin behind `ctx.api` (v0.30.0 architecture).
+  point; CLI stays thin behind `ctx.api`.
 - **The ledger adjudicates identifications, not derived equations** (vet r1):
   a `decoy` identification invalidates every equation derived from it; an
   `entailed` identification marks derived equations as consequences of known

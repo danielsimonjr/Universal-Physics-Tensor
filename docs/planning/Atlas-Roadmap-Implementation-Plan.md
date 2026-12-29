@@ -1,16 +1,11 @@
-# Atlas Roadmap — subagent-driven implementation plan
+# Archived plan · Atlas Roadmap — subagent-driven implementation plan
 
-> Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`. The gap list is [`Bridge-Gap-Inference.md`](Bridge-Gap-Inference.md). The S4.3 line that `formally-proved` holds iff `formalRef.fidelity !== 'unreviewed'` is the rule this plan specified.
+> The gap list is [`Bridge-Gap-Inference.md`](Bridge-Gap-Inference.md). The S4.3 line that `formally-proved` holds iff `formalRef.fidelity !== 'unreviewed'` is the rule this plan specified.
 
 **Executes:** [`ROADMAP.md`](../../ROADMAP.md) (2026-09-20), phases 0–6.
-**Baseline:** `universal-physics-tensor@0.45.2`, `master`, suite ≈ 3,700 passing across ~353 files.
-**Revision 2**, after an independent adversarial review and a codebase-consistency audit of
-revision 1; §9 lists what changed. Nothing in this
-document is authorized until the Lead promotes a sprint into [`ACTIVE.md`](../../ACTIVE.md).
-Phase 0 is the only sprint specified at brief-level detail on every task; later phases are
-specified to the same structure but their briefs are finalized by the Lead after the
-preceding phase's Eve report, because each phase's types depend on what the previous phase
-measured.
+Each phase depends on measurements and reviewed contracts from its predecessor.
+Use [ACTIVE.md](../../ACTIVE.md) for authorization and §9 for the design constraints
+identified by independent review.
 
 This plan follows the swarm/dev-workflow stage mapping codified in `todo.md` §Conventions:
 the **Lead** (orchestrator) owns design notes, plan text, dispatch, all commits, and wrap
@@ -19,27 +14,15 @@ artifacts; **implementation agents** execute file-scoped briefs and never commit
 verification, post-implementation) are always independent of the authoring agent. Model
 mapping for Adam/Eve lives in `todo.md` §Reasoning tier.
 
-**Plan-doc audit note.** `tools/plan-doc-audit` walks `ACTIVE.md` only by
-default (`audit.ts` line 341), so the `- [ ]` boxes in this file are inert records, not a
-completion ledger. Do not "fix" them; the sprint's `ACTIVE.md` line is the audited ledger.
+**Catalog checks.** Resolve numeric bridge ids against `BridgeEquationEntry.id`
+and compare the graph, expression registry and confrontation map independently.
+An equation may have several edges or none. An edge may have no catalog id.
+A closed-form evaluator can coexist with a scalar AST. Distinguish confrontation
+from adjudication when reviewing BE-35.
 
-**Catalog facts every brief relies on** (verified against the tree at 0.45.2):
+The [reference tree](https://github.com/danielsimonjr/Universal-Physics-Tensor/tree/f94153960ef02275bc3ef2058f5eaf893b12b5f3/src/canonical) supplies the comparison set of 123 canonical entries.
+Use `CANONICAL_EQUATIONS.length` for the selected checkout.
 
-- Bridge ids are **numbers** (`BridgeEquationEntry.id: number`, `BridgeEdge.beId: number |
-  null`, `CONFRONTATIONS: ReadonlyMap<number, …>`). "BE-37" in prose is `37` in code.
-- 55 catalog rows (ids 11–65); 41 graph edges over 38 distinct `beId`s (11 and 42 carry two
-  edges each; one edge has `beId: null`). **17 catalog rows have no graph edge:** BE-28, 29,
-  32, 35, 40, 44, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65. BE-51 and BE-52 **do** have
-  edges (`be51Edge`, `be52Edge` in `src/composition/edges/calibration.ts`).
-- The set `CLAUDE.md` calls "13 closed-form bridges BE-51/52/55…65" is the **no-AST** set
-  (no `BRIDGE_RHS_BY_ID` entry), not the no-edge set, and `tractability_class: 'closed-form'`
-  is also set on AST-bearing rows such as BE-11. This plan says "AST-less" for that set.
-- 19 confrontations (ids 11, 21, 23, 35, 36, 37, 48, 51, 52, 55, 56, 58, 59, 60, 61, 62, 63,
-  64, 65). Of the ten S1.5 audit targets, BE-37 and BE-48 are catalog-status `speculative`;
-  the other eight are `established`. BE-35 is **both** confronted (`stringent`) and in
-  `REJECTED_BRIDGE_ADJUDICATIONS` (`not-a-bridge`).
-- 123 canonical entries; since Sprint 3 `tests/canonical/canonical-count-prose.test.ts` pins
-  every prose statement of the number against `CANONICAL_EQUATIONS.length`.
 - The named dimension constants the oscillator entries use are **module-local** except
   `FREQUENCY` and `MASS` (`src/dimensional/types.ts`); `SPRING_CONSTANT`, `INDUCTANCE`,
   `CAPACITANCE` are `const … = dim(…)` inside the entry files and cannot be imported.
@@ -163,7 +146,7 @@ Report: deviation report per §0.2 item 7
 
 ---
 
-## Sprint 0 — Oscillator pilot (ROADMAP Phase 0, target v0.46)
+## Sprint 0 — Oscillator pilot (ROADMAP Phase 0)
 
 **Goal.** Five typed bridges, one rejection, fifteen executable witnesses, one complete record,
 the `(K, δ)` algebra, and the family's regime records, all under `src/atlas/`, off the public
@@ -632,25 +615,25 @@ note. Eve must, from first principles and without the tests:
    review lands).
 Verdict per item; the Lead fixes RED/YELLOW items before wrap.
 
-### S0 — Lead wrap checklist (L0.2; inert boxes, see the plan-doc audit note)
+### S0 — Acceptance checks (L0.2)
 
-- [ ] Curation-cost log filled from the agents' reports (hours per bridge by relation type)
+- Curation-cost log filled from the agents' reports (hours per bridge by relation type)
       into the design note; this number gates Sprint 4 and Sprint 5 scope.
-- [ ] `node scripts/emit-atlas-json.mjs` run and `data/atlas/oscillators.json` committed.
-- [ ] `bun run build && bun run test` full suite green; `bun run package:check` green
+- `node scripts/emit-atlas-json.mjs` run and `data/atlas/oscillators.json` committed.
+- `bun run build && bun run test` full suite green; `bun run package:check` green
       (the `./atlas` subpath target now exists); count recorded in CHANGELOG.
-- [ ] `bun run docs:deps` (new `src/atlas/` changes the dependency graph); the hand-written
+- `bun run docs:deps` (new `src/atlas/` changes the dependency graph); the hand-written
       `docs/architecture/OVERVIEW.md` / `COMPONENTS.md` metric tables re-measured (this is the
       drift class that failed `master` twice; do not skip).
-- [ ] `CLAUDE.md` source map gains one row for `src/atlas/`; `CLAUDE.md` release procedure
+- `CLAUDE.md` source map gains one row for `src/atlas/`; `CLAUDE.md` release procedure
       gains "`bun run atlas:json` after the bump, before `docs:deps`" — the atlas artifact
       embeds `packageVersion`, exactly the `DEPENDENCY_GRAPH.md` drift class, and
       `atlas-json.test.ts` is the gate that will catch a release that forgets it. Also correct
       `CLAUDE.md`'s "13 closed-form bridges … carry no graph edge" to the audited fact (13
       AST-less; 17 edgeless; BE-51/52 have edges).
-- [ ] `ROADMAP.md` §7 Phase 0 row → `shipped vX.Y.Z` + pointer to this plan.
-- [ ] `todo.md` Active queue entry; `ACTIVE.md` line closed.
-- [ ] Independent physicist review requested via `CONTRIBUTING.md` physics-review surface
+- `ROADMAP.md` §7 Phase 0 row → `shipped vX.Y.Z` + pointer to this plan.
+- `todo.md` Active queue entry; `ACTIVE.md` line closed.
+- Independent physicist review requested via `CONTRIBUTING.md` physics-review surface
       (five contracts + the rejection); the request text is in the CHANGELOG entry;
       `reviewStatus` flips to `'reviewed'` only when that review lands.
 
@@ -751,7 +734,7 @@ Tasks: in `composeEdges`, if **both** operands carry `relation`, call `composeRe
 `'no-composite-claim'` throw `UndefinedCompositionError` (message names both ids and types);
 otherwise set `relation` on the composed edge to the composite type with a
 `derivedFrom: [first.id, second.id]` note. If either operand lacks `relation`, behaviour is
-byte-identical to today. Tests: the 41-edge `CATALOG_GRAPH` composes exactly as before
+byte-identical to the unannotated control. Tests: the reference `CATALOG_GRAPH` composes exactly as before
 (`tests/composition/compose*.test.ts` scoped, unchanged); two Sprint 0 bridges wrapped as
 `BridgeEdge`s compose per the table; an `approximation` after `deformation-quantization`
 throws.
@@ -1109,7 +1092,7 @@ diffusion and two wave witness numbers; count relation types across admitted bri
 
 ---
 
-## Sprint 5 — The invalid-bridge benchmark (ROADMAP Phase 5, target v0.56)
+## Sprint 5 — The invalid-bridge benchmark (ROADMAP Phase 5)
 
 **Goal.** A frozen, independently authored, taxonomy-balanced benchmark with a scorer no
 `src/` file can import; κ reported from two named raters; pre-registered thresholds
@@ -1180,7 +1163,7 @@ first results commit in `git log`; confirm every frozen item's `authorship` is
 
 ---
 
-## Sprint 6 — Study, scoped release, discovery hypothesis (ROADMAP Phase 6, target v0.57+)
+## Sprint 6 — Study, scoped release, discovery hypothesis (ROADMAP Phase 6)
 
 **Goal.** Run the seven conditions and the ablation; test the link-prediction hypothesis
 once; publish the versioned export; governance; API review.
@@ -1258,10 +1241,10 @@ qualification (`upt atlas` on three bridges vs. their source records).
 - No sprint starts until the previous sprint's Eve items are closed and its curation-cost row
   is in the log. Sprint 4 and Sprint 5 scopes are set from that log, not from this plan.
 
-## 9. Revision log
+## 9. Constraints from independent review
 
-**Revision 2 (2026-09-20)** — after an independent adversarial review (Adam-role) and a
-codebase-consistency audit of revision 1. Changes that alter what an implementer would do:
+The adversarial review and source audit (2026-09-20) supply the following
+counterexamples and acceptance conditions.
 
 *From the adversarial review*
 - S0.3 W2/W2b: the RLC match needs `R = 2` (revision 1 said `R = 1`, which gives
@@ -1277,7 +1260,7 @@ codebase-consistency audit of revision 1. Changes that alter what an implementer
   unachievable with second-order stencils and undefined at the zeros of `∂τφ`).
 - S0.5 W9: tolerance `(qa)²/80` of itself, the derived bound (a flat 5% could not fail; a flat 0.5% fails for `qa > 0.634` inside the regime `qa < 1`).
 - S0.1 W6: associativity triple chosen so the reversed order differs.
-- S0.6: no JSON-Schema validator exists in the tree; replaced "validates against the schema"
+- S0.6: the source audit replaced "validates against the schema"
   with the `catalog-json` deep-equal pin pattern plus a hand-rolled horizon check and a
   structural schema pin; the Lead, not the agent, commits the artifact; `atlas:json` added
   to the release procedure.

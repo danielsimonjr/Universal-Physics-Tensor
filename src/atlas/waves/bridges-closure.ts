@@ -1,6 +1,5 @@
 /**
- * Atlas Phase 4 — the three wave-family bridges added to close Sprint 4's
- * "≥ 20 bridges" exit criterion.
+ * Klein–Gordon and stiff-string limits and restrictions.
  *
  * Design note: `docs/planning/Atlas-Phase-4-Design.md` §4 (Sprint 4 closure).
  *

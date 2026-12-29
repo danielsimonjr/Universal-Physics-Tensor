@@ -156,9 +156,7 @@ export class IndexNameMismatchError extends UPTError {
 
 /**
  * Thrown by `reshape` when the requested shape would change the
- * tensor rank. v0.7.0 allows only axis-by-axis size change;
- * rank-changing reshape is deferred to v0.8.0+ (`mergeAxes` /
- * `splitAxis` helpers).
+ * tensor rank. Use `mergeAxes` to combine axes or `splitAxis` to divide an axis.
  *
  * @public
  */

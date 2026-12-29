@@ -1,6 +1,6 @@
-# Discovery-Hardening Phase 3 (v0.33.0) — Evidence Channels: Implementation Plan
+# Archived plan — Discovery-Hardening Phase 3 — Evidence Channels
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+Check the implementation against `tests/bridges/confrontation-registry.test.ts` and `tests/cli/confront.test.ts`.
 
 **Goal:** Widen UPT's real-data confrontation channel from 3 bridges to 5 behind one `upt confront` CLI verb, with a typed observation registry and a dimensionless deciding-measurement (elasticity) ranking.
 
@@ -49,7 +49,7 @@
 **Interfaces:**
 - Produces: `ObservationProvenance`, `SigmaComponent`, `ObservationKind`, `ConfrontationOutcome` (union), `residualInSigma(predicted, observed, sigma): number`, `combineInQuadrature(components): number`.
 
-- [ ] **Step 1: Write the failing test**
+- **Step 1: Write the failing test**
 
 ```ts
 // tests/bridges/observation-types.test.ts
@@ -82,12 +82,12 @@ describe('combineInQuadrature', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- **Step 2: Run test to verify it fails**
 
 Run: `npx vitest run tests/bridges/observation-types.test.ts`
 Expected: FAIL — module `src/bridges/observations/types.js` does not exist.
 
-- [ ] **Step 3: Write minimal implementation**
+- **Step 3: Write minimal implementation**
 
 ```ts
 // src/bridges/observations/types.ts
@@ -182,12 +182,12 @@ export function combineInQuadrature(components: readonly SigmaComponent[]): numb
 }
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- **Step 4: Run test to verify it passes**
 
 Run: `npx vitest run tests/bridges/observation-types.test.ts`
 Expected: PASS (4 tests). Then `npx tsc --noEmit && npx tsc -p tsconfig.tests.json --noEmit` — clean.
 
-- [ ] **Step 5: Commit**
+- **Step 5: Commit**
 
 ```bash
 git add src/bridges/observations/types.ts tests/bridges/observation-types.test.ts
@@ -212,7 +212,7 @@ git commit -m "feat(confront): observation + discriminated confrontation-outcome
 - `confrontBE36` → bound-style (read `be36-gw170817-confrontation.ts` for exact fields) → `upper-bound`-kind.
 - `confrontBE23` → `{alphaAggregate, alphaAggregateErr, planckianBand, withinPlanckianBand, observation.citation}` → `value`-kind confronting α against 1.0 (band membership drives `withinObserved`), units `dimensionless`.
 
-- [ ] **Step 1: Write the failing test**
+- **Step 1: Write the failing test**
 
 ```ts
 // tests/bridges/confrontation-registry.test.ts
@@ -254,12 +254,12 @@ describe('confrontation registry', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- **Step 2: Run test to verify it fails**
 
 Run: `npx vitest run tests/bridges/confrontation-registry.test.ts`
 Expected: FAIL — `src/bridges/confrontations.js` does not exist.
 
-- [ ] **Step 3: Write minimal implementation**
+- **Step 3: Write minimal implementation**
 
 First read `src/bridges/be36-gw170817-confrontation.ts` to get `confrontBE36`'s exact result fields, then:
 
@@ -401,14 +401,14 @@ export const DATA_CONFRONTED_IDS: ReadonlySet<number> = new Set(
 ```
 Check for an import cycle: `confrontations.ts` imports the three confrontation modules but NOT `confrontation-coverage.ts`, and `confrontation-coverage.ts` now imports `confrontations.ts` — one direction only, no cycle. Verify with `npm run docs:deps` showing circular deps still 0 (revert the regenerated reports after checking).
 
-- [ ] **Step 4: Run test to verify it passes**
+- **Step 4: Run test to verify it passes**
 
 Run: `npx vitest run tests/bridges/confrontation-registry.test.ts`
 Expected: PASS (5 tests). Then run the coverage + scorecard tests that read `DATA_CONFRONTED_IDS`:
 `npx vitest run tests/bridges tests/composition/bridge-priority.test.ts`
 Expected: PASS (the set is unchanged at {23,36,52} this task, so no golden moves yet). Then `npx tsc --noEmit && npx tsc -p tsconfig.tests.json --noEmit`.
 
-- [ ] **Step 5: Commit**
+- **Step 5: Commit**
 
 ```bash
 git add src/bridges/confrontations.ts src/bridges/confrontation-coverage.ts tests/bridges/confrontation-registry.test.ts
@@ -430,7 +430,7 @@ git commit -m "feat(confront): confrontation registry; DATA_CONFRONTED_IDS becom
 
 **Dataset (verified — `docs/research/phase3-dataset-verification.md`):** Bertotti, Iess & Tortora, *Nature* 425:374–376 (2003). PPN γ = 1 + (2.1 ± 2.3)×10⁻⁵. be-37 encodes the γ=1 Shapiro form, so the bridge predicts γ = 1 exactly; residual = |1 − 1.000021| / 2.3e-5 ≈ 0.913σ → within 1σ.
 
-- [ ] **Step 1: Write the failing test**
+- **Step 1: Write the failing test**
 
 ```ts
 // tests/bridges/be37-cassini.test.ts
@@ -460,12 +460,12 @@ describe('confrontBE37 (Cassini Shapiro / PPN gamma)', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- **Step 2: Run test to verify it fails**
 
 Run: `npx vitest run tests/bridges/be37-cassini.test.ts`
 Expected: FAIL — module does not exist.
 
-- [ ] **Step 3: Write minimal implementation**
+- **Step 3: Write minimal implementation**
 
 ```ts
 // src/bridges/be37-cassini-confrontation.ts
@@ -563,12 +563,12 @@ const be37Entry: ConfrontationEntry = {
 // add [37, be37Entry] to the REGISTRY Map literal
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- **Step 4: Run test to verify it passes**
 
 Run: `npx vitest run tests/bridges/be37-cassini.test.ts tests/bridges/confrontation-registry.test.ts`
 Expected: PASS. `DATA_CONFRONTED_IDS` now = {23,36,37,52}. Re-pin any scorecard/coverage test that asserts the confronted count — run `npx vitest run tests/composition/bridge-priority.test.ts` and update the expected count/flags in the SAME commit (the be-37 `hasDataConfrontation` flag flips to true). Then `npx tsc --noEmit && npx tsc -p tsconfig.tests.json --noEmit`.
 
-- [ ] **Step 5: Commit**
+- **Step 5: Commit**
 
 ```bash
 git add src/bridges/be37-cassini-confrontation.ts src/bridges/confrontations.ts tests/bridges/be37-cassini.test.ts tests/composition/bridge-priority.test.ts
@@ -590,7 +590,7 @@ git commit -m "feat(confront): be-37 Shapiro/Cassini PPN-gamma confrontation (wi
 
 **Dataset (verified):** Carlesso et al., arXiv 1606.03637 / *Phys. Rev. D* 95:084054 (2017). CSL collapse-rate upper bound λ ≤ (2.96 ± 0.12)×10⁻⁸ s⁻¹ at correlation length r_C = 100 nm; underlying data Armano et al., *PRL* 116:231101 (2016). be-48 encodes the GRW single-nucleon rate λ₀ = 10⁻¹⁶ s⁻¹. **Model caveat (must appear in the record's `note`):** GRW vs CSL are related-but-distinct; the GRW rate sits ~8 orders below the CSL exclusion, so it is NOT excluded (upper-bound satisfied) — but this is a fail-to-exclude, not a confirmation; the same bound overlaps Adler's proposed floor 10⁻⁸±² s⁻¹.
 
-- [ ] **Step 1: Write the failing test**
+- **Step 1: Write the failing test**
 
 ```ts
 // tests/bridges/be48-collapse.test.ts
@@ -618,12 +618,12 @@ describe('confrontBE48 (GRW rate vs LISA-Pathfinder CSL bound)', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- **Step 2: Run test to verify it fails**
 
 Run: `npx vitest run tests/bridges/be48-collapse.test.ts`
 Expected: FAIL — module does not exist.
 
-- [ ] **Step 3: Write minimal implementation**
+- **Step 3: Write minimal implementation**
 
 ```ts
 // src/bridges/be48-collapse-confrontation.ts
@@ -728,12 +728,12 @@ const be48Entry: ConfrontationEntry = {
 // add [48, be48Entry] to the REGISTRY Map literal
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- **Step 4: Run test to verify it passes**
 
 Run: `npx vitest run tests/bridges/be48-collapse.test.ts tests/bridges/confrontation-registry.test.ts`
 Expected: PASS. `DATA_CONFRONTED_IDS` now = {23,36,37,48,52} (5 bridges). Re-pin the scorecard/coverage tests in this commit (be-48 flag flips). `npx tsc --noEmit && npx tsc -p tsconfig.tests.json --noEmit`.
 
-- [ ] **Step 5: Commit**
+- **Step 5: Commit**
 
 ```bash
 git add src/bridges/be48-collapse-confrontation.ts src/bridges/confrontations.ts tests/bridges/be48-collapse.test.ts tests/composition/bridge-priority.test.ts
@@ -761,7 +761,7 @@ export type { ConfrontationEntry } from './bridges/confrontations.js';
 export type { ConfrontationOutcome } from './bridges/observations/types.js';
 ```
 
-- [ ] **Step 1: Write the failing test**
+- **Step 1: Write the failing test**
 
 ```ts
 // tests/cli/confront.test.ts
@@ -815,12 +815,12 @@ describe('upt confront', () => {
 
 Match `runCli`'s actual signature first — read `src/cli/main.ts` for how it takes argv and the IO sink (the existing CLI tests, e.g. `tests/cli/main-dispatch.test.ts`, show the exact call convention; mirror it rather than the sketch above).
 
-- [ ] **Step 2: Run test to verify it fails**
+- **Step 2: Run test to verify it fails**
 
 Run: `npx vitest run tests/cli/confront.test.ts`
 Expected: FAIL — no `confront` command registered.
 
-- [ ] **Step 3: Write minimal implementation**
+- **Step 3: Write minimal implementation**
 
 ```ts
 // src/cli/commands/confront.ts
@@ -907,12 +907,12 @@ registerCommand(command);
 
 Add `import './confront.js';` to `src/cli/commands/index.ts` and the three re-exports to `src/cli-api.ts`.
 
-- [ ] **Step 4: Run test to verify it passes**
+- **Step 4: Run test to verify it passes**
 
 Run: `npm run build && npx vitest run tests/cli/confront.test.ts`
 Expected: PASS. Capture a text golden: `node bin/upt.mjs confront > tests/cli/golden/confront.txt` (CRLF-normalize per the repo's golden convention), register `confront` in `tests/cli/golden-cases.mjs` and the in-process golden list (mirror how `coverage` is registered), then `npx vitest run tests/cli/upt-golden.test.ts tests/cli/inprocess-golden.test.ts`. `npx tsc --noEmit && npx tsc -p tsconfig.tests.json --noEmit`.
 
-- [ ] **Step 5: Commit**
+- **Step 5: Commit**
 
 ```bash
 git add src/cli/commands/confront.ts src/cli/commands/index.ts src/cli-api.ts tests/cli/confront.test.ts tests/cli/golden/confront.txt tests/cli/golden-cases.mjs
@@ -933,7 +933,7 @@ git commit -m "feat(cli): upt confront — run committed real-data confrontation
 
 **Design note:** the elasticity answers "which input the prediction depends on most strongly," NOT "which dominates the uncertainty budget" (that needs input σ — Phase 5). The CLI help/JSON doc must say this. For be-37 the prediction is γ=1 (a constant — every elasticity is 0; report that honestly). For be-48 (upper-bound) it returns `[]`. To have a value-kind bridge with real input dependence, wire the ranking over the be-52 Mercury confrontation's inputs (M, a, e, T) as the exercised example.
 
-- [ ] **Step 1: Write the failing test**
+- **Step 1: Write the failing test**
 
 ```ts
 // tests/bridges/sensitivity.test.ts
@@ -963,12 +963,12 @@ describe('decidingMeasurement (elasticity)', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- **Step 2: Run test to verify it fails**
 
 Run: `npx vitest run tests/bridges/sensitivity.test.ts`
 Expected: FAIL — module does not exist.
 
-- [ ] **Step 3: Write minimal implementation**
+- **Step 3: Write minimal implementation**
 
 ```ts
 // src/bridges/sensitivity.ts
@@ -1046,12 +1046,12 @@ export function decidingMeasurement(bridgeId: number): Elasticity[] {
 
 Wire `--sensitivity` in `confront.ts`: after printing a value-kind outcome, if `args.flags.has('sensitivity')`, print `api.decidingMeasurement(bridgeId)` as an "elasticity (strongest dependence, not uncertainty budget)" block; for non-value kinds print `sensitivity: n/a for <kind>-kind`; in `--json`, add a `sensitivity` field per value-kind entry. Add `export { decidingMeasurement } from './bridges/sensitivity.js';` to `cli-api.ts`.
 
-- [ ] **Step 4: Run test to verify it passes**
+- **Step 4: Run test to verify it passes**
 
 Run: `npx vitest run tests/bridges/sensitivity.test.ts && npm run build && npx vitest run tests/cli/confront.test.ts`
 Expected: PASS. Re-pin the `confront` golden if `--sensitivity` output is added to any golden case. `npx tsc --noEmit && npx tsc -p tsconfig.tests.json --noEmit`.
 
-- [ ] **Step 5: Commit**
+- **Step 5: Commit**
 
 ```bash
 git add src/bridges/sensitivity.ts src/cli/commands/confront.ts src/cli-api.ts tests/bridges/sensitivity.test.ts tests/cli/confront.test.ts
@@ -1065,32 +1065,32 @@ git commit -m "feat(confront): elasticity-based deciding-measurement (--sensitiv
 **Files:**
 - Modify: `src/index.ts` (public exports), `CHANGELOG.md`, `README.md`, `cli/README.md`, `todo.md`
 
-- [ ] **Step 1: Add public exports to `src/index.ts`**
+- **Step 1: Add public exports to `src/index.ts`**
 
 Following the existing confront exports (lines 474/484/623), add: `confrontBE37`, `CASSINI`, `CassiniObservation`; `confrontBE48`, `LISA_PATHFINDER_CSL`, `CollapseBoundObservation`; `CONFRONTATIONS`, `listConfrontations`, `runConfrontation`, `ConfrontationEntry`, `ConfrontationOutcome`, `ObservationProvenance`, `ObservationKind`, `decidingMeasurement`. Update the public-surface snapshot test if one exists (`tests/**/public-surface*.test.ts`).
 
-- [ ] **Step 2: Verify the public surface**
+- **Step 2: Verify the public surface**
 
 Run: `npx vitest run` scoped to any public-surface/`index` test, then `npx tsc --noEmit`.
 Expected: PASS.
 
-- [ ] **Step 3: Update docs**
+- **Step 3: Update docs**
 
 - `CHANGELOG.md` under `## [Unreleased]`: an `### Added` entry for `upt confront`, the observation/confrontation registry, be-37 + be-48 confrontations (data-confronted bridges 3→5), and the elasticity `--sensitivity`; note be-16/be-23-table/be-38 are queued pending data.
 - `README.md`: confronted-bridge count 3→5; add `upt confront` to the CLI command list; refresh the test-suite count after the release-gate full run.
 - `cli/README.md`: full `confront` entry (flags, kinds, epistemics, exit codes).
 - `todo.md`: check off the be-37/be-48/machinery items; keep be-16, be-23 per-material upgrade, and be-38 as the remaining Phase-3 queue with their data-dependency noted.
 
-- [ ] **Step 4: Regenerate the dependency graph**
+- **Step 4: Regenerate the dependency graph**
 
 Run: `npm run docs:deps` and commit the regenerated `docs/architecture/` reports (this is a wrap task — reports are committed here, not reverted). Confirm circular deps still 0+0.
 
-- [ ] **Step 5: Release-gate verification**
+- **Step 5: Release-gate verification**
 
 Run: `npm test` (full suite; expect all green including the unchanged funnel calibration benchmark), then `npm run build && npm run smoke`.
 Expected: full suite PASS, smoke success. Record the passing count for the README refresh.
 
-- [ ] **Step 6: Commit**
+- **Step 6: Commit**
 
 ```bash
 git add src/index.ts CHANGELOG.md README.md cli/README.md todo.md docs/architecture/

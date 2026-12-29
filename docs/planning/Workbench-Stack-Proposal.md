@@ -1,7 +1,6 @@
 # Workbench stack proposal
 
-This document records a proposal and a recommendation. It does not authorize work. No code exists for
-it.
+The design separates reproducible physics calculations from presentation and conversational tools.
 
 ## The proposal
 
@@ -40,7 +39,7 @@ workbench shows the answer as an interactive view, not as terminal text.
 
 | Library | Role | Fit | Note |
 |---|---|---|---|
-| MathTS | Numeric and symbolic base of the kernel | Already in use | The six MathTS packages are the only runtime dependencies of UPT. Keep each version pinned. |
+| MathTS | Numeric and symbolic base of the kernel | Kernel | Resolve numeric dependencies through the [package manifest](../../package.json) and lockfile. |
 | Stricli | Typed command layer | Strong | Replaces the hand-written argument parser in `src/cli/`. |
 | SciengJS | Exact, static output | Strong | Equations, diagrams and plots for the atlas and the bridges. |
 | fourJS | Interactive scenes | Good, in the workbench only | Fields, trajectories and geometry. It does not belong in the kernel. |
@@ -57,8 +56,7 @@ workbench shows the answer as an interactive view, not as terminal text.
    line reads that definition. The tools that the model can call read the same definition. A command
    that is not in the registry cannot be called.
 4. **The workbench is a separate package.** React, the model client, OpenUI, fourJS and MemoryJS are
-   dependencies of the workbench package only. The published UPT library keeps its current
-   dependencies.
+   dependencies of the workbench package only. Keep graphical dependencies out of numerical entry points.
 5. **UPT data stays in versioned files.** The files in `data/` are the source of truth. A MemoryJS
    graph over the catalog is a derived index. A command builds the index again from the files.
 6. **Versions are pinned.** OpenUI, fourJS and MathTS change quickly. Each one has an exact version.
@@ -67,11 +65,11 @@ workbench shows the answer as an interactive view, not as terminal text.
 
 ## Steps
 
-Each step ships alone and has value without the steps after it.
+Each capability has an independent acceptance test.
 
 | Step | Work | Exit test |
 |---|---|---|
-| 1 | Move the command line to Stricli behind `src/cli-api.ts`. | For each command, the output and the exit code equal those of the current command line. |
+| 1 | Move the command line to Stricli behind `src/cli-api.ts`. | For each command, the output and the exit code equal those of the reference command line. |
 | 2 | Add SciengJS rendering as a new output path of the commands. | A rendered equation or diagram is equal for equal input. |
 | 3 | Make the workbench package: a component library of UPT views, with fourJS scenes where a view moves. | Each view shows only values that a UPT call returned. |
 | 4 | Add the OpenUI surface. The registry of step 1 gives the tools of the model. | A recorded session, played again, calls the same commands with the same arguments. |
@@ -82,7 +80,7 @@ Each step ships alone and has value without the steps after it.
 | Risk | Control |
 |---|---|
 | A model in the loop is not reproducible. | Design rule 1. The record of a session stores the commands and their results, not the text of the model. |
-| A test or a frozen record pins the exact output of the current command line. | Step 1 compares the old and the new output for each command before the change of the parser. |
+| A test or a frozen record pins the exact output of the reference command line. | Step 1 compares the old and the new output for each command before the change of the parser. |
 | The workbench adds React and a model client. | Design rule 4. |
 | OpenUI, fourJS and MathTS change quickly. | Design rule 6. An upgrade is its own change, with the goldens as the test. |
 | The workbench needs a model at run time. | See the open questions. |
@@ -90,13 +88,13 @@ Each step ships alone and has value without the steps after it.
 ## Open questions
 
 1. Can OpenUI use a local model through an OpenAI-compatible endpoint? The answer decides if the
-   workbench can operate with no network connection. This is not verified.
+   workbench can operate with no network connection. Verify offline behavior with networking disabled.
 2. What does the workbench do that the command line cannot do? Possible answers are an interface, a
    teaching tool, or a demonstration of the libraries. The answer sets the order of steps 3 to 5.
 3. Which views does a first version need? A small first set is: a tensor component table, a bridge
    card, a dimensional check, a plot, and one scene.
-4. Does the workbench live in this repository as a workspace package, or in its own repository?
+4. Which workbench changes require coordinated releases with the kernel?
 
 ## Licenses
 
-OpenUI has the MIT license. Stricli has the Apache-2.0 license. Both permit this use.
+Verify the license and redistribution obligations of each selected package against the artifact being distributed.

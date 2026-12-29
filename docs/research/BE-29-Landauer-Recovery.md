@@ -1,4 +1,4 @@
-# BE-29 ≈ CE-landauer — the only undeclared structural recovery
+# Why the Jarzynski and Landauer expressions can appear to match
 
 > **Provenance:** 2026-06-18 (branch `claude/upt-physics-tensor-analysis-9s38dp`).
 > Surfaced by `upt recover` (`scanLinkages` / `classifyLinkage` in
@@ -10,21 +10,14 @@
 > substantive. The honest conclusion below is a **form-coincidence plus a
 > registry gap**, not a new physical correspondence.
 >
-> **UPDATE (2026-06-18, same branch):** recommendation 3 below has since been
-> **applied** — `normal-form.ts` now tags dimensionless *stubs* (named
-> non-constant symbols like `ln⟨e^−βW⟩`) distinctly from droppable *constants*
-> (`ln2`, `6pi`, …). As a result the CE-landauer ↔ BE-29 hit is **no longer a
-> `recovers`**; the scan now reports it as `dimensional-only` (same dimension,
-> genuinely different relation), which is the correct verdict this note argued
-> for. The sections below are preserved as the analysis that motivated the fix;
-> "recovers" now reads "the match the *pre-fix* scan reported."
+> **Interpretation of the 2026-06-18 scan.** The recorded `recovers` match below treated the ensemble average as a constant. The [normal form](../../src/canonical/normal-form.ts) distinguishes dimensionless stubs such as `ln⟨e^−βW⟩` from constants such as `ln2`. The resulting classification is `dimensional-only`. Jarzynski and Landauer share a functional form but make distinct physical claims.
 
 ## What the scan found
 
-Across the full bridge↔canonical scan, every structural match is either a
+In the original sample, the scan classified all but one of the matched pairs as a
 declared restatement (the `restatesBridge` F4 guard — BE-16≡Landauer,
 BE-42≡Hawking) or `dimensional-only` (same dimension, different form). Exactly
-**one** match is an *undeclared* structural correspondence:
+**one** match was flagged as an *undeclared* structural correspondence:
 
 ```
 CE-landauer  ~ bridge 29   (recovers; structuralMatch = true, recovery maxRelErr = 0)

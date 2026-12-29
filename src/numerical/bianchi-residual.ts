@@ -45,8 +45,7 @@ type LazyEvaluator = (
  * each `∇_λ R_{μνρσ}` term with full Christoffel corrections (one per lower
  * index of R), then sums cyclically. The lowered Riemann itself is computed
  * by lowering the upper-ρ of R^ρ_{σμν} on the JS side after the Riemann
- * lowering pipeline (Task 6) — no v0.3.0 `lower()` AST round-trip per FD
- * sample.
+ * lowering pipeline. This avoids a `lower()` AST round trip at each sample.
  *
  * **Numerical-noise discussion.** The cyclic sum involves one extra
  * coordinate-derivative on R_{μνρσ}, which itself sits on a ∂g→Γ→∂Γ→R FD

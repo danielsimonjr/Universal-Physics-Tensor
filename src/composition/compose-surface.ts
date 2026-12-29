@@ -1,7 +1,5 @@
 /**
- * v0.11 surface barrel for the namespacing-gate symbols (keeps
- * src/index.ts one-import-per-area while the implementations live in
- * compose.ts / edge.ts / enumerate.ts).
+ * Public exports for source-name collisions and alias dispositions.
  *
  * @module composition/compose-surface
  */

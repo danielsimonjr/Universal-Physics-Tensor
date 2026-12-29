@@ -1,5 +1,5 @@
 /**
- * Numerical helpers for Riemann-curvature lowering (Task 6 [U] / v0.5.0 1c-ii).
+ * Numerical helpers for Riemann-curvature lowering.
  *
  * Mirrors `connection-lowering-helpers.ts`: produces Γ and ∂Γ tensors from
  * coordinate-dependent metric closures, then assembles the Riemann tensor via

@@ -1,6 +1,6 @@
-# CLI Overhaul (v0.30.0) Implementation Plan
+# Archived plan — CLI Overhaul
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+Check the implementation against `tests/cli/args.test.ts` and `tests/cli/exit-codes.test.ts`.
 
 **Goal:** Port the 869-line `bin/upt.mjs` monolith to a typed `src/cli/` module with unknown-flag rejection, `--version`, per-command help, `--json`, and `--source` on all eight graph commands — text output byte-compatible with today, pinned by a pre-port golden corpus.
 
@@ -31,7 +31,7 @@
 **Interfaces:**
 - Produces: a working `upt derive … --formula "…"` path; Task 1 captures its golden.
 
-- [ ] **Step 1: Write the failing test** (same spawn pattern as `tests/cli/upt-discover-opts.test.ts`)
+- **Step 1: Write the failing test** (same spawn pattern as `tests/cli/upt-discover-opts.test.ts`)
 
 ```ts
 /** Regression: `upt derive --formula` crashed with `ReferenceError: api is not
@@ -72,10 +72,10 @@ describe('upt derive --formula (regression: api.format ReferenceError)', () => {
 });
 ```
 
-- [ ] **Step 2: Run to verify RED** — `npx vitest run tests/cli/upt-derive.test.ts` → both tests FAIL (status 1, ReferenceError on stderr). Prereq: `dist/` built (`npm run build` if needed).
-- [ ] **Step 3: Fix** — in `bin/upt.mjs:363` change `api.format(r.dim)` to `format(r.dim)` and on line 364 `api.format(target.dim)` to `format(target.dim)` (both occurrences on that console.log statement; grep `api\.` afterward → 0 hits).
-- [ ] **Step 4: Verify GREEN** — same command → 2 passed.
-- [ ] **Step 5: Commit** — `fix(cli): derive --formula crashed on api.format ReferenceError` (+ regression test; body notes both call sites and the zero-coverage cause).
+- **Step 2: Run to verify RED** — `npx vitest run tests/cli/upt-derive.test.ts` → both tests FAIL (status 1, ReferenceError on stderr). Prereq: `dist/` built (`npm run build` if needed).
+- **Step 3: Fix** — in `bin/upt.mjs:363` change `api.format(r.dim)` to `format(r.dim)` and on line 364 `api.format(target.dim)` to `format(target.dim)` (both occurrences on that console.log statement; grep `api\.` afterward → 0 hits).
+- **Step 4: Verify GREEN** — same command → 2 passed.
+- **Step 5: Commit** — `fix(cli): derive --formula crashed on api.format ReferenceError` (+ regression test; body notes both call sites and the zero-coverage cause).
 
 ---
 
@@ -89,7 +89,7 @@ describe('upt derive --formula (regression: api.format ReferenceError)', () => {
 **Interfaces:**
 - Produces: `GOLDEN_CASES: { name: string; args: string[]; peerGated?: boolean }[]` exported from `tests/cli/golden-cases.mjs`, consumed by both the capture script and the runner test.
 
-- [ ] **Step 1: Write the case list** (`tests/cli/golden-cases.mjs`):
+- **Step 1: Write the case list** (`tests/cli/golden-cases.mjs`):
 
 ```js
 /** Golden corpus — the preserved success surface (spec §5.1). stdout only;
@@ -134,10 +134,10 @@ export const GOLDEN_CASES = [
 ];
 ```
 
-- [ ] **Step 2: Write the capture script** (`tests/cli/golden-capture.mjs`) — for each case, `execFileSync('node', [cli, ...args])`, normalize `\r\n`→`\n`, write `tests/cli/golden/<name>.txt`. Run it once: `node tests/cli/golden-capture.mjs` → 30 files.
-- [ ] **Step 3: Write the runner test** (`tests/cli/upt-golden.test.ts`) — `it.each(GOLDEN_CASES)`: spawn, expect status 0, expect CRLF-normalized stdout `toBe` the golden file content. `peerGated` cases wrap in `describe.skipIf(!peersPresent)` using the existing `tests/helpers/peers.ts` detection (spec §5.1 — `symbolic --simplify` output depends on the optional MathTS peer).
-- [ ] **Step 4: Verify GREEN against the CURRENT CLI** — `npx vitest run tests/cli/upt-golden.test.ts` → 30 passed. (RED here means the capture/runner disagree on normalization — fix before proceeding.)
-- [ ] **Step 5: Commit** — `test(cli): golden corpus pinning the pre-port output surface (30 cases)`.
+- **Step 2: Write the capture script** (`tests/cli/golden-capture.mjs`) — for each case, `execFileSync('node', [cli, ...args])`, normalize `\r\n`→`\n`, write `tests/cli/golden/<name>.txt`. Run it once: `node tests/cli/golden-capture.mjs` → 30 files.
+- **Step 3: Write the runner test** (`tests/cli/upt-golden.test.ts`) — `it.each(GOLDEN_CASES)`: spawn, expect status 0, expect CRLF-normalized stdout `toBe` the golden file content. `peerGated` cases wrap in `describe.skipIf(!peersPresent)` using the existing `tests/helpers/peers.ts` detection (spec §5.1 — `symbolic --simplify` output depends on the optional MathTS peer).
+- **Step 4: Verify GREEN against the CURRENT CLI** — `npx vitest run tests/cli/upt-golden.test.ts` → 30 passed. (RED here means the capture/runner disagree on normalization — fix before proceeding.)
+- **Step 5: Commit** — `test(cli): golden corpus pinning the pre-port output surface (30 cases)`.
 
 ---
 
@@ -169,11 +169,11 @@ export function parseArgs(command: string, argv: string[], specs: FlagSpec[]): P
 // 'attached'-style flag given bare; 'none'-style flag given =value.
 ```
 
-- [ ] **Step 1: Write failing unit tests** covering: unknown flag → UsageError naming the command; `--source=canonical` attached; `--formula X` next-token (and UsageError when it's the last token); `--equation=X` and `--equation X` both accepted (either); `--proposed` none-style (and UsageError on `--proposed=x`); `--anchor=a=1 --anchor=b=2` repeatable accumulation; duplicate `--source` → UsageError; positionals (`name=value`, `name:dim`, bare) pass through untouched and in order; `--` prefix required (a positional containing `=` is NOT a flag).
-- [ ] **Step 2: RED** — `npx tsc && npx vitest run tests/cli/args.test.ts` (module not found / assertions fail).
-- [ ] **Step 3: Implement** `errors.ts` + `parseArgs` (single left-to-right scan; ~80 lines).
-- [ ] **Step 4: GREEN** — same command.
-- [ ] **Step 5: Commit** — `feat(cli): typed FlagSpec parser with unknown-flag rejection (src/cli scaffolding)`.
+- **Step 1: Write failing unit tests** covering: unknown flag → UsageError naming the command; `--source=canonical` attached; `--formula X` next-token (and UsageError when it's the last token); `--equation=X` and `--equation X` both accepted (either); `--proposed` none-style (and UsageError on `--proposed=x`); `--anchor=a=1 --anchor=b=2` repeatable accumulation; duplicate `--source` → UsageError; positionals (`name=value`, `name:dim`, bare) pass through untouched and in order; `--` prefix required (a positional containing `=` is NOT a flag).
+- **Step 2: RED** — `npx tsc && npx vitest run tests/cli/args.test.ts` (module not found / assertions fail).
+- **Step 3: Implement** `errors.ts` + `parseArgs` (single left-to-right scan; ~80 lines).
+- **Step 4: GREEN** — same command.
+- **Step 5: Commit** — `feat(cli): typed FlagSpec parser with unknown-flag rejection (src/cli scaffolding)`.
 
 ---
 
@@ -204,11 +204,11 @@ export function emitJson(env: JsonEnvelope, write?: (s: string) => void): void; 
 export function packageVersion(): string; // readFileSync(new URL('../../package.json', import.meta.url)) → .version
 ```
 
-- [ ] **Step 1: Failing tests**: sanitize({a: Infinity}) → {a:"Infinity"}; NaN; -Infinity; nested arrays; function property dropped; Map({x:1}) → {x:1}; emitJson output is `JSON.parse`-able and ends with `\n`; packageVersion() matches `require('../../package.json').version` read independently in the test via `readFileSync`.
-- [ ] **Step 2: RED.** — `npx tsc && npx vitest run tests/cli/output.test.ts`
-- [ ] **Step 3: Implement.**
-- [ ] **Step 4: GREEN.**
-- [ ] **Step 5: Commit** — `feat(cli): JSON envelope + non-finite-safe sanitizer; runtime version lookup`.
+- **Step 1: Failing tests**: sanitize({a: Infinity}) → {a:"Infinity"}; NaN; -Infinity; nested arrays; function property dropped; Map({x:1}) → {x:1}; emitJson output is `JSON.parse`-able and ends with `\n`; packageVersion() matches `require('../../package.json').version` read independently in the test via `readFileSync`.
+- **Step 2: RED.** — `npx tsc && npx vitest run tests/cli/output.test.ts`
+- **Step 3: Implement.**
+- **Step 4: GREEN.**
+- **Step 5: Commit** — `feat(cli): JSON envelope + non-finite-safe sanitizer; runtime version lookup`.
 
 ---
 
@@ -228,7 +228,7 @@ export interface CommandCtx {
   out: (line?: string) => void;           // EXACT console.log semantics: write((line ?? '') + '\n');
                                           // the argument may embed '\n'; no-arg emits a blank line
   err: (line?: string) => void;           // same semantics on stderr
-  write: (s: string) => void;             // raw stdout write, NO newline (diagram output only —
+  write: (s: string) => void;             // raw stdout write, NO newline (diagram output only
                                           // replaces process.stdout.write in mapCmd)
 }
 export interface Command {
@@ -253,11 +253,11 @@ export async function runCli(argv: string[]): Promise<number>;
 
 **Error-conversion fidelity rule (applies to every port task):** each converted `process.exit` site throws an error whose message is EXACTLY the string previously `console.error`'d there (`runCli`'s catch prints it to stderr — net output identical), and any output already emitted before the old exit site remains emitted before the throw. The 4 pre-existing spawn tests pin this for explain/discover/map.
 
-- [ ] **Step 1: Failing tests** (in-process against `dist/cli/main.js`): unknown verb → 2; `version` and `--version` and `-v` → 0 and stdout equals package.json version; `help discover` contains `--max-orders`; registered-command unknown flag → 2 with message naming both flag and command.
-- [ ] **Step 2: RED.** `npx tsc && npx vitest run tests/cli/main-dispatch.test.ts`
-- [ ] **Step 3: Implement** with an EMPTY command table (tests above need no ported commands; the unknown-flag test registers a stub command inline via the exported `registerForTest` hook or constructs main with a table — implementer's choice, keep it non-public).
-- [ ] **Step 4: GREEN.**
-- [ ] **Step 5: Commit** — `feat(cli): verb-first dispatch, top-level help/version, exit-code contract`.
+- **Step 1: Failing tests** (in-process against `dist/cli/main.js`): unknown verb → 2; `version` and `--version` and `-v` → 0 and stdout equals package.json version; `help discover` contains `--max-orders`; registered-command unknown flag → 2 with message naming both flag and command.
+- **Step 2: RED.** `npx tsc && npx vitest run tests/cli/main-dispatch.test.ts`
+- **Step 3: Implement** with an EMPTY command table (tests above need no ported commands; the unknown-flag test registers a stub command inline via the exported `registerForTest` hook or constructs main with a table — implementer's choice, keep it non-public).
+- **Step 4: GREEN.**
+- **Step 5: Commit** — `feat(cli): verb-first dispatch, top-level help/version, exit-code contract`.
 
 ---
 
@@ -276,10 +276,10 @@ export async function runCli(argv: string[]): Promise<number>;
 5. Honest degenerates (spec §4): in `priority`, after building the board, if `board.length === 0` print (text mode) `   0 non-established bridges in this graph — the canonical L-layer is all-established; triage is vacuous here.` and return 0. `predict` needs no special case — its existing `placedEdges/totalEdges` line and "nothing to predict" branch are already honest.
 6. `coverage`, `canonical`, `recover` do NOT get `--source` (their FlagSpec is `--json` only).
 
-- [ ] **Step 1: Failing goldens (in-process)** — goldens keep spawning the OLD `bin/upt.mjs` (unchanged until Task 8); group-1 verification is in-process. Write `tests/cli/inprocess-golden.test.ts`: it filters `GOLDEN_CASES` by an exported `INPROCESS_READY: string[]` list (grows per task; **this task**: `priority`, `audit`, `coverage`, `canonical`, `recover`, `connectors`, `predict`, `candidates`, `candidates-both`, `map` excluded), runs `runCli(case.args)` with captured `out`/`err`/`write` writers, and compares captured stdout to the same golden file. **`demo-no-args` and `help` are NOT in this task's list** — demo needs `explain` (Task 6) and the help golden is regenerated only at Task 8 (Adam plan-vet P1/P6). RED first (commands unregistered), then GREEN.
-- [ ] **Step 2: New-behavior tests** (`tests/cli/source-extension.test.ts`, in-process): `priority --source=canonical` → exit 0 + output contains `triage is vacuous`; `audit --source=canonical` → exit 0; `connectors --source=both` → exit 0; `coverage --source=catalog` → UsageError path exit 2 (unknown flag); one `--json` test per command: parse stdout, assert `envelope.command` and a load-bearing `result` field (e.g. priority: `Array.isArray(result)`; recover: `result.some(r => r.classification === 'restates-canonical')`).
-- [ ] **Step 3: GREEN both files.**
-- [ ] **Step 4: Commit** — `feat(cli): port printer commands to src/cli with --source + --json`.
+- **Step 1: Failing goldens (in-process)** — goldens keep spawning the OLD `bin/upt.mjs` (unchanged until Task 8); group-1 verification is in-process. Write `tests/cli/inprocess-golden.test.ts`: it filters `GOLDEN_CASES` by an exported `INPROCESS_READY: string[]` list (grows per task; **this task**: `priority`, `audit`, `coverage`, `canonical`, `recover`, `connectors`, `predict`, `candidates`, `candidates-both`, `map` excluded), runs `runCli(case.args)` with captured `out`/`err`/`write` writers, and compares captured stdout to the same golden file. **`demo-no-args` and `help` are NOT in this task's list** — demo needs `explain` (Task 6) and the help golden is regenerated only at Task 8 (Adam plan-vet P1/P6). RED first (commands unregistered), then GREEN.
+- **Step 2: New-behavior tests** (`tests/cli/source-extension.test.ts`, in-process): `priority --source=canonical` → exit 0 + output contains `triage is vacuous`; `audit --source=canonical` → exit 0; `connectors --source=both` → exit 0; `coverage --source=catalog` → UsageError path exit 2 (unknown flag); one `--json` test per command: parse stdout, assert `envelope.command` and a load-bearing `result` field (e.g. priority: `Array.isArray(result)`; recover: `result.some(r => r.classification === 'restates-canonical')`).
+- **Step 3: GREEN both files.**
+- **Step 4: Commit** — `feat(cli): port printer commands to src/cli with --source + --json`.
 
 ---
 
@@ -304,10 +304,10 @@ Same transformation rules as Task 5, plus:
 - derive `--json` → `{ determination: dimensionallyDetermines(...), buckingham: full ?? undefined, formulaCheck: r ?? undefined, prefactor: mean ?? undefined }` (exact field names; all already computed by the text path); exits 328/336/368/377 → UsageError.
 - symbolic keeps `--simplify`; `--json` result: array of `{label, name, leaves, expr: exprToString(...), dim: format(...), value}` for the two chains.
 
-- [ ] **Step 1: RED** (extend `INPROCESS_READY` with `explain-mass-value`, `explain-bare-names`, `symbolic`, `symbolic-simplify`, `eval`, `derive-plain`, `derive-formula`, **and `demo-no-args`** — priority landed in Task 5, explain lands here, so the demo is now fully in-process-testable; + JSON contract tests).
-- [ ] **Step 2: Implement; GREEN.**
-- [ ] **Step 3: Also run** `npx vitest run tests/cli/upt-explain-inputs.test.ts tests/cli/upt-derive.test.ts` — still green (they spawn the old bin, unchanged; this is the pre-swap sanity that both worlds agree).
-- [ ] **Step 4: Commit** — `feat(cli): port explain/symbolic/eval/derive with --json`.
+- **Step 1: RED** (extend `INPROCESS_READY` with `explain-mass-value`, `explain-bare-names`, `symbolic`, `symbolic-simplify`, `eval`, `derive-plain`, `derive-formula`, **and `demo-no-args`** — priority landed in Task 5, explain lands here, so the demo is now fully in-process-testable; + JSON contract tests).
+- **Step 2: Implement; GREEN.**
+- **Step 3: Also run** `npx vitest run tests/cli/upt-explain-inputs.test.ts tests/cli/upt-derive.test.ts` — still green (they spawn the old bin, unchanged; this is the pre-swap sanity that both worlds agree).
+- **Step 4: Commit** — `feat(cli): port explain/symbolic/eval/derive with --json`.
 
 ---
 
@@ -332,9 +332,9 @@ Discover specifics:
 - `parseDiscoveryOpts` validation logic verbatim (its exits 611/626 → UsageError — messages pinned by `tests/cli/upt-discover-opts.test.ts`).
 - `--json` → `result: rankDiscoveries(graph, opts)`; with `--derive`, `result: deriveProposedBridges(ranked)` (evaluate closures dropped by the sanitizer — by design).
 
-- [ ] **Step 1: RED** (in-process goldens for the 8 map/discover golden cases + JSON contract cases incl. the `--json`+`--format` conflict → 2).
-- [ ] **Step 2: Implement; GREEN.** Also `npx vitest run tests/cli/upt-map-format.test.ts tests/cli/upt-discover-opts.test.ts` (old bin, still green).
-- [ ] **Step 3: Commit** — `feat(cli): port map + discover; --json/--format conflict guard`.
+- **Step 1: RED** (in-process goldens for the 8 map/discover golden cases + JSON contract cases incl. the `--json`+`--format` conflict → 2).
+- **Step 2: Implement; GREEN.** Also `npx vitest run tests/cli/upt-map-format.test.ts tests/cli/upt-discover-opts.test.ts` (old bin, still green).
+- **Step 3: Commit** — `feat(cli): port map + discover; --json/--format conflict guard`.
 
 ---
 
@@ -344,7 +344,7 @@ Discover specifics:
 - Modify: `bin/upt.mjs` (869 lines → ~22)
 - Test: full CLI test directory
 
-- [ ] **Step 1: Write the shim** (complete file):
+- **Step 1: Write the shim** (complete file):
 
 ```js
 #!/usr/bin/env node
@@ -371,10 +371,10 @@ try {
 process.exitCode = await main.runCli(process.argv.slice(2));
 ```
 
-- [ ] **Step 2: Regenerate the `help` golden** — the ONLY golden edit in the plan (design: `--version`/`--json` lines appended at the END of the help text). Rerun `node tests/cli/golden-capture.mjs` restricted to the `help` case (or hand-append the exact new lines); diff must show ONLY appended lines.
-- [ ] **Step 3: Rebuild + run the ENTIRE CLI suite** — `npx tsc && npx vitest run tests/cli/` → golden suite (spawning the shim now exercises `src/cli/`; extend `INPROCESS_READY` with the Task-7 map/discover cases first), the 4 pre-existing spawn files, derive regression, args/output/dispatch units, source-extension, JSON contract: **all green**. Any golden mismatch = port bug; fix the port, never the golden (sole exception: the appended-lines help diff above).
-- [ ] **Step 4: Grep gates** — `grep -c "process.exit" bin/upt.mjs` → 1 (the loader guard only); `grep -rn "process.exit" src/cli/` → 0 hits.
-- [ ] **Step 5: Commit** — `refactor(cli)!: bin/upt.mjs → shim over dist/cli (22 process.exit sites converted)`.
+- **Step 2: Regenerate the `help` golden** — the ONLY golden edit in the plan (design: `--version`/`--json` lines appended at the END of the help text). Rerun `node tests/cli/golden-capture.mjs` restricted to the `help` case (or hand-append the exact new lines); diff must show ONLY appended lines.
+- **Step 3: Rebuild + run the ENTIRE CLI suite** — `npx tsc && npx vitest run tests/cli/` → golden suite (spawning the shim now exercises `src/cli/`; extend `INPROCESS_READY` with the Task-7 map/discover cases first), the 4 pre-existing spawn files, derive regression, args/output/dispatch units, source-extension, JSON contract: **all green**. Any golden mismatch = port bug; fix the port, never the golden (sole exception: the appended-lines help diff above).
+- **Step 4: Grep gates** — `grep -c "process.exit" bin/upt.mjs` → 1 (the loader guard only); `grep -rn "process.exit" src/cli/` → 0 hits.
+- **Step 5: Commit** — `refactor(cli)!: bin/upt.mjs → shim over dist/cli (22 process.exit sites converted)`.
 
 ---
 
@@ -383,22 +383,15 @@ process.exitCode = await main.runCli(process.argv.slice(2));
 **Files:**
 - Test: `tests/cli/hardening.test.ts` (spawn-based — pins the end-to-end contract)
 
-- [ ] **Step 1: Write + RED-check-by-inspection** (these pass immediately if Tasks 2-8 are correct; RED discipline here = run them BEFORE writing any fix, to find port gaps): unknown flag on every command (`it.each` over the 14 names × `--bogus`) → 2, stderr names flag + command; `--sourc=canonical` (the motivating typo) on discover → 2; `upt -v` → 0 + semver-shaped stdout; `upt help map` → contains `--equation`; `upt derive --source=catalog` → 2 (non-graph command); demo `--json` → 2.
-- [ ] **Step 2: GREEN; fix any port gap it finds at root cause.**
-- [ ] **Step 3: Commit** — `test(cli): hardening matrix (unknown flags, version, per-command help)`.
+- **Step 1: Write + RED-check-by-inspection** (these pass immediately if Tasks 2-8 are correct; RED discipline here = run them BEFORE writing any fix, to find port gaps): unknown flag on every command (`it.each` over the 14 names × `--bogus`) → 2, stderr names flag + command; `--sourc=canonical` (the motivating typo) on discover → 2; `upt -v` → 0 + semver-shaped stdout; `upt help map` → contains `--equation`; `upt derive --source=catalog` → 2 (non-graph command); demo `--json` → 2.
+- **Step 2: GREEN; fix any port gap it finds at root cause.**
+- **Step 3: Commit** — `test(cli): hardening matrix (unknown flags, version, per-command help)`.
 
 ---
 
-### Task 10: Docs, CHANGELOG, gate
+### Task 10: Documentation checks
 
-**Files:**
-- Modify: `cli/README.md` (flags table: `--json`, `--version`, `--source` column per command; unknown-flag hardening note; JSON envelope + sanitizer contract incl. "no JSON error envelope; zero-exit stdout is always parseable"; exit-code table), `CHANGELOG.md` (`[Unreleased]`: Added --json/--version/--source-extension/per-command-help; Fixed derive crash; Changed unknown-flag rejection — THE behavior change), `CLAUDE.md` (CLI source-map row: bin shim + src/cli/), `todo.md` (flip the queue entry to done-pending-release).
-- Gate: `npm run build && npm test && npm run smoke` (full suite — release-gate tier) + `npm run docs:deps` (new module: file counts change).
-
-- [ ] **Step 1: Docs edits** (verify every count/claim against the code — honest-claude).
-- [ ] **Step 2: Full gate green.** Record suite count in CHANGELOG.
-- [ ] **Step 3: Commit** — `docs(cli): README/CHANGELOG/CLAUDE/todo for the v0.30.0 CLI overhaul` (+ regenerated dep-graph reports).
-- [ ] **Step 4: (release — user-triggered)** version bump 0.29.0→0.30.0, `npm audit`/`npm outdated` pre-flight, tag `v0.30.0`, push, `npm publish --ignore-scripts --access public`. NOT executed without the owner's go-ahead (repo release discipline).
+Check CLI help, flags, JSON output, error handling and exit codes against the CLI reference. Run the build and smoke tests.
 
 ---
 

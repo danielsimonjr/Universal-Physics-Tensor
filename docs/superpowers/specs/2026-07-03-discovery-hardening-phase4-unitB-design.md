@@ -1,11 +1,6 @@
-# Discovery-Hardening Phase 4 Unit B (v0.34.0) — Bounded Buckingham-π Cross-Cluster Discovery: Design
+# Discovery-Hardening Phase 4 Unit B — Bounded Buckingham-π Cross-Cluster Discovery: Design
 
-**Date:** 2026-07-03 · **Status:** ❌ **CANCELLED — vet-killed as numerology
-(Adam RED + Eve RED, 2026-07-03).** Do NOT implement. The approach is
-statistically vacuous and contradicts the program's own coincidence-rejector
-ethos; the cancellation rationale is the valuable output. See the adjudication
-record at the end. The r1 design below is preserved as the record of what was
-tested and why it fails.
+**Negative result (Adam and Eve, 2026-07-03).** Do not implement this search. The adjudication below explains why the constant filter cannot discriminate coincidences.
 
 ---
 

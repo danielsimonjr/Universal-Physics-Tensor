@@ -6,10 +6,6 @@ into one, routing both parse-trees (MathTS AST, built-in `FormulaAstNode`) throu
 a tiny normalized parse-node. Lower-risk variant: `CompiledFormula`'s interface
 and evaluator are untouched (eval/derive numerics unchanged).
 
-**Status:** approved 2026-06-20 (approach pre-chosen in brainstorming; "continue
-with phase 2"). Phase 2 of the parser-consolidation program. Implements via
-dev-workflow.
-
 ## Problem
 
 `formula-dimension.ts` carries two transpilers that do the same dimensional work
@@ -43,8 +39,7 @@ function normToExpr(node: PNode, dims): ExprNode;     // the ONE transpiler
 ```
 
 `normToExpr` owns all the dimensional logic (the `resolveSymbol`, `op`, `^`→
-`powExpr`, `sqrt`/`cbrt`/`pow`, and `transpileFunction` dispatch — incl. the v0.26
-`transcendental`/`abs` grammar). The two adapters are pure structural maps with
+`powExpr`, `sqrt`/`cbrt`/`pow`, and `transpileFunction` dispatch — incl. the `transcendental`/`abs` grammar). The two adapters are pure structural maps with
 no dimensional knowledge. `pnodeConstant` replaces `mathtsConstant` +
 `pathBConstant` (one constant-folder over `num/neg/op/pow`).
 

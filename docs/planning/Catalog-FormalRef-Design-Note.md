@@ -302,17 +302,13 @@ evaluator and `tests/bridges/be-38-encoding.test.ts` follow the formula
 and the force `√(m · F_N · a_0)` (the test uses `m = 1`). They do not
 assert `√(2/z)`.
 
-The catalog sentence `F → √(F_N a_0)` drops `m`. It appears in the
+The original catalog sentence `F → √(F_N a_0)` drops `m`. The source assessment identified it in the
 known-issue text and the notes of id 38 in `src/bridges/index.ts`, and in
 `docs/specification/Part-II.md` at the status paragraph, the `μ(x)`
 sentence, and the historical-form paragraph. With `m = 1` the dropped
 factor is invisible. The theorem uses `√(m · F_N · a_0)`.
 
-The prose fix named above corrected those sentences before the Lean proof was
-attached. The limit reference is now attached. The fix does not change the formula, the evaluator, or the encoding
-test. History files that quote the old sentence stay, including
-`CHANGELOG.md`, `docs/planning/Bridge-Remediation-Plan.md`, and
-`docs/architecture/archive/bridge-audit/`. The prose fix does not clear
+Check the limit independently against the [manifest](../../formal/lean/manifest.json). Preserve the quoted original in the historical audit. Correcting prose alone cannot settle
 the SPARC confrontation.
 
 ## Open questions

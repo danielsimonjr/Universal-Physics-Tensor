@@ -1,5 +1,5 @@
 /**
- * Einstein field equation AST node (v0.6.0 Phase 2, Task 2.3).
+ * Einstein field equation AST node.
  *
  * Represents the predicate
  *

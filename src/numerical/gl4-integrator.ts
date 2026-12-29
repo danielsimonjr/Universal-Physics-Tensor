@@ -41,9 +41,8 @@ export { GL4_A, GL4_B, GL4_C } from '@danielsimonjr/mathts-functions';
  *   x^μ        — coordinate 4-vector
  *   p_μ        — covariant momentum, p_μ = g_μν dx^ν/dτ
  *
- * Decision #3 (v0.5.0): the canonical state is (x, p), not (x, v). The
- * symplectic 2-form ω = dp_μ ∧ dx^μ is preserved by the GL4 flow only on
- * this representation.
+ * Use covariant momentum p to express the canonical symplectic form
+ * ω = dp_μ ∧ dx^μ preserved by the GL4 flow.
  *
  * @public
  */

@@ -144,7 +144,7 @@ All are **unproven**. No measurement was opened for any of them.
 
 No src changes. Awaiting owner review before any fix/PhysJS agents. No release, tag, publish, merge, per-equation module, catalog edit, or specification write-up was made. Bare `e` is the elementary charge and Euler's number is `exp(x)` throughout.
 
-## Addendum, 1 Nov 2026
+## Replication checks (1 Nov 2026)
 
 Same tarball, SHA-256 `6350e6afe49cc874684c07eb8389b5a86bfa12a0f5e1360852cb7fcebb6889d2`. Node v22.23.4. A fresh `npm i universal-physics-tensor@8.0.0` at 8:11 AM CT resolves `@danielsimonjr/mathts-functions@0.68.5` (it nests `@danielsimonjr/mathts-core@0.18.1`; the top-level core is `0.16.0`) and `upt version` exits 1 with `rationalNullspace: entry [0, 0] must be a finite number or a Fraction`. That load failure is [#525](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/525). The commands in this addendum used the tarball with functions pinned to `0.68.0`, which prints `8.0.0`. `upt eval e` is `1.602176634e-19`. `upt eval --debug exp(1)` is `2.718281828459045`.
 

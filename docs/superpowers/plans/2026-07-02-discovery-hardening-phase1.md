@@ -1,6 +1,6 @@
-# Discovery-Hardening Phase 1 (v0.31.0): Adjudication Ledger + Calibration Benchmark — Implementation Plan
+# Archived plan — Discovery-Hardening Phase 1: Adjudication Ledger + Calibration Benchmark
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+Check the implementation against `src/composition/adjudication.ts` and `tests/composition/adjudication-registry.test.ts`.
 
 **Goal:** Machine-surfaced discovery candidates keep their human verdicts: a pair-keyed adjudication registry (seeded with the 8 reviewed verdicts), verdict annotation in `upt discover`, and a CI calibration benchmark that gates every future funnel change.
 
@@ -34,11 +34,11 @@
 - `docs/research/proposed-equations-adjudication.md` + `docs/research/orphan-connector-adjudication.md` (the 8 verdicts and their exact quantity names)
 
 **Actions:**
-- [ ] Run `node bin/upt.mjs discover` and `node bin/upt.mjs discover --source=both` at HEAD; record the funnel counts (at 2026-07-02 HEAD, catalog source printed `132 candidates → 12 promising · 100 inert · 20 magnitude-clash · 0 contradictory` — re-verify, do not trust this plan).
-- [ ] Run `node bin/upt.mjs discover --source=canonical`; record counts (expected `contradictory: 0`).
-- [ ] For each of the 8 seed verdicts (table in Task 2), resolve the two quantity names against the live graph (`grep` in `src/composition/quantities/` or inspect `discover --json` output). **Known drift risk:** the adjudication docs write `erasure-energy`; the live graph may use `landauer-erasure-energy`. Record the resolved names; Task 2 uses THOSE, with the doc's original naming preserved in `grounds`.
-- [ ] Enumerate the golden cases touching discover: `grep -rl "discover" tests/cli/golden/` — record the list for Task 3's re-pin.
-- [ ] Read `tests/cli/golden-capture.mjs` header for the recapture procedure.
+- Run `node bin/upt.mjs discover` and `node bin/upt.mjs discover --source=both` at HEAD; record the funnel counts (at 2026-07-02 HEAD, catalog source printed `132 candidates → 12 promising · 100 inert · 20 magnitude-clash · 0 contradictory` — re-verify, do not trust this plan).
+- Run `node bin/upt.mjs discover --source=canonical`; record counts (expected `contradictory: 0`).
+- For each of the 8 seed verdicts (table in Task 2), resolve the two quantity names against the live graph (`grep` in `src/composition/quantities/` or inspect `discover --json` output). **Known drift risk:** the adjudication docs write `erasure-energy`; the live graph may use `landauer-erasure-energy`. Record the resolved names; Task 2 uses THOSE, with the doc's original naming preserved in `grounds`.
+- Enumerate the golden cases touching discover: `grep -rl "discover" tests/cli/golden/` — record the list for Task 3's re-pin.
+- Read `tests/cli/golden-capture.mjs` header for the recapture procedure.
 
 **Produces (for later tasks):** verified seed-name table; HEAD funnel counts; discover-golden list.
 
@@ -52,7 +52,7 @@
 
 **Interfaces (Produces):** `candidateId(a, b): string`, `AdjudicationVerdict`, `CandidateAdjudication`.
 
-- [ ] **Step 1: Write the failing test**
+- **Step 1: Write the failing test**
 
 ```ts
 // tests/composition/adjudication-id.test.ts
@@ -80,12 +80,12 @@ describe('candidateId', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- **Step 2: Run test to verify it fails**
 
 Run: `npx vitest run tests/composition/adjudication-id.test.ts`
 Expected: FAIL — module not found.
 
-- [ ] **Step 3: Write minimal implementation**
+- **Step 3: Write minimal implementation**
 
 ```ts
 /**
@@ -126,12 +126,12 @@ export function candidateId(a: string, b: string): string {
 }
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- **Step 4: Run test to verify it passes**
 
 Run: `npx vitest run tests/composition/adjudication-id.test.ts`
 Expected: PASS (3/3).
 
-- [ ] **Step 5: Typecheck + commit**
+- **Step 5: Typecheck + commit**
 
 ```bash
 npx tsc --noEmit && npx tsc -p tsconfig.tests.json --noEmit
@@ -164,7 +164,7 @@ git commit -m "feat(composition): stable candidate identity for discovery adjudi
 
 (PE-3/PE-4 rows: Task 0 must extract the exact identification pair each proposal was derived from — read the `derivedFrom.identification` of the matching `PROPOSED_BRIDGES` entry or the doc's derivation line. If a doc pair no longer resolves to live graph names, record it in the entry's `grounds` as `(doc name: X)` and use the live name; if it resolves to NOTHING at HEAD, seed it anyway — verdicts are durable even when the candidate is not currently surfaced — and note that in `grounds`.)
 
-- [ ] **Step 1: Write the failing test**
+- **Step 1: Write the failing test**
 
 ```ts
 // tests/composition/adjudication-registry.test.ts
@@ -202,12 +202,12 @@ describe('ADJUDICATIONS registry', () => {
 
 (Adjust the CI-3 pair in the lookup test to the Task-0-resolved names.)
 
-- [ ] **Step 2: Run test to verify it fails**
+- **Step 2: Run test to verify it fails**
 
 Run: `npx vitest run tests/composition/adjudication-registry.test.ts`
 Expected: FAIL — `ADJUDICATIONS` not exported.
 
-- [ ] **Step 3: Implement registry**
+- **Step 3: Implement registry**
 
 ```ts
 /**
@@ -260,12 +260,12 @@ export function adjudicationFor(
 }
 ```
 
-- [ ] **Step 4: Run tests, typecheck**
+- **Step 4: Run tests, typecheck**
 
 Run: `npx vitest run tests/composition/adjudication-registry.test.ts tests/composition/adjudication-id.test.ts`
 Expected: PASS. Then both `tsc` gates.
 
-- [ ] **Step 5: Commit**
+- **Step 5: Commit**
 
 ```bash
 git add src/composition/adjudication.ts tests/composition/adjudication-registry.test.ts
@@ -290,7 +290,7 @@ git commit -m "feat(composition): adjudication registry seeded with the 8 review
 **Behavior (text output):**
 - Fold-out rule is PER VERDICT (vet r1: 'deferred' was underspecified): only
   `decoy` and `entailed` fold out of the PROMISING list; `deferred` and
-  `genuine` candidates STAY listed, each with a `[adjudicated: <verdict> —
+  `genuine` candidates STAY listed, each with a `[adjudicated: <verdict>
   <grounds>]` trailer (a genuine verdict is news, not noise).
 - The funnel line keeps reporting raw funnel verdicts (12 promising); the
   summary line RECONCILES explicitly so the counts never look inconsistent
@@ -303,18 +303,18 @@ git commit -m "feat(composition): adjudication registry seeded with the 8 review
 - Candidates with NO recorded verdict are byte-identical to today.
 - **Firewall:** `rankDiscoveries` untouched; annotation happens in the command layer via `ctx.api.annotateAdjudications`.
 
-- [ ] **Step 1: Write the failing library test** — `annotateAdjudications` attaches the verdict to a synthetic `VettedCandidate` whose `a`/`b` match a seeded pair, and leaves an unadjudicated candidate untouched (strict deep-equal). Use a hand-built minimal `VettedCandidate` literal (copy the field list from discovery.ts:73-141 — all fields are required; there are 17).
-- [ ] **Step 2: RED** — `npx vitest run tests/composition/adjudication-annotate.test.ts`.
-- [ ] **Step 3: Implement `annotateAdjudications`** (pure map; no sorting change).
-- [ ] **Step 4: GREEN**, both tsc gates.
-- [ ] **Step 5: Wire the CLI.** Add `--show-adjudicated` (`valueStyle: 'none'`) to discover's FlagSpec. Extend `src/cli-api.ts` with `annotateAdjudications`, `ADJUDICATIONS`, `adjudicationFor`, `candidateId`, and the two types. Command logic: annotate after ranking; partition; render per Behavior above. Follow the error-conversion and `ctx.out` conventions already in the file.
-- [ ] **Step 6: Re-pin goldens.** For each Task-0-enumerated discover golden: recapture per `tests/cli/golden-capture.mjs`; diff MUST show only the new summary line (and `--show-adjudicated` cases if a new golden is added — add one). Add a `--json` contract assertion for `adjudicationSummary` in `tests/cli/json-contract.test.ts`.
-- [ ] **Step 7: Scoped runs**
+- **Step 1: Write the failing library test** — `annotateAdjudications` attaches the verdict to a synthetic `VettedCandidate` whose `a`/`b` match a seeded pair, and leaves an unadjudicated candidate untouched (strict deep-equal). Use a hand-built minimal `VettedCandidate` literal (copy the field list from discovery.ts:73-141 — all fields are required; there are 17).
+- **Step 2: RED** — `npx vitest run tests/composition/adjudication-annotate.test.ts`.
+- **Step 3: Implement `annotateAdjudications`** (pure map; no sorting change).
+- **Step 4: GREEN**, both tsc gates.
+- **Step 5: Wire the CLI.** Add `--show-adjudicated` (`valueStyle: 'none'`) to discover's FlagSpec. Extend `src/cli-api.ts` with `annotateAdjudications`, `ADJUDICATIONS`, `adjudicationFor`, `candidateId`, and the two types. Command logic: annotate after ranking; partition; render per Behavior above. Follow the error-conversion and `ctx.out` conventions already in the file.
+- **Step 6: Re-pin goldens.** For each Task-0-enumerated discover golden: recapture per `tests/cli/golden-capture.mjs`; diff MUST show only the new summary line (and `--show-adjudicated` cases if a new golden is added — add one). Add a `--json` contract assertion for `adjudicationSummary` in `tests/cli/json-contract.test.ts`.
+- **Step 7: Scoped runs**
 
 Run: `npx vitest run tests/composition/adjudication-annotate.test.ts tests/cli/`
 Expected: PASS (all CLI harnesses green with re-pinned goldens).
 
-- [ ] **Step 8: Commit**
+- **Step 8: Commit**
 
 ```bash
 git add src/composition/adjudication.ts src/cli-api.ts src/cli/commands/discover.ts tests/
@@ -330,7 +330,7 @@ git commit -m "feat(cli): discover folds adjudicated candidates behind --show-ad
 
 No src changes. The benchmark is four pinned invariants; each carries a comment stating that a change here requires justification in the commit message.
 
-- [ ] **Step 1: Write the benchmark (it should pass immediately — it pins HEAD behavior; "failing first" here means: deliberately break one expected count, watch it fail, restore)**
+- **Step 1: Write the benchmark (it should pass immediately — it pins HEAD behavior; "failing first" here means: deliberately break one expected count, watch it fail, restore)**
 
 ```ts
 // tests/composition/discovery-calibration.test.ts
@@ -380,7 +380,7 @@ describe('discovery calibration benchmark', () => {
     // Guards the WIRING, not the physics (vet r1, Adam's tautology probe):
     // this fails when id construction or name resolution drifts so a seeded
     // pair surfaces as promising without its annotation attaching. The
-    // combined graph is used deliberately — the widest candidate surface —
+    // combined graph is used deliberately — the widest candidate surface
     // independent of what the CLI's default --source is (that is a UX
     // decision; this is a library invariant).
     const both = [...CATALOG_GRAPH, ...CANONICAL_GRAPH];
@@ -414,12 +414,12 @@ describe('discovery calibration benchmark', () => {
 
 (Edge-shape note: confirm `BridgeEdge`'s target/sources field names in `src/composition/edge.ts` during implementation — mirror however `discovery.ts` walks edges rather than assuming this snippet's field names. Also verify `rankDiscoveries(graph)` accepts an edge array vs an options object; conform to `discover.ts`'s actual call.)
 
-- [ ] **Step 2: Break-then-restore RED check** — temporarily set one pinned count wrong, run, watch it fail, restore.
+- **Step 2: Break-then-restore RED check** — temporarily set one pinned count wrong, run, watch it fail, restore.
 
 Run: `npx vitest run tests/composition/discovery-calibration.test.ts`
 Expected: PASS after restore.
 
-- [ ] **Step 3: Commit**
+- **Step 3: Commit**
 
 ```bash
 git add tests/composition/discovery-calibration.test.ts
@@ -437,10 +437,10 @@ git commit -m "test(composition): discovery calibration benchmark (funnel pins +
 - Modify: `todo.md` (flip the Phase-1 queue entry; queue Phase 2)
 
 **Actions:**
-- [ ] Docs edits above (step-12 check: run `npm run docs:deps` and confirm the new module lands in the reports; never hand-edit generated reports).
-- [ ] Release gate: `npm run build && npm test && npm run smoke` (the ONE full-suite run), plus `npm audit` + `npm outdated` per release pre-flight.
-- [ ] Commit: `git commit -m "docs: adjudication ledger + calibration benchmark recorded (phase 1 wrap)"`
-- [ ] Push master. **Release ritual (user-triggered per convention):** bump to 0.31.0 → CHANGELOG header → tag `v0.31.0` → push tag → `npm publish --ignore-scripts --access public` (the owner runs publish).
+- Docs edits above (step-12 check: run `npm run docs:deps` and confirm the new module lands in the reports; never hand-edit generated reports).
+- Release gate: `npm run build && npm test && npm run smoke` (the ONE full-suite run), plus `npm audit` + `npm outdated` per release pre-flight.
+- Commit: `git commit -m "docs: adjudication ledger + calibration benchmark recorded (phase 1 wrap)"`
+
 
 ---
 

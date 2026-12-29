@@ -1,13 +1,8 @@
 # PI-Instrument Program · Phase 1 — Epistemic-Grounding Tier: Design
 
-**Date:** 2026-07-04 · **Status:** ✅ **BUILT (r2).** Vet YELLOW→revised→shipped.
-Task-0 honest (the live 7 promising records expose every gap: weakest survive
-only `numerical-consistency`; `novel-consequence` shows as an unadjudicated GAP;
-anchor-derived magnitude flagged). Calibration benchmark UNMOVED (annotation-
-only). Full gate 3587/331. `src/composition/grounding.ts` + `describeGrounding`
-in the public surface + `upt discover` grounding trailer + `--json` field.
+## Interpretation (Adam and Eve, 2026-07-04)
 
-## Vet-revised (Adam YELLOW + Eve YELLOW, 2026-07-04). Two HIGH fixes applied: (1) `novel-consequence` is a GAP, not a
+(1) `novel-consequence` is a gap, not a
 cleared gate (it's an unadjudicated machine guess, not a passed test — only
 `entailed` clears); (2) the linear `tier` is DROPPED — grounding is a
 multi-dimensional SET of passed-vs-gap tags (magnitude and axis are orthogonal,
@@ -53,7 +48,6 @@ relation — is a weakness to investigate, not a strength.
 
 ### r1 (superseded — retained for the vet record)
 
-**Original status:** r1 — DRAFT, awaiting Adam/Eve vet.
 **Program:** "PI instrument" — make the framework an honest falsification
 instrument a scientist can stake a claim on. Phase 1 of 5 (grounding tier →
 mechanism tier → propose→confront loop → evidence spine → frontier output).

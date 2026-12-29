@@ -1,8 +1,7 @@
 # Universal Physics Tensor — Scientific Bridge Discovery Program (v1)
 
-**Status:** Codebase-grounded strategic implementation plan (second audit, 2026-08-19)  
-**Package at audit:** `universal-physics-tensor@0.44.1` on `master`  
-**Target:** a multi-release **0.x program** (this document’s “v1” is the program name, not an npm `1.0.0` bump)  
+**Reference implementation.** The 2026-08-19 audit examined `universal-physics-tensor@0.44.1`.
+
 **Purpose:** give UPT a scientifically conservative way to (a) keep its existing coincidence-rejecting identification funnel honest, and (b) add a *separate* expression/residual search pipeline that locates structured gaps, generates physically constrained candidates, attempts to falsify them, and ranks measurements that would discriminate survivors.
 
 > **Scientific boundary:** UPT is a hypothesis-generation, hypothesis-auditing, and experiment-prioritization instrument. It does not autonomously establish a new law of nature. A machine-generated candidate remains a candidate until independent scientific review, independent evidence, and appropriate replication justify a stronger status.
@@ -11,13 +10,11 @@
 
 ---
 
-## 0. Audit history
+## 0. Design constraints
 
-This document has been audited twice. Trust this revision over the 2026-08 first-pass rewrite and over the original roadmap.
+### 0.1 Reuse and interpretation
 
-### 0.1 First correction (kept)
-
-The original roadmap had a sound scientific direction but proposed a parallel UPT-inside-UPT. Those corrections remain binding:
+The [audit](Scientific-Bridge-Discovery-v1-AUDIT.md) motivates the following constraints.
 
 1. Do not build a second UPT inside UPT (`constraints/`, `discovery/`, `evidence/` hierarchies).
 2. Do not replace existing epistemic types (`CanonicalEquation.epistemicStatus`, `BridgeEquationStatus`, `VettedCandidate.verdict`, `AdjudicationVerdict`).
@@ -40,7 +37,7 @@ The original roadmap had a sound scientific direction but proposed a parallel UP
 19. The active engineering backlog and this roadmap stay separate (`ACTIVE.md`).
 20. “No credible candidate found” is a successful scientific outcome.
 
-### 0.2 Second audit (2026-08-19) — what the first pass still got wrong
+### 0.2 Failure modes and corrections
 
 The first rewrite was reviewed as a standalone design. Re-reading `src/`, `cli/`, `docs/research/`, and the frozen discovery-hardening / PI-instrument results shows the plan still proposed a **second discovery product on top of a mature identification funnel**, while talking as if that funnel should be “evolved.” That is a category error. Concrete collisions:
 
@@ -79,7 +76,7 @@ UPT should answer a more useful question than “what equations can be combined?
 
 That question splits into **two products**. Mixing them is how the first-pass plan would have destroyed a working coincidence-rejector.
 
-### 1.1 Product A — identification funnel (shipped, frozen)
+### 1.1 Product A — identification funnel contract
 
 **Question:** are two same-dimension quantities in different graph clusters the same physical quantity?
 
@@ -1085,7 +1082,7 @@ UPT must prove it can **rediscover known structure, find planted corrections, an
 
 ### 23.1 Two benchmark families (do not mix)
 
-**Family A (already shipped).** Identification calibration:
+**Family A.** Identification calibration:
 
 - `tests/composition/discovery-calibration.test.ts`
 - canonical-only `contradictory = 0`
@@ -1645,7 +1642,7 @@ A Product A identification that remains a decoy is also a successful chain: gap 
 
 ---
 
-## 34. First implementation tranche after plan approval
+## 34. Integration prerequisites
 
 Do **not** begin by integrating a symbolic-regression package. Do **not** begin by editing `discovery.ts`. Do **not** begin by adding `upt discover run`.
 

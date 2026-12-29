@@ -35,7 +35,7 @@
 | `@public` | Stable surface | Breaking changes require a major-version bump |
 | `@internal` | Implementation detail. A subpath of `package.json` `exports` can still expose it | May change at any time |
 
-> **Coverage note**: the intelligent-index layer (`LabeledTensor`, `Cell`/regime registry, the bridge parameter gradients `bridgeGradientNumerical`/`bridgeGradientAST`, catalog adapter) is on the snapshot-tested public surface. The tutorials (`intelligent-index-tutorial.md`, `bridge-gradient-tutorial.md`) cover `LabeledTensor`, `Axes` and the bridge gradients. `Cell`, the regime registry and the catalog adapter are in the snapshot test only. The closed-form evaluation `evaluateRelation` is itemized in the Bridge Catalog section. The composition layer is summarized in [§10](#composition--membership--confrontation-layer) and [§11](#phase-cd-analysis-namespacing-gate-and-related-exports). These are likewise on the surface but deferred to the snapshot test + `CHANGELOG.md`: the `composeSymbolic`/Observable symbolic-composition layer, the public geometrized-units adapters `toGeometrized`/`fromGeometrized`/`geometrizedFactor`/`NonGeometrizableDimensionError`, and the `LabeledTensor` `axisOrder`/`axisOf` + `mergeAxes`/`splitAxis` extension with its `AxisOrderError`/`AxisMergeError`/`AxisSplitError`. The adjudication ledger, consequence propagation, the unified confrontation registry and the epistemic-grounding ledger are itemized in [§13](#discovery-adjudication-ledger-and-consequence-propagation), [§14](#real-data-confrontation-subsystem), and [§15](#epistemic-grounding-ledger). `tests/api/public-surface.test.ts` is the authoritative enumeration.
+> **Coverage note** For the complete export list and signatures, see the [generated API reference](../user/api.md). The [intelligent index tutorial](intelligent-index-tutorial.md) covers `LabeledTensor` and `Axes`. The [gradient tutorial](bridge-gradient-tutorial.md) compares `bridgeGradientNumerical` and `bridgeGradientAST`. For axis operations, see `axisOrder`, `axisOf`, `mergeAxes` and `splitAxis` on `LabeledTensor`. For export stability, consult the snapshot and type checks in `tests/api/public-surface.test.ts`.
 
 All symbols in this document are `@public` unless annotated otherwise.
 
@@ -569,7 +569,7 @@ const landauer = evaluateRelation('be-16', { temperature: 300 });
 
 - **`adjudicateBridgeEntry(entry)`** — returns a `BridgeVerdict` (`'bridge' | 'not-a-bridge' | 'unadjudicated'`) for one catalog entry (tuple proxy + rejected-registry overlay). A tuple with two equal members is also `not-a-bridge`.
 - **`adjudicateCatalog(...)`** — whole-catalog adjudication; returns a `CatalogAdjudicationReport`.
-- **`REJECTED_BRIDGE_ADJUDICATIONS`** / **`REJECTED_BRIDGE_IDS`** — the negative catalog: BE-28/29/32/35/40 adjudicated NOT-A-BRIDGE with reasons. BE-42 is adjudicated a bridge (`['gravity','quantum']`); BE-44/46/50 are unadjudicated. See `docs/architecture/v0.8.0-catalog-adjudication.md`.
+- **`REJECTED_BRIDGE_ADJUDICATIONS`** / **`REJECTED_BRIDGE_IDS`** — look up rejected ids and their adjudication reasons. See the [catalog adjudication report](v0.8.0-catalog-adjudication.md) for examples.
 
 ### Catalog confrontations (`src/bridges/confrontations.ts`)
 
@@ -1246,9 +1246,9 @@ Regenerate: `npx @danielsimonjr/repo-tools@2.11.0 map . --out=<dir>` · Check: `
 | totalExports | 4017 | `dependency-graph.json` `statistics.totalExports` |
 | unusedExportsCount | 197 | `dependency-graph.json` `statistics.unusedExportsCount` |
 
-Both counts cover the whole repository, which is the default scope of `repo-tools map`. Reproduce them with the pinned command above; `<dir>/dependency-graph.json` is that run's artifact, not a repository file. The project generator `bun run docs:deps` writes a different `docs/architecture/dependency-graph.json` from `src/` only (`unusedExportsCount` 35, `totalExports` 2922) and is not this table's source. `212 → 202` is a reader artifact of the S2 namespace dynamic `import()` of `record.ts`: the static reader now counts ten exports of that module as referenced (`Dispatch`, `EnvironmentChange`, `Reach`, `RecordEntry`, `RecordEnvironment`, `RecordInput`, `RecordResult`, `ReplayEntryReport`, `ReplayOutcome`, `StreamDifference`) — 7 of them interfaces, and 3 (`Dispatch`, `Reach`, `ReplayOutcome`) type aliases. No export was removed.
+Both counts cover the whole repository, which is the default scope of `repo-tools map`. Reproduce them with the pinned command above; `<dir>/dependency-graph.json` is that run's artifact, not a repository file. The project generator `bun run docs:deps` writes a different `docs/architecture/dependency-graph.json` from `src/` only (`totalExports` 2922). Static import analysis can count a namespace import as references to several exports. Inspect the importing module before interpreting a change in these counts.
 
-The public-surface walk (`--api-surface`, entry `src/index.ts`) lists 484 symbols: 233 runtime symbols and 251 type-only symbols. By kind the walk counts 126 functions, 66 constants, 41 classes, 175 interfaces, 75 type aliases and 1 namespace. By tag it counts 363 `@public`, 15 `@internal` and 106 untagged. This walk is a direct measurement and is not a gated claim. `tests/api/public-surface.test.ts` pins the runtime names.
+Use `--api-surface` with entry `src/index.ts` to distinguish runtime exports from type-only exports and inspect each declaration’s stability tag. `tests/api/public-surface.test.ts` pins the runtime names.
 
 **`unusedExportsCount` is not a deletion list.** It counts exports with no importer *inside
 this repository*. The package is a published library: its public surface exists for consumers who are

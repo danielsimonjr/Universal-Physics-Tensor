@@ -226,8 +226,3 @@ gaps it can't close are reported, not hidden.
 - Discovery **kind-filter** using canonical membership → C.
 - New CLI commands → D.
 - Grammar extensions for Dirac / Navier–Stokes / Lindblad → separate specs.
-
-## Status
-
-Adam + Eve: **YELLOW → fixes folded in** (this revision). Ready for user review,
-then `writing-plans` for the bite-sized implementation plan.

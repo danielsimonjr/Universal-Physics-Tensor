@@ -1,11 +1,6 @@
 # Four New Established Bridges (BE-55…58): Design
 
-**Date:** 2026-07-05 · **Status:** ✅ **BUILT (r2).** Primary-source-grounded +
-adversarial Adam/Eve vet COMPLETE (GREEN/GREEN-YELLOW/DEFER/GREEN) + encoded +
-gated. Catalog **44 → 48** (established **8 → 12**); evidence spine **9 → 12**
-(BE-55/56/58; BE-57 deferred). The Topology axis is now populated (BE-55). Full
-gate 3622/338; DGT clean (0 cycles/unused/exports, 98.4% coverage). Caught + fixed
-a 10× arithmetic error in BE-58's σ during verification (residual 8.1σ → 0.81σ).
+Confront BE-55, BE-56 and BE-58. For BE-58, the corrected σ changes the residual from 8.1σ to 0.81σ. Keep BE-57 outside the evidence spine.
 
 ## Adam/Eve adversarial physics vet (2026-07-05)
 
@@ -35,7 +30,7 @@ A PI audit found the catalog is **82% speculative** (36/44), the **Topology axis
 the rank-6 tensor is nearly empty** (only BE-22 touches topology), and the evidence
 spine is starved of established, data-confrontable bridges. These four are all
 textbook-established, cross-regime, and (three of four) data-confrontable — chosen
-to rebalance the catalog toward falsifiable physics and grow the spine (9 → 12).
+to rebalance the catalog toward falsifiable physics and grow the spine.
 
 ## Grounding — equations + data verified against primary sources
 
@@ -100,11 +95,10 @@ each is registered in `EXPECTED_DIMENSION_BY_BRIDGE`). Per bridge:
    tractability_class, notes).
 2. A closed-form evaluator (`src/bridges/be55-quantum-hall.ts`, etc.).
 3. `src/dimensional/bridge-check.ts` `EXPECTED_DIMENSION_BY_BRIDGE` entry.
-4. Confrontation module + registration (BE-55/56/58; BE-57 deferred) →
-   DATA_CONFRONTED_IDS 9 → 12.
-5. Update all catalog-count invariants (44 → 48): catalog-integrity, catalog-json,
+4. Check `DATA_CONFRONTED_IDS` against the included confrontations (BE-55/56/58).
+5. Verify catalog-integrity, catalog-json,
    descriptor-consistency, membership, bridges-index, confrontation-coverage, cli
-   goldens, public surface, status distribution (established 8 → 12).
+   goldens, public surface, status distribution.
 
 **Sequential execution** (shared catalog invariants forbid parallel edits): BE-55
 → BE-56 → BE-57 → BE-58, gating + committing each. Then final full gate + DGT.

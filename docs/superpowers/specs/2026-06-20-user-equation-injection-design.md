@@ -5,10 +5,9 @@ into the physics graph as a connected hypergraph node — showing where it lands
 (which cluster / shared quantities) in both the visual map and a text summary —
 without ever writing it into the adjudicated catalog.
 
-**Status:** approved 2026-06-20 (brainstorming). Builds on the
+Build on the
 [physics-map visualization](./2026-06-19-physics-map-visualization-design.md)
-and [SVG output](./2026-06-19-physics-map-svg-output-design.md). Implements via
-dev-workflow.
+and [SVG output](./2026-06-19-physics-map-svg-output-design.md).
 
 ## Decisions (from brainstorming)
 

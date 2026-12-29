@@ -1,22 +1,16 @@
 # Atlas Phase 5 — design note (L5.1): the invalid-bridge benchmark
 
-Authorized by the Sprint 5 entry in [`ACTIVE.md`](../../ACTIVE.md). Briefs:
 [`Atlas-Roadmap-Implementation-Plan.md`](Atlas-Roadmap-Implementation-Plan.md) §Sprint 5.
 
 ## 0. The independence wall — read this first
 
-**No agent authors a frozen benchmark item.** That is how the loader behaves. It is not a
-blocker: the owner dropped the human study on 2026-10-01. The sentence covers this session,
-every subagent, and every local model. Agents build the harness, the loader, the leakage checks, the scorer
-plumbing, the statistics and the pre-registration template. They may draft candidate items
-ONLY into `tests/fixtures/atlas/benchmark/contested/`, with `authorship: 'contested-draft'`.
-The loader refuses any frozen item whose authorship is not `'independent'`.
+Use [the independence rules](../../AGENTS.md) for author and rater eligibility.
+An agent exposed to atlas sources can work on the harness, loader, leakage checks,
+statistics and pre-registration template. Such an agent cannot author, encode
+or rate benchmark items. The loader requires independent authorship for frozen items.
 
-The consequence must be stated before any code exists, or the harness will be mistaken for
-the study. **The human study is not a ROADMAP exit criterion** (owner, 2026-10-01). Held-out
-family and the pre-registration thresholds remain what the harness froze. Two raters and
-authors who have not read `src/atlas/` are how the set was filled. Neither is an exit
-criterion. The harness
+Separate the harness from the study. **The human study is not a ROADMAP exit
+criterion** (owner, 2026-10-01). The harness
 fixes the held-out family, freezes the thresholds and makes everything else mechanical; it
 cannot supply the items or the ratings. Authors and raters may be people, or model instances
 launched with no tools, no repository access and no shared context

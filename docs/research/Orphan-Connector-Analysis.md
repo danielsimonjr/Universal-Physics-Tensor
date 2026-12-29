@@ -13,15 +13,7 @@
 > result below is largely a *confirmation* plus a *quantified negative*, not a
 > pile of new bridges.
 >
-> **⟳ Refreshed 2026-07-04 (v0.36.0).** The isolated-bridge frontier below is
-> **catalog-derived and stable** (the 44-bridge catalog → 41 edges → 20 isolated
-> is unchanged). What HAS grown is the *connector surface*: the canonical L-layer
-> expanded 66 → 103 (v0.34.0 + the v0.35–0.36 L1-sum tier), so `upt connectors`
-> now offers more same-dimension canonical targets for each orphan. Current CLI:
-> **16 of the isolated bridges have a same-kind connector; 11 are truly
-> unconnected** (`upt connectors`, `--source=both`). The qualitative conclusion —
-> same-dimension is a weak prior, most candidates are decoys, the honest result
-> is a quantified negative — is unchanged.
+> **Comparison sample, 2026-07-04.** On the selected catalog of 44 bridges, 41 edges gave 20 isolated records. The combined-source search used 103 canonical equations and reported 16 isolated bridges with a same-kind connector and 11 unconnected ones. The samples have different denominators. A same-dimension candidate still requires a physical justification.
 
 ## Why a new view was needed
 
@@ -122,16 +114,7 @@ tooling — symbolic composition included — cannot mechanically confirm them; 
 framework's correct role here is exactly what it already does: surface CI-1/CI-2
 as the strongest candidates and hand them to a physicist.
 
-**Scoped grammar follow-on — DONE (2026-06-15).** Independently of CI-1, the
-bounded AST extension landed (v0.13, Adam+Eve-vetted —
-`docs/planning/v0.13-Symbolic-Exponent-Design.md`): the `^` arm now accepts a
-symbolic (input-dependent) exponent on a **dimensionless** base — sound because
-`dimensionless^(dimensionless) = dimensionless`. `be33Edge` consequently carries
-the faithful `ξ_0·(T/T₀)^(−1/z)` symbolic form (previously the catalog pinned
-z=1 to satisfy the literal-exponent grammar), dim-validated and drift-guarded.
-This broadens symbolic-composition coverage to scaling-law bridges — but it does
-NOT, by itself, make CI-1 checkable (per (1)–(2): CI-1 is an over-determination,
-not a composition).
+**Symbolic exponents.** The [grammar design](../planning/v0.13-Symbolic-Exponent-Design.md) of 2026-06-15 permits an input-dependent, dimensionless exponent when the base is also dimensionless. This accommodates `ξ_0·(T/T₀)^(−1/z)` for BE-33 without fixing z. CI-1 still requires an independent physical identification because it compares two determinations of a quantity.
 
 ## Honest framing
 

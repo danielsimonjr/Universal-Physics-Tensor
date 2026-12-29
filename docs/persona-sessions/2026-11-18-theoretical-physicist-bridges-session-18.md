@@ -2,7 +2,6 @@
 
 Persona: Theoretical physicist (outside the rotation)
 Package under test: universal-physics-tensor@15.0.0 (installed from npm)
-Next persona: Engineering physicist (session 19, same day)
 
 A model persona ran this round against the published package, not a human reviewer. It ran in an empty directory: `npm i universal-physics-tensor@15.0.0`. `npm ls` and `upt version` printed 15.0.0. Node was v26.13.0. Each bug below was reproduced on a second, separate install before its issue was filed.
 

@@ -1,6 +1,6 @@
 # BE-13 name
 
-> Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`. The paragraphs below are the proposal as written, before the rename it asked for; the catalog name is the record in `data/bridge-catalog.json`.
+> The paragraphs below are the proposal as written, before the rename it asked for; the catalog name is the record in `data/bridge-catalog.json`.
 
 The catalog name this proposal was written against is `Information-Geometry Equation (Jacobson 1995 thermodynamic derivation)`.
 

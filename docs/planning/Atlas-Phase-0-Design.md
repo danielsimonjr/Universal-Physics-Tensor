@@ -2,11 +2,7 @@
 
 **Executes:** [`Atlas-Roadmap-Implementation-Plan.md`](Atlas-Roadmap-Implementation-Plan.md)
 Sprint 0, itself executing [`ROADMAP.md`](../../ROADMAP.md) Phase 0.
-**Baseline:** `universal-physics-tensor@0.45.2`, `master` at `58f1023`, suite ≈ 3,700 across ~353 files.
-Authorized by the Sprint 0 line in
-[`ACTIVE.md`](../../ACTIVE.md). Entry condition for Wave 1 is Adam returning GREEN, or a YELLOW whose
-items are resolved here.
-**Target:** v0.46.
+The oscillator pilot uses the [source baseline](https://github.com/danielsimonjr/Universal-Physics-Tensor/tree/58f1023) for reproducibility. Resolve substantive design objections before implementation.
 
 This note fixes six things the plan requires the Lead to fix before any brief is dispatched: the
 module layout, the type set, the model registry with every bridge endpoint, the throwaway-types

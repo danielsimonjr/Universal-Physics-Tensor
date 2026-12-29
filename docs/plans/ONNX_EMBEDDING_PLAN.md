@@ -1,26 +1,18 @@
-# Plan: an in-process ONNX embedder for `upt retrieve --embed`
+# In-process ONNX retrieval for `upt retrieve --embed`
 
-## 0. The decision that comes first: the study record
+## 0. Study record and live retrieval
 
-The criterion 3 study is closed (pre-registration Amendments 11 and 12). Its embedding condition
-used `qwen3-embedding:4b` through Ollama, 2,560 dimensions, scored from the frozen file
-`docs/research/criterion3/embeddings/qwen3-embedding-4b.json` (SHA-256 `8fd79d2c…`).
+The criterion 3 study (pre-registration Amendments 11 and 12) used
+`qwen3-embedding:4b` through Ollama, with 2,560 dimensions. Preserve the frozen
+vectors in `docs/research/criterion3/embeddings/qwen3-embedding-4b.json` (SHA-256
+`8fd79d2c…`), `FROZEN_VECTOR_DIMS`, `FROZEN_VECTOR_SHA256` and the frozen-file test.
 
-Two options:
-
-- **(a) Recommended. Keep the study record. Change only the live path.** The frozen file, its hash,
-  `FROZEN_VECTOR_DIMS = 2560`, `FROZEN_VECTOR_SHA256` and the frozen-file test stay unchanged. That
-  test reads the file and never embeds, so it does not need the 4b model. The new embedder serves
-  only the live `--embed` path. A new pre-registration amendment records the owner decision that
-  replaces Amendment 12 item (b), which named `qwen3-embedding:4b` for the future hybrid work. The
-  amendment re-runs nothing and re-scores nothing. It quotes the owner decision verbatim with its
-  date, as Amendment 12 does: "For UPT, we need to plan to use an ONNX Runtime enable embedding like
-  transformerjs instead of qwen3 embedding 4b." (2026-11-15).
-- **(b) Register a new embedding condition.** A new amendment registers the ONNX model, its file
-  hash, the query form and a new frozen vector file before any score. The condition is then scored
-  beside the closed one. This re-opens a closed study, so it needs an explicit owner decision.
-
-The rest of this plan assumes (a).
+The owner's instruction for live retrieval (2026-11-15) reads “For UPT, we need to
+plan to use an ONNX Runtime enable embedding like transformerjs instead of qwen3
+embedding 4b.” Record this distinction from Amendment 12 item (b) in the study
+amendments. Changing a retrieval
+backend must never re-score a study. A separate scoring condition requires owner
+approval and pre-registration of the model, file hash, query format and vector file.
 
 ## 1. Goal
 
@@ -43,7 +35,7 @@ The design rules of `docs/design/tier-11-hybrid-retrieval.md` stay:
 | same repository, dtype `fp16` | 1024 | `onnx/model_fp16.onnx` + data 1.20 GB | **UPT default** (Amendment 15). Same family and query form as the study model. The vectors do not change with the batch. |
 | same repository, dtype `fp32` | 1024 | `onnx/model.onnx` + data 2.40 GB | Reference only. |
 | `onnx-community/Qwen3-Embedding-4B-ONNX` | 2560 | `model.onnx_data` 16.1 GB, fp32 only | Refused: too large for a CPU library default. |
-| third-party INT8 builds of the 4B model (for example `mariusbrt/Qwen3-Embedding-4B-ONNX-int8`) | 2560 | not measured | Not chosen: not from `onnx-community`, and the 2560 width matters only under option (b). |
+| third-party INT8 builds of the 4B model (for example `mariusbrt/Qwen3-Embedding-4B-ONNX-int8`) | 2560 | not measured | Not chosen: not from `onnx-community`, and live retrieval does not require 2560 dimensions. |
 
 The width 1024 is `hidden_size` in the repository's `config.json`.
 
@@ -56,72 +48,61 @@ Facts from the model card that the implementation must obey:
 - Documents have no instruction prefix. This agrees with the registered UPT form.
 
 The model id and the dtype are parameters with one default in one place. `--embed-model=ID` and a
-new `--embed-dtype=q8|fp16|fp32` replace them.
+`--embed-dtype=q8|fp16|fp32` replace them.
 
 ## 3. Package shape
 
-- `@huggingface/transformers` becomes an **optional peer dependency**, in the same pattern as
+- `@huggingface/transformers` is an **optional peer dependency**, in the same pattern as
   `@viz-js/viz` (`peerDependenciesMeta.optional`, dynamic `import()` in one module).
-- Version 4.3.2 depends on `onnxruntime-node` 1.30.0, `onnxruntime-web`, `sharp` and
-  `@huggingface/tokenizers`. `sharp` and `onnxruntime-node` are native. An optional peer keeps them
+- Check the resolved peer dependency graph for native packages such as
+  `sharp` and `onnxruntime-node`. An optional peer keeps them
   out of every install that does not ask for embeddings.
 - Alternative, lighter but more code: `onnxruntime-node` plus `@huggingface/tokenizers`, with the
   tokenize, session, last-token pool and normalize steps written in UPT. Choose this only if spike 1
   shows that `sharp` fails to install on a supported platform.
-- A new module `src/atlas/benchmark/onnx-embedder.ts` exports one `Embedder`. The `Embedder` seam of
+- The module `src/atlas/benchmark/onnx-embedder.ts` exports one `Embedder`. The `Embedder` seam of
   `hybrid-retrieval.ts` does not change.
 
 ## 4. Fallback reasons
 
-The present reasons are Ollama-shaped. The in-process path adds these:
+The in-process path uses the following reasons.
 
 | Reason key | Text |
 |---|---|
 | `library-not-installed` | the embedding library is not installed |
 | `model-not-cached` | the model is not in the local cache, and the download is not allowed or failed |
 | `session-failed` | the ONNX session did not load |
-| `reply-not-a-vector` | (existing) the reply is not a vector, or its length is not the expected length |
-| `call-did-not-finish` | (existing) the call does not finish |
+| `reply-not-a-vector` | the reply is not a vector, or its length is not the expected length |
+| `call-did-not-finish` | the call does not finish |
 
-The first run downloads the model. A download must not count as "the call does not finish".
-`--embed` therefore never downloads by default. A new `upt retrieve --fetch-model` downloads to the
+A download must not count as "the call does not finish".
+`--embed` therefore never downloads by default. `upt retrieve --fetch-model` downloads to the
 transformers.js cache and prints the path and the file hash. The cache location is the
 transformers.js cache setting, verified in spike 1, and an environment variable replaces it.
 
-## 5. The Ollama backend and the version
+## 5. Backend compatibility
 
-"Instead of" removes the Ollama backend. Two forms:
+Use ONNX by default and select the local Ollama service with `--embed-backend=ollama`.
+Keep `--ollama-url` for explicit endpoint selection. Read fallback settings from
+the `embed` role of `models.yaml`. An explicit `--embed-model` identifies a Hugging Face
+model for ONNX or a model tag for Ollama. Check widths against the selected model.
+Apply `FROZEN_VECTOR_DIMS` only to the frozen artifact. Removing a supported backend
+or option requires a compatibility review.
 
-- **Remove** `--ollama-url` and the Ollama embedder. This is a breaking CLI change, so the release is
-  a major version.
-- **Keep it behind `--embed-backend=ollama`**, with ONNX as the default. This is a minor version.
-
-Recommendation: keep it for one major version as an explicit backend, then remove it. The
-frozen-file test does not need either backend.
-
-A kept Ollama backend needs a new default model, because `qwen3-embedding:4b` is not installed.
-The default becomes `qwen3-embedding:0.6b`, the owner's choice. It is the same model as the ONNX
-default, so both backends give 1024-wide vectors from one model, and it is installed on both fleet
-machines. The model comes from the `embed` role of `models.yaml`, and no constant in the source
-names that model. A width rule that ties `FROZEN_VECTOR_DIMS` to one model name then no longer
-applies to the live default: the frozen width is checked only where the frozen file is read.
-`--embed-model` names a Hugging Face model id for the ONNX backend and an Ollama tag for the
-Ollama backend.
-
-## 6. Spikes before implementation
+## 6. Archived validation protocol
 
 Each spike is a measurement, recorded in the PR body.
 
 1. **Install and load.** The CLI runs under Node (`bin/upt.mjs`), and `onnxruntime-node` is a
-   native addon. Load `@huggingface/transformers` 4.3.2 under Node 22 (the CI Node) and under the
-   `engines.node` floor of `package.json`, on ubuntu-latest and on Windows 11. Install under bun 1.4.2
-   (the CI pin). Record whether `sharp` and `onnxruntime-node` install and whether a session loads.
+   native addon. Test the optional peer at the Node floor in `package.json` and
+   on CI's Node, on Linux and Windows. Install with the repository's pinned Bun.
+   Record whether both native dependencies install and a session opens.
    If the addon needs a higher Node than the package floor, the optional path states that floor.
 2. **Cost.** Cold load time, warm time per text, and peak resident memory for q8 and fp16, on the
-   107 corpus records and 125 queries. Compare with the present `OLLAMA_TIMEOUT_MS = 5000`, and set
-   the in-process timeout from the measured numbers.
+   study corpus and queries. Compare with the Ollama timeout and choose
+   the in-process timeout from the measurements.
 3. **Agreement.** Recall at depth 10 on the criterion 3 PRIMARY queries, q8 against fp16. This is a
-   disclosed measurement, not a study score, under option (a). The study is closed (Amendment 13:
+   disclosed measurement, not a study score. The study is closed (Amendment 13:
    not re-run and not re-scored), so the new amendment explicitly authorizes this measurement as
    disclosed and non-scoring. Read the guard of `tools/criterion3-study/run.ts` before the run.
 4. **The query space.** `Query: x` against `Query:x`: the count of queries whose top-10 changes.
@@ -139,28 +120,12 @@ Each spike is a measurement, recorded in the PR body.
 
 ## 8. Documentation
 
-- `docs/design/tier-11-hybrid-retrieval.md` §2: the ONNX implementation replaces the Ollama one as the
-  default. The sentence that the reply of the default model has the length of the frozen file
-  changes: the frozen width applies only where the frozen file is read. §3 lists the new reasons. §5 "no new package dependency" becomes "no required
-  dependency: the library is an optional peer".
-- `src/cli/commands/retrieve.ts` help text, `README.md` and `ROADMAP.md` §8. `docs/CLI.md` is
-  generated: run `bun scripts/cli-reference.ts`. Regenerate `tests/cli/golden/help.txt` by running
-  the CLI.
-- A new pre-registration amendment, as in section 0.
-- `CHANGELOG.md` under Unreleased.
-- The gates that fail on this change: `bun run docs:deps` (a new `src/` file moves the
-  architecture claims), `bun scripts/readme-status.ts --check`, `bun scripts/cli-reference.ts
-  --check`, `bun run layer:check`, `tests/internal/src-parses.test.ts`, and the two doc gates
-  `repo-tools check . --docs=docs/architecture` and `repo-tools docs check src`.
+See `docs/design/tier-11-hybrid-retrieval.md` for ordering and fallback behavior.
+The CLI source is `src/cli/commands/retrieve.ts`. Regenerate `docs/CLI.md`
+with `bun scripts/cli-reference.ts`.
 
-## 9. Order of work
+## 9. Study constraints
 
-1. Owner decision on section 0 and section 5.
-2. Spikes 1 and 2. Stop if spike 1 fails on a supported platform, and choose the lighter path of
-   section 3.
-3. The amendment, committed before any implementation. Spikes 3 to 5 read the corpus, so they run
-   after the authorizing commit of the amendment exists and its CI run is green (Amendment 14,
-   Order). Section 6 lists the spikes by number, not in the order of work.
-4. Spikes 3 to 5 as disclosed records.
-5. Tests first, then `onnx-embedder.ts`, then the CLI flags, then the docs.
-6. PR for Mothership. Mothership merges and releases.
+Amendment 14 governs the use of the study corpus in measurements 3–5.
+Amendment 15 specifies the fp16 default. Preserve the original study vectors
+and keep any live-backend evaluation separate from the registered scores.

@@ -409,7 +409,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/atlas/diffusion/bridges-closure.ts` - Atlas Phase 4 — the five diffusion-family bridges added to close Sprint 4's
+### `src/atlas/diffusion/bridges-closure.ts` - Diffusion limits and restrictions for Langevin, telegraph and heat equations.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -747,7 +747,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/atlas/model.ts` - The `Model` record — Phase 3's promotion of the Phase 0 `AtlasModel`.
+### `src/atlas/model.ts` - State spaces, dynamics, observables and regimes of atlas models.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1299,7 +1299,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/atlas/waves/bridges-closure.ts` - Atlas Phase 4 — the three wave-family bridges added to close Sprint 4's
+### `src/atlas/waves/bridges-closure.ts` - Klein–Gordon and stiff-string limits and restrictions.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1541,7 +1541,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/bridges/catalog-adapter.ts` - Catalog adapter: ingests `BRIDGE_EQUATIONS` into the v0.7-p2 sparse
+### `src/bridges/catalog-adapter.ts` - Map catalog records to sparse `BridgeCell` values.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1787,7 +1787,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/bridges/membership.ts` - Bridge-membership criterion (v0.8.0 G-2) — the computable form.
+### `src/bridges/membership.ts` - Determine bridge membership from endpoint regime attributes.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4048,7 +4048,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/compose-surface.ts` - v0.11 surface barrel for the namespacing-gate symbols (keeps
+### `src/composition/compose-surface.ts` - Public exports for source-name collisions and alias dispositions.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4063,7 +4063,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/compose-symbolic.ts` - Symbolic bridge composition (v0.12 — the Observable contract).
+### `src/composition/compose-symbolic.ts` - Symbolic bridge composition through a shared observable.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4088,7 +4088,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/compose.ts` - Composition graph — the composition operator (v0.8.0 T2/T4, per
+### `src/composition/compose.ts` - Compose edges at a shared quantity.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4155,7 +4155,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/consistency.ts` - Composition graph — shared-source consistency relations (v0.8.0
+### `src/composition/consistency.ts` - Shared-source consistency relations.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4273,7 +4273,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/enumerate.ts` - Phase-D novel-candidate enumeration (v0.10.0 T3 — Part-IX §6's
+### `src/composition/enumerate.ts` - Enumerate candidate compositions for review under Part IX §6.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4346,7 +4346,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/expr-eval.ts` - Scalar `ExprNode` value evaluator (v0.12 symbolic composition).
+### `src/composition/expr-eval.ts` - Scalar `ExprNode` value evaluator.
 
 **External Dependencies:**
 | Package | Import |
@@ -4398,7 +4398,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/expr-subst.ts` - Scalar `ExprNode` substitution (v0.12 symbolic composition).
+### `src/composition/expr-subst.ts` - Scalar `ExprNode` substitution.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4543,7 +4543,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/index.ts` - Composition graph (v0.8.0) — graph-lite `Quantity` / `BridgeEdge` /
+### `src/composition/index.ts` - Composition graph exports for quantities, edges and composition.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5400,7 +5400,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/quantity.ts` - Composition graph — quantity nodes (v0.8.0 T2, per
+### `src/composition/quantity.ts` - Quantity nodes in the composition graph.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5624,7 +5624,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/core/flux-rules.ts` - Flux-rule scaffolding for v0.7 Proposal 2 — Sparse Semantic Catalog.
+### `src/core/flux-rules.ts` - Validate sparse semantic catalog cells against flux rules.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5711,7 +5711,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/core/regime-registry.ts` - `RegimeType` extension system — v0.8 Proposal 5.
+### `src/core/regime-registry.ts` - Register and resolve model regimes.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5738,7 +5738,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/core/regimes-builtins.ts` - Built-in regime registrations — Phase 2 of v0.8 Proposal 5.
+### `src/core/regimes-builtins.ts` - Built-in regime registrations.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5940,7 +5940,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/connection-validators.ts` - Per-kind validation for v0.4.0 connection-layer AST nodes.
+### `src/dimensional/connection-validators.ts` - Per-kind validation for connection-layer AST nodes.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5959,7 +5959,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/connection.ts` - v0.4.0 connection-layer helpers (composite-formula builders that produce
+### `src/dimensional/connection.ts` - Build Christoffel symbols from metric expression trees.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6005,7 +6005,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/curvature-composite.ts` - Curvature composite-AST factory (v0.6.0 Phase 3, Task 3.9).
+### `src/dimensional/curvature-composite.ts` - Curvature composite-AST factory.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6017,7 +6017,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/curvature-invariants.ts` - Kretschmann scalar AST node + validator (v0.6.0 Phase 3, Task 3.5).
+### `src/dimensional/curvature-invariants.ts` - Kretschmann scalar AST node + validator.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6034,7 +6034,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/curvature.ts` - Curvature-derived helpers — Ricci and Einstein (v0.5.0 Phase 1d).
+### `src/dimensional/curvature.ts` - Curvature-derived helpers — Ricci and Einstein.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6089,7 +6089,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/einstein-equation.ts` - Einstein field equation AST node (v0.6.0 Phase 2, Task 2.3).
+### `src/dimensional/einstein-equation.ts` - Einstein field equation AST node.
 
 **External Dependencies:**
 | Package | Import |
@@ -6243,7 +6243,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/killing-validators.ts` - Killing-vector machinery (v0.6.0 Phase 1, Tasks 1.1–1.2).
+### `src/dimensional/killing-validators.ts` - Killing-vector machinery.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6322,7 +6322,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/metric-validators.ts` - Per-kind validation for v0.3.0 metric-layer AST nodes.
+### `src/dimensional/metric-validators.ts` - Per-kind validation for metric-layer AST nodes.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6341,7 +6341,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/metric.ts` - User-facing constructors and ergonomic helpers for v0.3.0 metric-layer
+### `src/dimensional/metric.ts` - Metric AST constructors and helpers for raising and lowering indices.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6431,7 +6431,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/stress-energy-validators.ts` - Stress-energy tensor and cosmological constant AST nodes (v0.6.0 Phase 2).
+### `src/dimensional/stress-energy-validators.ts` - Stress-energy tensor and cosmological constant AST nodes.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6479,7 +6479,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/tensor.ts` - Tensor AST node types and helpers — v0.2.0 algebra layer.
+### `src/dimensional/tensor.ts` - Tensor AST node types and algebra helpers.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6636,7 +6636,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/weyl-validators.ts` - Per-kind validation for the v0.6.0 WeylTensorNode.
+### `src/dimensional/weyl-validators.ts` - Per-kind validation for the WeylTensorNode.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6966,7 +6966,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/christoffel-flat.ts` - Flat-array Christoffel evaluator (v0.6.0 Phase 2, Task 2.8 — BR-2 BREAKING).
+### `src/numerical/christoffel-flat.ts` - Flat-array Christoffel evaluator.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7027,7 +7027,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/curvature-lowering-helpers.ts` - Numerical helpers for Riemann-curvature lowering (Task 6 [U] / v0.5.0 1c-ii).
+### `src/numerical/curvature-lowering-helpers.ts` - Numerical helpers for Riemann-curvature lowering.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7082,7 +7082,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/einstein-equation.ts` - Einstein field equation residual evaluator (v0.6.0 Phase 2, Task 2.4).
+### `src/numerical/einstein-equation.ts` - Einstein field equation residual evaluator.
 
 **External Dependencies:**
 | Package | Import |
@@ -7297,7 +7297,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/index.ts` - Public surface of the UPT numerical-contraction backend (v0.3.5).
+### `src/numerical/index.ts` - Public surface of the UPT numerical-contraction backend.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7351,7 +7351,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/killing.ts` - Killing-equation numerical verification (v0.6.0 Phase 1, Task 1.3).
+### `src/numerical/killing.ts` - Killing-equation numerical verification.
 
 **External Dependencies:**
 | Package | Import |
@@ -7394,7 +7394,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/kretschmann.ts` - Kretschmann scalar numerical contraction (v0.6.0 Phase 3, Task 3.6;
+### `src/numerical/kretschmann.ts` - Kretschmann scalar contraction by successive index raising.
 
 **External Dependencies:**
 | Package | Import |
@@ -7500,7 +7500,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/null-ic.ts` - Null initial-condition (null-IC) reconstruction helper (v0.6.0 Phase 1, Task 1.5).
+### `src/numerical/null-ic.ts` - Null initial-condition (null-IC) reconstruction helper.
 
 **Exports:**
 - Functions: `reconstructNullPr`
@@ -7533,7 +7533,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/pderiv.ts` - Numerical partial derivative — two-way dispatch (v0.3.5-Design.md §6).
+### `src/numerical/pderiv.ts` - Numerical partial derivatives on grids and functions.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7701,7 +7701,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/weyl-lowering.ts` - Weyl tensor numerical lowering (v0.6.0 Phase 3, Task 3.2).
+### `src/numerical/weyl-lowering.ts` - Weyl tensor numerical lowering.
 
 **Exports:**
 - Functions: `computeWeylTensor`
@@ -8023,7 +8023,7 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 400 |
 | Total Modules | 14 |
-| Total Lines of Code | 93543 |
+| Total Lines of Code | 93452 |
 | Total Exports | 2922 |
 | Total Re-exports | 1425 |
 | Total Classes | 87 |

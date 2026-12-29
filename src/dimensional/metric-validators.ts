@@ -1,5 +1,5 @@
 /**
- * Per-kind validation for v0.3.0 metric-layer AST nodes.
+ * Per-kind validation for metric-layer AST nodes.
  *
  * Mirrors the pattern of `validateTensorSymbol` in tensor.ts: each
  * validator is a pure function returning a local `{dim, freeIndices}`

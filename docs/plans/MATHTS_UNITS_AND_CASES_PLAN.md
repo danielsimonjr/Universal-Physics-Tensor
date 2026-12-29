@@ -1,10 +1,13 @@
 # MathTS units and applied-case records
 
-This document is a plan. It authorizes nothing: `ACTIVE.md` is the gate, and none of the pull requests below is opened by this file. It does not merge, tag, publish, or release.
+**Archived migration.** Check the delegation boundary in `tests/dimensional/mathts-unit-gaps.test.ts` and the case catalog and engine in `tests/cases/`.
 
-The live dependency pin is `package.json`. The unit API named here is the one those packages export: `@danielsimonjr/mathts-core` and `@danielsimonjr/mathts-functions` at the unit-delegation release, and `@danielsimonjr/mathts-units`, which re-exports the core unit system from the same commit. A later MathTS release can close a gap named below. The gap list is the contract of the API this plan read, by importing `Unit`, `Unit.exactScale`, `getUnitRow`, `unitRowExactScale`, `unitRowExactOffset`, and `toSiDimensionVector` and comparing them with `data/units.json` and `src/dimensional/units.ts`.
+Read the dependency pins from `package.json` and `bun.lock`. Compare MathTS `Unit`,
+`Unit.exactScale`, `getUnitRow`, `unitRowExactScale`, `unitRowExactOffset` and
+`toSiDimensionVector` with the UPT unit contract in `data/units.json` and
+`src/dimensional/units.ts`. Re-evaluate each delegation boundary when those APIs change.
 
-Two parts. Part A replaces UPT's unit reader with that API. Part B replaces the per-case modules under `src/cases/` with one catalog and one engine. Each part is a sequence of small pull requests. A pull request keeps the existing tests green, and a new assertion is shown to fail on the tree before the production change.
+The design covers unit parsing and the shared catalog in `src/cases/catalog.ts` and engine in `src/cases/engine.ts`.
 
 ## Part A — delegate unit handling to MathTS
 
@@ -140,11 +143,11 @@ A12 is the last UPT pull request of this part. A6–A10 wait on a MathTS release
 
 ## Part B — one catalog for the applied cases
 
-### The rule the per-case files break
+### Separate records from numerical methods
 
 `docs/architecture/bridge-catalog.md` and `src/bridges/README.md`: a bridge equation is a record in `data/bridge-catalog.json`. Adding a record does not add a TypeScript module. `src/bridges/relation-eval.ts` evaluates a record with no per-equation branch.
 
-`src/cases/` is the same shape, still as modules. One applied case is one file:
+Apply the same distinction to `data/applied-cases.json` and the methods in `src/cases/`. The file names below identify the original inputs to the migration.
 
 | File | What is data | What is a numeric method |
 |---|---|---|

@@ -735,7 +735,7 @@ modules:
       constants:
         - NO_PASSING_WITNESSES
     src/atlas/diffusion/bridges-closure.ts:
-      description: Atlas Phase 4 — the five diffusion-family bridges added to close Sprint 4's
+      description: Diffusion limits and restrictions for Langevin, telegraph and heat equations.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -2001,7 +2001,7 @@ modules:
         - PERMUTATION_KIND
         - POST_HOC_LABEL
     src/atlas/model.ts:
-      description: The `Model` record — Phase 3's promotion of the Phase 0 `AtlasModel`.
+      description: State spaces, dynamics, observables and regimes of atlas models.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -3260,7 +3260,7 @@ modules:
         - AtlasBridge
         - AtlasRejection
     src/atlas/waves/bridges-closure.ts:
-      description: Atlas Phase 4 — the three wave-family bridges added to close Sprint 4's
+      description: Klein–Gordon and stiff-string limits and restrictions.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -3806,7 +3806,7 @@ modules:
         - readCarrierSignPolicyCalls
         - applyCarrierSignPolicy
     src/bridges/catalog-adapter.ts:
-      description: "Catalog adapter: ingests `BRIDGE_EQUATIONS` into the v0.7-p2 sparse"
+      description: Map catalog records to sparse `BridgeCell` values.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -4348,7 +4348,7 @@ modules:
         - inputContract
         - checkInputs
     src/bridges/membership.ts:
-      description: Bridge-membership criterion (v0.8.0 G-2) — the computable form.
+      description: Determine bridge membership from endpoint regime attributes.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -9949,7 +9949,7 @@ modules:
         - chainOrderKey
         - orderChainRecords
     src/composition/compose-surface.ts:
-      description: v0.11 surface barrel for the namespacing-gate symbols (keeps
+      description: Public exports for source-name collisions and alias dispositions.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -9980,7 +9980,7 @@ modules:
         - AliasDisposition
         - DispositionRequired
     src/composition/compose-symbolic.ts:
-      description: Symbolic bridge composition (v0.12 — the Observable contract).
+      description: Symbolic bridge composition through a shared observable.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -10039,7 +10039,7 @@ modules:
         - makeObservable
         - composeSymbolic
     src/composition/compose.ts:
-      description: Composition graph — the composition operator (v0.8.0 T2/T4, per
+      description: Compose edges at a shared quantity.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -10205,7 +10205,7 @@ modules:
         - describeDerivedClaim
         - annotateConsequences
     src/composition/consistency.ts:
-      description: Composition graph — shared-source consistency relations (v0.8.0
+      description: Shared-source consistency relations.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -10463,7 +10463,7 @@ modules:
         - withBoundAliases
         - evaluateEdge
     src/composition/enumerate.ts:
-      description: Phase-D novel-candidate enumeration (v0.10.0 T3 — Part-IX §6's
+      description: Enumerate candidate compositions for review under Part IX §6.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -10652,7 +10652,7 @@ modules:
       functions:
         - explainQuantity
     src/composition/expr-eval.ts:
-      description: Scalar `ExprNode` value evaluator (v0.12 symbolic composition).
+      description: Scalar `ExprNode` value evaluator.
       externalDependencies:
         - package: "@danielsimonjr/mathts-expression"
           imports:
@@ -10749,7 +10749,7 @@ modules:
         - simplifyExpr
         - simplifyObservable
     src/composition/expr-subst.ts:
-      description: Scalar `ExprNode` substitution (v0.12 symbolic composition).
+      description: Scalar `ExprNode` substitution.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -11027,7 +11027,7 @@ modules:
         - classifyIdentifiability
         - classifyAll
     src/composition/index.ts:
-      description: Composition graph (v0.8.0) — graph-lite `Quantity` / `BridgeEdge` /
+      description: Composition graph exports for quantities, edges and composition.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -13506,7 +13506,7 @@ modules:
         - groupInto
         - clusterBySharedKeys
     src/composition/quantity.ts:
-      description: Composition graph — quantity nodes (v0.8.0 T2, per
+      description: Quantity nodes in the composition graph.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -13998,7 +13998,7 @@ modules:
         - parseDataFile
         - checkedDataFile
     src/core/flux-rules.ts:
-      description: Flux-rule scaffolding for v0.7 Proposal 2 — Sparse Semantic Catalog.
+      description: Validate sparse semantic catalog cells against flux rules.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -14174,7 +14174,7 @@ modules:
         - PROVIDERS
         - MAX_NUM_CTX
     src/core/regime-registry.ts:
-      description: "`RegimeType` extension system — v0.8 Proposal 5."
+      description: Register and resolve model regimes.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -14240,7 +14240,7 @@ modules:
           typeOnly: true
       exports: []
     src/core/regimes-builtins.ts:
-      description: Built-in regime registrations — Phase 2 of v0.8 Proposal 5.
+      description: Built-in regime registrations.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -14628,7 +14628,7 @@ modules:
         - buckinghamPi
         - dimensionallyDetermines
     src/dimensional/connection-validators.ts:
-      description: Per-kind validation for v0.4.0 connection-layer AST nodes.
+      description: Per-kind validation for connection-layer AST nodes.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -14687,7 +14687,7 @@ modules:
         - requireOneUpThreeDownVariance
         - oneUpThreeDownFreeIndices
     src/dimensional/connection.ts:
-      description: v0.4.0 connection-layer helpers (composite-formula builders that produce
+      description: Build Christoffel symbols from metric expression trees.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -14789,7 +14789,7 @@ modules:
         - k_B
         - l_P
     src/dimensional/curvature-composite.ts:
-      description: Curvature composite-AST factory (v0.6.0 Phase 3, Task 3.9).
+      description: Curvature composite-AST factory.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -14802,7 +14802,7 @@ modules:
       constants:
         - CURVATURE_KIND_REGISTRY
     src/dimensional/curvature-invariants.ts:
-      description: Kretschmann scalar AST node + validator (v0.6.0 Phase 3, Task 3.5).
+      description: Kretschmann scalar AST node + validator.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -14833,7 +14833,7 @@ modules:
       functions:
         - validateKretschmannScalar
     src/dimensional/curvature.ts:
-      description: Curvature-derived helpers — Ricci and Einstein (v0.5.0 Phase 1d).
+      description: Curvature-derived helpers — Ricci and Einstein.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -14978,7 +14978,7 @@ modules:
       constants:
         - CONSTANT_SPELLINGS
     src/dimensional/einstein-equation.ts:
-      description: Einstein field equation AST node (v0.6.0 Phase 2, Task 2.3).
+      description: Einstein field equation AST node.
       externalDependencies:
         - package: universal-physics-tensor
           imports:
@@ -15265,7 +15265,7 @@ modules:
         - escapeRegExp
         - rewriteCatalogHyphens
     src/dimensional/killing-validators.ts:
-      description: Killing-vector machinery (v0.6.0 Phase 1, Tasks 1.1–1.2).
+      description: Killing-vector machinery.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -15424,7 +15424,7 @@ modules:
       constants:
         - A5_DELEGATED_TEXTS
     src/dimensional/metric-validators.ts:
-      description: Per-kind validation for v0.3.0 metric-layer AST nodes.
+      description: Per-kind validation for metric-layer AST nodes.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -15486,7 +15486,7 @@ modules:
         - validateKroneckerDelta
         - validatePartialDerivative
     src/dimensional/metric.ts:
-      description: User-facing constructors and ergonomic helpers for v0.3.0 metric-layer
+      description: Metric AST constructors and helpers for raising and lowering indices.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -15651,7 +15651,7 @@ modules:
       functions:
         - toScalarNode
     src/dimensional/stress-energy-validators.ts:
-      description: Stress-energy tensor and cosmological constant AST nodes (v0.6.0 Phase 2).
+      description: Stress-energy tensor and cosmological constant AST nodes.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -15756,7 +15756,7 @@ modules:
       functions:
         - validateTensorTrace
     src/dimensional/tensor.ts:
-      description: Tensor AST node types and helpers — v0.2.0 algebra layer.
+      description: Tensor AST node types and algebra helpers.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -16269,7 +16269,7 @@ modules:
         - validateInverseMetricPair
         - validateEquation
     src/dimensional/weyl-validators.ts:
-      description: Per-kind validation for the v0.6.0 WeylTensorNode.
+      description: Per-kind validation for the WeylTensorNode.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -18357,7 +18357,7 @@ modules:
         - bindingInUnit
         - readParameter
     src/numerical/christoffel-flat.ts:
-      description: Flat-array Christoffel evaluator (v0.6.0 Phase 2, Task 2.8 — BR-2 BREAKING).
+      description: Flat-array Christoffel evaluator.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -18452,7 +18452,7 @@ modules:
       functions:
         - evaluateCovariantEikonalNumerical
     src/numerical/curvature-lowering-helpers.ts:
-      description: Numerical helpers for Riemann-curvature lowering (Task 6 [U] / v0.5.0 1c-ii).
+      description: Numerical helpers for Riemann-curvature lowering.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -18608,7 +18608,7 @@ modules:
         - lowerTensorPartialDerivative
         - lowerCovariantDerivative
     src/numerical/einstein-equation.ts:
-      description: Einstein field equation residual evaluator (v0.6.0 Phase 2, Task 2.4).
+      description: Einstein field equation residual evaluator.
       externalDependencies:
         - package: universal-physics-tensor
           imports:
@@ -18988,7 +18988,7 @@ modules:
       functions:
         - hermiteCrossingFraction
     src/numerical/index.ts:
-      description: Public surface of the UPT numerical-contraction backend (v0.3.5).
+      description: Public surface of the UPT numerical-contraction backend.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -19167,7 +19167,7 @@ modules:
       functions:
         - validateFiniteInputs
     src/numerical/killing.ts:
-      description: Killing-equation numerical verification (v0.6.0 Phase 1, Task 1.3).
+      description: Killing-equation numerical verification.
       externalDependencies:
         - package: universal-physics-tensor
           imports:
@@ -19231,7 +19231,7 @@ modules:
         - evaluateKGDispersionResidual
         - verifyKleinGordonPlaneWave
     src/numerical/kretschmann.ts:
-      description: Kretschmann scalar numerical contraction (v0.6.0 Phase 3, Task 3.6;
+      description: Kretschmann scalar contraction by successive index raising.
       externalDependencies:
         - package: universal-physics-tensor
           imports:
@@ -19475,7 +19475,7 @@ modules:
         - evaluateMetricInverse
         - scanForMetricPair
     src/numerical/null-ic.ts:
-      description: Null initial-condition (null-IC) reconstruction helper (v0.6.0 Phase 1, Task 1.5).
+      description: Null initial-condition (null-IC) reconstruction helper.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies: []
@@ -19517,7 +19517,7 @@ modules:
         - painleveGullstrandGFn
         - painleveGullstrandGInverseFn
     src/numerical/pderiv.ts:
-      description: Numerical partial derivative — two-way dispatch (v0.3.5-Design.md §6).
+      description: Numerical partial derivatives on grids and functions.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
@@ -19812,7 +19812,7 @@ modules:
         - GridField
         - NumericalInputs
     src/numerical/weyl-lowering.ts:
-      description: Weyl tensor numerical lowering (v0.6.0 Phase 3, Task 3.2).
+      description: Weyl tensor numerical lowering.
       externalDependencies: []
       nodeDependencies: []
       internalDependencies: []
@@ -20443,7 +20443,7 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 400
   totalModules: 14
-  totalLinesOfCode: 93543
+  totalLinesOfCode: 93452
   totalExports: 2922
   totalClasses: 87
   totalInterfaces: 535

@@ -3,7 +3,6 @@
 Persona: Engineering physicist (outside the rotation)
 Area: applied cases and uncertainty propagation
 Package under test: universal-physics-tensor@16.0.0 (installed from npm)
-Next persona: Condensed-matter physicist (rotation position 2 of 7, after session 19)
 
 A model persona ran this round against the published package, not a human reviewer. The persona designs instruments and devices. It learns the package from the README, the help text and the error messages only. It ran in an empty directory: `npm i universal-physics-tensor@16.0.0`. `npm ls` and `upt version` printed 16.0.0. Node was v26.13.0. Sessions 27 to 32 ran in parallel, one subject area each. Each bug below was reproduced on a second, separate install, and again on a third install, before its issue was filed. Known issues #684 and #736 to #760 were not reported again.
 

@@ -4,7 +4,6 @@ Persona: Relativity and astrophysics (rotation position 5 of 7)
 
 Package under test: universal-physics-tensor@18.1.0 (installed from npm), Node v24.22.3. Model-led session. Filed findings reproduced on two clean installs.
 
-Next persona: Optics and photonics.
 
 ## What was run
 

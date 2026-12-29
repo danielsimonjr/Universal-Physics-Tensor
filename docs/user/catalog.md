@@ -21,11 +21,10 @@ so library code and the CLI read one catalog.
 Two records can look similar but behave differently: some bridges are
 **evaluable** (they carry a closed form and declared inputs, so
 `upt evaluate be-63 mu_e=2` returns a number with a unit), and others are
-**catalog records without an evaluator** — they still assert a relation, carry
-evidence and citations, and appear in `upt search`, `upt map`, `upt audit` and
-the atlas, but there is nothing to evaluate yet. That is not a defect: the
-catalog records what is claimed and how well it is grounded, not only what is
-computable.
+**catalog records without an evaluator**. Read these as statements with
+evidence and citations. Use `upt search` to locate the record and `upt audit`
+to inspect its support. A catalog entry alone does not supply a computable
+formula.
 
 `upt evaluate` with no id prints what *is* evaluable, one section per kind:
 
@@ -60,8 +59,7 @@ bridge ids that restate or recover it.
 
 `upt canonical` prints the registry as a table (one row per entry, with the
 fidelity tier, the physics domain, the id and the partner bridges), followed
-by a coverage line that counts how many catalog bridges have no canonical
-partner yet and does not name those partners:
+by a coverage line counting catalog bridges without a canonical partner:
 
 ```bash
 upt canonical

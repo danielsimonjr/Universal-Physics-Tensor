@@ -1,5 +1,5 @@
 /**
- * Flat-array Christoffel evaluator (v0.6.0 Phase 2, Task 2.8 — BR-2 BREAKING).
+ * Flat-array Christoffel evaluator.
  *
  * Returns Float64Array(64) instead of nested number[4][4][4]. Layout
  * locked from Task 2.0 profiling: λ-major encoding (16λ + 4μ + ν).

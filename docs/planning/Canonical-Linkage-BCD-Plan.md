@@ -1,6 +1,6 @@
-# Canonical Linkage (Sub-projects B/C/D) Implementation Plan
+# Archived plan · Canonical Linkage (Sub-projects B/C/D) Implementation Plan
 
-> **For agentic workers:** TDD per task; checkbox steps. Builds on Sub-project A
+> Test the contracts against Sub-project A
 > (`src/canonical/`). Design lineage: `Canonical-Equation-Registry-A-Design.md`.
 
 **Goal:** Validate bridge equations against the canonical (standard-physics)
@@ -40,11 +40,11 @@ whether the canonical's `restatesBridge` names that bridge (⇒ trivial
 
 **Produces:** `normalForm(node: ExprNode): string`; `structurallyEqual(a, b): boolean`.
 
-- [ ] Failing test: bridge-16 RHS `(k_B·T)·ln_2_constant` and CE-landauer
+- Failing test: bridge-16 RHS `(k_B·T)·ln_2_constant` and CE-landauer
       `k_B·T·ln2` have equal `normalForm` (dimensionless log dropped, product
       flattened+sorted); `σ·T⁴` ≠ `σ·T` (exponent kept); a bare dimensionless
       symbol normalizes to the empty/`1` token.
-- [ ] RED → implement `normalForm` (recursive: flatten `*`, drop dimensionless
+- RED → implement `normalForm` (recursive: flatten `*`, drop dimensionless
       factors, sort `*`/`+` operands by child normal form, keep `^` exponent and
       `/` numerator/denominator) → GREEN → build → commit.
 
@@ -57,12 +57,12 @@ recovery: {tested:boolean, maxRelErr:number}|null, classification:
 'restates-canonical'|'recovers'|'dimensional-only'|'unrelated' }`;
 `classifyLinkage(canonicalId, bridgeId)`; `scanLinkages(): LinkageResult[]`.
 
-- [ ] Failing test: `classifyLinkage('CE-landauer', 16)` ⇒ `restates-canonical`
+- Failing test: `classifyLinkage('CE-landauer', 16)` ⇒ `restates-canonical`
       (structuralMatch true, `restatesBridge==='16'`), with numerical recovery
       tested and `maxRelErr < 1e-9`; `scanLinkages()` contains it and contains NO
       `restates-canonical` that lacks a real `restatesBridge`; a same-dimension
       non-matching pair ⇒ `dimensional-only`.
-- [ ] RED → implement (dim via `validate(rhs).inferredDimension` vs
+- RED → implement (dim via `validate(rhs).inferredDimension` vs
       `canonical.dimensional.target.dim`; structural via `structurallyEqual`;
       recovery: when structural + shared leaf names, `evalExpr` both at a sample
       assignment and compare up to a constant ratio; classification per the F4
@@ -72,7 +72,7 @@ recovery: {tested:boolean, maxRelErr:number}|null, classification:
 
 **Files:** Modify `src/index.ts`; Test extend `tests/api/public-surface.test.ts`
 
-- [ ] Export `normalForm`, `structurallyEqual`, `classifyLinkage`, `scanLinkages`,
+- Export `normalForm`, `structurallyEqual`, `classifyLinkage`, `scanLinkages`,
       `LinkageResult`; update snapshot; build; commit.
 
 ---
@@ -89,7 +89,7 @@ and b appear in canonical equations of the same `domain`. Add a `kindSupported`
 signal to `VettedCandidate` (advisory, additive — does not change existing
 verdicts) and a small bonus to `score`.
 
-- [ ] Failing test: a candidate whose both endpoints appear in canonical entries
+- Failing test: a candidate whose both endpoints appear in canonical entries
       of the same domain has `kindSupported: true`; one that doesn't has `false`;
       existing verdicts unchanged. RED → implement (read `CANONICAL_EQUATIONS`,
       build a name→domains index) → GREEN → build → commit.
@@ -102,12 +102,12 @@ verdicts) and a small bonus to `score`.
 
 **Files:** Modify `bin/upt.mjs`; (smoke via `node bin/upt.mjs`)
 
-- [ ] `upt canonical` — list the registry (id, name, domain, fidelity, partners)
+- `upt canonical` — list the registry (id, name, domain, fidelity, partners)
       + the coverage gap count (`bridgesWithoutCanonicalPartner`).
-- [ ] `upt recover` — run `scanLinkages()`; print `restates-canonical` (the F4
+- `upt recover` — run `scanLinkages()`; print `restates-canonical` (the F4
       circularity, flagged as NOT discoveries) and `recovers` (genuine
       correspondences) groups, with the dimensional-only count.
-- [ ] Verify both run on Windows (`node bin/upt.mjs canonical`, `... recover`);
+- Verify both run on Windows (`node bin/upt.mjs canonical`, `... recover`);
       update help; commit.
 
 ## Self-Review

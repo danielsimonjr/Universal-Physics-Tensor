@@ -1,7 +1,5 @@
 # Extensible Tensor Axis Type System (rank-N, consumer-driven): Design
 
-**Date:** 2026-07-05 · **Status:** r1 — approved (Approach C), for implementation.
-
 ## Motivation
 
 UPT is expanding to many more branches of physics (condensed matter, gauge/particle

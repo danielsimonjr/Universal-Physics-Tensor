@@ -20,7 +20,7 @@ Four goals govern every design choice in UPT:
 
 3. **Integrated scientific environment.** UPT aims to be a self-contained environment for computational physics. The environment covers Christoffel symbols, geodesic integration, curvature (Riemann/Ricci/Einstein/Weyl/Kretschmann), and Killing-vector and Einstein-field-equation machinery. The environment also covers symbolic composition and simplification (`src/composition/compose-symbolic.ts`, `src/composition/expr-simplify.ts`). All of these share a common AST and type system.
 
-4. **An honest falsification instrument.** UPT is an instrument on which a physicist can stake a claim. The instrument gives a trustworthy **no** and an extraordinary **yes**. The *no* is `upt discover`'s vetting funnel plus the epistemic-grounding ledger (`src/composition/grounding.ts`). On every verdict, the ledger records which falsifiers actually passed and which gaps remain. The adjudication ledger (`adjudications` in `data/bridge-catalog.json`) records each human verdict on a candidate: `genuine`, `decoy`, `entailed` or `deferred`. Physics, not vocabulary, isolates the isolated-bridge frontier. The frontier is not a vocabulary gap that the tool can close. The *yes* is the evidence spine (`upt confront`): the real-data confrontations of catalog bridges, which `data/bridge-catalog.json` records. The spine includes three tests of general relativity: Mercury perihelion, Shapiro delay and gravitational lensing. Each lies within 1σ, and `upt confront` prints each residual. Perihelion and lensing are two of the three classic tests; Shapiro delay is the fourth. Shapiro delay and light deflection each test the PPN parameter γ at a relative precision near 10⁻⁵. Mercury perihelion tests the closed-form advance at about 1 %. The confrontation records are not equal confirmations.
+4. **Make every check auditable.** Use `upt discover` to inspect candidate identifications. The grounding ledger (`src/composition/grounding.ts`) distinguishes falsifiers that passed from checks that lack evidence. Consult the `adjudications` in `data/bridge-catalog.json` for human verdicts. Use `upt confront` to compare predictions with observations and inspect each residual. Interpret the result in light of what the observation constrains. Shapiro delay and light deflection both constrain the PPN parameter γ, while Mercury perihelion tests the closed-form advance.
 
 ---
 
@@ -70,7 +70,7 @@ The catalog is checked against the **canonical L-layer** (`src/canonical/`). The
 
 ## Atlas
 
-Beside the catalog sits an atlas of typed relations between models (`src/atlas/`). A relation carries its type, side conditions, regime, and an error bound with a horizon. `formally-proved` is derived from a reviewed `formalRef` and is never hand-set. The references use `system: 'lean4-physjs'` and name theorems in this repository's `lean/`. CI builds and axiom-audits that directory, and `formal/lean/manifest.json` records each statement. Every catalog record carries a proof status (`full`, `weak` or `pending`). A record with a reviewed formal reference also carries its theorem. `tests/fixtures/catalog-census.json` (`formalRefs`) holds the count for catalog equations.
+Beside the catalog sits an atlas of typed relations between models (`src/atlas/`). A relation carries its type, side conditions, regime, and an error bound with a horizon. `formally-proved` is derived from a reviewed `formalRef` and is never hand-set. The references use `system: 'lean4-physjs'` and name theorems in this repository's `lean/`. Read `formal/lean/manifest.json` for statement scope. To check a revision, inspect whether the CI run executed the Lean build and axiom audit. A skipped build gives no fresh verification. Every catalog record carries a proof status (`full`, `weak` or `pending`). A record with a reviewed formal reference also carries its theorem. `tests/fixtures/catalog-census.json` (`formalRefs`) holds the count for catalog equations.
 
 ## History and plans
 
@@ -99,7 +99,7 @@ The four counts cover the whole repository, tests and tools included. `repo-tool
 ## Product A vs Product B (expression search)
 
 `upt discover` is the **quantity-identification** funnel (`VettedCandidate`, `a ≡ b`).
-That funnel is frozen and is not an AST generator. **Product B** (`src/composition/probe/`,
+The funnel considers identities between quantities. **Product B** (`src/composition/probe/`,
 CLI `upt probe`, experimental subpath `universal-physics-tensor/probe`) searches scalar
 expressions against residuals under a budget, with exploratory/holdout isolation and
 corpus-relative novelty wording. Relation-link gaps stay Product A — `upt probe run`

@@ -1,13 +1,8 @@
 # Canonical L-Layer Expansion — Design / Plan
 
-**Date:** 2026-07-03 · **Status:** r2 — **Adam RED + Eve YELLOW: the r1 ~110
-count over-included NON-MONOMIAL laws (~40–60%) that don't fit L0.** Corrected:
-the genuine monomial subset is ~50–70; a **monomial-fit audit is now the gating
-first step** (Task-0), non-monomials are relegated to a separate tier, and the
-domain-enum expansion is reconsidered. Scope A stands *as "fill the algebraic
-MONOMIAL gaps,"* re-counted honestly. Owner-confirmed scope A (2026-07-03).
+Audit monomial fit before extending L0. Keep non-monomial laws in a separate tier.
 
-## r2 correction — the monomial-fit reality (the vet's core HIGH)
+## Monomial fit
 
 Both reviewers correctly caught that a large fraction of r1's example laws are
 **not monomials** and would repeat the Phase-6 type-honesty error if forced into
@@ -195,7 +190,6 @@ Each equation is an `l1({name, dim}, governing[], {…metadata})` entry:
 SDD: one domain batch per implementer subagent (encode the ~10-12 entries),
 Adam+Eve physics review per batch, then the registry/test wiring. Batches are
 independent (different entry files) → parallel-safe, sequential commits.
-Release as a minor bump (v0.34.0) once the batches land + the full gate passes.
 
 ## Out of scope
 

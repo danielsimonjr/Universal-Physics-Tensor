@@ -1,9 +1,6 @@
-# Discovery-Hardening Phase 6 (v0.36.0) — E-layer Coarse-Graining Relations: Design
+# Discovery-Hardening Phase 6 — E-layer Coarse-Graining Relations: Design
 
-**Date:** 2026-07-03 · **Status:** ❌ **NOT BUILT — vet-confirmed (Adam RED +
-Eve YELLOW, 2026-07-03). The E-layer is documented as an accepted honest scope
-boundary; the discovery-hardening program is declared COMPLETE.** See the
-adjudication at the end.
+**Scope (Adam and Eve, 2026-07-03).** Keep coarse-graining relations outside the discovery engine. See the adjudication below.
 
 ---
 

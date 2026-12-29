@@ -6,9 +6,9 @@
 
 # BE-37 VSL Disposition Brief — R2 → R3 Evaluation
 
-Working document; not a decision. Linked task #98, pending since Wave F.
+The VSL assessment addresses the original proposal in task #98.
 
-## 1. What BE-37 currently says
+## 1. Original VSL claim
 
 BE-37 (`Variable Speed of Light Cosmology`, status `speculative`) encodes
 `c(t) = c_0 [1 + ε (t/t_P)^n exp(-t/t_c)]`. The `known_issues` entry
