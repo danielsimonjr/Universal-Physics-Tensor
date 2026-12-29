@@ -196,11 +196,15 @@ describe('upt atlas verification', () => {
     expect(result.catalog).toHaveLength(BRIDGE_EQUATIONS.length);
     expect(result.proposals.items.find((p: {id: string}) => p.id === proposal).status).toBe('unadjudicated');
     expect(result.queue.find((q: {id: string}) => q.id === 'single-photon-emission').state).toBe('blocked');
+    expect(result.queue.find((q: {id: string}) => q.id === proposal).risk).toBe('identification');
+    expect(result.queue.find((q: {id: string}) => q.id === 'ab-pendulum-linear').risk).toBe('scope');
+    expect(result.queue.find((q: {id: string}) => q.id === 'time-map').risk).toBe('replay');
     expect(result.composition.kind).toBe('bound');
     const text = await run(['atlas', '--verification']);
     expect(text.out).toContain('wrong_dictionary_plus_one');
     expect(text.out).toContain('No single-photon mechanism');
     expect(text.out).toContain('definition unchanged');
+    expect(text.out).toContain('review risk: identification');
     expect(text.out).toContain('rejected as a coincidence');
     expect(text.out).not.toContain('[object Object]');
   });

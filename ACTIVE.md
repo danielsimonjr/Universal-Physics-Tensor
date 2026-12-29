@@ -49,6 +49,8 @@ Use the linked issue for scope, evidence requirements and disposition. Promote w
 
 ## Completed engineering archive
 
+- [x] Rank otherwise equivalent verification tasks by the risk of overstating the claim, keeping the ranking separate from evidence (#903).
+
 - [x] Implement the scoped verification pilot for #903, check Lean declarations and physical assumptions independently, and exercise dependency tracking, composition, provenance and reporting.
 
 - [x] Prove the scoped PE-1 identity, exhibit a positive witness and a counterexample without the energy identification, and review the verification pilot (#903).

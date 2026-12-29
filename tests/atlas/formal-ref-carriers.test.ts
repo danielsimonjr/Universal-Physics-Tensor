@@ -106,6 +106,32 @@ describe('the verification pilot', () => {
     expect(next.find(r => r.id === 'other')!.review).toBe('unchanged');
   });
 
+  it('breaks equal-work ties by review risk without changing the claim or clearing a blocker', () => {
+    const tasks = [
+      { id: 'a', requires: [], risk: 'replay' },
+      { id: 'b', requires: [], risk: 'scope' },
+      { id: 'c', requires: [], risk: 'identification' },
+      { id: 'blocked', requires: [], risk: 'identification', blocker: 'missing physical law' },
+    ] as const;
+    const first = orderObligations(tasks);
+    expect(first.map(row => row.id)).toEqual(['c', 'b', 'a', 'blocked']);
+    const frozen = Object.fromEntries(first.map(row => [row.id, row.version]));
+    const next = orderObligations(tasks.map(row => row.id === 'c' ? { ...row, risk: 'replay' as const } : row), frozen);
+    expect(next.map(row => row.id)).toEqual(['b', 'a', 'c', 'blocked']);
+    expect(next.every(row => row.review === 'unchanged')).toBe(true);
+    expect(next.at(-1)?.state).toBe('blocked');
+  });
+
+  it('keeps dependencies, maturity, reuse and effort ahead of the review tie-break', () => {
+    const tasks = [
+      { id: 'child', requires: ['parent'], risk: 'identification', maturity: 'conditional' },
+      { id: 'derive', requires: [], risk: 'identification', effort: 'derive' },
+      { id: 'replay', requires: [], risk: 'replay', effort: 'check' },
+      { id: 'parent', requires: [], risk: 'replay', effort: 'derive' },
+    ] as const;
+    expect(orderObligations(tasks).map(row => row.id)).toEqual(['parent', 'replay', 'derive', 'child']);
+  });
+
   it('rejects unknown, duplicated and circular justification independently of imports', () => {
     const a = { id: 'a', requires: ['b'] };
     expect(() => orderObligations([a])).toThrow(/missing.*b/);

@@ -51,6 +51,8 @@ interface Obligation {
   readonly blocker?: string;
   readonly maturity?: 'existing' | 'conditional' | 'open';
   readonly effort?: 'check' | 'derive' | 'research';
+  /** What a reviewer could most easily overstate. Scheduling only. */
+  readonly risk?: 'identification' | 'scope' | 'replay';
 }
 
 /**
@@ -82,7 +84,9 @@ export function orderObligations<T extends Obligation>(
     }
     blockers.set(id, blocked);
     downstream.set(id, new Set());
-    versions.set(id, sha256Hex(JSON.stringify([node, node.requires.map(dep => versions.get(dep))])));
+    // Changing the order of review does not change the statement or its prerequisites.
+    const { risk: _risk, ...definition } = node;
+    versions.set(id, sha256Hex(JSON.stringify([definition, node.requires.map(dep => versions.get(dep))])));
   };
   for (const id of nodes.keys()) visit(id, []);
   for (const id of [...versions.keys()].reverse()) {
@@ -93,7 +97,9 @@ export function orderObligations<T extends Obligation>(
   }
 
   // Choose only among dependency-ready rows. Prefer reusable checked work,
-  // then higher fan-out, then smaller tasks. No ranking alters evidence.
+  // then higher fan-out, then smaller tasks. Break ties by checking physical
+  // identifications before narrower scope questions and routine replays.
+  const riskOrder = ['identification', 'scope', 'replay'];
   const pending = new Set(nodes.keys());
   const compare = (a: T, b: T) =>
     Number(blockers.get(a.id)!.size > 0) - Number(blockers.get(b.id)!.size > 0) ||
@@ -102,6 +108,7 @@ export function orderObligations<T extends Obligation>(
     downstream.get(b.id)!.size - downstream.get(a.id)!.size ||
     ['check', 'derive', 'research'].indexOf(a.effort ?? 'check') -
       ['check', 'derive', 'research'].indexOf(b.effort ?? 'check') ||
+    riskOrder.indexOf(a.risk ?? 'replay') - riskOrder.indexOf(b.risk ?? 'replay') ||
     a.id.localeCompare(b.id, 'en');
   const queue = [];
   while (pending.size) {
@@ -128,6 +135,7 @@ interface PilotTask extends Obligation {
   readonly source?: unknown;
   readonly maturity: NonNullable<Obligation['maturity']>;
   readonly effort: NonNullable<Obligation['effort']>;
+  readonly risk: NonNullable<Obligation['risk']>;
 }
 
 /** Join manifest scope to the source record. An unrecorded model stays absent. */
@@ -173,7 +181,7 @@ export function verificationPilot(previouslyReviewed: Readonly<Record<string, st
     });
   };
   add({
-    id: 'time-map', requires: [], imports: ['lean.OscillatorDictionary'],
+    id: 'time-map', risk: 'replay', requires: [], imports: ['lean.OscillatorDictionary'],
     claim: 'q(t) = β x(αt), i(t) = βα x′(αt), α = ω_target/ω_source',
     mathematics: ['PhysJS.OscillatorDictionary.deriv_comp_scale', 'PhysJS.OscillatorDictionary.deriv_deriv_comp_scale'],
     premises: ['Smooth unforced trajectories', 'Positive frequencies', 'β ≠ 0'],
@@ -183,20 +191,20 @@ export function verificationPilot(previouslyReviewed: Readonly<Record<string, st
     const ref = scope(b.id);
     const models = ATLAS_FAMILIES.flatMap(f => f.models).filter(m => [...b.premises, b.conclusion].includes(m.id));
     add({
-      id: b.id, requires: ['time-map'], imports: ['lean.OscillatorDictionary'],
+      id: b.id, risk: 'replay', requires: ['time-map'], imports: ['lean.OscillatorDictionary'],
       mathematics: [ref.statement.theorem], claim: b.relation + ' on the recorded domain',
       premises: [...b.sideConditions, b.id === BRIDGE_SPRING_LC.id ? 'Lossless LC' : 'b,R > 0 with equal damping ratios'],
       source: { ref, models, bridge: b }, next: 'Replay the dictionary and its wrong-clock control.',
     });
   }
   add({
-    id: 'ab-pendulum-linear', claim: 'Transport relative period error for a release from rest.',
+    id: 'ab-pendulum-linear', risk: 'scope', claim: 'Transport relative period error for a release from rest.',
     requires: [], imports: [], mathematics: [], premises: ['0 < θ₀ ≤ 0.5 rad'],
     next: 'Check W1τ and the domain before mapping the horizon.', source: { pins, composition },
     ...(composition.kind === 'bound' ? {} : { blocker: composition.detail }),
   }, 'conditional');
   add({
-    id: 'pendulum-lc', requires: ['ab-pendulum-linear', BRIDGE_SPRING_LC.id], imports: [], mathematics: [],
+    id: 'pendulum-lc', risk: 'scope', requires: ['ab-pendulum-linear', BRIDGE_SPRING_LC.id], imports: [], mathematics: [],
     claim: 'Approximation of the period after changing clocks', premises: ['Relative period norm only'],
     next: 'Retain the regime, time horizon and approximation status.', source: composition,
   }, 'conditional');
@@ -231,16 +239,16 @@ export function verificationPilot(previouslyReviewed: Readonly<Record<string, st
     const imports = ['lean.' + statement.file.replace(/\.lean$/, '')];
     const mathematics = [statement.theorem, ...lemmas];
     add({
-      id: part, requires: [], claim: statement.covers, mathematics, imports, premises: [hypothesis],
+      id: part, risk: 'scope', requires: [], claim: statement.covers, mathematics, imports, premises: [hypothesis],
       source: { pins, source }, next: 'Check only the stated ' + statement.kind + ' against its exact hypotheses.',
     });
     add({
-      id: source.id, requires: [part], claim: source.equation ?? source.name, mathematics: [], imports: [],
+      id: source.id, risk: 'identification', requires: [part], claim: source.equation ?? source.name, mathematics: [], imports: [],
       premises: [premise], blocker, next: blocker,
     }, 'open');
   }
   add({
-    id: candidate.id, requires: [], claim: candidate.formulaLatex,
+    id: candidate.id, risk: 'identification', requires: [], claim: candidate.formulaLatex,
     premises: ['One unbiased bit initially independent of the bath, reversible isothermal reset bound on mean heat', 'T in K, ν in Hz, energies in J',
       'h,k_B > 0, T ≥ 0', 'Erasure energy equals one photon energy'],
     imports: ['lean.Landauer'], mathematics: ['PhysJS.Landauer.photon_frequency',
@@ -252,7 +260,7 @@ export function verificationPilot(previouslyReviewed: Readonly<Record<string, st
     next: 'Check the conditional identity. PE-1 was rejected as a coincidence. T = 0 is only an algebraic endpoint.',
   }, 'conditional');
   add({
-    id: 'single-photon-emission', requires: [candidate.id], claim: 'Physical identification of the two energies',
+    id: 'single-photon-emission', risk: 'identification', requires: [candidate.id], claim: 'Physical identification of the two energies',
     mathematics: [], imports: [], premises: ['A common physical system and positive temperature'],
     blocker: 'No single-photon mechanism. The energy may be distributed over multiple modes.',
     next: 'Require a model, a measurement, literature review and explicit adjudication before promotion.',
