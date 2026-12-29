@@ -10,6 +10,10 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import lean.KelvinRelation
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 `be-61`. Derivation step. The Sommerfeld coefficient, not the transport law.
@@ -330,5 +334,69 @@ theorem wrong_dictionary_half_line :
   have hπ : π ^ 2 ≠ 0 := (sq_pos_of_pos pi_pos).ne'
   field_simp [hπ] at this
   linarith
+
+/-! ## Open-circuit electronic heat transport
+
+Use moment variables mₙ = Lₙ/(k_B T)ⁿ, where Lₙ are the transport
+moments of the *same* elastic channel. The driving thermal gradient
+is set to one and E is the compensating electrochemical field. Take
+e to be a signed nonzero charge. An electronic conductivity measured
+at zero current must include the thermoelectric subtraction.
+-/
+
+noncomputable def lorenz (kB e m₀ m₁ m₂ : ℝ) : ℝ :=
+  (kB / e) ^ 2 * (m₂ / m₀ - (m₁ / m₀) ^ 2)
+
+/-- Eliminate the field from the coupled charge and heat currents.
+No vanishing first moment is assumed. -/
+theorem open_circuit (kB e T m₀ m₁ m₂ E : ℝ)
+    (he : e ≠ 0) (hT : 0 < T) (hm : 0 < m₀)
+    (zeroCurrent : KelvinRelation.electricCurrent (e ^ 2 * m₀ * T)
+      (e * kB * m₁ * T ^ 2) T E 1 = 0) :
+    -KelvinRelation.heatCurrent (e * kB * m₁ * T ^ 2) (kB ^ 2 * m₂ * T ^ 3) T E 1 /
+      (e ^ 2 * m₀ * T) = lorenz kB e m₀ m₁ m₂ := by
+  have hL : e ^ 2 * m₀ * T ≠ 0 := mul_ne_zero (mul_ne_zero (pow_ne_zero 2 he) hm.ne') hT.ne'
+  have hE := KelvinRelation.open_circuit_seebeck _ _ _ _ _ hT.ne' hL one_ne_zero zeroCurrent
+  rw [div_one] at hE
+  rw [hE]
+  unfold KelvinRelation.heatCurrent lorenz
+  field_simp [he, hT.ne', hm.ne'] <;> ring
+
+open Topology
+
+/-- Elastic degenerate limit, conditional on convergence of the reduced
+moments. The coefficient in the second moment is the actual Fermi integral.
+In particular, no value for the limiting Lorenz ratio is a hypothesis. -/
+theorem degenerate_limit (kB e A : ℝ) (m₀ m₁ m₂ : ℝ → ℝ)
+    (he : e ≠ 0) (hA : 0 < A)
+    (h₀ : Tendsto m₀ (𝓝[>] 0) (𝓝 A))
+    (h₁ : Tendsto m₁ (𝓝[>] 0) (𝓝 0))
+    (h₂ : Tendsto m₂ (𝓝[>] 0)
+      (𝓝 (A * ∫ x : ℝ, x ^ 2 * exp x / (1 + exp x) ^ 2))) :
+    Tendsto (fun T => lorenz kB e (m₀ T) (m₁ T) (m₂ T))
+      (𝓝[>] 0) (𝓝 (π ^ 2 / 3 * (kB / e) ^ 2)) := by
+  rw [integral_eq] at h₂
+  have h := ((h₂.div h₀ hA.ne').sub ((h₁.div h₀ hA.ne').pow 2)).const_mul ((kB / e) ^ 2)
+  have hvalue : (kB / e) ^ 2 * (A * (π ^ 2 / 3) / A - (0 / A) ^ 2) =
+      π ^ 2 / 3 * (kB / e) ^ 2 := by
+    field_simp [he, hA.ne'] <;> ring
+  rw [hvalue] at h
+  exact h
+
+/-- Symmetric flat transport realizes the coefficient. For two equally
+weighted transport energies x=0,2, the first moment is 1 and the second
+moment is 2. Omitting the field correction predicts twice the true ratio. -/
+theorem moment_controls (kB e : ℝ) (hk : 0 < kB) (he : e ≠ 0) :
+    lorenz kB e 1 0 (∫ x : ℝ, x ^ 2 * exp x / (1 + exp x) ^ 2) =
+      π ^ 2 / 3 * (kB / e) ^ 2 ∧
+    lorenz kB e 1 1 2 ≠ (kB / e) ^ 2 * 2 := by
+  rw [integral_eq]
+  unfold lorenz
+  constructor
+  · ring
+  · have h : (kB / e) ^ 2 ≠ 0 := pow_ne_zero 2 (div_ne_zero hk.ne' he)
+    intro hwrong
+    apply h
+    linarith only [hwrong]
 
 end PhysJS.Sommerfeld
