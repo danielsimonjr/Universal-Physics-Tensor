@@ -31,6 +31,10 @@ const UPT_TRANSCENDENTAL_NAMES: ReadonlySet<string> = new Set([
   'exp', 'ln', 'log2', 'log10', 'sin', 'cos', 'tan', 'sinh', 'cosh', 'tanh',
 ]);
 
+function isUptOperator(op: string): op is Extract<ExprNode, { kind: 'op' }>['op'] {
+  return op === '+' || op === '-' || op === '*' || op === '/' || op === '^';
+}
+
 function isTranscendentalFn(name: string): name is TranscendentalFn {
   return UPT_TRANSCENDENTAL_NAMES.has(name);
 }
@@ -53,7 +57,7 @@ function literal(name: string): ExprNode {
   return { kind: 'symbol', name, dim: ZERO_DIMENSION };
 }
 
-/** A MathTS `ScalarNode` as a UPT `ExprNode`; a symbol takes its governing variable's dimension. @throws Error on an unknown symbol or a function with no UPT form. @internal */
+/** A MathTS `ScalarNode` as a UPT `ExprNode`; a symbol takes its governing variable's dimension. @throws Error on an unknown symbol or an operator or function with no UPT form. @internal */
 export function scalarNodeToExpr(
   node: ScalarNode,
   variables: ReadonlyMap<string, Dimension>,
@@ -66,8 +70,13 @@ export function scalarNodeToExpr(
       if (dim === undefined) throw new Error(`scalar search: unknown symbol '${node.name}'`);
       return { kind: 'symbol', name: node.name, dim };
     }
-    case 'op':
-      return { kind: 'op', op: node.op, args: node.args.map((a) => scalarNodeToExpr(a, variables)) };
+    case 'op': {
+      const { op } = node;
+      if (!isUptOperator(op)) {
+        throw new Error(`scalar search: operator '${op}' has no UPT form`);
+      }
+      return { kind: 'op', op, args: node.args.map((a) => scalarNodeToExpr(a, variables)) };
+    }
     case 'call': {
       const arg = scalarNodeToExpr(node.arg, variables);
       if (node.fn === 'abs') return { kind: 'abs', arg };

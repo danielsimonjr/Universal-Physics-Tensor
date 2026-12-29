@@ -1,14 +1,14 @@
 /**
  * Scalar statistics read from MathTS, typed back as the numbers they are.
  *
- * The typed MathTS functions (`mean`, `std`, `lgamma`) are dispatch objects
+ * The typed MathTS functions (`mean`, `std`, `lgamma`, `betaln`) are dispatch objects
  * whose declared return is `unknown`; each reader here takes its number
  * through `core/mathts-read`, so a caller never carries an `unknown` into
  * arithmetic.
  *
  * @module numerical/statistics
  */
-import { lgamma, mean, std } from '@danielsimonjr/mathts-functions';
+import { betaln, lgamma, mean, std } from '@danielsimonjr/mathts-functions';
 import { numberFrom } from '../core/mathts-read.js';
 
 /** MathTS `mean` of a non-empty number array. @throws RangeError on an empty array. @internal */
@@ -27,20 +27,30 @@ function populationStd(values: readonly number[]): number {
   return numberFrom('std', std([...values], 'uncorrected'));
 }
 
-/** `log Γ(z)`, MathTS `lgamma`, read back as the number it is for a number. */
+/** Natural log of the gamma function for real arguments. */
 function logGamma(z: number): number {
   return numberFrom('lgamma', lgamma(z));
 }
 
 /**
- * `ln C(n, k) = ln Γ(n+1) − ln Γ(k+1) − ln Γ(n−k+1)`, through MathTS `lgamma`.
- * The one owner of the log binomial coefficient: the lattice random walk and
- * the McNemar tail both read it (`TOOLS.md`, how `lgamma` compares to a sum
- * of logs at large n).
+ * The lattice random walk uses C(n, k) = 1 / (k B(k, n-k+1)).
+ * MathTS betaln avoids subtracting three independently rounded log-factorials
+ * at the centre of a large distribution. Use symmetry to evaluate the shorter tail.
  * @internal
  */
 export function logChoose(n: number, k: number): number {
-  return logGamma(n + 1) - logGamma(k + 1) - logGamma(n - k + 1);
+  // Preserve the original operation order for small walks, including the
+  // archived diffusion witness. At this scale log-factorials are below 2^13.
+  if (n <= 1024) return logGamma(n + 1) - logGamma(k + 1) - logGamma(n - k + 1);
+  const m = Math.min(k, n - k);
+  // For small integer arguments betaln itself can lose precision through
+  // cancellation. At most nine log ratios suffice here, independent of n.
+  if (Number.isInteger(m) && m >= 0 && m < 10) {
+    let total = 0;
+    for (let i = 1; i <= m; i++) total += Math.log((n - m + i) / i);
+    return total;
+  }
+  return -numberFrom('betaln', betaln(m, n - m + 1)) - Math.log(m);
 }
 
 /** The mean of a set of ratios and their coefficient of variation (population σ over |mean|). @internal */

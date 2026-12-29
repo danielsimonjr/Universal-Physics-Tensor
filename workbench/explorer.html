@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sixth moment · UPT workbench</title>
+<style>
+body{margin:0;background:#f3f5f4;color:#14323c;font:1rem/1.55 system-ui}
+main{max-width:58rem;margin:8vh auto;padding:1.5rem}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));align-items:center;gap:3rem}
+h1{font:normal clamp(2rem,5vw,3.6rem)/1.1 Georgia;margin:.5em 0}
+small{font-weight:650;letter-spacing:.12em;color:#186862}
+svg{display:block;width:100%;height:auto;cursor:crosshair}
+figure{margin:0}figcaption{display:flex;justify-content:space-between;margin-top:.7rem}
+select{padding:.35rem;margin:0 .6rem .5rem .25rem;font:inherit;background:white;border:1px solid #8ba29e;border-radius:4px}
+output{display:block;font:1rem/1.6 monospace;margin-top:1rem}
+math{font-size:1.3rem}hr{border:0;border-top:1px solid #bbcaca;margin:1.5rem 0}
+</style>
+<main>
+<small>UPT &nbsp; / &nbsp; TENSOR WORKBENCH</small>
+<h1>Sixth moment of a direction</h1>
+<section>
+<div>
+<!-- equation -->
+<p>For the unit vector <b>u</b> = (2, −2, 1) / 3, MathTS computes the outer product of six copies of <b>u</b>.</p>
+<p>Fix the first four indices. The rows and columns show m and n, each from 0 to 2.</p>
+<div id="axes"></div>
+<hr>
+<label>Display <select id="notation"><option>engineering</option><option>scientific</option></select></label>
+<p>Point to a cell or use the arrow keys on the plot to inspect its value.</p>
+<output aria-live="polite"></output>
+</div>
+<figure>
+<svg tabindex="0" role="img" aria-label="Signed tensor slice, rows and columns indexed from zero"></svg>
+<figcaption><span>Blue · negative</span><span>White · 0</span><span>Red · positive</span></figcaption>
+<p id="scale"></p>
+</figure>
+</section>
+</main>
+<!-- tensor -->
+<!-- script -->
+</html>

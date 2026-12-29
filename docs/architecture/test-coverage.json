@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "totalSourceFiles": 399,
-    "totalTestFiles": 777,
-    "testedCount": 387,
-    "directlyTestedCount": 353,
+    "totalSourceFiles": 400,
+    "totalTestFiles": 779,
+    "testedCount": 388,
+    "directlyTestedCount": 354,
     "untestedCount": 12,
     "coveragePercent": "97.0",
     "directCoveragePercent": "88.5"
@@ -409,7 +409,8 @@
     "src/relations/regime-registration.ts",
     "src/relations/regime-vocabularies.ts",
     "src/relations/regime.ts",
-    "src/relations/types.ts"
+    "src/relations/types.ts",
+    "src/visualization/notation.ts"
   ],
   "directlyTestedFiles": [
     "src/atlas/applicability.ts",
@@ -764,7 +765,8 @@
     "src/relations/regime-registration.ts",
     "src/relations/regime-vocabularies.ts",
     "src/relations/regime.ts",
-    "src/relations/types.ts"
+    "src/relations/types.ts",
+    "src/visualization/notation.ts"
   ],
   "coverageMap": {
     "src/atlas/applicability.ts": [
@@ -14094,7 +14096,8 @@
       "tests/numerical/painleve-gullstrand-curvature.test.ts",
       "tests/numerical/tensor-partial-derivative-lowering.test.ts",
       "tests/numerical/weyl-lowering-value.test.ts",
-      "tests/numerical/weyl-schwarzschild.test.ts"
+      "tests/numerical/weyl-schwarzschild.test.ts",
+      "tests/visualization/fourjs.test.ts"
     ],
     "src/numerical/metric-inverse.ts": [
       "tests/api/api-reference-symbols.test.ts",
@@ -14758,6 +14761,9 @@
       "tests/relations/regime-holds.test.ts",
       "tests/review/round2-bridges-atlas.test.ts",
       "tests/tensor.test.ts"
+    ],
+    "src/visualization/notation.ts": [
+      "tests/visualization/notation.test.ts"
     ]
   },
   "directMap": {
@@ -17806,7 +17812,8 @@
       "tests/numerical/painleve-gullstrand-curvature.test.ts",
       "tests/numerical/tensor-partial-derivative-lowering.test.ts",
       "tests/numerical/weyl-lowering-value.test.ts",
-      "tests/numerical/weyl-schwarzschild.test.ts"
+      "tests/numerical/weyl-schwarzschild.test.ts",
+      "tests/visualization/fourjs.test.ts"
     ],
     "src/numerical/metric-inverse.ts": [
       "tests/numerical/lowering-utils.test.ts",
@@ -17936,6 +17943,9 @@
       "tests/composition/relation-refusal.test.ts",
       "tests/relations/category.test.ts",
       "tests/relations/regime-holds.test.ts"
+    ],
+    "src/visualization/notation.ts": [
+      "tests/visualization/notation.test.ts"
     ]
   },
   "testToSourceMap": {
@@ -32607,6 +32617,12 @@
     "tests/tools/untracked-gate-inputs.test.ts": [],
     "tests/tools/unused-export-consumers.test.ts": [],
     "tests/tools/vitest-coverage-alignment.test.ts": [],
-    "tests/tools/wkb-rectangle.test.ts": []
+    "tests/tools/wkb-rectangle.test.ts": [],
+    "tests/visualization/fourjs.test.ts": [
+      "src/numerical/mathts-engine.ts"
+    ],
+    "tests/visualization/notation.test.ts": [
+      "src/visualization/notation.ts"
+    ]
   }
 }
