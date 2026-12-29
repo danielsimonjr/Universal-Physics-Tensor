@@ -10,6 +10,7 @@ A plan describes its original scope. A checked task can record a negative findin
 | [Planning records](planning/) | Earlier requirements, implementation plans, design trade-offs and review notes |
 | [Integration plans](plans/) | Lean migration, MathTS units and the embedding experiment |
 | [Implementation briefs](superpowers/specs/) and [plans](superpowers/plans/) | Proposed interfaces, alternatives and acceptance tests |
+| [Specification revisions](specification/CHANGELOG.md) | Original corrections, superseded formulas and earlier proof references |
 | [Architecture reviews](architecture/README.md) | Adjudications, code reviews and the data used to check them |
 | [CLI and codebase audits](audit/README.md) | Original reports, transcript, manifest and downloadable evidence bundle |
 

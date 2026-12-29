@@ -121,7 +121,8 @@ theorem branch_weights (g u : ℝ) :
     stay g u ^ 2 + jump g u ^ 2 = 1 := by
   have hd : 0 < 1 + (g * u / 2) ^ 2 := by positivity
   unfold stay jump
-  field_simp [hd.ne'] <;> ring
+  field_simp [hd.ne']
+  ring
 
 /-- A unitary kick reduces the anticommutator to the loss of the
 original state. The Hermitian Hamiltonian is zero in this picture. -/
@@ -145,7 +146,8 @@ theorem collision_difference (g u x y : ℝ) (hu : u ≠ 0) :
   rw [hn]
   unfold jump
   have hd : 0 < 1 + (g * u / 2) ^ 2 := by positivity
-  field_simp [hu, hd.ne'] <;> ring
+  field_simp [hu, hd.ne']
+  ring
 
 /-- Weak collisions yield the GKSL expectation rate g²(y−x).
 Independence of the discarded ancilla is a model assumption. -/
@@ -154,17 +156,23 @@ theorem collision_limit (g x y : ℝ) :
       (𝓝[>] 0) (𝓝 (g ^ 2 * (y - x))) := by
   have hu : Tendsto (fun u : ℝ => u) (𝓝[>] 0) (𝓝 0) :=
     tendsto_id.mono_left nhdsWithin_le_nhds
-  have htwo : Tendsto (fun _ : ℝ => (2 : ℝ)) (𝓝[>] 0) (𝓝 2) := tendsto_const_nhds
   have hbase : Tendsto (fun u : ℝ => g * u / 2) (𝓝[>] 0) (𝓝 0) := by
-    simpa using (hu.const_mul g).div htwo two_ne_zero
+    have h := (hu.const_mul g).mul_const (2 : ℝ)⁻¹
+    simpa [mul_zero, zero_mul, div_eq_mul_inv, mul_assoc] using h
   have hd : Tendsto (fun u : ℝ => 1 + (g * u / 2) ^ 2) (𝓝[>] 0) (𝓝 1) := by
-    have h := (tendsto_const_nhds : Tendsto (fun _ : ℝ => (1 : ℝ)) (𝓝[>] 0) (𝓝 1)).add
-      (hbase.pow 2)
+    have h : Tendsto (fun u : ℝ => 1 + (g * u / 2) ^ 2) (𝓝[>] 0) (𝓝 (1 + (0 : ℝ) ^ 2)) :=
+      (tendsto_const_nhds : Tendsto (fun _ : ℝ => (1 : ℝ)) (𝓝[>] 0) (𝓝 1)).add (hbase.pow 2)
     simpa using h
   have hg : Tendsto (fun _ : ℝ => g) (𝓝[>] 0) (𝓝 g) := tendsto_const_nhds
   have h : Tendsto (fun u : ℝ => (g / (1 + (g * u / 2) ^ 2)) ^ 2 * (y - x))
       (𝓝[>] 0) (𝓝 (g ^ 2 * (y - x))) := by
-    simpa using ((hg.div hd one_ne_zero).pow 2).mul_const (y - x)
+    have hr : Tendsto (fun u : ℝ => g / (1 + (g * u / 2) ^ 2)) (𝓝[>] 0) (𝓝 g) := by
+      have hdiv := hg.div hd one_ne_zero
+      simp only [div_one] at hdiv
+      refine hdiv.congr' ?_
+      filter_upwards with u
+      rfl
+    exact (hr.pow 2).mul_const (y - x)
   refine h.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with u hu'
   exact (collision_difference g u x y (Set.mem_Ioi.mp hu').ne').symm
@@ -172,10 +180,10 @@ theorem collision_limit (g x y : ℝ) :
 /-- Linear amplitude scaling gives the catalog's quadratic rate with
 γ₀ = g₀². Nonnegative branch probabilities preserve nonnegative
 expectations of a positive observable. -/
-theorem coupling_rate (g₀ lam0 lam : ℝ) (hλ : lam0 ≠ 0) :
+theorem coupling_rate (g₀ lam0 lam : ℝ) (hlam : lam0 ≠ 0) :
     (g₀ / lam0 * lam) ^ 2 = g₀ ^ 2 * (lam / lam0) ^ 2 ∧
     0 ≤ (g₀ / lam0 * lam) ^ 2 := by
-  exact ⟨by field_simp [hλ] <;> ring, sq_nonneg _⟩
+  exact ⟨by field_simp [hlam] <;> ring, sq_nonneg _⟩
 
 /-- In the |+⟩ state, the |−⟩ projector has x=0 and y=1 after a Z kick.
 At g=1, u=2 the kick is certain. A negative rate would instead give a
