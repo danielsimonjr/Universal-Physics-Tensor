@@ -1,7 +1,7 @@
 /**
  * `upt help` does not pay for the MathTS function library.
  *
- * S3 of the optimization plan (`docs/superpowers/plans/2026-11-21-upt-optimization-docs.md`):
+ * S3 of the optimization plan (`docs/archive/superpowers/plans/2026-11-21-upt-optimization-docs.md`):
  * the command barrel (`src/cli/commands/index.ts`) is loaded for every help path, but five of
  * its transitive imports pulled `@danielsimonjr/mathts-functions` (~380 ms of eager typed-function
  * dispatch build) into `upt help`. This file pins the fix at two levels: the static import graph

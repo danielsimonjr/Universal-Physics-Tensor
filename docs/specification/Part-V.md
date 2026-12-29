@@ -1,6 +1,6 @@
 # Universal Physics Tensor Framework: Complete Formal Specification - Part V
 
-> **Status note:** This document covers the four topics retained in the core spec: (1) advanced mathematical extensions (category theory, homotopy type theory, noncommutative geometry), (2) computational implementations (tensor network algorithms, quantum ML), (3) the extended bridge equation mathematical framework and consistency matrix, and (4) experimental design and validation protocols. Section XVII (categorical formalizations) is highly speculative and should not be read as an engineering specification. The other two highly-speculative sections — XXI (technology transfer, medical applications and device specifications) and XXII (existential risk analysis) — were relocated verbatim to `docs/essays/Part-V-Applications.md` on 2026-06-11 (improvement-plan G-4); stub headings remain below for numbering stability. Resolved issues and revision history live in `docs/specification/CHANGELOG.md`. Section 25's algorithm blocks are illustrative pseudocode, not formal complexity claims. The conclusion at the end of this document (the final "Conclusion: Scope, Limitations, and Next Steps" section) gives the most honest accounting of the framework's current scope and limitations.
+> **Status note:** This document covers the four topics retained in the core spec: (1) advanced mathematical extensions (category theory, homotopy type theory, noncommutative geometry), (2) computational implementations (tensor network algorithms, quantum ML), (3) the extended bridge equation mathematical framework and consistency matrix, and (4) experimental design and validation protocols. Section XVII (categorical formalizations) is highly speculative and should not be read as an engineering specification. The other two highly-speculative sections — XXI (technology transfer, medical applications and device specifications) and XXII (existential risk analysis) — were relocated verbatim to `docs/essays/Part-V-Applications.md` on 2026-06-11 (improvement-plan G-4); stub headings remain below for numbering stability. Resolved issues and revision history live in `docs/archive/specification/CHANGELOG.md`. Section 25's algorithm blocks are illustrative pseudocode, not formal complexity claims. The conclusion at the end of this document (the final "Conclusion: Scope, Limitations, and Next Steps" section) gives the most honest accounting of the framework's current scope and limitations.
 
 ## XVII. Advanced Mathematical Tools and Extensions
 
@@ -480,7 +480,7 @@ where <img src="https://i.upmath.me/svg/f" alt="f" /> is a cutoff function and <
 
 **Bridge Equations 1–10** are the diagonal laws and are not catalogued individually.
 
-The specification writes up the 40 cross-domain bridges in Part I and Part II. A standard bridge is a catalog record and has no heading here.
+The specification writes up the cross-domain bridges in Part I and Part II. A standard bridge is a catalog record and has no heading here.
 
 ### 19.2 Bridge Equation Consistency Matrix
 
@@ -493,11 +493,11 @@ The specification writes up the 40 cross-domain bridges in Part I and Part II. A
 >
 > The Gram-form alternative (`v_i ∈ ℝ^d`, require `G_ij = ⟨v_i, v_j⟩` to agree in sign pattern with `C`) was not adopted because the embedding `v_i` was unspecified, leaving the check parametric.
 >
-> **Catalog-framing scope note:** Per Part-I §1.1, `Π` is a labeled multi-index catalog. The consistency matrix `C` is a **derived 40×40 matrix on the cross-domain bridges this specification writes up** — it is a relation on those write-ups, not an operation that requires Hilbert-space structure on `Π`. The balance-theoretic check is well-defined as graph combinatorics on the signed-graph view of `C`.
+> **Catalog-framing scope note:** Per Part-I §1.1, `Π` is a labeled multi-index catalog. The consistency matrix `C` is a **derived `n × n` matrix on the `n` cross-domain bridges this specification writes up** — it is a relation on those write-ups, not an operation that requires Hilbert-space structure on `Π`. The balance-theoretic check is well-defined as graph combinatorics on the signed-graph view of `C`.
 >
-> **Entry-construction recipe:** see **Part-II §6.2.1** for an illustrative recipe and two worked example pairs (catalog record 11 vs Bridge Equation 19 → `0`; Bridge Equation 22 vs Bridge Equation 14 → `+1`). The recipe is illustrative, not authoritative; full population of the 780 unordered pairs among those 40 write-ups requires per-pair physics judgment that is currently out of scope. The balance-theoretic check is **structurally well-defined but operationally inactive** until a fuller entry-construction recipe is adopted.
+> **Entry-construction recipe:** see **Part-II §6.2.1** for an illustrative recipe and two worked example pairs (catalog record 11 vs Bridge Equation 19 → `0`; Bridge Equation 22 vs Bridge Equation 14 → `+1`). The recipe is illustrative, not authoritative; full population of the `n(n−1)/2` unordered pairs among those `n` write-ups requires per-pair physics judgment that is currently out of scope. The balance-theoretic check is **structurally well-defined but operationally inactive** until a fuller entry-construction recipe is adopted.
 
-The **Bridge Consistency Matrix** <img src="https://i.upmath.me/svg/%5Cmathbf%7BC%7D" alt="\mathbf{C}" /> is a <img src="https://i.upmath.me/svg/40%20%5Ctimes%2040" alt="40 \times 40" /> matrix indexed by the 40 cross-domain bridges this specification writes up, where:
+The **Bridge Consistency Matrix** <img src="https://i.upmath.me/svg/%5Cmathbf%7BC%7D" alt="\mathbf{C}" /> is a <img src="https://i.upmath.me/svg/n%20%5Ctimes%20n" alt="n \times n" /> matrix indexed by the cross-domain bridges this specification writes up, where:
 
 <img src="https://i.upmath.me/svg/C_%7Bij%7D%20%3D%20%5Cbegin%7Bcases%7D%0A%2B1%20%26%20%5Ctext%7Bif%20bridge%20equations%20%7D%20i%20%5Ctext%7B%20and%20%7D%20j%20%5Ctext%7B%20are%20mutually%20reinforcing%7D%20%5C%5C%0A0%20%26%20%5Ctext%7Bif%20they%20are%20logically%20independent%7D%20%5C%5C%0A-1%20%26%20%5Ctext%7Bif%20they%20are%20contradictory%7D%20%5C%5C%0A%5Ctext%7Bcomplex%7D%20%26%20%5Ctext%7Bif%20relationship%20is%20context-dependent%7D%0A%5Cend%7Bcases%7D" alt="C_{ij} = \begin{cases}
 +1 & \text{if bridge equations } i \text{ and } j \text{ are mutually reinforcing} \\
@@ -631,7 +631,7 @@ where <img src="https://i.upmath.me/svg/z_%7B%5Cbeta%7D" alt="z_{\beta}" /> corr
 
 **20.1.2 Multiple Testing Correction**
 
-Testing the 40 cross-domain bridges this specification writes up simultaneously requires correction for multiple comparisons:
+Testing the cross-domain bridges this specification writes up simultaneously requires correction for multiple comparisons:
 
 **Bonferroni Correction**:
 <img src="https://i.upmath.me/svg/%5Calpha_%7B%5Ctext%7Bcorrected%7D%7D%20%3D%20%5Cfrac%7B%5Calpha%7D%7B58%7D" alt="\alpha_{\text{corrected}} = \frac{\alpha}{58}" />
@@ -677,50 +677,52 @@ For bridge equation involving quantities <img src="https://i.upmath.me/svg/x_1%2
 
 ## XXIII. Final Implementation Checklist
 
+**Archived research milestones.** The theory, experiments and societal goals describe aspirations. The implementation checks below apply to the specified software layers. No experimental confirmation follows from passing those checks.
+
 ### 23.1 Theoretical Milestones
 
-- [x] The specification writes up the 40 cross-domain bridges in the catalog. A standard bridge is a catalog record and has no heading in Parts I–II.
-- [ ] Proof of global consistency conditions
-- [x] Dimensional analysis verification for all equations — *done as of v0.10.0: 42/44 machine-verified via AST round-trip (`EXPECTED_DIMENSION_BY_BRIDGE`); BE-51/52 are closed-form dimensionless evaluators verified by inspection + tests*
-- [ ] Category-theoretic foundation established
-- [ ] Information-theoretic bounds proven
-- [ ] Computational complexity classification complete
+- The specification writes up the cross-domain bridges in the catalog. A standard bridge is a catalog record and has no heading in Parts I–II.
+- Proof of global consistency conditions
+- Check dimensions via AST round-trip (`EXPECTED_DIMENSION_BY_BRIDGE`). Verify the closed-form dimensionless evaluators for BE-51/52 by inspection and tests.
+- Category-theoretic foundation established
+- Information-theoretic bounds proven
+- Computational complexity classification complete
 
 ### 23.2 Computational Milestones
 
-- [x] Tensor algebra software framework implemented — *done: Parts VII/VIII layers + the Part-X connection/curvature/field-equation layers, machine-checked (`TENSOR-RULE` guards)*
-- [ ] Bridge equation discovery AI system functional
-- [ ] Distributed computing platform operational
-- [ ] Quantum simulation capabilities demonstrated
-- [ ] Pattern recognition algorithms validated
-- [ ] Consistency checking algorithms verified
+- Assess bridge equation discovery methods.
+- Verify tensor algebra and metric rules in Parts VII/VIII with `TENSOR-RULE` guards. Check the Part-X connection, curvature and field-equation layers against their validators.
+- Distributed computing platform operational
+- Quantum simulation capabilities demonstrated
+- Pattern recognition algorithms validated
+- Consistency checking algorithms verified
 
 ### 23.3 Experimental Milestones
 
-- [ ] First bridge equation experimentally confirmed
-- [ ] Quantum-classical transition measured with <img src="https://i.upmath.me/svg/5%5Csigma" alt="5\sigma" /> significance
-- [ ] Decoherence engineering demonstrated
-- [ ] Holographic error correction implemented
-- [ ] Information-geometry coupling detected
-- [ ] Consciousness correlates identified
+- First bridge equation experimentally confirmed
+- Quantum-classical transition measured with <img src="https://i.upmath.me/svg/5%5Csigma" alt="5\sigma" /> significance
+- Decoherence engineering demonstrated
+- Holographic error correction implemented
+- Information-geometry coupling detected
+- Consciousness correlates identified
 
 ### 23.4 Technological Milestones
 
-- [ ] Prototype tensor computer constructed
-- [ ] Gravitational metamaterial synthesized
-- [ ] Quantum biology enhancement demonstrated
-- [ ] Consciousness monitoring device developed
-- [ ] Safety protocols established and tested
-- [ ] Ethical framework implemented
+- Prototype tensor computer constructed
+- Gravitational metamaterial synthesized
+- Quantum biology enhancement demonstrated
+- Consciousness monitoring device developed
+- Safety protocols established and tested
+- Ethical framework implemented
 
 ### 23.5 Societal Preparation Milestones
 
-- [ ] International oversight body established
-- [ ] Public education programs launched
-- [ ] Ethical guidelines adopted globally
-- [ ] Risk assessment framework implemented
-- [ ] Democratic governance structures created
-- [ ] Long-term impact studies completed
+- International oversight body established
+- Public education programs launched
+- Ethical guidelines adopted globally
+- Risk assessment framework implemented
+- Democratic governance structures created
+- Long-term impact studies completed
 
 ---
 
@@ -1047,7 +1049,7 @@ This specification (core Parts I-VI, with later supplements in Parts VII-IX) out
 ### What this framework contributes:
 
 1. **Organizational schema**: A six-index classification (scale, force, symmetry, information, dimension, topology) for cataloging known and proposed physics relationships.
-2. **Bridge equation catalog**: the specification writes up the 40 cross-domain bridges, each labeled by its established/speculative status. A standard bridge stays a catalog record and has no heading here.
+2. **Bridge equation catalog**: the specification writes up the cross-domain bridges, each labeled by its established/speculative status. A standard bridge stays a catalog record and has no heading here.
 3. **Algorithm specifications**: Pseudocode for consistency verification, tensor network simulation, and validation — specified but not yet implemented or proven tractable.
 4. **Experimental design templates**: Proposed validation pathways for bridge equations that admit testing.
 
@@ -1067,6 +1069,6 @@ This specification (core Parts I-VI, with later supplements in Parts VII-IX) out
 
 **Framework Statistics:**
 - Total size: see authoritative figure in Part-VI §29 "Framework Statistics (honest)" (single source of truth).
-- Bridge equations specified: the 40 cross-domain bridges in the catalog. A standard bridge is a catalog record and has no heading here.
+- Bridge equations specified: the cross-domain bridges in the catalog. A standard bridge is a catalog record and has no heading here.
 - Algorithm pseudocode blocks across all six parts: ~23 (Part-I: 3, Part-III: 6, Part-IV: 3, Part-V: 8, Part-VI: 3; none implemented). Of the formally numbered ones, 12 distinct sections exist (Algorithms 1, 2, 3A, 3B, 4, 5, 6, 7, 8, 9, 10, 11) — the 3A/3B split makes it 12 not 11.
 - Note: Equations 1-10 represent the "diagonal" known laws (Schrödinger, Newton, Maxwell, Einstein, Standard Model) that are implicit in L and not catalogued individually.

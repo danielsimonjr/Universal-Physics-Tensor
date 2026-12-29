@@ -1,15 +1,14 @@
-> Archived 2026-12-28: completed (evidence: CHANGELOG.md `## [11.0.0]` — 2026-10-15).
+# Archived plan — Integrate the MathTS packages
 
-# UPT: integrate the MathTS 0.22 generation
+Check the implementation against `tests/dimensional/mathts-unit-gaps.test.ts` and `tests/composition/mathts-scalar-symbols.test.ts`.
 
-**Goal.** UPT uses the MathTS generation that closes the gaps of
-`docs/audit/2026-11-05-mathts-integration-gaps.md`. UPT deletes the local code that this
-generation makes redundant. Every item of section 5 of that audit stays in UPT.
+Replace local code where MathTS closes the gaps in
+`docs/archive/audit/2026-11-05-mathts-integration-gaps.md`. Keep the functionality in
+section 5 of that audit in UPT.
 
-**Target ranges.** core `^0.22.0`, functions `^0.73.0`, expression `^0.12.2`, matrix `^0.9.1`,
-tensor `^0.3.1`, autograd `^0.4.1`. functions 0.73.0, tensor 0.3.1 and autograd 0.4.1 each
-depend on core `^0.22.0`, so these six move in one PR. Any UPT range left on the 0.21 generation
-puts a second core in `bun.lock`, and a second core breaks `buckingham.ts` (`NOTES.md`, 2026-11-04).
+**Dependency constraint.** Resolve core, functions, expression, matrix, tensor
+and autograd together in `bun.lock`. A second core breaks `buckingham.ts`
+(`NOTES.md`, 2026-11-04).
 
 ## Rules for every task
 
@@ -34,7 +33,7 @@ first, so no UPT range competes with the `parallel ^0.8.1` that functions 0.73.0
 ## Task P1: coordinated bump (UPT-1)
 
 1. Probe first, in a scratch install outside the tree: install the six target versions and run
-   `bunx vitest run tests/dimensional/mathts-unit-gaps.test.ts`. Record which oracle rows fail. Those rows are the gaps that 0.22.0 closes.
+   `bunx vitest run tests/dimensional/mathts-unit-gaps.test.ts`. Record which oracle rows fail. Compare those rows after the dependency update.
 2. RED: change the expected ranges in `package-deps.test.ts`.
 3. Change `package.json`. Run `bun install`. Gate: `bun.lock` resolves exactly one version of `mathts-core`.
 4. Run the full suite. Each failure is a behavior change of the release, not a flake. Fix each one at its cause:

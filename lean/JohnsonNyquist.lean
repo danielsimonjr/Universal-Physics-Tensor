@@ -7,6 +7,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
 
 /-!
 `be-58`. Limit. The classical Johnson–Nyquist spectrum is the low-frequency limit of
@@ -123,5 +124,67 @@ theorem wrong_dictionary_plus_one (R ℏ kB T : ℝ) (hkT : 0 < kB * T) (hR : R 
     rw [this]
     exact mul_ne_zero h4 hR
   exact hne heq
+
+/-! ## Equilibrium noise with the emission convention
+
+For positive ω, let a and b be the two-sided absorption and emission
+densities in the convention dω/(2π) = df. Detailed balance (KMS) and
+the dissipative linear-response identity constrain *different*
+combinations of these densities. See Clerk et al., Rev. Mod. Phys. 82,
+1155 (2010), appendix D.3. The following results take those two laws
+as inputs. They do not postulate the Bose factor or its classical limit.
+-/
+
+/-- One-sided emitted noise per Hz. This also equals the one-sided
+symmetrized noise minus its zero-point term. -/
+theorem emission_of_balance (R ℏ kB T ω a b : ℝ)
+    (hkT : 0 < kB * T) (hh : 0 < ℏ) (hw : 0 < ω)
+    (balance : a = exp (ℏ * ω / (kB * T)) * b)
+    (response : a - b = 2 * R * ℏ * ω) :
+    2 * b = quantum R ℏ kB T ω ∧ a + b - 2 * R * ℏ * ω = 2 * b := by
+  have h : 1 < exp (ℏ * ω / (kB * T)) := by
+    rw [← exp_zero, exp_lt_exp]
+    exact div_pos (mul_pos hh hw) hkT
+  constructor
+  · unfold quantum
+    rw [eq_div_iff (sub_pos.mpr h).ne']
+    linarith only [balance, response]
+  · linarith only [response]
+
+/-- The premises admit a passive resistor with strictly positive emission.
+Using the full symmetrized density instead would include the vacuum term. -/
+theorem passive_pair (R ℏ kB T ω : ℝ)
+    (hR : 0 < R) (hkT : 0 < kB * T) (hh : 0 < ℏ) (hw : 0 < ω) :
+    ∃ a b : ℝ, 0 < b ∧ a = exp (ℏ * ω / (kB * T)) * b ∧
+      a - b = 2 * R * ℏ * ω ∧ 2 * b < a + b := by
+  let x := exp (ℏ * ω / (kB * T))
+  have hd : 0 < x - 1 := by
+    apply sub_pos.mpr
+    unfold x
+    rw [← exp_zero, exp_lt_exp]
+    exact div_pos (mul_pos hh hw) hkT
+  let b := 2 * R * ℏ * ω / (x - 1)
+  have hb : 0 < b := div_pos (by positivity) hd
+  have hresp : x * b - b = 2 * R * ℏ * ω := by
+    rw [← sub_one_mul]
+    exact mul_div_cancel₀ _ hd.ne'
+  refine ⟨x * b, b, hb, rfl, hresp, ?_⟩
+  have hp : 0 < 2 * R * ℏ * ω := by positivity
+  linarith only [hp, hresp]
+
+/-- Apply the existing low-frequency proof and retain its paired
+wrong-statistics control on the very same positive resistor. -/
+theorem equilibrium_classical (R ℏ kB T : ℝ) (a b : ℝ → ℝ)
+    (hR : 0 < R) (hkT : 0 < kB * T) (hh : 0 < ℏ)
+    (balance : ∀ ω > 0, a ω = exp (ℏ * ω / (kB * T)) * b ω)
+    (response : ∀ ω > 0, a ω - b ω = 2 * R * ℏ * ω) :
+    Tendsto (fun ω => 2 * b ω) (𝓝[>] 0) (𝓝 (4 * kB * T * R)) ∧
+    ¬ Tendsto (quantumPlus R ℏ kB T) (𝓝[>] 0) (𝓝 (4 * kB * T * R)) := by
+  refine ⟨(tendsto_classical R ℏ kB T hkT hh.ne').congr' ?_,
+    wrong_dictionary_plus_one R ℏ kB T hkT hR.ne'⟩
+  filter_upwards [self_mem_nhdsWithin] with ω hω
+  have hw : 0 < ω := Set.mem_Ioi.mp hω
+  exact (emission_of_balance R ℏ kB T ω (a ω) (b ω) hkT hh hw
+    (balance ω hw) (response ω hw)).1.symm
 
 end PhysJS.JohnsonNyquist

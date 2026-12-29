@@ -1,6 +1,6 @@
 /**
  * §14 improvements of the CLI-only applied-physicist audit
- * (docs/audit/Universal_Physics_Tensor_CLI_Audit.md). One block per improvement.
+ * (docs/archive/audit/Universal_Physics_Tensor_CLI_Audit.md). One block per improvement.
  * In-process against dist/cli/main.js.
  */
 import '../helpers/dist.js';

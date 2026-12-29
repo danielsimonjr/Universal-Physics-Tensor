@@ -1,22 +1,443 @@
 # Unproven catalog bridges: Lean feasibility
 
-> Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`. Which catalog ids carry a reference, and of which kind, is `formal/lean/manifest.json` (the theorems are this repository's `lean/`). The sections below are the triage as written against the baseline pin each row names; a section is not a claim that the id is still unproved. The be-42 feasibility finding stands on its own: PhysJS #53 (`docs/feasibility/be-42.md` in PhysJS) records that the Hawking temperature is not proved, because PhysLean has no Schwarzschild surface gravity and no KMS condition; `PhysJS.HawkingUnruh.dictionary` remains the manifest theorem; a units monomial `T = C ℏ c³ / (G M k_B)` leaves C unfixed, and assuming surface gravity together with the KMS factor repeats the dictionary, so neither partial was taken. What is still missing is [`Bridge-Gap-Inference.md`](Bridge-Gap-Inference.md). This note's row text is unchanged.
+Use this feasibility analysis to distinguish a mathematical component from its physical parent. Read each target alongside its assumptions, negative control, missing primitive and source reference. The [manifest](../../formal/lean/manifest.json) and [Lean files](../../lean/) determine exact coverage. [Run the verification procedure](../../WORKFLOWS.md#checking-the-verification-pilot) to check the declaration, dependency pins and executed audit.
 
-This note is a triage. It names, for each catalog bridge that has no Lean 4 proof of its own, the statement a proof could honestly target, what Mathlib and Physlib already contain, how hard that statement is, the negative control, and one bucket. It authorizes nothing. It changes no code, no catalog entry, no manifest, and no cell of the composition table.
+For example, the BE-42 dictionary equates two temperature expressions under a specified acceleration. Dimensional reasoning leaves C in T = C ℏ c³ / (G M k_B) free. A physical derivation requires surface gravity and the KMS condition. Assuming both factors simply repeats the dictionary. See PhysJS #53 (`docs/feasibility/be-42.md`) and the [gap analysis](Bridge-Gap-Inference.md).
 
-Approval of any row is an owner decision. The pointer is `ACTIVE.md`. What has already landed is `NOTES.md` and `formal/lean/manifest.json`. This note does not repeat those as a live count.
+Related sources include the [Lean design](../design/roadmap-lean-proven-bridges.md), [coverage rules](Catalog-FormalRef-Design-Note.md), [library search](../research/phase-4-formalref-scoping.md) and [dimensional audit](../research/Bridge-Equation-Dimensional-Audit.md).
 
-The schedule it sits beside is [`docs/design/roadmap-lean-proven-bridges.md`](../design/roadmap-lean-proven-bridges.md). The keying and coverage rules are [`docs/planning/Catalog-FormalRef-Design-Note.md`](Catalog-FormalRef-Design-Note.md). The library search those documents inherit is [`docs/research/phase-4-formalref-scoping.md`](../research/phase-4-formalref-scoping.md). The dimensional audit is [`docs/research/Bridge-Equation-Dimensional-Audit.md`](../research/Bridge-Equation-Dimensional-Audit.md). That audit is not a credibility ranking and it is not this order.
+## Verification pilot for [#903](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/903)
 
-## Baseline
+### P0 claim inventory
 
-The checkout this triage is written against is PhysJS `57a9ecbc851952d539882400a7176926d2990d34`, toolchain `leanprover/lean4:v4.34.1`, Mathlib `v4.34.1`, Physlib `af484f78ee0701290595f8bf892b157b10d64940`. A later library can move a row. This note does not track that move.
+Use the [catalog](../../data/bridge-catalog.json) entry with numeric id N for the equation,
+context and references of `be-N`. Join by that key to the [manifest](../../formal/lean/manifest.json)
+and the [gap analysis](Bridge-Gap-Inference.md). Read each declaration below in the local
+`PhysJS` namespace. The older PhysJS links and baseline below are historical. This is a
+scope review only. Leave unrecorded model ids, conventions and assumptions unknown.
 
-A statement is real, in PhysJS's sense, when the proof has no `sorry` and `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound`. UPT does not run Lean. Mathlib lemma names are not pinned. Physlib paths below were read at that commit.
+| Catalog key | Mathematical target to reuse | Separate physical obligation |
+|---|---|---|
+| `be-58` | [JohnsonNyquist.tendsto_classical](../../lean/JohnsonNyquist.lean), limit of the defined one-sided spectrum as ω → 0⁺, for real R, ℏ, k_B, T with k_B T > 0 and ℏ ≠ 0. The limit is 4 k_B T R. | Derive the equilibrium fluctuation–dissipation parent and justify the spectral convention. Distinguish the ω argument from density per Hz and check the conversion before interpreting the result. |
+| `be-61` | [Sommerfeld.integral_eq](../../lean/Sommerfeld.lean), coefficient integral π²/3 over the entire real line. The positive half gives π²/6. | Derive the transport model linking that integral to the Lorenz number. |
+| `be-11` | [Lindblad.preserve](../../lean/Lindblad.lean), the derivative under a single finite matrix generator has zero trace and is Hermitian for Hermitian H and ρ. | Justify Born–Markov coarse-graining and the catalog rate law. |
+| `be-17` | [EinsteinCartan.inversion](../../lean/EinsteinCartan.lean), S·S = T·T/κ² given κ ≠ 0 and Tᵢ = κ Sᵢ for every component. | Derive the field relation and its normalization. Dimensional homogeneity leaves C in T = C κ S free. |
 
-**Already proved, and outside this list.** Ten atlas bridges, and catalog ids BE-11, 13, 16, 19, 24, 29, 34, 38, 42, 51, 53, 58, 61, 64, 65. Nine of those catalog ids are counted reductions, limits, or derivation-steps: BE-13, 34, 38, 51, 53, 58, 61, 64, 65. Six more occupy a catalog `formalRef` of another kind: properties BE-16, BE-29, and BE-11, and cross-checks BE-42, BE-24, and BE-19. The covers word is the kind, so those six stay separate from the nine counted references. Neither kind lights `formally-proved`. A cross-check of two ids is one entry. `be-42` names BE-57, and `be-19` names BE-54. The named partner does not get a second key for that cross-check.
+**Independent physical checks for the catalog targets**
 
-**Three ids on this list are already named inside a proof.**
+- **`be-58`.** For an equilibrium resistor with R, T, ℏ, k_B positive, interpret the
+  encoded spectrum as the one-sided thermal contribution per Hz at ω = 2πf. The
+  symmetrized quantum spectrum also contains zero-point noise. For variance integrated
+  against dω, divide the per-Hz density by 2π. Integration against dω/(2π) already
+  accounts for that factor. At 300 K and 1 kΩ the classical result is
+  1.6567788 × 10⁻¹⁷ V²/Hz. Replacing exp(x) − 1 by exp(x) + 1 gives zero in the
+  limit, a discriminating check only for R ≠ 0. See [Nyquist](https://doi.org/10.1103/PhysRev.32.110)
+  and [Clerk et al., appendix D.3](https://arxiv.org/pdf/0810.4729).
+- **`be-61`.** [Sommerfeld’s free-electron calculation](https://doi.org/10.1007/BF01391052)
+  motivates the low-temperature limit for degenerate carriers with elastic scattering
+  and a smooth transport function near the chemical potential. Use the electronic
+  thermal conductivity at zero electric current. Multiplying the dimensionless
+  integral by (k_B/e)² gives 2.44300451 × 10⁻⁸ W Ω K⁻². Adding phonon heat conduction
+  at fixed electrical conductivity changes the measured ratio without changing the integral.
+- **`be-11`.** With H = 0, L = |0⟩⟨1|, ρ = |1⟩⟨1| and γ = −1, the derivative
+  diag(−1, 1) passes both checks but drives the first population negative immediately.
+  Require ℏ > 0 and nonnegative rates in the diagonal dissipator for the
+  [Gorini–Kossakowski–Sudarshan](https://doi.org/10.1063/1.522979) and
+  [Lindblad](https://doi.org/10.1007/BF01608499) semigroup interpretation. A microscopic
+  derivation must specify the bath, coupling, time scales and secular approximation
+  or its alternative. The generator properties alone establish neither a λ² rate
+  nor measurement collapse.
+- **`be-17`.** The Lean dot product sums squares of real components. A Lorentzian
+  contraction would require a metric. [Trautman, equations 24–25](https://arxiv.org/pdf/gr-qc/0606062)
+  includes spin traces in the solution for torsion. In those conventions, taking
+  only s¹₁₂ = 1 and s¹₂₁ = −1 gives Q¹₁₂ = 4π where bare proportionality predicts
+  8π. Specify a trace-free spin source or absorb the traces into a defined source
+  and check signs and units before identifying the catalog tensors.
+
+**Atlas controls.** Match [the oscillator records](../../src/atlas/oscillators/bridges-exact.ts)
+to [OscillatorDictionary](../../lean/OscillatorDictionary.lean). For `ab-spring-lc`
+and `ab-damped-rlc`, reuse `SpringLc.time_rescale_equationOfMotion` and
+`DampedRlc.time_rescale_equationOfMotion` respectively. The equivalence concerns smooth
+unforced trajectories under q(t) = β x(ω_target t / ω_source), β ≠ 0, L,C > 0.
+Keep the lossless restriction for spring → LC. For damped spring → RLC require matched
+damping ratios and keep the atlas restriction b,R > 0 even though Lean admits R = 0.
+
+For m,k > 0 write α = 1/(√(LC) √(k/m)). Differentiation gives current
+i(t) = βα x′(αt). Substitution into the series circuit equation requires R/L = α b/m.
+In SI with m = L = 1, k = 4, C = 1/16 and b = 1, α = 2 requires R = 2.
+Setting R = 1 instead matches the unscaled decay coefficients but gives damping
+ratios 1/4 and 1/8. Matching trajectories does not identify their energies.
+
+For `ab-pendulum-linear` → `ab-spring-lc`, use turning amplitude 0 < θ₀ ≤ 0.5 rad,
+linear period T₀ > 0 and source times 0 ≤ t < 4T₀/θ₀². Zero amplitude requires
+a separate limit since the equilibrium trajectory has no fundamental period.
+Divide both periods and the time cutoff by α on the circuit clock. The relative error
+δ = T/T₀ − 1 survives this scaling with transport constant 1. Independent midpoint
+quadrature of (2/π) ∫₀^{π/2} du / √(1 − sin²(θ₀/2) sin² u) gives
+δ ≈ 0.0158525311 at 0.5 rad, exceeding the leading term 0.015625. The 16T₀ cutoff
+approximates the quarter-cycle drift time T₀(1 + δ)/(4δ) ≈ 16.02035T₀ there.
+The relative period bound gives no uniform trajectory bound.
+
+**Proposal only.** Select `IC-erasure-energy--photon-energy--nu` from the committed
+[`upt discover --derive --source=both` snapshot](../../tests/cli/golden/discover-derive.txt).
+Use [CE-landauer](../../src/canonical/entries/thermo-nuclear-cosmo.ts) at the isothermal,
+quasi-static one-bit bound and [CE-planck-einstein](../../src/canonical/entries/atomic.ts).
+For real T ≥ 0 in kelvin and positive k_B and h in SI, **if** those energies coincide,
+ν = k_B T ln(2)/h in Hz. A common physical system realizing the identification is
+unspecified. Neither the sample value nor the alternate route via `be-16` establishes
+photon emission. Retain the novelty and literature review gate before promotion.
+
+[Landauer’s bound](https://doi.org/10.1147/rd.53.0183) concerns average heat
+delivered to the bath for resetting an unbiased bit initially independent of it.
+Equality is an ideal reversible limit. [Reeb and Wolf](https://arxiv.org/pdf/1306.4352)
+derive finite-reservoir corrections. [Bérut et al.](https://doi.org/10.1038/nature10872)
+measure dissipation in a colloidal memory without requiring a single radiative mode.
+At 300 K the bound is 2.870978885 × 10⁻²¹ J. Assigning all of that energy to
+[one photon](https://doi.org/10.1002/andp.19053220607) yields 4.332853139 THz.
+Two photons at half that frequency give the same total energy. Energy conservation
+alone cannot select a channel. T = 0 gives ν = 0 algebraically and supplies no
+positive-frequency photon witness.
+
+### Verification workflow and controls
+
+The [implementation of the pilot](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/908) follows the [conditional proof and scientific review](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/907). Inspect the tasks with `upt atlas --verification --json`. The reviewed claim, prerequisite versions and dependency pins determine when a new review is required.
+
+| Step | Dependency and acceptance check |
+|---|---|
+| Define the claim | Bind observables, domains, model maps and units. Keep missing context unknown. Equal dimensions cannot identify the energies. |
+| Generate the proposition | [Emit the target](../../src/atlas/proof-target.ts) with the explicit energy equality. Reject missing premises and known-law restatements. |
+| Order obligations | Separate mathematical dependencies, physical premises and imports. Reject cycles. Changing the shared time map invalidates both oscillator controls. |
+| Compose | Carry [relative period error with K = 1](../../src/atlas/oscillators/norm-transport.ts), the amplitude restriction and the [mapped time horizon](../../src/atlas/oscillators/bridges-limits.ts). Refuse unsupported norms and incompatible regimes. |
+| Verify and review | Check the exact declaration and its dependencies against a completed Lake build and axiom audit. Retain the physical review separately. |
+
+See [the four physical parent questions](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/915) and [separate formalization projects](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/916) for the scientific work outside the pilot. An assumption of equal energies still gives no emission mechanism. The [PE-1 adjudication](../research/proposed-equations-adjudication.md) explains the rejection.
+
+## Physical assumptions behind the component proofs
+
+These [parent questions](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/915)
+have different starting laws. Read the declarations below alongside the
+[component inventory](#p0-claim-inventory) and the [formal manifest](../../formal/lean/manifest.json).
+Use `upt atlas --verification --json` to see which physical premises remain separate
+from each component. The [model controls](../../tests/formal/model-controls.test.ts)
+check consequences of these assumptions independently of the Lean implementation.
+None of the controls establishes that a particular experiment realizes the model.
+
+### BE-58 · voltage noise in equilibrium
+
+Take a passive, linear Ohmic port with positive resistance R at T > 0.
+For a stationary voltage use the ordered spectrum
+`S(ω) = ∫ exp(iωt) ⟨V(t)V(0)⟩ dt`. Its variance measure is
+`S(ω) dω/(2π)`. At positive ω let `a = S(ω)` and `b = S(−ω)`.
+In this sign convention the port emits into a detector at rate proportional to b.
+Two inputs determine b.
+
+1. In the energy basis, the pair of transitions between levels separated by ℏω
+   has the same squared voltage matrix element in both directions. The ratio of
+   Gibbs weights is `exp(ℏω/(k_B T))`. Hence `a = exp(ℏω/(k_B T)) b`
+   by detailed balance.
+2. A weak current drive couples to flux Φ, with `V = dΦ/dt`.
+   The retarded response gives `Re Z(ω) = ω Im χ_ΦΦ(ω)` and
+   `S_ΦΦ(ω) − S_ΦΦ(−ω) = 2ℏ Im χ_ΦΦ(ω)`.
+   Multiplying the latter by ω² yields `a − b = 2ℏω R`.
+   See [Callen and Welton (1951)](https://doi.org/10.1103/PhysRev.83.34) and
+   [Clerk et al. (2010), D36–D41](https://arxiv.org/pdf/0810.4729).
+
+[JohnsonNyquist.emission_of_balance](../../lean/JohnsonNyquist.lean)
+solves these simultaneous spectral constraints. The one-sided thermal spectrum
+per Hz at `ω = 2πf` is
+`2b = 4Rℏω/(exp(ℏω/(k_B T)) − 1)`. The full one-sided symmetrized spectrum
+is `a+b`, higher by `2Rℏω`. A density per radian per second requires dividing
+the per-Hz value by 2π. `passive_pair` provides a positive witness and
+distinguishes the full spectrum. `equilibrium_classical` invokes
+`tendsto_classical` and `wrong_dictionary_plus_one`. The Gibbs sum in the
+model controls checks the occupation independently of the closed form.
+
+**Remaining primitive.** Derive the ordered spectral measures and the
+commutator identity from a thermal state and a causal impedance in a common
+operator model. The algebra above takes these two spectral laws as hypotheses.
+It does not extend a flat resistance to infinite bandwidth.
+
+### BE-61 · the electronic open-circuit Lorenz number
+
+Use the elastic, degenerate, zero-field model of
+[Sommerfeld (1928)](https://doi.org/10.1007/BF01391052) in the transport
+moment convention of [Mahan and Sofo (1996)](https://doi.org/10.1073/pnas.93.15.7436).
+Along one principal axis let `Σ(E)` include the density of states, squared
+velocity and transport lifetime. The same channel must carry charge and heat.
+Take `x = (E−μ)/(k_B T)`, `w(x) = exp(x)/(1+exp(x))²`, and
+`mₙ(T) = ∫ xⁿ w(x) Σ(μ + k_B T x) dx` over the real line, extending
+Σ by zero outside its band. Assume μ is in the band interior, Σ continuous
+there with `Σ(μ) = A > 0`, and a common integrable majorant for the three
+integrands. A bounded Σ suffices since `w(x) ≤ exp(−|x|)`. These assumptions
+exclude singular scattering at μ and a moving band edge on the thermal scale.
+
+The zeroth weight integrates to one by the primitive `1/(1+exp(−x))`.
+The first weighted moment vanishes by oddness. Dominated convergence
+then gives the reduced limits `A, 0, A ∫ x² w(x) dx`.
+In [KelvinRelation](../../lean/KelvinRelation.lean) use signed charge e,
+`L₁₁ = e² m₀ T`, `L₁₂ = L₂₁ = e k_B m₁ T²` and `L₂₂ = k_B² m₂ T³`.
+For a unit temperature gradient set the charge current to zero.
+[Sommerfeld.open_circuit](../../lean/Sommerfeld.lean) uses
+`open_circuit_seebeck` to eliminate the compensating field. The electronic
+conductivity is minus the resulting heat current and `σ = e² m₀`. Thus
+
+```text
+κₑ/(σT) = (k_B/e)² [m₂/m₀ − (m₁/m₀)²] → (π²/3)(k_B/e)².
+```
+
+`degenerate_limit` takes the three moment limits as input and uses
+`integral_eq` for the coefficient. A flat channel realizes the limits.
+Two equally weighted transport energies at x = 0 and 2 yield `(1,1,2)`,
+so setting the field to zero would double the ratio (`moment_controls`).
+The numerical control integrates a smooth asymmetric channel. A phonon
+contribution to κ is outside the calculation.
+
+**Remaining primitive.** Formalize the linearized elastic Boltzmann response
+that gives this common transport distribution, then discharge the three
+moment hypotheses by the domination argument. The density-of-states
+identities in [FermiSea](../../lean/FermiSea.lean) alone fix no lifetime.
+
+### BE-11 · a microscopic source of a quadratic dephasing rate
+
+Use the repeated-interaction limit of
+[Attal and Pautrat (2006), §IV.5](https://arxiv.org/pdf/math-ph/0311002).
+Work in the interaction picture with a two-level system, a fresh uncorrelated
+ancilla in `|0⟩` every step and a unitary kick U. Take `U = diag(1,−1)` for
+dephasing. A general unitary kick need not dephase in this basis.
+Let `u = √Δt`, `g = g₀ λ/λ₀` with λ₀ nonzero, and
+`θ = 2 atan(g u/2)`. The scaling is part of the microscopic model. A bounded
+interaction acting for Δt would give an angle of order Δt and zero limiting
+jump rate in this construction.
+
+The joint block matrix `[[a I, −b U†], [b U, a I]]` with `a = cos θ`,
+`b = sin θ` is unitary by block multiplication. Discard the ancilla after
+each collision. Its orthogonal outcomes give
+`ρ′ = a²ρ + b²UρU†`. This is a convex mixture of unitary channels, so
+positivity also holds with an untouched spectator system. A reset makes
+successive steps independent. Using the same ancilla again would retain
+correlations and invalidate this update.
+
+In [Lindblad](../../lean/Lindblad.lean), `branch_weights` normalizes the rational
+rotation amplitudes. For expectations x and y in ρ and UρU†,
+`collision_difference` and `collision_limit` give
+`(⟨O⟩′−⟨O⟩)/Δt → g²(y−x)`. By `kick_generator` this is the action of the
+one-channel dissipator with zero Hamiltonian. `coupling_rate` gives
+`γ = γ₀(λ/λ₀)²` with `γ₀ = g₀²`. The off-diagonal element decays at **2γ**
+for this normalization of U. Here γ is the GKSL jump coefficient of
+`be-11-master`. The spatial-separation ratio in `be-11-zurek` describes a
+different model. Use λ₀ > 0 when calling the catalog.
+For an initial plus state, the minus population has initial slope γ. A negative rate would make it negative despite the
+trace and Hermiticity checks. `population_control` and the rotation replay
+test both signs.
+
+**Remaining primitive.** Connect the joint unitary and partial trace to
+the expectation update in Lean, prove complete positivity and establish
+convergence of the iterated channel on bounded times. Scalar checks alone
+prove none of these properties. The one-step generator limit assumes the two
+orthogonal branches. A continuous reservoir would additionally require a
+bath correlation function, separation of correlation and relaxation times,
+and a justified secular or other positive coarse-graining. The collision
+model implies neither a universal rate law nor a measurement outcome.
+
+### BE-17 · the trace in the torsion equation
+
+Adopt [Trautman (2006), equations 24–25](https://arxiv.org/pdf/gr-qc/0606062)
+with signature (+,−,−,−), metric-compatible connection, full torsion Q
+and antisymmetry in the last two indices. Use the sign and source
+normalization of equation 24. Restore `κ = 8πG/c⁴` from
+[Einstein.kappa](../../lean/Einstein.lean). With `x⁰ = ct`, measure Q in
+inverse metres and spin current s in J/m² (c times angular momentum per
+volume in the time component). A convention using half the torsion
+requires a corresponding rescaling. Antisymmetry is a physical condition.
+The algebraic elimination works even without it.
+
+Write `tr(Q)ᵢ = Σₐ Qᵃᵢₐ` and `D(v)ᵃᵢⱼ = δᵃᵢ vⱼ − δᵃⱼ vᵢ`.
+The algebraic field equation reads `Q + D(tr Q) = κ s`. In four dimensions
+`tr(D(v)) = −3v`, so contraction gives `tr Q = −κ tr s/2`.
+Substitution gives `Q = κ S` for **S = s + D(tr s)/2**. This is the
+source to use in the catalog inversion. The bare current suffices if
+its trace vanishes.
+
+[EinsteinCartan.solve_cartan](../../lean/EinsteinCartan.lean) derives this
+relation. `weighted_inversion` applies it to weighted components. In an
+orthonormal frame take all triples with weight `ηₐₐ ηᵢᵢ ηⱼⱼ` to recover a
+Lorentzian contraction. Unit weights reproduce the sum of squares used by
+`inversion`. The contraction can have either sign.
+
+**Catalog dictionary.** In [the quantity registry](../../data/quantities.json),
+`torsion-contraction-scalar` has units s²/m⁴, while the geometric contraction
+Q·Q has units 1/m². To use this convention pass `(Q·Q)/c²`, with
+`einstein-coupling-prefactor-squared = 1/κ²`. The result is
+`(S·S)/c²` in (kg/(m s))², the squared angular-momentum density.
+In particular the catalog tensors correspond to Q/c and S/c in this
+dictionary. Restrict the catalog input to nonnegative contraction.
+Substituting the raw geometric value or discarding a minus sign is invalid.
+
+At κ = 1, `Q = D(v)` and `s = −2D(v)` for constant v = 1
+obey the field equation but violate bare proportionality (`trace_control`).
+The model test checks the separate single-component example in the pilot.
+
+**Remaining primitive.** Derive the algebraic Cartan equation by varying
+the metric-compatible connection with the chosen matter spin convention.
+No variational principle, metric evolution or Newtonian limit follows from
+the contraction.
+
+## Four feasibility findings for independent derivations
+
+The [derivation questions](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/916)
+concern the numerical coefficients, their domains and, for gravity and
+superconductivity, the order of the approximation. The stages below can be
+reviewed separately. The [coefficient checks](../../tests/formal/model-controls.test.ts)
+use different representations from the catalog and include a failure case
+for each. Numerical agreement establishes no new formal reference.
+
+### BE-52 · eccentric timelike motion
+
+**Target.** Outside a spherical, nonrotating mass M, set `m = GM/c²`.
+For a bound equatorial timelike test orbit let `r = mp/(1+e cos χ)`,
+where p is dimensionless, `0 < e < 1`, `p > 6+2e`, and the semimajor
+axis defined by the two turning radii is `a = mp/(1−e²)`. Then at fixed e
+
+```text
+Δφ = ∫₀²π [(1−(6+2e cos χ)/p)^(−1/2) − 1] dχ
+   = 6π/p + O(p⁻²) = 6πGM/[a(1−e²)c²] + O(p⁻²).
+```
+
+Use [Einstein (1915), pp. 831–839](https://inspirehep.net/literature/42609)
+for the leading advance and [Barack and Sago (2010), Eq. 2.7](https://arxiv.org/pdf/1002.2386)
+for the unperturbed geodesic, with no self-force correction. At e = 0
+there is no distinguished perihelion. Interpret the leading term only
+as a limit of mildly eccentric motion. The catalog enforces the additional
+cut `a(1−e) ≥ 20m`. This cut does not turn the leading term into an exact result.
+
+1. **Perturbation lemma.** Start with the displayed integral. For
+   `0 ≤ z ≤ zₘₐₓ = (6+2e)/p < 1`, bound the remainder after `1 + z/2`
+   by `3z²/[8(1−zₘₐₓ)^(5/2)]` using the second derivative. The cosine term
+   integrates to zero. The resulting error is at most
+   `(3π/4) zₘₐₓ²/(1−zₘₐₓ)^(5/2)`. This is a bounded real-analysis task.
+2. **Geodesic reduction.** In geometrized units use the timelike potential
+   [SchwarzschildCircularOrbits.V](../../lean/SchwarzschildCircularOrbits.lean).
+   Establish the radial first integral and `dφ/dτ = ℓ/r²` from the exterior
+   metric, eliminate energy and ℓ at the turning radii, then prove the
+   anomaly change of variable including its endpoint limits. Circular-orbit
+   stability alone supplies no radial-period formula. This is the missing
+   relativistic prerequisite for applying stage 1.
+
+**Control.** Removing relativistic curvature from the Binet equation
+leaves `u″ + u = GM/h²` for reciprocal radius u and specific angular
+momentum h. This gives zero advance. The integral replay also distinguishes
+the exact result from the leading approximation at p = 30 and rejects
+the catalog call at p = 10 for e = 0.4.
+
+### BE-56 · ideal conducting planes
+
+**Target.** [Casimir (1948), Proc. K. Ned. Akad. Wet. 51, 793–795](https://inspirehep.net/literature/24990)
+and [Milton (1999), §§2.1 and 2.5](https://arxiv.org/pdf/hep-th/9901011)
+treat the attractive normal pressure. Take infinite parallel perfect
+conductors at separation d > 0 in vacuum at zero temperature, with
+vanishing tangential electric field and normal magnetic field.
+For each transverse wave vector k, the frequencies are
+`c √(|k|²+(nπ/d)²)`. Count two polarizations for n ≥ 1 and one for n = 0.
+The desired signed pressure is `−π²ℏc/(240 d⁴)`.
+
+1. **Regulated energy.** Justify the TE and TM count from the boundary
+   problem. Apply the exponential cutoff `exp(−sω/c)`, s > 0, to
+   each `ℏω/2` and integrate transverse modes against `d²k/(2π)²`.
+   Sum the geometric series and subtract the same-width free-space
+   volume term with the same cutoff. This gives the energy per area
+   `(ℏc/2π) ∂²_s [(1/2 + 1/(exp(πs/d)−1))/s − d/(πs²)]`.
+   Absolute convergence and domination of two derivatives for s bounded
+   away from zero are needed for these exchanges.
+2. **Remove the cutoff.** Prove the bracket extends analytically to s = 0
+   with series `π/(12d) − π³s²/(720d³) + O(s⁴)`. Control derivatives
+   of the remainder before taking the limit. The finite energy per area
+   is `−π²ℏc/(720d³)`. Its negative separation derivative gives the target.
+   An independent route uses the convergent stress integral
+   `−(ℏc/π²) ∫₀^∞ k³/(exp(2dk)−1) dk`. The positive Bose-series
+   strategy in [ThermalConductanceQuantum](../../lean/ThermalConductanceQuantum.lean)
+   is reusable with a different moment. Neither a scalar zeta value nor
+   the derivative alone establishes the electromagnetic subtraction.
+
+**Control.** A single Dirichlet scalar has half the pressure. Compare that
+value with quadrature of the stress integral. Surface roughness, thermal
+modes, dispersive materials and curved boundaries require distinct calculations.
+
+### BE-57 · the wedge and detector statements
+
+**Target.** In the Minkowski vacuum, take the right wedge and a future
+uniformly accelerated orbit with proper acceleration a > 0. Its boost
+rapidity is `aτ/c` in proper time τ. A wedge KMS strip of rapidity
+width 2π corresponds to imaginary proper time `ℏ/(k_B T) = 2πc/a`,
+so `T = ℏa/(2πck_B)`. See
+[Bisognano and Wichmann (1975)](https://doi.org/10.1063/1.522605)
+for the wedge and [Unruh (1976)](https://doi.org/10.1103/PhysRevD.14.870)
+for the observer. [HawkingUnruh.dictionary](../../lean/HawkingUnruh.lean)
+only compares two postulated temperatures at a selected acceleration.
+
+1. **Scalar-field reduction.** Restrict the massless scalar two-point
+   function in four spacetime dimensions to the hyperbola
+   `(ct,x) = (c²/a)(sinh(aτ/c), cosh(aτ/c))`. For the dimensionless
+   time difference z the ordered kernel is proportional to
+   `−1/sinh²((z−i0)/2)`. Prove analyticity in the open lower strip
+   `−2π < Im z < 0` and identify the opposite boundary value with
+   the reversed ordering, including the distributional prescription.
+2. **Detector consequence.** For stationary long-time coupling and
+   positive gap E, justify the Fourier contour shift and obtain
+   `Γ↑/Γ↓ = exp(−2π c E/(ℏa))` where the downward rate is nonzero.
+   Compare [Crispino, Higuchi and Matsas (2008), Eq. 3.40](https://arxiv.org/pdf/0710.5373).
+   The test integrates along `Im z = −1` and rejects a doubled temperature.
+3. **Full wedge.** Lifting a two-point result to all wedge observables
+   needs a local field algebra, a vacuum representation and modular
+   boost flow. Treat this as a separate research problem. Lorentz boosts
+   alone provide the trajectory and no thermal state.
+
+**Control.** A putative strip of width 4π has an interior pole at
+`z = −2πi` despite matching periodic endpoint values. Periodicity alone
+cannot certify the KMS property.
+
+### BE-62 · eliminating the pairing strength
+
+**Target.** Use an isotropic s-wave gap, a constant density of states per
+spin, an attractive constant pairing interaction in an energy shell of
+half-width Ω and a common dimensionless coupling g > 0. Compare the zero
+temperature and linearized transition equations of
+[Bardeen, Cooper and Schrieffer (1957)](https://doi.org/10.1103/PhysRev.108.1175).
+With `X = Ω/(2 k_B T_c)`, both equations use the same cutoff and read
+
+```text
+1/g = ∫₀^Ω dξ / √(ξ² + Δ(0)²) = asinh(Ω/Δ(0)),
+1/g = I(X) = ∫₀^X tanh(x)/x dx,
+2Δ(0)/(k_B T_c) = 4X/sinh(I(X)) → 2π exp(−γ)  as g → 0⁺.
+```
+
+1. **Integral constant.** Prove
+   `I(X) − log X → log(4 exp(γ)/π)`. Set t = 2x and split
+   `tanh(t/2) = 1 − exp(−t) − exp(−t) tanh(t/2)`.
+   After subtraction of `log(2X)` the first integral tends to Euler's
+   constant by integration by parts. The residual integral over t > 0
+   of `exp(−t) tanh(t/2)/t` is `log(π/2)`. A route to the missing
+   lemma pairs successive exponential differences, applies Frullani's
+   integral and takes the Wallis product. Compare
+   [Hainzl and Seiringer (2008), proof of Eq. 37](https://arxiv.org/pdf/0801.4159).
+2. **Root and limit.** Show I increases from zero to infinity. The
+   common positive solution has `X → ∞` and `Ω/Δ(0) = sinh(I(X))`.
+   Combine the asymptotic with this equation. The pairing model itself
+   requires a separate reduction to the constant interaction kernel.
+   [BcsJump.heat_jump](../../lean/BcsJump.lean) concerns a heat-capacity
+   discontinuity and supplies neither gap equation.
+
+**Control.** Integrate the finite-cutoff kernel and solve for the ratio.
+At X = 1 the ratio differs from the weak-coupling limit. At X = 10⁴
+it tests the sign of γ, the factor of two and the use of a common
+coupling. A finite-cutoff equality to 3.528 is not the target.
+
+## Historical baseline
+
+The following assessments refer to PhysJS `57a9ecbc851952d539882400a7176926d2990d34`, toolchain `leanprover/lean4:v4.34.1`, Mathlib `v4.34.1` and Physlib `af484f78ee0701290595f8bf892b157b10d64940`. These pins identify the sources inspected for this study. For a different checkout use its manifest, dependency lockfile and CI evidence.
+
+A checked statement requires an executed build without `sorry` and an axiom audit allowing only `propext`, `Classical.choice` and `Quot.sound`. The kind and `covers` fields distinguish properties, reductions, limits, derivation steps and cross-checks. When a cross-check mentions two identifiers, the partner receives no second key merely by being named.
+
+**References nested in other statements**
 
 | Id | Where it already appears | What a standalone proof would add |
 |---|---|---|
@@ -28,7 +449,7 @@ A statement is real, in PhysJS's sense, when the proof has no `sorry` and `#prin
 
 The target is the encoded scalar, or the smallest settled identity that scalar actually states. The bridge framing (a duality, a consciousness claim, a dark sector) is left out unless the encoding is that claim. A proof of one part certifies that part. The coverage words are the design note's: `reduction`, `limit`, `derivation-step`, `property`, `cross-check`.
 
-Difficulty, against this checkout:
+Difficulty relative to the cited library snapshot follows these bands.
 
 | Band | Meaning |
 |---|---|
@@ -43,7 +464,7 @@ Buckets:
 
 | Bucket | Meaning |
 |---|---|
-| A | Provable now, from Mathlib and Physlib as they stand, by a new PhysJS lemma |
+| A | Derivable from the named library snapshot using a local lemma |
 | B | Provable after a named library gap is filled |
 | C | An owner or physics ruling has to fix the equation before a statement exists |
 | D | The written claim is a conjecture, an empirical number, or an unsolved problem. A fragment may still be formalizable |
@@ -193,7 +614,7 @@ for `k_B ≠ 0`. The catalog formula is that equality.
 ρ(T) = ρ₀ + α_SYK (m* k_B T) / (n_e e² ℏ)
 ```
 
-**Open question.** What, if anything, fixes `α_SYK`. Legros et al. 2019 report a coefficient of order 1 that depends on the material. Hartnoll 2015 reviews the phenomenology and does not derive a unique `α`. `ACTIVE.md` already lists the Hartnoll check as a judgment to record, not as a derivation.
+**Open question.** What, if anything, fixes `α_SYK`. Legros et al. 2019 report a coefficient of order 1 that depends on the material. Hartnoll 2015 reviews the phenomenology and does not derive a unique `α`. See the [source review](../research/Catalog-Judgments-Record.md#transport-and-scrambling) and the [material-specific comparison](../research/phase3-dataset-verification.md).
 
 **Difficulty.** The family is not one equation. **Bucket C.**
 
@@ -290,10 +711,14 @@ At first order, `δS = δ⟨K⟩` with modular Hamiltonian `K = −log ρ`. The 
 **Statement.** The encoded scalar, for `d = 4`, is
 
 ```
-R(p) = (4/√6) ℓ_P⁻² [1 + N₀ − 9 N₁ + 16 N₂ − 8 N₃]
+R_est(p) = (8/√6) ℓ_P⁻² [1 − N₀ + 9 N₁ − 16 N₂ + 8 N₃]
 ```
 
-The coefficients are a settled result of Benincasa–Dowker 2010. They are not an algebra one may choose.
+[Benincasa and Dowker (2010)](https://arxiv.org/abs/1001.2725), equations (2), (3) and (12),
+give the layer operator and the proposed continuum mean □φ − Rφ/2. With Nᵢ counting
+layer i+1 and discreteness scale ℓ = ℓ_P, evaluate B on the constant −2. Using −1
+would instead target R/2. A local estimator on one sprinkling is not an exact
+continuum curvature measurement.
 
 **Library.** No causal set, no Lorentzian sprinkling, no interval-abundance expansion.
 
@@ -521,7 +946,7 @@ and the encoded field is the half-sum. The id is contested. The lemma does not d
 d²u/dφ² + u = G M / h² + 3 G M u² / c²
 ```
 
-with `u = 1/r` and `0 ≤ e < 1`, the advance per radial period above the Newtonian `2π` is
+with `u = 1/r` and `0 < e < 1`, the leading weak-field advance per radial period above the Newtonian `2π` is
 
 ```
 Δφ = 6π G M / (a (1−e²) c²)
@@ -531,7 +956,7 @@ with `u = 1/r` and `0 ≤ e < 1`, the advance per radial period above the Newton
 
 **Difficulty.** Hard. **Bucket B.** The gap is the Schwarzschild orbit equation.
 
-**Negative control.** The Newtonian orbit, with the `3 G M u²/c²` term removed, gives advance `0`. The factor `2π` in place of `6π` is the closed ellipse, not the GR correction.
+**Negative control.** The Newtonian orbit, with the `3 G M u²/c²` term removed, gives advance `0`. The closed ellipse spans `2π` per radial cycle. Replacing `6π` by `2π` in the advance would give one third of the leading relativistic effect.
 
 **Left out.** The conversion from radians per orbit to arcseconds per century. That conversion is easy and is not the physics. The full numerical geodesic is a different instrument.
 
@@ -766,6 +1191,4 @@ Ranks 3 and 4 of the atlas table are a different list. This note does not insert
 | BE-62 | B | hard | `2π e^{−γ}`; gap is the gap-equation integral |
 | BE-63 | A | medium | polytropic prefactor; `ω₃⁰` stays symbolic |
 
-**Counts against this checkout.** A 22, B 5, C 5, D 8. Those four numbers are this triage. They are not a count of proofs, and they are not a milestone.
-
-Of the 22 in A, two are medium (BE-30, BE-63) and the rest are easy. Of the 5 in B, two are research-level (BE-31, BE-57) and three are hard (BE-52, BE-56, BE-62). The five C rows are BE-23, BE-39, BE-44, BE-45, BE-47. The eight D rows are BE-18, BE-25, BE-26, BE-36, BE-41, BE-46, BE-48, BE-49.
+Use the rows above as a feasibility assessment for the cited sources. For a coverage report, read the manifest through `upt atlas --verification --json`. Bucket membership gives neither a proof nor a physical validation.

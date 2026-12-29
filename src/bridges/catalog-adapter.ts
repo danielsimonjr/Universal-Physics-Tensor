@@ -1,6 +1,5 @@
 /**
- * Catalog adapter: ingests `BRIDGE_EQUATIONS` into the v0.7-p2 sparse
- * semantic catalog as `BridgeCell` values.
+ * Map catalog records to sparse `BridgeCell` values.
  *
  * A cell needs a `PhysicalScale` on at least one end, and the catalog's
  * `bridges` tuple names a scale on only part of the rows (the rest name a
@@ -162,8 +161,7 @@ function labelToScale(label: string): PhysicalScale | undefined {
 // ---------------------------------------------------------------------------
 
 /**
- * Pure mapper from `BridgeEquationEntry` (legacy catalog shape) to
- * `BridgeCell` (v0.7 typed Cell variant). Filters out entries whose
+ * Pure mapper from `BridgeEquationEntry` to `BridgeCell`. Filters out entries whose
  * `bridges: [from, to]` collapses to an identical source/target
  * (typically `['unknown', 'unknown']`) — those would fail the
  * legacy `addBridge` validation. The filtering decision is surfaced

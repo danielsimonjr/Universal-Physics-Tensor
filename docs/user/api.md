@@ -9,9 +9,9 @@ This page is the machine-generated index of every public export of the package r
 
 233 runtime exports of the package root, grouped by their `src/index.ts` section banner. The `atlas` namespace binding is its own section below.
 
-### Dimensional analyzer (Tier 4) — SI dimension propagation through bridge
+### Dimensional analysis of expression trees
 
-equations expressed as ExprNode trees. See src/dimensional/README.md. Every symbol re-exported in this block is `@public` — the consumer-facing dimensional/metric surface (stabilised in v0.3.0).
+Propagate SI dimensions through bridge equations. See src/dimensional/README.md.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -21,7 +21,7 @@ equations expressed as ExprNode trees. See src/dimensional/README.md. Every symb
 | `AmbiguousUnitError` | `class` | `export class AmbiguousUnitError extends UnitError {` | A unit expression has more than one reading. The readings have different dimensions. The error keeps the readings in codepoint order. As a result, the message does not change when a producer lists the readings in a different order. |
 | `CHARGE` | `const` | `export const CHARGE:        Dimension = { L: 0, M: 0, T: 1, I: 1, Theta: 0, N: 0, J: 0 };` | Electric charge, coulomb (ampere second). |
 | `DIMENSIONLESS` | `const` | `export const DIMENSIONLESS: Dimension = { L: 0, M: 0, T: 0, I: 0, Theta: 0, N: 0, J: 0 };` | Every base exponent zero: the dimension of a pure number or a dimensionless group. |
-| `DimensionMismatchError` | `class` | `export class DimensionMismatchError extends UPTError {` | Thrown by add/sub and equation-level checks when dimensions disagree. (Moved from src/dimensional/algebra.ts as part of the v0.2.0 UPTError refactor. Behavior unchanged.) |
+| `DimensionMismatchError` | `class` | `export class DimensionMismatchError extends UPTError {` | Thrown by add/sub and equation-level checks when dimensions disagree. |
 | `ENERGY` | `const` | `export const ENERGY:        Dimension = { L: 2, M: 1, T: -2, I: 0, Theta: 0, N: 0, J: 0 };` | Energy, joule (kilogram square metre per second squared). |
 | `ENTROPY` | `const` | `export const ENTROPY:       Dimension = { L: 2, M: 1, T: -2, I: 0, Theta: -1, N: 0, J: 0 };` | Entropy, joule per kelvin. |
 | `FORCE` | `const` | `export const FORCE:         Dimension = { L: 1, M: 1, T: -2, I: 0, Theta: 0, N: 0, J: 0 };` | Force, newton (kilogram metre per second squared). |
@@ -38,7 +38,7 @@ equations expressed as ExprNode trees. See src/dimensional/README.md. Every symb
 | `add` | `function` | `export function add(a: Dimension, b: Dimension): Dimension {` | Dimensional sum: requires equal dimensions, else throws `DimensionMismatchError`. |
 | `convertValue` | `function` | `export function convertValue(raw: string, target: string, temperature: TemperatureReading = 'absolute'): ConvertedValue {` | Convert `raw` (`<number>[unit]`) into `target` (a unit expression). A bare number is taken to be in `target` already. The dimensions must agree.  The magnitude, the unit scales and the target scale are multiplied as exact rationals and rounded once, so `1 g/cm^3` in `kg/m^3` is 1000. An affine target (`degC`, `degF`) is read with the same `temperature` as the source. |
 | `divide` | `function` | `export function divide(a: Dimension, b: Dimension): Dimension {` | Quotient of two dimensions: exponents subtract per base. |
-| `equals` | `function` | `export function equals(a: Dimension, b: Dimension): boolean {` | True iff two dimensions have equal exponents on every base, within `EXPONENT_TOL` so floating-point round-off in fractional exponents does not read as unequal.  Unrolled over the 7 bases (no iterator / dynamic-key access) and short-circuiting — `equals` is on the hot path (every `add`/`subtract`, and `format`'s named-dimension scan calls it per entry). Stays distinct from `linkage.ts`'s exact `dimEqual`: this one is tolerant by design (the v0.20 fractional-power round-off fix), so they are NOT the same predicate. |
+| `equals` | `function` | `export function equals(a: Dimension, b: Dimension): boolean {` | True iff two dimensions have equal exponents on every base, within `EXPONENT_TOL` so floating-point round-off in fractional exponents does not read as unequal.  Unrolled over the 7 bases (no iterator / dynamic-key access) and short-circuiting — `equals` is on the hot path (every `add`/`subtract`, and `format`'s named-dimension scan calls it per entry). Stays distinct from `linkage.ts`'s exact `dimEqual` to tolerate round-off in fractional powers. |
 | `format` | `function` | `export function format(d: Dimension): string {` | Format a `Dimension` for human display.  Strategy: 1. If `d` matches a named SI dimension exactly, return e.g. "[energy]". "dimensionless" is rendered as "[1]" for compactness. 2. Otherwise emit the bracketed product form, e.g. "[M L^2 T^-2]". Bases with exponent 0 are omitted; exponent 1 is written without "^1". |
 | `inferDimensionForBridge` | `function` | `export function inferDimensionForBridge(` | Infer the SI dimension of a bridge expression and cross-check it against the catalog record when that record declares one. |
 | `multiply` | `function` | `export function multiply(a: Dimension, b: Dimension): Dimension {` | Product of two dimensions: exponents add per base. |
@@ -47,11 +47,11 @@ equations expressed as ExprNode trees. See src/dimensional/README.md. Every symb
 | `subtract` | `function` | `export function subtract(a: Dimension, b: Dimension): Dimension {` | Dimensional difference: requires equal dimensions, else throws `DimensionMismatchError`. |
 | `validate` | `function` | `export function validate(expr: ExprNode): ValidationResult {` | Validate a single scalar/tensor `ExprNode`: infer its dimension and collect any consistency violations. `ok` is true iff a dimension was inferred and no error-severity violations were raised. The hot path for the whole suite. |
 | `validateEquation` | `function` | `export function validateEquation(lhs: ExprNode, rhs: ExprNode): ValidationResult {` | Validate an equation `lhs = rhs`: both sides must infer a dimension, the two dimensions must match, and free-index valence must agree (so a tensor = scalar is caught even when units match). Returns the combined `ValidationResult`. |
-| `validateInverseMetricPair` | `function` | `export function validateInverseMetricPair(` | Opt-in symbolic InverseMetricInconsistencyWarning check. Given a lower/upper metric pair, returns a deduplicated (at most one) warning- severity Violation set. v0.3.5 §7. (Deliberately not folded into validate() — that is the hot path for the whole test suite.) |
+| `validateInverseMetricPair` | `function` | `export function validateInverseMetricPair(` | Opt-in symbolic InverseMetricInconsistencyWarning check. Given a lower/upper metric pair, returns a deduplicated (at most one) warning- severity Violation set. Call separately from validate() when both metrics are available. |
 
-### Adjudication ledger — human verdicts on discovery-funnel identification
+### Adjudication of proposed quantity identifications
 
-hypotheses (review memory the funnel must not re-surface as fresh). Precedent: SOURCE_ALIAS_DISPOSITIONS/AliasDisposition above is the repo's other reviewable judgment registry, and is index-exported the same way.
+Match candidates against recorded human verdicts so a reviewed identification can be recognized when it recurs.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -60,9 +60,9 @@ hypotheses (review memory the funnel must not re-surface as fresh). Precedent: S
 | `annotateAdjudications` | `function` | `export function annotateAdjudications(` | Attach each candidate's recorded verdict, if any. A pure map: preserves order and length, and leaves candidates without a ledger entry untouched (no `adjudication` key added).  The discovery funnel's candidate pool is NOT guaranteed to be kebab-case slugs (`candidates` command sources plain quantity names like `A` or `impact_parameter` straight off `BridgeEdge`/canonical governing sets) — `candidateId` intentionally THROWS on those (the `~`-collision guard, see its docstring). A non-slug name can never be a ledger key (every `ADJUDICATIONS` entry is a valid slug), so such candidates are pre-filtered out of lookup rather than routed through the throwing path. |
 | `candidateId` | `function` | `export function candidateId(a: string, b: string): string {` | Stable identity for an identification hypothesis: the two quantity names, sorted, joined with `~`. Deliberately excludes score/verdict/dimension so ids survive funnel-internal changes. NOT rename-proof: a quantity rename (alias disposition) must update `ADJUDICATIONS` in the SAME commit — the calibration benchmark's seed-resolution test enforces this. |
 
-### v0.5.1 — canonical flat CODATA 2022 / SI-defined constants (PC-1).
+### CODATA 2022 and SI constants
 
-Single source of truth across numerical, dimensional, and bridge layers. See src/core/constants.ts and docs/planning/v0.5.1-Implementation-Plan.md.
+The numerical, dimensional and bridge layers share src/core/constants.ts. See docs/archive/planning/v0.5.1-Implementation-Plan.md for the source conventions.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -77,15 +77,15 @@ Single source of truth across numerical, dimensional, and bridge layers. See src
 | `H_SI` | `const` | `export const H_SI = 6.62607015e-34;` | Planck constant (J·s). Exact SI definition since 2019. |
 | `K_B_SI` | `const` | `export const K_B_SI = 1.380649e-23;` | Boltzmann constant (J/K). Exact SI definition since 2019. |
 | `L_P_SI` | `const` | `export const L_P_SI = codata('planckLength');` | Planck length √(ℏG/c³) (m). CODATA 2022. |
-| `M_E_SI` | `const` | `export const M_E_SI = codata('electronMass');` | Electron mass (kg), CODATA 2022. Added for the v0.11 namespacing gate's criterion-3 pin (λ_T of an electron at the Hawking temperature — see the Adam vet A-5). |
+| `M_E_SI` | `const` | `export const M_E_SI = codata('electronMass');` | Electron mass (kg), CODATA 2022. The thermal-wavelength example at the Hawking temperature uses this mass (Adam vet A-5). |
 | `M_P_SI` | `const` | `export const M_P_SI = codata('planckMass');` | Planck mass √(ℏc/G) (kg). CODATA 2022. |
-| `M_SUN_SI` | `const` | `export const M_SUN_SI = 1.989e30;` | Solar mass (kg). IAU 2015 nominal value rounded to the repo-conventional literal (used by the BE-42 docstring, the bridge-gradient tests, and the v0.8.0 calibration edges). |
+| `M_SUN_SI` | `const` | `export const M_SUN_SI = 1.989e30;` | Solar mass (kg). IAU 2015 nominal value rounded to the repo-conventional literal (used by the BE-42 docstring, the bridge-gradient tests, and the calibration edges). |
 | `PhysicalConstants` | `const` | `export const PhysicalConstants = {` | Physical constants used in computations: a projection of `core/constants.ts`, the one owner of the values. |
 | `T_P_SI` | `const` | `export const T_P_SI = codata('planckTime');` | Planck time √(ℏG/c⁵) (s). CODATA 2022. |
 
-### v0.7 Proposal 1 — Intelligent Index layer (UniversalIndex + Axes
+### Intelligent Index layer
 
-LabeledTensor wrapper). Per Decision #10, 10 public symbols. MergedLabels<L,R> and canonicalLabelOrder stay @internal.
+`UniversalIndex` identifies an axis. Share indices from `Axes` across `LabeledTensor` instances to specify which axes to contract.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -98,12 +98,12 @@ LabeledTensor wrapper). Per Decision #10, 10 public symbols. MergedLabels<L,R> a
 | `IndexNameMismatchError` | `class` | `export class IndexNameMismatchError extends UPTError {` | Thrown by `contract` when both operands carry the same index `name` and those occurrences do not all share one `UniversalIndexId`.  Decision #3 matches by id. A second `makeIndex` call with the same name is a different index. Returning the outer product hid that: the caller who meant one index got a higher-rank tensor and no ids. The error names every id. Distinct names stay an outer product. |
 | `LabeledTensor` | `class` | `export class LabeledTensor<` | Engine-agnostic wrapper carrying physics-axis-tagged metadata over an opaque `EngineTensor`. Two `LabeledTensor`s contract over shared `UniversalIndexId` values; non-shared ids become the result's free axes.  Construction enforces `Object.keys(labels).length === tensor.shape.length`. |
 | `LabeledTensorConstructionError` | `class` | `export class LabeledTensorConstructionError extends UPTError {` | Thrown by the `LabeledTensor` constructor when the labels record doesn't agree with the underlying tensor's rank (`Object.keys(labels).length !== tensor.shape.length`). |
-| `RankPreservationError` | `class` | `export class RankPreservationError extends UPTError {` | Thrown by `reshape` when the requested shape would change the tensor rank. v0.7.0 allows only axis-by-axis size change; rank-changing reshape is deferred to v0.8.0+ (`mergeAxes` / `splitAxis` helpers). |
+| `RankPreservationError` | `class` | `export class RankPreservationError extends UPTError {` | Thrown by `reshape` when the requested shape would change the tensor rank. Use `mergeAxes` to combine axes or `splitAxis` to divide an axis. |
 | `makeIndex` | `function` | `export function makeIndex<Axis extends AxisName>(` | Factory: construct a fresh `UniversalIndex<Axis>` with a freshly generated UUID. Each call returns a NEW identity — two consecutive `makeIndex('scale', 'quantum')` calls produce two distinct `UniversalIndex` values. `LabeledTensor.contract` throws `IndexNameMismatchError` and names both ids (Decision #3). It does not treat that pair as an outer product.  For stable consumer-facing identities, use the `Axes` registry (`src/core/axes-registry.ts`) — `Axes.scale.quantum` is the same reference across all import sites. |
 
-### The catalog rows of `data/bridge-catalog.json`, in id order.
+### Bridge catalog entries
 
-`BridgeEquationEntry` is a different shape from the runtime `BridgeEquation` interface above: the entry is the catalog's record of an equation (status, known issues, references, dependencies), while `BridgeEquation` describes a runtime bridge between two tensor regimes.
+`BridgeEquationEntry` holds a catalog record with its status, known issues, references and dependencies. `BridgeEquation` describes a runtime bridge between two tensor regimes.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -134,7 +134,7 @@ Textbook physics equations bridges are validated against. Multi-fidelity (L0 dim
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `CANONICAL_BY_ID` | `const` | `export const CANONICAL_BY_ID: Readonly<Record<string, CanonicalEquation>> =` | Id → entry. |
-| `CANONICAL_EQUATIONS` | `const` | `export const CANONICAL_EQUATIONS: readonly CanonicalEquation[] = [` | Every canonical equation in the registry. The L1 entries are grouped by physics domain (relativity / EM / thermo / atomic / …); the former `l1-gravity-thermo` and `l1-quantum-em` batch files were folded into these domain-named modules in the 2026-06-22 god-file split. |
+| `CANONICAL_EQUATIONS` | `const` | `export const CANONICAL_EQUATIONS: readonly CanonicalEquation[] = [` | Every canonical equation in the registry. The L1 entries are grouped by physics domain, including relativity, electromagnetism and thermodynamics. |
 | `CANONICAL_TENSOR_CONFIG` | `const` | `export const CANONICAL_TENSOR_CONFIG: TensorConfig = {` | A `TensorConfig` whose axes cover every regime the canonical registry uses, so `seedCanonicalLaws` never trips axis-membership validation. The scale, force and symmetry lists are the tensor's own unions (`PhysicalScale`, `Force`, `Symmetry`), written here because the canonical layer may not import the composition layer's axis registry (`layer:check`); `tests/composition/axes.test.ts` compares them to that registry so the two cannot drift apart. The information measures are the tensor's camelCase vocabulary (`InformationMeasure`). |
 | `bridgesWithoutCanonicalPartner` | `function` | `export function bridgesWithoutCanonicalPartner(): string[] {` | Catalog bridges with NO canonical correspondence partner yet — the explicit, logged coverage gap (review finding F2). Sorted by numeric id. The count is pinned by a test so shrinking it (adding a partner) is a deliberate act. |
 | `canonicalByDomain` | `function` | `export function canonicalByDomain(` | Every entry in `domain`. |
@@ -143,9 +143,9 @@ Textbook physics equations bridges are validated against. Multi-fidelity (L0 dim
 | `partneredBridgeIds` | `function` | `export function partneredBridgeIds(): Set<string> {` | Catalog bridge ids (string form) that at least one canonical entry names as a `partnerBridges` / `restatesBridge` correspondence. |
 | `seedCanonicalLaws` | `function` | `export function seedCanonicalLaws(t: UniversalTensor): number {` | Seed every canonical equation into `t`'s L-layer. Returns the count added. |
 
-### The standard-physics counterpart: the canonical L-layer projected into the
+### Canonical graph
 
-composition-graph edge vocabulary, so the discovery/analysis funnel can run on textbook physics ALONE (bridges excluded). See `composition/canonical-graph`.
+Use the canonical graph to run the analysis on textbook equations alone. See `composition/canonical-graph` for the projection into edges.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -153,15 +153,17 @@ composition-graph edge vocabulary, so the discovery/analysis funnel can run on t
 | `CANONICAL_GRAPH` | `const` | `export const CANONICAL_GRAPH: readonly BridgeEdge[] = canonicalToEdges();` | The standard-physics composition graph: every canonical equation as an `established` `law` edge. The bridge-free counterpart to `CATALOG_GRAPH`. |
 | `canonicalToEdges` | `function` | `export function canonicalToEdges(` | Project canonical equations into composition-graph edges (defaults to the full registry). See the module docstring for the modelling decisions. |
 
-### The composition graph is the relation projection of the catalog.
+### Catalog graph
+
+Each edge represents a relation drawn from the bridge catalog.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `CATALOG_GRAPH` | `const` | `export const CATALOG_GRAPH: readonly BridgeEdge[] = catalogRelations().map(buildEdge);` | Every catalog relation as a graph edge, in catalog order. |
 
-### The confrontation registry: every committed confrontation of
+### Confrontation registry
 
-`data/bridge-catalog.json`, the single lookup surface for `upt confront`.
+Look up the comparisons in `data/bridge-catalog.json` that supply `upt confront`.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -172,29 +174,29 @@ composition-graph edge vocabulary, so the discovery/analysis funnel can run on t
 | `rigorDistribution` | `function` | `export function rigorDistribution(): Record<RigorTier, number> {` | Count of confrontations by rigor tier. |
 | `runConfrontation` | `function` | `export function runConfrontation(bridgeId: number): ConfrontationOutcome \| undefined {` | Run one confrontation, or `undefined` when the id has none. |
 
-### v0.7 Proposal 2 — Sparse semantic catalog (flux rules + adapter).
+### Sparse semantic catalog
 
-Per Decision #9, only the consumer-facing types are re-exported; FluxRule / FluxRuleKind / FluxRuleResult stay @internal.
+Map catalog entries to cells and inspect rule violations before storing them.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `CatalogIngestionError` | `class` | `export class CatalogIngestionError extends Error {` | Thrown by `ingestCatalog` when Rule 1 reports any errors. The caller can inspect `report` for per-entry diagnostics. |
-| `FluxViolationError` | `class` | `export class FluxViolationError extends Error {` | Thrown from `UniversalTensor.addCell` (Phase 2) when a Rule 2 (L/B/E coordinate-matching) violation fires. Rule 2 is ERROR-tier: a `BridgeCell` with `source === target`, a `LawCell` with empty `scales × forces`, or an `EmergenceCell` with `indices.length < 2` fail-atomic.  Rule 3 (Causality) is ERROR-tier as of v0.10.0 (user decision 2026-06-11, promoted from the v0.7 WARNING tier after verifying the live 23-cell submittable catalog has zero reverse arrows): a `BridgeCell` whose source scale is COARSER than its target (reverse of the canonical emergence direction) now fail-atomics. Suppression for a deliberate reverse bridge goes through the `causalityWhitelist` (entries earn their place via design review). |
-| `catalogToCells` | `function` | `export function catalogToCells(` | Pure mapper from `BridgeEquationEntry` (legacy catalog shape) to `BridgeCell` (v0.7 typed Cell variant). Filters out entries whose `bridges: [from, to]` collapses to an identical source/target (typically `['unknown', 'unknown']`) — those would fail the legacy `addBridge` validation. The filtering decision is surfaced via the `unsubmitted` array in `CatalogIngestionReport`. |
+| `FluxViolationError` | `class` | `export class FluxViolationError extends Error {` | Thrown when `UniversalTensor.addCell` rejects a cell before modifying storage. Coordinate checks reject a bridge with identical endpoints, a law with empty `scales × forces` or an emergence with fewer than two indices.  The causality rule rejects bridges from coarser to finer scales unless the reviewed `causalityWhitelist` permits the direction (2026-06-11 decision). |
+| `catalogToCells` | `function` | `export function catalogToCells(` | Pure mapper from `BridgeEquationEntry` to `BridgeCell`. Filters out entries whose `bridges: [from, to]` collapses to an identical source/target (typically `['unknown', 'unknown']`) — those would fail the legacy `addBridge` validation. The filtering decision is surfaced via the `unsubmitted` array in `CatalogIngestionReport`. |
 | `ingestCatalog` | `function` | `export function ingestCatalog(` | Strict catalog ingestion: two-pass collect-then-commit per Decision #11. If Rule 1 reports any errors, throws `CatalogIngestionError(report)` and the tensor is untouched. Otherwise calls `tensor.addCell` for each filterable candidate. |
 | `ingestionReportToFluxReport` | `function` | `export function ingestionReportToFluxReport(` | Bridge-level FluxReport summary, derived from a `CatalogIngestionReport`. Used by consumers that want the flux-rule report shape rather than the catalog-specific report. |
 | `scanCatalog` | `function` | `export function scanCatalog(` | Best-effort catalog scan: builds candidates, runs Rule 1 per entry, returns a `CatalogIngestionReport`. Does NOT mutate any tensor and does NOT throw. |
 
-### v0.11 — namespacing gate (Option D: name-collision rule + dispositions)
+### Source-name collisions and alias dispositions
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
-| `CompositionAliasError` | `class` | `export class CompositionAliasError extends Error {` | Composition refused: the composed sources would contain a duplicate quantity NAME across operands without a recorded disposition (v0.11 namespacing gate, Option D — pure name-collision rule per the Adam vet A-1: object identity cannot distinguish wrong-physics aliasing from deliberate sharing). |
+| `CompositionAliasError` | `class` | `export class CompositionAliasError extends Error {` | The operands share a source name without a recorded disposition. Object identity alone cannot distinguish accidental aliasing from deliberate sharing (Adam vet A-1). |
 | `SOURCE_ALIAS_DISPOSITIONS` | `const` | `export const SOURCE_ALIAS_DISPOSITIONS: Readonly<` | Registered alias dispositions, keyed by composed id (`first.id>>second.id`) — judgments live in reviewable registry data, mirroring {@link QUANTITY_IDENTIFICATIONS} (vet A-6.2). |
 
-### v0.8.0 — Composition graph (graph-lite Quantity/BridgeEdge/composeEdges
+### Composition graph and edge composition
 
-beside the catalog; see docs/planning/v0.8.0-Design.md). The operator is `composeEdges`, NOT `compose` — `compose` is the v0.7 Cell factory above.
+Use `composeEdges` to chain relations. Use `compose` to populate a tensor from cells. See docs/archive/planning/v0.8.0-Design.md for the graph contract.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -202,17 +204,17 @@ beside the catalog; see docs/planning/v0.8.0-Design.md). The operator is `compos
 | `CompositionJunctionError` | `class` | `export class CompositionJunctionError extends Error {` | Composition failed: no junction quantity matched. |
 | `DomainViolationError` | `class` | `export class DomainViolationError extends Error {` | Evaluation refused: the inputs fall outside the relation's validity domain. The error lists only the conditions that failed, each with the input keys it reads and their values; the message is rendered from them, so it cannot name a condition the check did not run.  Honest deviation from design D-3's "domain-incompatible at compose time": domain predicates are opaque functions, so incompatibility is detectable only at evaluation. This error is thrown by `evaluateEdge`, by a catalog evaluator, and by composed edges internally, not by `composeEdges`. |
 | `M_SUN_KG` | `const` | `export const M_SUN_KG = M_SUN_SI;` | Solar mass in kilograms. The same value as {@link M_SUN_SI}. |
-| `QUANTITY_IDENTIFICATIONS` | `const` | `export const QUANTITY_IDENTIFICATIONS: readonly QuantityIdentification[] = [` | Registered identifications (v0.8.0 CT-1). Each entry is a physics judgment intended for review — see CONTRIBUTING.md. |
+| `QUANTITY_IDENTIFICATIONS` | `const` | `export const QUANTITY_IDENTIFICATIONS: readonly QuantityIdentification[] = [` | Registered quantity identifications. Each entry is a physics judgment intended for review — see CONTRIBUTING.md. |
 | `composeEdges` | `function` | `export function composeEdges(` | Compose two edges into a new edge (sequential composition through a shared quantity). See module docs for the definedness conditions.  The composed edge's `sources` are `first.sources` followed by `second`'s remaining (non-junction) sources; `kind` is `'law'` only when both operands are laws; `beId` is null (a derived relation has no single catalog row). |
 | `consistencyRatio` | `function` | `export function consistencyRatio(` | Domain-checked quotient `a(inputs) / b(inputs)` of two edges sharing source quantities. Throws {@link DomainViolationError} if either edge's validity domain rejects the inputs. |
 | `evaluateEdge` | `function` | `export function evaluateEdge(` | Domain-checked evaluation: throws {@link DomainViolationError} when `inputs` violate `edge.domain`, otherwise returns `edge.evaluate`. An alias is copied onto its source name first. An unset coefficient throws {@link CoefficientUnsetError} instead of a monomial times 1. |
 | `minConfidence` | `function` | `export function minConfidence(` | Confidence demotion: the min of the two grades on the ordering established > speculative > highly-speculative. |
-| `regimesDiffer` | `function` | `export function regimesDiffer(` | Graph-native membership criterion primitive (v0.8.0 G-2): two attribute sets "differ" iff at least one registry axis is stated on BOTH sides with different values. Axes stated on only one side are inconclusive and do not count as a difference. The axes are the registry's (`AXES`), so an axis added there is read here.  A bridge is an edge whose endpoint quantities differ; a law is an edge whose endpoints share all mutually-stated attributes. |
+| `regimesDiffer` | `function` | `export function regimesDiffer(` | Graph membership criterion. Two attribute sets "differ" iff at least one registry axis is stated on BOTH sides with different values. Axes stated on only one side are inconclusive and do not count as a difference. The axes are the registry's (`AXES`), so an axis added there is read here.  A bridge is an edge whose endpoint quantities differ; a law is an edge whose endpoints share all mutually-stated attributes. |
 | `validityDomain` | `function` | `export function validityDomain(` | The validity domain a condition states, in the catalog's condition grammar (`v > 0 and abs(x) < 1`; `true` for none). The predicate, the description and the violations are all read from that one text. `names` lists the hyphenated quantity names the condition reads beyond the registered ones; registered constants are bound. `declared` lists the constant names the condition may take as inputs (a relation's own sources). |
 
-### Exact bridge gradients over the symbolic RHS AST, through MathTS
+### Gradients of symbolic bridge expressions
 
-compileScalarGradient (faithful encodings only).
+MathTS `compileScalarGradient` differentiates the encoded right-hand side. Check that the expression represents the input dependence you need.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -225,13 +227,13 @@ compileScalarGradient (faithful encodings only).
 | `bridgeGradientAST` | `function` | `export function bridgeGradientAST(` | Differentiate a scalar bridge RHS AST with respect to one symbol through MathTS `compileScalarGradient`. Every symbol other than `varName` is resolved to a constant (caller `bindings`, then {@link NAMED_CONSTANTS}, then numeric literal); the `bindings` must contain `varName` (its value sets the point of evaluation). |
 | `bridgeGradientASTById` | `function` | `export function bridgeGradientASTById(` | Convenience wrapper around {@link bridgeGradientAST} that looks the RHS AST up by catalog bridge id. `bridgeId` accepts a number, `'42'`, or `'BE-42'`.  Throws if the id has no encoded RHS in {@link BRIDGE_RHS_BY_ID} (e.g. BE-51/52, which are closed-form evaluators without an AST). If the bridge's RHS is not in the differentiable scalar grammar (a tensor, integral or curvature encoding), the delegated `bridgeGradientAST` throws the "unsupported node kind" error — use {@link astDifferentiableBridgeIds} to discover which ids are AD-eligible. |
 
-### Numerical-contraction backend (v0.3.5+). See docs/planning/v0.3.5-Design.md
+### Numerical-contraction backend
 
-and docs/planning/v0.4.0-Implementation-Plan.md (v0.4.0 additions below). Every symbol below is `@public` — the consumer-facing (TensorJS) surface. `MathTSEngine` is intentionally NOT re-exported here. It is reachable only via the `universal-physics-tensor/numerical/mathts-engine` subpath. The MathTS packages are required dependencies.
+Import `MathTSEngine` from `universal-physics-tensor/numerical/mathts-engine`. The MathTS packages are required dependencies. See docs/archive/planning/v0.3.5-Design.md and docs/archive/planning/v0.4.0-Implementation-Plan.md for the numerical contract.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
-| `DuplicateCoordinateWarning` | `class` | `export class DuplicateCoordinateWarning extends Error {` | Emitted (not thrown) via `process.emitWarning` when a covariant-derivative's `wrt` coordinate label collides with an existing free index of the operand and the env var `UPT_ALLOW_COORD_SHADOW=1` has opted in to downgraded handling. By default the collision throws `MetricSignatureError` (soundness over friendliness — silent wrong results are the worst failure mode).  Lives here (dimensional/errors.ts) rather than numerical/index.ts to avoid a dimensional → numerical import cycle; re-exported from numerical/index.ts for the public API surface per v0.4.0-Implementation-Plan Task 13.  A plain `class extends Error` under the ES2022 target: `instanceof` holds without a prototype reset. |
+| `DuplicateCoordinateWarning` | `class` | `export class DuplicateCoordinateWarning extends Error {` | Emitted (not thrown) via `process.emitWarning` when a covariant-derivative's `wrt` coordinate label collides with an existing free index of the operand and the env var `UPT_ALLOW_COORD_SHADOW=1` has opted in to downgraded handling. By default the collision throws `MetricSignatureError` (soundness over friendliness — silent wrong results are the worst failure mode).  The dimensional layer owns this warning to avoid a dependency cycle. The numerical entry point re-exports it.  A plain `class extends Error` under the ES2022 target: `instanceof` holds without a prototype reset. |
 | `EngineCapabilityError` | `class` | `export class EngineCapabilityError extends NumericalBackendError {` | Thrown when a TensorEngine method required for an operation is not implemented by the active engine. Call `hasAutogradSupport(engine)` before invoking AD methods to avoid this error. |
 | `NumericalBackendError` | `class` | `export class NumericalBackendError extends UPTError {` | Error type thrown by the numerical-contraction backend. Subclass of `UPTError` so consumers can discriminate UPT-source errors with `instanceof`. |
 | `evaluateCovariantEikonalNumerical` | `function` | `export async function evaluateCovariantEikonalNumerical(` | Covariant-eikonal method, used by catalog relation be-37.  Returns: - `eikonalResidual`: the computed relative residual of g^μν p_μ p_ν on the null wave-covector (~machine-ε; confirms the null construction). - `shapiroDelaySec`: GL4-integrated coordinate-time delay relative to the flat-space straight-line transit, in seconds.  **Algorithm — null geodesic in Schwarzschild via GL4.**  1. Schwarzschild radius `r_s = 2GM/c²`. Domain guard `R_near_m > r_s` (else the photon path crosses the event horizon). 2. Set initial state at `(t=0, r=R_far_m, θ=π/2, φ=0)`. Affine-parameter normalization `p_t = −c²` → `dt/dτ = 1/(1−r_s/r) ≈ 1` far from the horizon (τ ≈ coord time). Set `p_θ = 0` (motion confined to equatorial plane), `p_φ = b_m · c` (Killing-vector angular momentum corresponding to flat-limit impact parameter `b_m`). 3. Solve `p_r` from the null condition `g^μν p_μ p_ν = 0` at the initial point, take the negative root (inward motion: `dr/dτ < 0` since `dr/dτ = g^rr p_r = (1−r_s/r) p_r`). 4. Integrate via `integrateGeodesicGL4` for `tauMax` chosen to overshoot `r = R_near_m` (safety factor 1.5 on the flat-space transit time). 5. Walk snapshots; find the first index where `r ≤ R_near_m`. Linearly interpolate `t` between the bracketing snapshots to land exactly on `r = R_near_m`. Take that `t` as the geodesic coord-time transit. 6. Flat-space reference: for a straight-line null ray with impact parameter `b`, time to go from `r_far` to `r_near` (single leg, no closest-approach crossing) is `(√(r_far²−b²) − √(r_near²−b²))/c`. For `b = 0` (default) this reduces to `(R_far − R_near)/c`. 7. `shapiroDelaySec = t_geodesic − t_flat`.  **Sign convention.** Shapiro delay is positive (light slowed by the gravitational potential). A negative result indicates an integration or reference-frame bug.  **Impact parameter `b_m`.** Default `0` (radial). The radial delay agrees with the exact form to 1e-6 relative at the derived step count. A non-zero `b_m` must give a transverse crossing of `R_near_m`: `b_m ≤ R_near_m` and a crossing cosine of at least 0.01. The ray turns at `r_min ≈ b − r_s/2`, so `b_m = R_near_m` is tangent and is refused. |
@@ -244,9 +246,7 @@ and docs/planning/v0.4.0-Implementation-Plan.md (v0.4.0 additions below). Every 
 | `integrateGeodesicGL4` | `function` | `export function integrateGeodesicGL4(` | GL4 symplectic integrator on the canonical (x, p) geodesic Hamiltonian.  H(x, p) = ½ g^{μν}(x) p_μ p_ν  Each accepted step is MathTS `gaussLegendre4` on the geodesic Hamiltonian. Adaptive step-halving stays here. `onStep` reads that step's `iterations`. with **adaptive step-halving on Picard non-convergence** (Adam+Eve I4, replaces the single-retry R8): if Picard fails at step size h, retry at h/2, h/4, … down to `hMin` (default `h · 1e-9`); throw `GL4ConvergenceError` with a diagnostic message only when h_min is also exhausted.  Symplecticity (preservation of ω = dp_μ ∧ dx^μ) is a property of the Butcher tableau, not of the inner Picard solver — see Sanz-Serna 1988, Hairer/Lubich/Wanner §II.1. Hamiltonian drift over long integrations is bounded; for non-resonant systems it remains O(h^p) over exponentially long times (`p = 4` for GL4).  **Domain guard.** If `domainMinRadius` is provided and `initialState.x[1]` (radial coordinate) is below the bound, throws `NumericalBackendError` synchronously with a `/domain/i`-matching message. The mid-trajectory domain crossing is not checked here — callers needing that supply a `gInverseFn` that throws on out-of-domain input.  **Units.** The integrator is metric-agnostic — units follow the units of the supplied `gInverseFn` and `initialState`. For UPT's canonical SI Schwarzschild applications (the covariant-eikonal method used by catalog relation be-37, and the perihelion method used by catalog relation be-52): - `initialState.x` — `(t, r, θ, φ)` in **(s, m, rad, rad)** (SI). - `initialState.p` — covariant 4-momentum `p_μ = g_μν v^ν` in **(J·s, kg·m, kg·m², kg·m²)** under the affine normalization `p_t = −c²` used by `evaluateCovariantEikonalNumerical`. - `tauMax` — affine-parameter (proper-time for timelike, coordinate- time-like for the null normalization) extent in **seconds** under the covariant-eikonal method's convention (catalog relation be-37); **dimensionless** if the caller chose geometric units. The integrator does not enforce a choice. - `domainMinRadius` — radial coordinate lower bound in the same length units as `initialState.x[1]` (typically **metres** for SI). |
 | `setActiveEngine` | `function` | `export function setActiveEngine(engine: TensorEngine): void {` | Set the process-wide active TensorEngine. Wraps the engine in a resolved Promise to match the async getActiveEngine contract. |
 
-### Phase 1 — string → dimensional ExprNode parser + single-unknown dimensional
-
-inference (the front-end to the physics AST).
+### Parsing expressions and inferring one unknown dimension
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -255,9 +255,9 @@ inference (the front-end to the physics AST).
 | `parsePhysics` | `function` | `export async function parsePhysics(` | Parse physics text to a dimensional `ExprNode` + its inferred dimension. The single public string→`ExprNode` entry point. |
 | `substituteSymbolDim` | `function` | `export function substituteSymbolDim(node: ExprNode, name: string, dim: Dimension): ExprNode {` | Rebuild `node`, replacing the dimension of every `symbol` named `name` with `dim`. Walks the scalar arms (`symbol`/`op`/`transcendental`/`abs`); other arms are returned unchanged (they do not occur in parsed scalar expressions). |
 
-### v0.14 G-9 increment 2 — geometrized-units boundary adapters. Convert a scalar
+### Geometrized units
 
-between SI and geometrized (G = c = 1) units, driven by its `Dimension` exponent vector (factor G^M·c^(T−2M)). For consumers running the GR pipeline in geometrized units; the default-pipeline migration is a later increment.
+Convert a scalar between SI and geometrized units (G = c = 1). The dimension exponents determine the conversion factor G^M·c^(T−2M).
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -266,26 +266,26 @@ between SI and geometrized (G = c = 1) units, driven by its `Dimension` exponent
 | `geometrizedFactor` | `function` | `export function geometrizedFactor(dim: Dimension): number {` | The single SI→geometrized conversion factor for `dim`: `G^M · c^(T − 2M)` (only the mass and time exponents enter). Shared by `toGeometrized` / `fromGeometrized` so the round-trip is a clean inverse. A nonzero I/Θ/N/J exponent throws `NonGeometrizableDimensionError` BEFORE any factor is computed. |
 | `toGeometrized` | `function` | `export function toGeometrized(valueSI: number, dim: Dimension): number {` | SI → geometrized (G = c = 1). |
 
-### v0.10.0 — Phase-D enumeration + uncertainty propagation (T3/T4)
+### Enumerating compositions and propagating uncertainty
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
-| `REGISTERED_COMPOSITION_IDS` | `const` | `export const REGISTERED_COMPOSITION_IDS: ReadonlySet<string> = new Set([` | The pre-registered composed ids (the CT-* set at v0.10.0). CT-1b's 3-edge chain appears pairwise as its two links. |
+| `REGISTERED_COMPOSITION_IDS` | `const` | `export const REGISTERED_COMPOSITION_IDS: ReadonlySet<string> = new Set([` | The registered composition ids (CT-*). CT-1b's 3-edge chain appears pairwise as its two links. |
 | `enumerateCompositions` | `function` | `export function enumerateCompositions(` | Enumerate all valid ordered pairwise compositions over `edges`.  A table refusal is not in this report. {@link enumerateCompositionsWithRefusals} returns the same report plus that list. |
 | `propagateUncertainty` | `function` | `export function propagateUncertainty(` | Propagate independent 1σ input uncertainties through an edge.  `sigmas` keys are source-quantity names; inputs absent from `sigmas` (or with σ = 0) contribute no variance but still get a partial. The central value is domain-checked (`evaluateEdge`); the stencil evaluations use the raw evaluator — a ±h step that exits the validity domain near its boundary would otherwise poison the derivative with a thrown error rather than a number.  `opts.bound` is the only way this function's output can differ from its pre-Sprint-2 output: omit it and every field is byte-identical, including the absence of `bound` on the result. |
 
-### v0.8.0 — Bridge-membership criterion + negative catalog (G-2 / P-4)
+### Bridge membership and the negative catalog
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
-| `REJECTED_BRIDGE_ADJUDICATIONS` | `const` | `export const REJECTED_BRIDGE_ADJUDICATIONS: ReadonlyArray<RejectedBridgeAdjudication> = catalogRejections().map(` | The negative catalog, in ledger order. Adjudicated 2026-06-11 (v0.8.0 Phase 4); BE-42 was REVERSED to a bridge and BE-44/46/50 remain contested (`docs/architecture/v0.8.0-catalog-adjudication.md`). |
+| `REJECTED_BRIDGE_ADJUDICATIONS` | `const` | `export const REJECTED_BRIDGE_ADJUDICATIONS: ReadonlyArray<RejectedBridgeAdjudication> = catalogRejections().map(` | The negative catalog, in ledger order. The 2026-06-11 adjudication (`docs/archive/architecture/v0.8.0-catalog-adjudication.md`) reinstated BE-42. BE-44/46/50 remain contested. |
 | `REJECTED_BRIDGE_IDS` | `const` | `export const REJECTED_BRIDGE_IDS: ReadonlySet<number> = new Set(` | The rejected ids as a Set, for overlay lookups. |
 | `adjudicateBridgeEntry` | `function` | `export function adjudicateBridgeEntry(entry: BridgeEquationEntry): BridgeVerdict {` | Apply the membership criterion to one catalog entry (tuple proxy + rejected-registry overlay). |
 | `adjudicateCatalog` | `function` | `export function adjudicateCatalog(` | Adjudicate every entry of a catalog under the membership criterion. |
 
-### Buckingham-π enumerator (the principled primitive for the exactly
+### Buckingham π groups
 
-determined case — build target 1 of the bridge-inference epistemics note; FORM only, never the dimensionless constant)
+Dimensional analysis constrains the form of a relation. Its dimensionless prefactor requires independent information.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -293,9 +293,9 @@ determined case — build target 1 of the bridge-inference epistemics note; FORM
 | `buckinghamPi` | `function` | `export function buckinghamPi(` | Enumerate the Buckingham-π groups of a dimensional variable set. Returns the rank, the count n − r, and a null-space basis of dimensionless groups. FORM only — no constants (see module docs). |
 | `dimensionallyDetermines` | `function` | `export function dimensionallyDetermines(` | Does the governing set fix the target UP TO A DIMENSIONLESS CONSTANT?  True iff the governing variables are dimensionally independent and the target's dimension lies in their span — equivalently, the full set has exactly one π-group and the governing set has none. When determined, returns the (possibly rational) monomial exponents such that target = const · Π(governingⱼ ^ monomial[j]). The constant is NOT supplied — dimensional analysis cannot. |
 
-### v0.8 Proposal 5 — RegimeType extension system: the mechanism, with the 18
+### Regime registration
 
-v0.6-shipped values pre-registered. No further built-in regime is added (owner ruling of 2026-10-09, NOTES.md); a new regime is registered through this mechanism by its caller.
+Built-in regimes register at import time. Callers can register additional regimes through the same mechanism. See the 2026-10-09 decision in NOTES.md.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -313,18 +313,18 @@ v0.6-shipped values pre-registered. No further built-in regime is added (owner r
 | `lookupRegime` | `function` | `export function lookupRegime(axis: AxisName, tag: string): RegimeValueBase \| undefined {` | Look up a registered regime by `(axis, tag)`. Returns `undefined` if not registered. |
 | `provenanceFor` | `function` | `export function provenanceFor(axis: AxisName, tag: string): RegimeProvenance \| undefined {` | Get the provenance of a specific `(axis, tag)` regime. Helper for audit-tooling that needs to know who registered what. |
 
-### SVG rendering via the optional @viz-js/viz peer (separate module so the
+### SVG rendering
 
-graph-viz model stays pure/synchronous/dependency-free).
+Render the graph with the optional `@viz-js/viz` peer. Constructing the graph itself does not require the renderer.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `SvgRendererUnavailableError` | `class` | `export class SvgRendererUnavailableError extends Error {` | Thrown by {@link renderDotToSvg} when the optional `@viz-js/viz` peer is not installed. The message names the install command and the no-install alternative. |
 | `renderDotToSvg` | `function` | `export async function renderDotToSvg(dot: string): Promise<string> {` | Render Graphviz DOT source (e.g. {@link buildVizModel}'s `toDot()`) to an SVG document string. Lazy-loads the optional `@viz-js/viz` peer. |
 
-### v0.12 — symbolic bridge composition (the Observable contract). Composes
+### Symbolic bridge composition
 
-bridges' symbolic ExprNode forms (not just numeric closures), dimensionally validated and numerically evaluable.
+Compose the symbolic `ExprNode` representations at a shared observable to obtain a dimensionally validated expression for numerical evaluation.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -338,9 +338,9 @@ bridges' symbolic ExprNode forms (not just numeric closures), dimensionally vali
 |---|---|---|---|
 | `UniversalTensor` | `class` | `export class UniversalTensor {` | The rank-6 universal physics tensor Π = L + B + E: a sparse store of physical-law / bridge / emergence cells indexed by regime coordinates. |
 
-### User-equation injection — parse a free-form "TARGET = EXPR" and place it into
+### Adding a user equation to a map
 
-the map as a connected 'user' junction (with a "did you mean?" hint).
+Parse `TARGET = EXPR` and connect the equation to the quantities it uses.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -352,43 +352,43 @@ the map as a connected 'user' junction (with a "did you mean?" hint).
 | `suggestByDimension` | `function` | `export function suggestByDimension(` | Catalog quantity names whose dimension equals `dim`, capped at `k` — the dimension-based "did you mean?" set once an unknown symbol's dimension has been inferred. With `near` (the unknown symbol) they are ranked by the same edit-distance ranking as {@link suggestQuantities}, so `lenght` lists `length` first (persona finding N2); without it they are sorted by name. |
 | `suggestQuantities` | `function` | `export function suggestQuantities(` | Up to `k` catalog names most similar to `name` — the "did you mean?" set for an unmatched user symbol. Ranked by edit distance first, then containment, then length (the shared ranking of `upt map` and `upt explain`). |
 
-### Consequence propagation — the machine pre-classifier for the human
+### Consequence propagation
 
-adjudication ledger. Annotates discovery candidates with the entailed/novel-consequence/inconclusive signal; never mutates the catalog/graph, never re-orders or re-scores.
+Annotate a candidate as entailed, novel in consequence or inconclusive. The annotation leaves the catalog, graph and ranking unchanged.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `annotateConsequences` | `function` | `export function annotateConsequences<T extends VettedCandidate>(` | Annotate ranked candidates with their consequence signal. Order-preserving, 1:1 with the input; only candidates in a promising tier (`promising` or `promising-unchecked`) are classified (they are the only ones `deriveProposedBridges` processes). A promising candidate with no derived proposal is `inconclusive`. Generic over the input candidate type so it composes with other post-pass annotators (e.g. `annotateAdjudications`) without forgetting fields the caller already attached. |
 | `classifyProposal` | `function` | `export function classifyProposal(` | Classify ONE derived proposal against the canonical registry. `entailed` iff some canonical equation with a `scalarAst` has the SAME target name AND SAME governing set AND a matching `normalForm`. Otherwise `novel-consequence`. There is NO contradiction signal — a differing normalForm for the same target is NOT a contradiction (design r2: E=mc² vs E=hf). |
 
-### v0.5.0 curvature layer — Bianchi residual helper (Task 9). `bianchiResidual(R)`
+### Second Bianchi identity
 
-returns {residual, evaluate, evaluateMax} for the cyclic second-Bianchi-identity check ∇_{[λ} R_{μν]ρσ} = 0. The evaluator lives in numerical so curvature.ts does not import it. Closes Phase 1 — Foundations.
+`bianchiResidual(R)` returns the residual and evaluation functions for the cyclic identity ∇_{[λ} R_{μν]ρσ} = 0.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
-| `bianchiResidual` | `function` | `export function bianchiResidual(R: RiemannTensorNode): {` | Build the second-Bianchi-identity residual `B_{λμνρσ}` as a composite object with both an AST representation and evaluator closures.  **Return shape (deviates from `ricci()`/`einstein()`'s plain-ExprNode return):** Bianchi is a 5-index residual tensor whose primary purpose is to be EVALUATED and reduced to its max-absolute value. Callers that just want the scalar self-consistency check use `evaluateMax`; callers that want to inspect per-component residual structure use `evaluate`. The underlying `residual: ExprNode` is exposed for downstream symbolic consumers (validator, equation-homogeneity checks).  **Convention.** Carroll Eq. 3.95 cyclic form on the first three lower indices of the all-lower Riemann:  B_{λμνρσ} = ∇_λ R_{μνρσ} + ∇_μ R_{νλρσ} + ∇_ν R_{λμρσ} = 0  **Implementation (Approach 1 — full ∇, not raw ∂).** Lowering computes each `∇_λ R_{μνρσ}` term with full Christoffel corrections (one per lower index of R), then sums cyclically. The lowered Riemann itself is computed by lowering the upper-ρ of R^ρ_{σμν} on the JS side after the Riemann lowering pipeline (Task 6) — no v0.3.0 `lower()` AST round-trip per FD sample.  **Numerical-noise discussion.** The cyclic sum involves one extra coordinate-derivative on R_{μνρσ}, which itself sits on a ∂g→Γ→∂Γ→R FD stack. Schwarzschild + de Sitter empirical residuals are reported in `tests/dimensional/bianchi-residual.test.ts`; expected per-component noise floor is ~1e-7 to 1e-8 — much looser than the Task 6 Riemann floor (~8e-10) because of the extra FD layer. |
+| `bianchiResidual` | `function` | `export function bianchiResidual(R: RiemannTensorNode): {` | Build the second-Bianchi-identity residual `B_{λμνρσ}` as a composite object with both an AST representation and evaluator closures.  **Return shape (deviates from `ricci()`/`einstein()`'s plain-ExprNode return):** Bianchi is a 5-index residual tensor whose primary purpose is to be EVALUATED and reduced to its max-absolute value. Callers that just want the scalar self-consistency check use `evaluateMax`; callers that want to inspect per-component residual structure use `evaluate`. The underlying `residual: ExprNode` is exposed for downstream symbolic consumers (validator, equation-homogeneity checks).  **Convention.** Carroll Eq. 3.95 cyclic form on the first three lower indices of the all-lower Riemann:  B_{λμνρσ} = ∇_λ R_{μνρσ} + ∇_μ R_{νλρσ} + ∇_ν R_{λμρσ} = 0  **Implementation (Approach 1 — full ∇, not raw ∂).** Lowering computes each `∇_λ R_{μνρσ}` term with full Christoffel corrections (one per lower index of R), then sums cyclically. The lowered Riemann itself is computed by lowering the upper-ρ of R^ρ_{σμν} on the JS side after the Riemann lowering pipeline. This avoids a `lower()` AST round trip at each sample.  **Numerical-noise discussion.** The cyclic sum involves one extra coordinate-derivative on R_{μνρσ}, which itself sits on a ∂g→Γ→∂Γ→R FD stack. Schwarzschild + de Sitter empirical residuals are reported in `tests/dimensional/bianchi-residual.test.ts`; expected per-component noise floor is ~1e-7 to 1e-8 — much looser than the Task 6 Riemann floor (~8e-10) because of the extra FD layer. |
 
-### v0.9 Proposal 8 — Bridge Parameter Differentiation (P8 Decision #1: lives
+### Finite differences for bridge parameters
 
-in src/diff/, doesn't touch src/bridges/). `bridgeGradientNumerical` is central finite differences over a spec, engine-free. Engine AD of a spec is unreachable by construction (`evaluate` returns a number, which carries no tape); the exact AD path is `bridgeGradientAST` over the symbolic RHS.
+`bridgeGradientNumerical` evaluates a scalar formula at perturbed inputs. For a differentiable expression tree, use `bridgeGradientAST`.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `bridgeGradientNumerical` | `function` | `export function bridgeGradientNumerical<Input>(` | Gradient of a bridge evaluator by **central finite differences** — the way to differentiate the catalog's plain-JS closed forms without rewriting them. Needs no engine and is synchronous.  For each differentiable param with value `x` it uses the relative step `h = max(\|x\|, floor)·cbrt(eps)`, where `floor` is the spec's {@link BridgeDiffSpec.stepFloors} entry for that param (0 when the spec states none), and the ACTUAL representable denominator `dx = (x + h) − (x − h)` (`numerical/finite-difference`) — so the perturbation survives floating-point rounding at astrophysical scales (`M ≈ 2e30 kg`) and stays relative at atomic ones (a charge of 1.6e-19 takes a step of 1e-24, not the 6e-6 an absolute floor of 1 gave). A param at exactly 0 with no stated floor is refused with a `RangeError`: there is no scale to step by. The supplied `params` must contain every key in `spec.paramNames`; non-differentiable fields come from `spec.defaults`. |
 
-### Physics-map visualization — render the bipartite, clustered hypergraph
+### Physics maps in Mermaid and Graphviz DOT
 
-(quantities = nodes, equations = junctions) as Mermaid / Graphviz-DOT source.
+Render quantities as nodes and equations as junctions. Group connected equations into clusters.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `buildVizModel` | `function` | `export function buildVizModel(` | Build the bipartite, clustered render model from a graph (+ optional overlay). Quantity names are canonicalized via `QUANTITY_IDENTIFICATIONS` so the clustering matches the authoritative {@link linkageMap}. |
 | `edgeToJunction` | `function` | `export function edgeToJunction(edge: BridgeEdge): VizJunction {` | Map a `BridgeEdge` to a `VizJunction` (raw quantity names).  The display label is the compact catalog id (`BE-<n>`) when the edge is catalog-backed, else the edge's own label — a *map* reads better with short junction names; the full formula stays in the catalog. |
 
-### v0.6.0 Phase 1 — Killing-vector machinery (Task 1.3).
+### Killing vectors and conserved charges
 
-`verifyKillingEquation` checks the Killing equation ∇_μ ξ_ν + ∇_ν ξ_μ = 0 numerically at a point using a hybrid impl (exact Christoffels + analytic metric derivatives). `evaluateConservedCharge` evaluates Q = ξ^μ p_μ along a geodesic. `ChristoffelAccess` is the layout-agnostic Christoffel accessor type that insulates consumers from the Phase 2 BR-2 flat-layout migration.
+Use `verifyKillingEquation` to check ∇_μ ξ_ν + ∇_ν ξ_μ = 0 at a point. Use `evaluateConservedCharge` to evaluate Q = ξ^μ p_μ along a geodesic.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -396,17 +396,17 @@ in src/diff/, doesn't touch src/bridges/). `bridgeGradientNumerical` is central 
 | `evaluateConservedCharge` | `function` | `export function evaluateConservedCharge(` | Evaluate the conserved charge Q = ξ^μ p_μ at point x along a geodesic.  Sign convention: raw contraction ξ^μ p_μ. For the time-translation Killing field in (−,+,+,+) signature, p_t < 0 for forward-time motion, so the physical energy of common usage is E = −Q (Carroll Eq. 8.30). Use `\|ΔQ / Q\|` for drift diagnostics to stay sign-agnostic. |
 | `verifyKillingEquation` | `function` | `export function verifyKillingEquation(` | Compute `\|\|∇_μ ξ_ν + ∇_ν ξ_μ\|\|_∞` at point `x`, returning the maximum absolute symmetrized residual over all 16 (μ, ν) pairs.  For constant Killing fields (constantKilling=true, the default): Uses metric compatibility to derive ∇_μ ξ_α = Γ^λ_{μβ} g_{αλ} ξ^β algebraically — no FD at all. The residual is ABSOLUTE (metric units); for SI Schwarzschild it is at machine precision relative to \|g_tt\| ≈ c². `opts.tolerance` is not read here; use {@link checkKillingEquation} for a verdict. |
 
-### v0.4.0 connection layer — Christoffel formula builder and covariant derivative
+### Christoffel symbols and covariant derivatives
 
-AST node type. `christoffel` is public because bridge modules and downstream callers compose Γ trees directly; `CovariantDerivativeNode` is the structural type for the new ∇_μ AST kind.
+Use `christoffel` to compose connection terms and `CovariantDerivativeNode` to represent a covariant derivative in an expression tree.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
-| `christoffel` | `function` | `export function christoffel(` | Christoffel symbol Γ^λ_μν = (1/2) g^λρ (∂_μ g_ρν + ∂_ν g_ρμ − ∂_ρ g_μν).  Builds a composite tree of v0.3.0 nodes. The negation is encoded as binary subtraction at the outer level: (∂_μ g_ρν + ∂_ν g_ρμ) − ∂_ρ g_μν. Unary minus is NOT supported in v0.4.0 (validator special-cases '-' as binary-only).  The fresh dummy label ρ is generated via the deterministic freshLabel scheme (Part-VIII §VIII.5 TENSOR-RULE raise-lower-fresh-label-deterministic): tries 'ρ' first; falls back to 'ρ_1', 'ρ_2', … until non-colliding.  Per v0.4.0-Design.md §5; Levi-Civita connection only. |
+| `christoffel` | `function` | `export function christoffel(` | Christoffel symbol Γ^λ_μν = (1/2) g^λρ (∂_μ g_ρν + ∂_ν g_ρμ − ∂_ρ g_μν).  Builds a composite expression using binary subtraction at the outer level (∂_μ g_ρν + ∂_ν g_ρμ) − ∂_ρ g_μν.  The fresh dummy label ρ is generated via the deterministic freshLabel scheme (Part-VIII §VIII.5 TENSOR-RULE raise-lower-fresh-label-deterministic): tries 'ρ' first; falls back to 'ρ_1', 'ρ_2', … until non-colliding.  Per v0.4.0-Design.md §5; Levi-Civita connection only. |
 
-### Identifiability classifier (structural over/exactly/under-determined
+### Structural identifiability
 
-over the composition graph — Consequence 1 of the bridge-inference epistemics note)
+Classify a quantity as underdetermined, exactly determined or overdetermined from a set of known inputs in the composition graph.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -415,7 +415,7 @@ over the composition graph — Consequence 1 of the bridge-inference epistemics 
 | `forwardClosure` | `function` | `export function forwardClosure(` | The monotone forward closure: the least set ⊇ `knownNames` closed under "all of an edge's sources determinable ⟹ its target determinable", with identifications expanding it as directed name-equivalences.  A parameter-free edge (empty `sources`) fires unconditionally — its target is in every closure (a constant is always determinable). |
 | `identifiabilityByRank` | `function` | `export function identifiabilityByRank(` | The log-space rank: which quantities the monomial edges determine from `knownNames`, whichever direction each law is read, how many independent consistency checks the system carries, and which laws were read in reverse. Identifications stay directed, as in {@link forwardClosure}: a name they reach joins the known rows, and the system is solved again until nothing new is determined. Non-monomial edges contribute nothing here; the forward closure is their instrument. |
 
-### Sub-project B — bridge↔canonical linkage (validate vs standard physics).
+### Comparing bridge equations with canonical equations
 
 `normalForm` is the structural hash up to dimensionless factors; `classifyLinkage`/`scanLinkages` recover/contain bridges against canonicals with the F4 circularity guard (`restates-canonical` vs genuine `recovers`).
 
@@ -426,9 +426,9 @@ over the composition graph — Consequence 1 of the bridge-inference epistemics 
 | `scanLinkages` | `function` | `export function scanLinkages(): LinkageResult[] {` | Scan every canonical entry (with a scalar-AST) against every bridge RHS, and return the non-`unrelated` results — the physicist's linkage worklist.  Each bridge's shape comes from the process-wide `bridgeShapes` table (validated and normal-formed once), and each canonical's normal-form is computed once per outer iteration (bridge-invariant); the inner loop then only compares pre-computed strings and dimensions. |
 | `structurallyEqual` | `function` | `export function structurallyEqual(a: ExprNode, b: ExprNode): boolean {` | Whether two scalar ASTs are the same relation up to dimensionless factors. |
 
-### v0.33.0 — `upt confront` real-data confrontation subsystem: typed
+### Comparing predictions and observations
 
-observations + a normalized ConfrontationOutcome (discriminated on `kind`) wrap the per-bridge confrontation modules (be-23/36/37/48/52) behind one registry, plus deciding-measurement elasticity for value-kind entries.
+A typed observation and its prediction yield a `ConfrontationOutcome`. Check `kind` before reading a residual or interpreting a bound.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -436,53 +436,55 @@ observations + a normalized ConfrontationOutcome (discriminated on `kind`) wrap 
 | `consistencyComparison` | `function` | `export function consistencyComparison(` | The actual difference of a consistency outcome, computed from its own predicted and observed values, and the compatibility decision: against its agreement bound when it has one, or observed ≥ predicted when the prediction is a lower limit. |
 | `residualInSigma` | `function` | `export function residualInSigma(predicted: number, observed: number, sigma: number): number {` | \|predicted − observed\| in units of the observed 1σ. |
 
-### v0.7 Proposal 3 — Typed `Cell` discriminated union (storage-layer
+### Typed tensor cells
 
-surface). `PhysicalLaw` / `BridgeEquation` / `EmergentPhenomenon` above remain the legacy surface (consumers haven't migrated yet); the new `Cell` union is the preferred forward-looking shape.
+Use the `Cell` discriminant to distinguish laws, bridges and emergent phenomena.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
-| `compose` | `function` | `export function compose(` | Factory: build a populated `UniversalTensor` from three typed cell arrays plus a `TensorConfig`.  Makes the "'+' in Π = L + B + E is disjoint union, not algebraic" invariant concrete: the only way to construct a populated `UniversalTensor` from typed cells is to pass three typed arrays. There is no `add(c1: Cell, c2: Cell): Cell` because cells never compose at the cell level — composition happens at the tensor level (Proposals 2 and 6 territory).  **Provenance note**: the proposals doc §4.2 line 299 sketches `compose(L, B, E): UniversalTensor` without a `config` argument. This signature closes a proposals-doc gap — `UniversalTensor`'s constructor requires `rank` / `scales` / `forces`, none of which can be inferred from the three cell arrays alone. `compose` is this sprint's invention, not a proposals-doc commitment.  Co-located with `UniversalTensor` (moved from `cell.ts`, 2026-06-19) to break the `tensor.ts ↔ cell.ts` RUNTIME import cycle: `cell.ts` now depends on `tensor.ts` for types only, while this factory — the one cell-side symbol that instantiated `UniversalTensor` at runtime — lives beside the class. |
+| `compose` | `function` | `export function compose(` | Build a `UniversalTensor` from arrays of laws, bridges and emergent phenomena. The sum in Π = L + B + E denotes a disjoint union. Supply `TensorConfig` explicitly because the arrays alone do not determine the rank, scales and forces (see the proposals document §4.2, line 299). |
 
-### v0.6.0 Phase 3 Task 3.6 — Kretschmann scalar numerical contraction.
+### Kretschmann scalar contraction
 
-O(4⁸) = 65536 multiplications per call — diagnostic/sample-point use only.
+Raise the indices successively before contracting with the lowered Riemann tensor.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `computeKretschmann` | `function` | `export function computeKretschmann(` | Kretschmann invariant K = R_{ρσμν} R^{ρσμν}.  Algorithm: 1. Raise all four indices on the second Riemann factor: R^{ρσμν} = g^{ρα} g^{σβ} g^{μγ} g^{νδ} R_{αβγδ} — factored as four successive single-index raisings (see below). 2. Contract: K = Σ_{ρσμν} R_{ρσμν} · R^{ρσμν}  **Factored raising (exact, input-shape-agnostic).** The naive raise is a rank-8 contraction, O(4⁸). Because the four metric factors each touch a single Riemann index, the sum factors exactly:  T1^ρ_{βγδ}  = g^{ρα} R_{αβγδ}        (axis-0 raise, 4⁵ = 1024 mult-adds) T2^{ρσ}_{γδ} = g^{σβ} T1^ρ_{βγδ}     (axis-1 raise, 1024) T3^{ρσμ}_δ  = g^{μγ} T2^{ρσ}_{γδ}    (axis-2 raise, 1024) R^{ρσμν}    = g^{νδ} T3^{ρσμ}_δ      (axis-3 raise, 1024)  This is a pure reassociation of the quadruple sum — mathematically identical for ARBITRARY (even non-antisymmetric) `riemannLower` input, which matters because the FD-built Riemann is only approximately antisymmetric.  **Rejected alternative — symmetry pair-iteration.** Under EXACT Riemann antisymmetry (R_{ρσμν} = −R_{σρμν} = −R_{ρσνμ}) all components with ρ = σ or μ = ν vanish and the survivors come in sign-pairs, so the contraction collapses to the 6×6 independent index PAIRS:  K = 4 · Σ_{ρ<σ} Σ_{μ<ν} R_{ρσμν} R^{ρσμν}  (each unordered pair contributes 4 ordered combinations whose sign factors square away: (−1)·(−1) = +1). That formula is NOT identical to the full sum for arbitrary input — the FD pipeline produces small antisymmetry violations — so it was rejected in favour of the factored raise, which needs no input-symmetry assumption. |
 
-### Deciding-measurement elasticity — which input a value-kind confrontation's
+### Sensitivity to measured inputs
 
-prediction depends on most strongly (central-difference log-sensitivity).
+Estimate log sensitivities by central differences to find which input most strongly affects a predicted value.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `decidingMeasurement` | `function` | `export function decidingMeasurement(catalogId: number): Elasticity[] {` | Elasticity ranking for a value-kind confrontation that stores a prediction point. `[]` when the record is not value-kind, has no point, or is absent. |
 
-### Epistemic-grounding ledger (PI-instrument Phase 1). A pure, derived view over
+### Epistemic grounding
 
-a candidate's falsifier results: which gates passed vs abstained, plus the honest no-mechanism/no-data ceiling. Annotation-only; changes no verdict.
+Inspect which falsifiers ran, which abstained and which premises lack evidence. The ledger annotates the candidate without changing its verdict.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `describeGrounding` | `function` | `export function describeGrounding(` | Derive the grounding ledger from a candidate's existing falsifier results. `consequence` is the optional consequence-annotation signal (from `annotateConsequences`); omit it when the consequence layer did not run.  Designed for `promising` candidates (the ones a PI reviews), but honest for any candidate: it never reports a gate as `passed` unless it actually ran and the candidate survived it. |
 
-### Dimension-adjacency review surface (name-divergent but same-dimension quantities).
+### Reviewing quantities with matching dimensions
+
+A shared dimension alone cannot establish that two names denote the same observable.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `dimensionAdjacency` | `function` | `export function dimensionAdjacency(` | For every distinct quantity whose `name` is absent from `referenceDims` but whose `dim` matches ≥1 reference quantity (dimensionless excluded), list the same-dimension reference candidates. Sorted by quantity name; candidates sorted. A review surface — same dimension ≠ same quantity. |
 
-### v0.5.0 curvature layer — Einstein tensor helper (Task 8). `einstein(R, g,
+### Einstein tensor
 
-gInverse)` wraps a RiemannTensorNode + metric pair and produces the composite G_μν = R_μν − ½ R g_μν as an ExprNode (own validator + lowering arms — no AST rewrite). The matter-coupled field-equation node `G_μν = κ T_μν` exists (`EinsteinFieldEquationNode`, validated in dimensional/validator.ts); its numerical lowering is still deferred: the lowering layer refuses a deferred node kind with `NumericalBackendError` and names the evaluator to use instead (numerical/lowering.ts).
+`einstein(R, g, gInverse)` builds the composite G_μν = R_μν − ½ R g_μν. For a matter source, validate the field equation and evaluate the residual with `evaluateEinsteinEquationResidual`.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
-| `einstein` | `function` | `export function einstein(` | Build the Einstein tensor G_μν = R_μν − ½ R g_μν as a composite ExprNode.  **Convention.** The Einstein tensor adds the scalar-trace subtraction term `½ R g_μν` to Ricci — it does NOT introduce a new contraction convention. The inner Ricci `R_μν` inherits Carroll Eq. 3.91 from `ricci(R)` (contraction on `lowerIndices[1]`, the middle/μ slot in R^ρ_σμν; see RicciTensorNode JSDoc for the index-map diagram). The scalar trace is `R = g^μν R_μν`. The result `G_μν` shares free indices {μ_out, ν_out} with `ricci(R)`.  **Algebra (sanity check).** - de Sitter (n=4): `R_μν = Λ g_μν`, `R = 4Λ` ⇒ `G_μν = Λ g_μν − ½·4Λ·g_μν = −Λ g_μν`. Vacuum Einstein equation `G_μν + Λ g_μν = 0` holds. - Schwarzschild (vacuum): `R_μν ≡ 0`, `R = 0` ⇒ `G_μν ≡ 0`. - Trace identity (any metric, n=4): `g^μν G_μν = R − ½·R·4 = −R`.  **AST shape.** Single `einstein-tensor` node wrapping `R`, `gLower`, `gInverse`. Validator and numerical lowering each have a dedicated arm; no AST rewrite into `ricci(R) − ½ R g_μν` happens (the subtraction term would need a tensor-valued scalar-multiply that the v0.3.5 tensor-product einsum does not support directly). Same walk-directly pattern as Ricci.  **Matter coupling is out of scope.** The vacuum / cosmological-constant tests pin G_μν only; `G_μν = κ T_μν` (Einstein field equations with a stress-energy source) is deferred to v0.6.0+. |
+| `einstein` | `function` | `export function einstein(` | Build the Einstein tensor G_μν = R_μν − ½ R g_μν as a composite ExprNode.  **Convention.** The Einstein tensor adds the scalar-trace subtraction term `½ R g_μν` to Ricci — it does NOT introduce a new contraction convention. The inner Ricci `R_μν` inherits Carroll Eq. 3.91 from `ricci(R)` (contraction on `lowerIndices[1]`, the middle/μ slot in R^ρ_σμν; see RicciTensorNode JSDoc for the index-map diagram). The scalar trace is `R = g^μν R_μν`. The result `G_μν` shares free indices {μ_out, ν_out} with `ricci(R)`.  **Algebra (sanity check).** - de Sitter (n=4): `R_μν = Λ g_μν`, `R = 4Λ` ⇒ `G_μν = Λ g_μν − ½·4Λ·g_μν = −Λ g_μν`. Vacuum Einstein equation `G_μν + Λ g_μν = 0` holds. - Schwarzschild (vacuum): `R_μν ≡ 0`, `R = 0` ⇒ `G_μν ≡ 0`. - Trace identity (any metric, n=4): `g^μν G_μν = R − ½·R·4 = −R`.  **AST shape.** Single `einstein-tensor` node wrapping `R`, `gLower`, `gInverse`. Validator and numerical lowering each have a dedicated arm; no AST rewrite into `ricci(R) − ½ R g_μν` happens (the subtraction term would require tensor-valued scalar multiplication). For the equation with a stress-energy source use `EinsteinFieldEquationNode` and `evaluateEinsteinEquationResidual`. |
 
-### v0.6.0 Phase 2 Task 2.4 — Einstein-equation numerical evaluator.
+### Numerical Einstein-equation residual
 
 `evaluateEinsteinEquationResidual` computes the scale-normalized max residual \|G_μν + Λ g_μν − κ T_μν\| / \|g_μν\| at a coordinate point. Accepts metric closures + stress-energy closure; returns a dimensionless relative residual. For Schwarzschild vacuum (T=0, Λ=0) the residual is the FD truncation floor (~1e-10 relative at 4th-order stencil accuracy).
 
@@ -490,53 +492,55 @@ gInverse)` wraps a RiemannTensorNode + metric pair and produces the composite G_
 |---|---|---|---|
 | `evaluateEinsteinEquationResidual` | `function` | `export function evaluateEinsteinEquationResidual(` | Evaluate the Einstein-equation scale-normalized residual at the given point.  Returns `max over (μ,ν) of \|G_μν + Λ g_μν − κ T_μν\| / scale_μν`, where `scale_μν = max(\|g_μν\|, 1e-30)` to avoid division by zero on off-diagonal zero entries.  **Why scale-normalize?** In SI units, G_tt involves cancellation of Riemann terms of order c²/r² ~ 9e16/r², leaving a FD truncation noise of O(0.25) in the absolute residual at r=3r_s. Dividing by \|g_tt\| ~ 6e16 gives a relative residual of ~4e-18, which is the genuine FD precision floor. Without normalization, the vacuum closure test would require a tolerance of ~1 rather than ~1e-17, making it vacuous.  For Schwarzschild vacuum (T=0, Λ=0) the normalized residual should be near machine precision (typically < 1e-8 at all 13 sample points).  The function is **synchronous** because `lowerNode` is synchronous — the async wrapper in `evaluateNumerical` is only for the engine-registry lookup and dimensional validation, both bypassed here by using the Float64 engine directly and passing a structurally-known-valid AST. |
 
-### v0.11 — Klein-Gordon dispersion evaluator (G-7 closure, plane-wave sector)
+### Klein–Gordon dispersion for plane waves
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `evaluateKGDispersionResidual` | `function` | `export function evaluateKGDispersionResidual(` | Evaluate the dimensionless free-field Klein-Gordon dispersion residual  r = (ω² − c²k² − (m c²/ℏ)²) / (ω² + c²k² + (m c²/ℏ)²)  r = 0 iff the plane wave φ ~ exp(i(k·x − ωt)) solves the free KG equation (□ + m²)φ = 0 — i.e. iff ω² = c²k² + (mc²/ℏ)² (Peskin & Schroeder 1995 §2.1, ω_k² = \|k\|² + m² in natural units, SI factors restored).  The denominator ω² + c²k² + ω_C² is strictly positive on the validated domain (ω > 0), so r is well-defined, dimensionless, and bounded in (−1, 1): r → +1 for ω far above the mass shell, r → −1 far below. |
 | `verifyKleinGordonPlaneWave` | `function` | `export function verifyKleinGordonPlaneWave(` | Closure check for the free Klein-Gordon plane-wave sector (the algebraic analogue of `verifyKillingEquation`'s residual-plus-tolerance pattern): construct the exact positive dispersion root  ω = √(c²k² + (m c²/ℏ)²)  (Peskin & Schroeder 1995 §2.1) and feed it back through {@link evaluateKGDispersionResidual}, verifying the residual closes to ~0. Round-trip error is pure IEEE-754 rounding (one sqrt + one squaring over identical intermediates), so \|residual\| lands at the few-ULP level.  Degenerate-domain guard: `mass_kg` and `k_per_m` must not both be zero (ω = 0 is outside the evaluator's ω > 0 domain — there is no zero-frequency plane wave). |
 
-### Unified "explain this quantity" entry point over the three inference
+### Explaining a quantity
 
-primitives (identifiability + retrodiction + Buckingham-π)
+Combine identifiability, retrodiction and Buckingham π analysis.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `explainQuantity` | `function` | `export function explainQuantity(` | Explain a quantity: synthesize the identifiability verdict, the recovered value + consistency (when values are supplied), and the dimensional sufficiency of the known set into one report.  `known` may be a list of names (structural + dimensional analysis only) or a `name → value` map (adds value recovery and the over-determined consistency check). |
 
-### v0.4.0 geodesic integrator (RK4 solver — headline feature of v0.4.0)
+### Fixed-step RK4 geodesic integration
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `integrateGeodesic` | `function` | `export function integrateGeodesic(` | Numerically integrate the geodesic equation for a timelike (or null) worldline in an arbitrary curved spacetime using a fixed-step classical fourth-order Runge-Kutta scheme. |
 
-### BE-53 — one-loop coefficient, and a confrontation only when the caller supplies both inputs.
+### BE-53 one-loop coefficient
+
+The confrontation requires both the measurement table and the running procedure.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `oneLoopCoefficientStatement` | `function` | `export function oneLoopCoefficientStatement(` | State the sign of b₀ for the catalog row whose statement is the one-loop coefficient. At unit coupling, β = −b₀ / (16π²). |
 
-### Discovery funnel — vet link-candidate identifications against the inference
+### Evaluating candidate identifications
 
-suite (Direction 2). rankDiscoveries is the entry point; VettedCandidate is the output type. Required to feed annotateAdjudications from the public API.
+Use `rankDiscoveries` to obtain the `VettedCandidate` records that `annotateAdjudications` accepts.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `rankDiscoveries` | `function` | `export function rankDiscoveries(` | Run the full discovery funnel: propose cross-cluster candidates, vet each against the inference suite, and rank — `promising` first, then `promising-unchecked`, then the rest, and by score within a verdict. The output is the physicist's worklist (vetted, provenance-traced), not a list of discoveries. |
 
-### Retrodiction harness (the framework's own falsification benchmark —
+### Retrodiction
 
-Consequence 2 of the bridge-inference epistemics note)
+Hide a known value and compare predictions obtained through the remaining routes.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
 | `retrodict` | `function` | `export function retrodict(` | Sweep the graph: retrodict every over-determined node (the classifier is the feeder), plus any node with a supplied reference value. Returns the per-node results and the headline `allConsistent` gate. |
 | `retrodictNode` | `function` | `export function retrodictNode(` | Retrodict one node: mask it (source values from the target-removed graph), recover it via each incoming edge, and score the spread. |
 
-### v0.7.1 M-1 — Surface restoration: five v0.7 dimensional primitives were
+### Dimensional primitives and equation validators
 
-@public-tagged during the BE-X re-encoding sprint but absent from this manifest. Re-exported here per Phase 1 Task 1.2 (Decision #2 guard). Mirrors the v0.6.0 EinsteinFieldEquationNode / KretschmannScalarNode / RicciTensorNode pattern — predicate-node types + validators are @public.
+Validate tensor traces, Friedmann equations and renormalization-group expressions.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
@@ -549,15 +553,15 @@ Consequence 2 of the bridge-inference epistemics note)
 | `validateTensorTrace` | `function` | `export function validateTensorTrace(` | Validate a `tensor-trace` node.  Three structural predicates (using the field-equation-helpers pattern):  1. **Index variance** — `tensor.indices` must be exactly 2, each `variance === 'lower'` (rank-2 lower-lower). Error keyword: `"index"`. 2. **Metric variance** — `metric.indices` must be exactly 2, each `variance === 'upper'` (rank-2 upper-upper inverse form). The metric must be dimensionless; error keyword: `"dimension"`. 3. **Tensor symmetry** — `tensor.symmetry` must equal the expected symmetry (default `'symmetric'`). Error keyword: `"symmetry"`.  Returns the scalar result dimension (`tensor.componentDim`) with an empty `freeIndices` map.  Errors carry the keywords `"index"`, `"dimension"`, or `"symmetry"` per the field-equation-helpers error-vocabulary convention, so consumer pattern-matching on those strings stays consistent across equation nodes. |
 | `validateTimeSymmetryPredicate` | `function` | `export function validateTimeSymmetryPredicate(` | Validate a `TimeSymmetryPredicateNode`.  Four predicates (following the field-equation-helpers pattern):  1. **Arrow-of-time tags** — `retarded.arrowOfTime` must be `'retarded'`; `advanced.arrowOfTime` must be `'advanced'`. 2. **Per-field validity** — both `GaugeFieldNode`s pass `validateGaugeField`. 3. **Dimension equality** — `retarded.dim` and `advanced.dim` must match (so the ratio is dimensionless by cancellation). Uses `validateComponentDimension` from field-equation-helpers. 4. **Epsilon bound** — `epsilon` must be strictly positive and finite (`epsilon > 0` and `Number.isFinite(epsilon)`).  Error messages contain `'symmetry'` for arrow-of-time mismatches and `'dimension'` for dim-equality failures (error-keyword discipline shared with EinsteinFieldEquationNode and KleinGordonEquationNode). |
 
-### v0.5.0 curvature layer — Ricci tensor helper (Task 7). `ricci(R)` wraps a
+### Ricci tensor
 
-RiemannTensorNode and produces the contracted R_μν = R^λ_{λμν} as a composite ExprNode (own validator + lowering arms).
+`ricci(R)` contracts the Riemann tensor to form R_μν = R^λ_{μλν}.
 
 | Name | Kind | Declaration | Summary |
 |---|---|---|---|
-| `ricci` | `function` | `export function ricci(R: RiemannTensorNode): ExprNode {` | Build the Ricci tensor R_μν = R^λ_{μλν} as a composite ExprNode.  **Convention (Carroll Eq. 3.91).** Contract upper-ρ against the SECOND lower slot — the μ position in R^ρ_σμν, i.e., `lowerIndices[1]` in the RiemannTensorNode storage. The surviving free indices are the σ slot (`lowerIndices[0]`) → Ricci's first free output μ_out, and the ν slot (`lowerIndices[2]`) → Ricci's second free output ν_out.  Index mapping after contraction: - upperIndex (ρ) → contracted with lowerIndices[1] (the μ slot, λ dummy) - lowerIndices[0] (σ) → Ricci's free output index 0 (μ_out) - lowerIndices[2] (ν) → Ricci's free output index 1 (ν_out) Result: R_μν with free indices {σ_label: lower, ν_label: lower}  Index-map diagram: R^ρ  _  σ  _  μ  _  ν       (RiemannTensorNode slots) ↑           ↑ upper        lower[1]   <- contract these two (ρ = μ = λ) lower[0]    lower[2]  <- become R_μν free indices  **Why not "upper ↔ lowerIndices[0]" (the first-lower trace)?** The trace `R^λ_{λμν}` over the first pair (ρ ↔ σ) is identically zero by the first-pair antisymmetry of the (lowered) Riemann tensor — for any metric, including non-vacuum solutions like de Sitter. The constant-curvature identity `R_μν = (n-1) K g_μν` (Carroll §8.1, `R = 4Λ` in n=4) only matches the upper↔second-lower contraction. The de-Sitter Ricci-scalar test in `tests/dimensional/ricci.test.ts` is the discriminating fixture that pins this convention.  The returned tree is a single `ricci-tensor` node wrapping the supplied Riemann. Validator and numerical lowering each have a dedicated arm — no AST rewrite into a `tensor-product`-of-Riemann happens here (the RiemannTensorNode is not contractable in the v0.3.5 tensor-product einsum sense; the contraction is a primitive operation walked directly). |
+| `ricci` | `function` | `export function ricci(R: RiemannTensorNode): ExprNode {` | Build the Ricci tensor R_μν = R^λ_{μλν} as a composite ExprNode.  **Convention (Carroll Eq. 3.91).** Contract upper-ρ against the SECOND lower slot — the μ position in R^ρ_σμν, i.e., `lowerIndices[1]` in the RiemannTensorNode storage. The surviving free indices are the σ slot (`lowerIndices[0]`) → Ricci's first free output μ_out, and the ν slot (`lowerIndices[2]`) → Ricci's second free output ν_out.  Index mapping after contraction: - upperIndex (ρ) → contracted with lowerIndices[1] (the μ slot, λ dummy) - lowerIndices[0] (σ) → Ricci's free output index 0 (μ_out) - lowerIndices[2] (ν) → Ricci's free output index 1 (ν_out) Result: R_μν with free indices {σ_label: lower, ν_label: lower}  Index-map diagram: R^ρ  _  σ  _  μ  _  ν       (RiemannTensorNode slots) ↑           ↑ upper        lower[1]   <- contract these two (ρ = μ = λ) lower[0]    lower[2]  <- become R_μν free indices  **Why not "upper ↔ lowerIndices[0]" (the first-lower trace)?** The trace `R^λ_{λμν}` over the first pair (ρ ↔ σ) is identically zero by the first-pair antisymmetry of the (lowered) Riemann tensor — for any metric, including non-vacuum solutions like de Sitter. The constant-curvature identity `R_μν = (n-1) K g_μν` (Carroll §8.1, `R = 4Λ` in n=4) only matches the upper↔second-lower contraction. The de-Sitter Ricci-scalar test in `tests/dimensional/ricci.test.ts` is the discriminating fixture that pins this convention.  The returned tree is a single `ricci-tensor` node wrapping the supplied Riemann. Validator and numerical lowering each have a dedicated arm — no AST rewrite into a `tensor-product`-of-Riemann happens here (the RiemannTensorNode cannot contract through a general tensor-product einsum sense; the contraction is a primitive operation walked directly). |
 
-### v0.6.0 Phase 2 Task 2.3 — EinsteinFieldEquationNode predicate AST + validator.
+### Einstein field equation and structural validation
 
 Represents G_μν + Λ g_μν = (8πG/c⁴) T_μν as a structurally-validated AST node. Validator checks: free-index agreement, per-component dim equality [L⁻²], and symmetry agreement (Decision #3 + #11).
 
@@ -565,7 +569,7 @@ Represents G_μν + Λ g_μν = (8πG/c⁴) T_μν as a structurally-validated A
 |---|---|---|---|
 | `validateEinsteinFieldEquation` | `function` | `export function validateEinsteinFieldEquation(` | Validate an `einstein-equation` node.  Checks three predicates (Decision #3):  1. **Free-index agreement** — G_μν (lhs) and T_μν (rhs) must share the same two lower index labels (extracted from EinsteinTensorNode's embedded Riemann, following the Carroll Eq. 3.91 contraction convention). Throws an Error with "index label" in the message on mismatch.  2. **Per-component dim equality** — T_μν.componentDim must equal [M·L⁻¹·T⁻²] so that (8πG/c⁴)·T_μν ~ [L⁻²]. Throws an Error with "dimension" in the message on mismatch.  3. **Symmetry agreement** — T_μν must have `symmetry: 'symmetric'`. Throws an Error with "symmetry" in the message if not.  Note: `lhs.riemann` structural validation is intentionally deferred to the `einstein-tensor` case arm in `validator.ts::infer()` — this function is a pure predicate-level check, not a full recursive walk. |
 
-### v0.6.0 Phase 3 Task 3.5 — KretschmannScalarNode AST + validator.
+### Kretschmann scalar expression and validation
 
 K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank-0), dim [L⁻⁴]. Diverges at genuine singularities; finite at coordinate ones.
 
@@ -582,13 +586,13 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `ASTGradientResult` | `interface` | `export interface ASTGradientResult {` | Result of {@link bridgeGradientAST}: the bridge's scalar `value` at the supplied point and the exact `gradient` d(value)/d(varName). |
 | `AdjudicationVerdict` | `type` | `export type AdjudicationVerdict = 'genuine' \| 'decoy' \| 'entailed' \| 'deferred';` | A recorded human verdict on an identification hypothesis `a ≟ b`. - `genuine`  — real physics AND a new link (nothing recorded qualifies yet). - `entailed` — real physics already carried by the L-layer; not a new link. - `decoy`    — dimensional coincidence / no mechanism, including trivial and definitional identifications. - `deferred` — reviewed and consciously parked (not the same as absent, which means never reviewed). |
 | `AffineTemperature` | `type` | `export type AffineTemperature = 'celsius' \| 'fahrenheit';` | An affine temperature scale: a lone `degC` or `degF`. |
-| `AliasDisposition` | `interface` | `export interface AliasDisposition {` | A recorded aliasing judgment for one duplicate source name in a composition (v0.11 Option D). `'shared'` = one input deliberately feeds both slots (e.g. ST-2: one M is both the lens and the r_s source). `renameSecond` = split the collision: the SECOND operand's quantity is renamed, and the composed evaluator remaps the renamed input key back to the operand's internal name (vet A-4 — without the remap the rename is a no-op). |
+| `AliasDisposition` | `interface` | `export interface AliasDisposition {` | A recorded aliasing judgment for one duplicate source name in a composition. `'shared'` = one input deliberately feeds both slots (e.g. ST-2: one M is both the lens and the r_s source). `renameSecond` = split the collision: the SECOND operand's quantity is renamed, and the composed evaluator remaps the renamed input key back to the operand's internal name (vet A-4 — without the remap the rename is a no-op). |
 | `AnalyzeUserEquationOptions` | `interface` | `export interface AnalyzeUserEquationOptions {` | Options for {@link analyzeUserEquation}. |
 | `AnnotatedCandidate` | `type` | `export type AnnotatedCandidate = VettedCandidate & {` | A `VettedCandidate` with its recorded verdict attached, when the ledger has one for `a ≟ b`. The identification funnel (`rankDiscoveries`) never sees this — annotation is a command-layer concern (the epistemic firewall). |
 | `ArrowOfTime` | `type` | `export type ArrowOfTime = 'retarded' \| 'advanced' \| 'symmetric';` | Arrow-of-time tag for an electromagnetic gauge potential.  - `'retarded'`  — propagator uses the retarded Green's function (∝ Liénard-Wiechert advanced solution); causal, future-directed. - `'advanced'`  — propagator uses the advanced Green's function (∝ Liénard-Wiechert retarded solution); anti-causal, past-directed. - `'symmetric'` — half-retarded + half-advanced combination (Wheeler-Feynman's A_μ = (1/2)[A_μ^ret + A_μ^adv]). |
 | `AxesRegistry` | `interface` | `export interface AxesRegistry {` | Outer registry shape. Frozen at module load; per-namespace sub-objects also frozen. |
 | `AxisConvenience` | `type` | `export type AxisConvenience<Axis extends AxisName> = (` | The shape of the per-axis `define*` helpers: a {@link RegimeSpec} with the axis already fixed, returning the registered value. |
-| `AxisName` | `type` | `export type AxisName =` | The four physics-axis namespaces v0.7.0 ships in the `Axes` registry. Plus two integer axes (`dimension`, `topology`) that are not enumerable (see Phase 0 axis census). |
+| `AxisName` | `type` | `export type AxisName =` | Axis names include the physics namespaces in `Axes` and two non-enumerable integer axes, `dimension` and `topology`. |
 | `BetaFunctionNode` | `interface` | `export interface BetaFunctionNode {` | AST node for a single β-function in a multi-coupling RG flow.  Fields: - `couplings` — the full coupling vector `(g_1, g_2, …)`; this is the flow direction. Every coupling must appear here, even those that do not enter the polynomialExpansion of this specific β-function (so that the cross-coupling dependency structure is captured at the type level). - `target` — the coupling whose β-function this node represents. MUST be one of `couplings` (by name). - `polynomialExpansion` — the explicit β(couplings) expression as a standard `ExprNode`. Must reduce to `DIMENSIONLESS` via the existing `validate()`. - `fixedPoint` — optional UV / IR fixed-point pin, one numeric value per coupling in the same order as `couplings`. When present, `fixedPoint.length === couplings.length` is enforced.  The polynomial form follows Reuter 1998 + the Niedermaier-Reuter 2006 review: each β_n is a polynomial in the dimensionless couplings, truncated at some power dictated by the chosen truncation scheme (e.g. canonical Einstein-Hilbert truncation for gravity). |
 | `BetaFunctionValidationResult` | `interface` | `export interface BetaFunctionValidationResult {` | Result of validating a `BetaFunctionNode`.  `dim` is always `DIMENSIONLESS` (a β-function of dimensionless couplings is itself dimensionless: `β = k ∂_k g` with both `g` and `k ∂_k log(k)` dimensionless). `targetName` is the validated target coupling label, useful for downstream RG-flow assembly. |
 | `BianchiResidualNode` | `type` | `export type BianchiResidualNode = CurvatureCompositeNode<'bianchi-residual', {` | AST node for the cyclic second-Bianchi-identity residual, built by `bianchiResidual`. |
@@ -621,7 +625,7 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `Cell` | `type` | `export type Cell = LawCell \| BridgeCell \| EmergenceCell;` | The disjoint union of all `Cell` variants. Consumers narrow via `switch (cell.kind)` with an exhaustive `_exhaustive: never` arm. |
 | `CellBase` | `interface` | `export interface CellBase {` | Fields common to every `Cell` variant. Each variant extends this with a `kind` discriminator and variant-specific fields. The `equation` field carries LaTeX-formatted mathematical content (matching the existing `PhysicalLaw.equation` / `BridgeEquation. equation` convention). |
 | `CellConfidence` | `type` | `export type CellConfidence =` | Epistemic confidence vocabulary for `Cell` variants. Matches the `'established' \| 'speculative' \| 'highly-speculative'` portion of `BridgeEquationStatus` from `src/bridges/index.ts:42-46`, minus `'invalid'` — cells in the tensor are by definition active; invalid catalog entries should not be added. |
-| `ChristoffelAccess` | `type` | `export type ChristoffelAccess = (lambda: number, mu: number, nu: number) => number;` | Layout-agnostic Christoffel accessor.  P-3 fix: both nested (number[4][4][4]) and flat (Float64Array(64)) Christoffel producers can provide a ChristoffelAccess. This insulates {@link verifyKillingEquation} from the Phase 2 BR-2 migration: Task 2.9 changes how christoffelAt(x) is *constructed*, but consumers only call `christoffelAt(x)(λ, μ, ν)`. |
+| `ChristoffelAccess` | `type` | `export type ChristoffelAccess = (lambda: number, mu: number, nu: number) => number;` | Layout-agnostic Christoffel accessor.  Nested and flat arrays can both implement this accessor. Use `christoffelAt(x)(λ, μ, ν)` to read a component independently of the underlying storage layout. |
 | `ChristoffelAtFn` | `type` | `export type ChristoffelAtFn = (x: Vec4) => ChristoffelAccess;` | A Christoffel producer: the {@link ChristoffelAccess} at a 4-position. |
 | `ComposeOptions` | `interface` | `export interface ComposeOptions {` | Options for {@link composeEdges}. |
 | `ComposeSymbolicOptions` | `interface` | `export interface ComposeSymbolicOptions {` | Options for {@link composeSymbolic}. |
@@ -645,8 +649,8 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `CovariantEikonalInputs` | `interface` | `export interface CovariantEikonalInputs {` | Input parameters for the covariant-eikonal method, used by catalog relation be-37. |
 | `CovariantEikonalResult` | `interface` | `export interface CovariantEikonalResult {` | Result of `evaluateCovariantEikonalNumerical`. |
 | `CovariantIndex` | `interface` | `export interface CovariantIndex {` | A strictly-lower tensor index. |
-| `CurvatureCompositeNode` | `type` | `export type CurvatureCompositeNode<K extends CurvatureKind, S extends object> = {` | Generic factory type for all curvature-composite AST nodes.  **P-1 fix (v0.6.0 plan-vet):** Must be an intersection type, not an interface with an unused type parameter. The intersection `{ kind: K } & S` ensures TypeScript actually composes the kind-specific slot type `S` into the resulting type, giving real discriminant + kind-specific type safety.  Usage (type alias): ```typescript type RicciTensorNode = CurvatureCompositeNode<'ricci-tensor', { readonly riemann: RiemannTensorNode; }>; ```  The intersection produces: ```typescript { readonly kind: 'ricci-tensor' } & { readonly riemann: RiemannTensorNode } // ≡ { readonly kind: 'ricci-tensor'; readonly riemann: RiemannTensorNode } ``` |
-| `CurvatureKind` | `type` | `export type CurvatureKind =` | Discriminant union of all curvature-composite AST node kinds in UPT v0.6.0.  Six curvature primitives: - `riemann-tensor`     — R^ρ_{σμν}   (rank-4, 1-up 3-down, [L⁻²]) - `ricci-tensor`       — R_{μν}       (rank-2 lower-lower,  [L⁻²]) - `einstein-tensor`    — G_{μν}       (rank-2 lower-lower,  [L⁻²]) - `bianchi-residual`   — B_{λμνρσ}   (rank-5 lower,        [L⁻³]) - `weyl-tensor`        — C^ρ_{σμν}   (rank-4, 1-up 3-down, [L⁻²]) - `kretschmann-scalar` — K            (scalar,              [L⁻⁴]) |
+| `CurvatureCompositeNode` | `type` | `export type CurvatureCompositeNode<K extends CurvatureKind, S extends object> = {` | Generic factory type for all curvature-composite AST nodes.  The intersection `{ kind: K } & S` retains the discriminant and the fields specific to each node kind.  Usage (type alias): ```typescript type RicciTensorNode = CurvatureCompositeNode<'ricci-tensor', { readonly riemann: RiemannTensorNode; }>; ```  The intersection produces: ```typescript { readonly kind: 'ricci-tensor' } & { readonly riemann: RiemannTensorNode } // ≡ { readonly kind: 'ricci-tensor'; readonly riemann: RiemannTensorNode } ``` |
+| `CurvatureKind` | `type` | `export type CurvatureKind =` | Discriminants for curvature-composite AST nodes.  Six curvature primitives: - `riemann-tensor`     — R^ρ_{σμν}   (rank-4, 1-up 3-down, [L⁻²]) - `ricci-tensor`       — R_{μν}       (rank-2 lower-lower,  [L⁻²]) - `einstein-tensor`    — G_{μν}       (rank-2 lower-lower,  [L⁻²]) - `bianchi-residual`   — B_{λμνρσ}   (rank-5 lower,        [L⁻³]) - `weyl-tensor`        — C^ρ_{σμν}   (rank-4, 1-up 3-down, [L⁻²]) - `kretschmann-scalar` — K            (scalar,              [L⁻⁴]) |
 | `DecoherenceInput` | `interface` | `export interface DecoherenceInput {` | Inputs of {@link DECOHERENCE_RATE_DIFF}: the rate and the two couplings. |
 | `DerivationExplanation` | `interface` | `export interface DerivationExplanation {` | One structural derivation of the target, with the recovered value when ground-truth values were supplied. |
 | `Dimension` | `interface` | `export interface Dimension {` | SI dimensional types.  Base dimensions per BIPM SI Brochure, 9th edition (2019), Table 3: length L, mass M, time T, electric current I, thermodynamic temperature Theta, amount of substance N, luminous intensity J.  Named-dimension constants below are derived per NIST SP 811 (2008) §4 (derived SI units) and standard physics references: - Goldstein, "Classical Mechanics" 3rd ed. - Sakurai, "Modern Quantum Mechanics" 2nd ed. - Wald, "General Relativity" (1984)  All exponents are stored as `number` (allowing rational e.g. 1/2 if needed). |
@@ -654,7 +658,7 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `DimensionalDeterminationResult` | `interface` | `export interface DimensionalDeterminationResult {` | Result of {@link dimensionallyDetermines}. |
 | `DimensionalVariable` | `interface` | `export interface DimensionalVariable {` | A named physical quantity with a dimension — the enumerator's input. Structurally satisfied by a composition `Quantity`. |
 | `DiscoveryOptions` | `interface` | `export interface DiscoveryOptions {` | Options for the discovery loop. |
-| `DispositionRequired` | `interface` | `export interface DispositionRequired {` | A pair that is junction- and dimension-compatible but whose composed sources would collide on a quantity name without a recorded disposition (v0.11 Option D) — the enumerator surfaces these for human judgment instead of silently aliasing them. |
+| `DispositionRequired` | `interface` | `export interface DispositionRequired {` | A pair that is junction- and dimension-compatible but whose composed sources would collide on a quantity name without a recorded disposition. The enumerator surfaces these for human judgment instead of silently aliasing them. |
 | `DomainInput` | `interface` | `export interface DomainInput {` | One input a violated condition reads: the key the caller gave it under, the name the relation reads it by, and its value. |
 | `DomainViolation` | `interface` | `export interface DomainViolation {` | One violated condition of a validity domain. `condition` is the conjunct of the record's `holds` that failed, written with the caller's keys (`T_K >= 0`); `key` and `value` are the first input it reads, and `inputs` every input it reads. A condition that reads no input (a constant check) has `key` `''` and `value` `NaN`. A later range-per-kind change generates the same objects. |
 | `EdgeConfidence` | `type` | `export type EdgeConfidence =` | Confidence grade — mirrors the catalog's status taxonomy. Composition demotes via {@link minConfidence}; it never promotes. |
@@ -687,7 +691,7 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `FindPerihelionOptions` | `interface` | `export interface FindPerihelionOptions {` | Options for {@link findPerihelion}. |
 | `FluxDiagnostic` | `interface` | `export interface FluxDiagnostic {` | A single rule-evaluation outcome surfaced to consumers via `fluxDiagnostics()` or `FluxViolationError`. Severity follows the info/warning/error tiering pinned in the design. |
 | `FluxReport` | `interface` | `export interface FluxReport {` | Aggregated report returned by `runRules()` / consumer-facing `fluxDiagnostics()`. Per-tier counts are pre-computed for cheap consumer-side branching. |
-| `FluxRuleKind` | `type` | `export type FluxRuleKind =` | Discriminated tag for the in-tree flux rules. Adding a new rule kind forces a compile-time update to every `switch` over this union via the `_exhaustive: never` discipline.  - v0.7 (P2): `'dimensional-consistency' \| 'lbe-coordinate' \| 'causality'` - v0.8 (P5): adds `'regime-consistency'` — fires from `addCell` when a cell's attached regimes contradict the cell's coordinate axes (e.g., a `LawCell` with `scales: ['classical']` attached to a `quantum` regime via `attachRegimesToCell`). |
+| `FluxRuleKind` | `type` | `export type FluxRuleKind =` | Discriminated tag for the in-tree flux rules. Adding a new rule kind forces a compile-time update to every `switch` over this union via the `_exhaustive: never` discipline.  - `'dimensional-consistency'`, `'lbe-coordinate'` and `'causality'` check the catalog and cell constraints. - `'regime-consistency'` fires from `addCell` when a cell's attached regimes contradict the cell's coordinate axes (e.g., a `LawCell` with `scales: ['classical']` attached to a `quantum` regime via `attachRegimesToCell`). |
 | `Force` | `type` | `export type Force =` | Fundamental forces |
 | `ForceAxes` | `type` | `export type ForceAxes = { readonly [K in Force]: UniversalIndex<'force'> };` | The force namespace of {@link AxesRegistry}: one index per `Force`. |
 | `ForceAxis` | `type` | `export type ForceAxis =` | Fundamental interaction. |
@@ -697,7 +701,7 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `FriedmannVariant` | `type` | `export type FriedmannVariant =` | Tag for the cosmological regime a `FriedmannEquationNode` represents. Each variant identifies a structural pattern of deviation from canonical FRW; consumers pattern-match on this discriminator to select regime-specific downstream logic.  See the module docstring for the per-variant semantics. |
 | `GL4Options` | `interface` | `export interface GL4Options {` | Options for `integrateGeodesicGL4`. |
 | `GL4Snapshot` | `interface` | `export interface GL4Snapshot {` | Per-step snapshot recorded by the integrator. `v` (the contravariant 4-velocity v^μ = g^{μν} p_ν) is declared optional and is never emitted: no option asks for it, and nothing in `src/` reads it. It stays so a caller's own snapshot type can carry one. |
-| `GL4State` | `interface` | `export interface GL4State {` | Canonical (x, p) phase-space state for the geodesic flow on T*M.  x^μ        — coordinate 4-vector p_μ        — covariant momentum, p_μ = g_μν dx^ν/dτ  Decision #3 (v0.5.0): the canonical state is (x, p), not (x, v). The symplectic 2-form ω = dp_μ ∧ dx^μ is preserved by the GL4 flow only on this representation. |
+| `GL4State` | `interface` | `export interface GL4State {` | Canonical (x, p) phase-space state for the geodesic flow on T*M.  x^μ        — coordinate 4-vector p_μ        — covariant momentum, p_μ = g_μν dx^ν/dτ  Use covariant momentum p to express the canonical symplectic form ω = dp_μ ∧ dx^μ preserved by the GL4 flow. |
 | `GaugeFieldNode` | `interface` | `export interface GaugeFieldNode {` | AST node for an electromagnetic gauge potential A_μ with an explicit arrow-of-time tag.  The `dim` field carries the SI dimension of the gauge field. For the Wheeler-Feynman time-symmetry ratio, the dimension of the numerator and denominator cancel, yielding a dimensionless result — but the `dim` field is required so the validator can confirm that both the retarded and advanced fields in a `TimeSymmetryPredicateNode` share the same dimension (the ratio is well-defined only if they do).  Canonical SI dim of the magnetic vector potential A_μ: [A] = V·s/m = kg·m/(A·s²) = { L: 1, M: 1, T: -2, I: -1 } |
 | `GeodesicIntegratorInputs` | `interface` | `export interface GeodesicIntegratorInputs {` | Input bundle for `integrateGeodesic`. |
 | `GeodesicIntegratorResult` | `interface` | `export interface GeodesicIntegratorResult {` | Result of `integrateGeodesic`. |
@@ -732,7 +736,7 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `MeasuredCouplingRow` | `interface` | `export interface MeasuredCouplingRow {` | One row of a caller-supplied measured table. |
 | `MetricClosure` | `type` | `export type MetricClosure = (x: ReadonlyArray<number>) => number[][];` | Coordinate-dependent metric closure: maps a coordinate 4-vector to a 4×4 covariant or contravariant metric matrix. |
 | `MetricTensorNode` | `interface` | `export interface MetricTensorNode {` | A metric tensor, with its name, indices, signature and dimension. |
-| `NestedArray` | `type` | `export type NestedArray = number \| NestedArray[] \| Float64Array;` | A scalar, arbitrarily nested arrays of scalars, or a flat `Float64Array` (admitted v0.9.0 Task 1.1 for the O-1/O-6 flat-metric migrations — `flattenNA` iterates leaves with `for...of`, which Float64Array satisfies at runtime). The plain-JS shape that crosses the public boundary of the numerical module. |
+| `NestedArray` | `type` | `export type NestedArray = number \| NestedArray[] \| Float64Array;` | A scalar, arbitrarily nested arrays of scalars, or a flat `Float64Array` of components in row-major order. |
 | `NumericalInputs` | `interface` | `export interface NumericalInputs {` | Concrete inputs for a numerical evaluation. See v0.3.5-Design.md §5. |
 | `NumericalRawResult` | `interface` | `export interface NumericalRawResult {` | Result of `evaluateNumericalRaw` — carries a live `EngineTensor` for chaining workloads; the caller must `dispose()` it. |
 | `NumericalResult` | `interface` | `export interface NumericalResult {` | Plain-JS result of `evaluateNumerical`. |
@@ -760,9 +764,9 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `RegimeAttributes` | `interface` | `export interface RegimeAttributes {` | Sparse regime attributes — the classification axes demoted from container dimensions to node attributes. Values + the gated flags live in the `axes.ts` registry. |
 | `RegimeProvenance` | `interface` | `export interface RegimeProvenance {` | Provenance for a registered regime. Tracks WHO registered the regime (the catalog source or downstream package name) and WHEN. Per P5 Decision #4. |
 | `RegimeSpec` | `interface` | `export interface RegimeSpec<Axis extends AxisName = AxisName> {` | Spec passed to `defineRegime` to register a new regime value under a given axis. The `provenance.registeredAt` field is filled by `defineRegime` (so callers don't have to thread the timestamp themselves). |
-| `RegimeValueBase` | `interface` | `export interface RegimeValueBase {` | The base shape every registered regime carries. Implementation detail: callers always interact via the per-axis convenience APIs (`defineScale`, `defineForce`, ... — Phase 3) which narrow `axis` to a literal at the type level.  Per P5 Decision #2 (locked field set): `axis`, `tag`, `displayName`, `tags?`, `limits?`, `provenance`. |
+| `RegimeValueBase` | `interface` | `export interface RegimeValueBase {` | The base shape every registered regime carries. Implementation detail: callers always interact via the per-axis convenience APIs (`defineScale`, `defineForce`, …) which narrow `axis` to a literal at the type level.  Per P5 Decision #2 (locked field set): `axis`, `tag`, `displayName`, `tags?`, `limits?`, `provenance`. |
 | `RejectedBridgeAdjudication` | `interface` | `export interface RejectedBridgeAdjudication {` | A NOT-A-BRIDGE adjudication record. |
-| `RelationContract` | `type` | `export type RelationContract =` | The relation a record asserts, as a DISCRIMINATED UNION over `RelationType`.  This is the Phase 1 overlay (design note §1.2, "One overlay, not two"). Its purpose is to move `AtlasBridge`'s two CONDITIONAL requirements — written there only as doc comments — into the type system:  - `approximation` REQUIRES `bound`, and `ApproximationBound` itself mandates `horizon` + `horizonHolds`. So an approximation without a machine horizon is a COMPILE error, not a runtime one. - `exact-equivalence` REQUIRES `inverse`.  Deliberately conservative elsewhere. The design note §2.2 names the fields the other members WOULD need (an analyticity domain, a checkable `preserves` set, an ħ-order) and records that none of them exists before Phase 2. Inventing them here would encode claims the data cannot support, so every other member carries only `transformation`. |
+| `RelationContract` | `type` | `export type RelationContract =` | The relation a record asserts, as a DISCRIMINATED UNION over `RelationType`.  The discriminant enforces the conditional requirements of an atlas bridge (design note §1.2).  - `approximation` REQUIRES `bound`, and `ApproximationBound` itself mandates `horizon` + `horizonHolds`. So an approximation without a machine horizon is a COMPILE error, not a runtime one. - `exact-equivalence` REQUIRES `inverse`.  The other variants require only `transformation`. Do not infer an analyticity domain, preserved quantity or ħ-order from the relation type alone (design note §2.2). |
 | `RepresentativeValue` | `interface` | `export interface RepresentativeValue {` | A sourced order-of-magnitude value for one quantity. |
 | `RetrodictionOptions` | `interface` | `export interface RetrodictionOptions {` | Options for the harness. |
 | `RetrodictionOutcome` | `type` | `export type RetrodictionOutcome =` | Outcome of retrodicting one node. |
@@ -810,7 +814,7 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `TracableTensorNode` | `interface` | `export interface TracableTensorNode {` | Minimal interface for rank-2 tensors that can be traced via `TensorTraceNode`. Any rank-2 lower-lower node satisfies this: `TensorSymbolNode` (with `.dim` aliased to `componentDim` by callers), `StressEnergyTensorNode`, or custom rank-2 nodes.  Fields: - `indices`      — Exactly two index slots; each must carry `variance: 'lower'`. - `componentDim` — SI dimension of a single component of the tensor. - `symmetry`     — Symmetry tag (`'symmetric'`, `'antisymmetric'`, `'none'`, or other string). Checked to be `'symmetric'` by `validateTensorTrace`'s default predicate (physical stress-energy and Ricci tensors are symmetric; caller may override via the options argument if tracing a non-symmetric rank-2 tensor). |
 | `TranscendentalFn` | `type` | `export type TranscendentalFn =` | Elementwise transcendental functions usable in a `transcendental` node. All take a DIMENSIONLESS argument and return a DIMENSIONLESS result. (`sqrt`/`cbrt` are excluded — they produce fractional dimensions.) |
 | `UPTError` | `class` | `export class UPTError extends Error {` | Base class for all UPT-source errors. |
-| `UncertaintyOptions` | `interface` | `export interface UncertaintyOptions {` | Optional extras for {@link propagateUncertainty}.  INTERNAL, not public. Sprint 2's boundary is that nothing new reaches `src/index.ts` before Phase 6. This shipped tagged public, which failed `tests/api/public-tag-vs-index-invariant.test.ts`: a symbol advertised as public but unreachable from the barrel is a promise the package cannot keep. |
+| `UncertaintyOptions` | `interface` | `export interface UncertaintyOptions {` | Optional extras for {@link propagateUncertainty}.  The bound describes model error. The propagated sigma describes random spread. Callers decide how to combine these quantities. |
 | `UncertaintyResult` | `interface` | `export interface UncertaintyResult {` | Result of a propagation. |
 | `UnitMode` | `type` | `export type UnitMode = 'si' \| 'natural' \| 'geometrized';` | Which constants may be set to 1. |
 | `UniversalIndex` | `interface` | `export interface UniversalIndex<Axis extends AxisName = AxisName> {` | A single physics-axis identity. `id` is the matching predicate for `LabeledTensor.contract` (Decision #3): two `UniversalIndex` values contract iff their `id`s are equal as branded UUIDs.  `axis` discriminates the namespace; `name` is the human-readable label (matching the `AxisName` union member, e.g. `'quantum'` for the `'scale'` namespace). `tags`, `limits`, `notes` are optional metadata from the §2.2 sketch — they do NOT affect contraction matching. |
@@ -818,7 +822,7 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `UpperIndex` | `interface` | `export interface UpperIndex {` | A strictly-upper tensor index. |
 | `UserEquation` | `interface` | `export interface UserEquation {` | A parsed user equation: the target quantity and its source quantities, as written (underscores preserved; constants/numbers/functions removed). |
 | `ValidationResult` | `interface` | `export interface ValidationResult {` | The result of validating one expression: its verdict, dimension, free indices and violations. |
-| `ValidityDomain` | `interface` | `export interface ValidityDomain {` | First-class validity domain (v0.8.0 G-8). The predicate receives the same keyed inputs as `evaluate` and returns whether the edge's formula applies there (e.g. weak-field, positive mass, bound orbit). |
+| `ValidityDomain` | `interface` | `export interface ValidityDomain {` | Validity domain for a bridge. The predicate receives the same keyed inputs as `evaluate` and returns whether the edge's formula applies there (e.g. weak-field, positive mass, bound orbit). |
 | `Variance` | `type` | `export type Variance = 'upper' \| 'lower';` | The position of a tensor index: upper (contravariant) or lower (covariant). |
 | `Vec4` | `type` | `export type Vec4 = [number, number, number, number];` | 4-component coordinate vector [t, r, θ, φ]. |
 | `VettedCandidate` | `interface` | `export interface VettedCandidate {` | A candidate after vetting against the inference suite. |
@@ -849,7 +853,7 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `NO_COMPOSITE_CLAIM` | `const` | `export const NO_COMPOSITE_CLAIM: NoCompositeClaim = 'no-composite-claim';` | The `'no-composite-claim'` value `composeRelation` returns when the chain asserts nothing. |
 | `composeBoundPath` | `function` | `export function composeBoundPath(bounds: readonly (BoundPair \| null)[]): ComposedPath {` | Fold a path of bounds in TRAVERSAL order — `[b1, b2]` means b1 then b2, so the composite is `b2 ∘ b1`.  A `null` entry is a step whose Lipschitz constant is unknown. It is tolerated only as the LAST entry, where it terminates the claim; anywhere else the composite would be unbounded, and {@link MissingLipschitzError} is thrown rather than a number invented for it. |
 | `composeBounds` | `function` | `export function composeBounds(outer: BoundPair, inner: BoundPair): BoundPair {` | Compose two bounds, `outer` after `inner`. |
-| `composeRelation` | `function` | `export function composeRelation(` | The relation a chain of two bridges asserts, or `'no-composite-claim'` when this sprint declines to assert one. A table lookup — no rules, no inference. |
+| `composeRelation` | `function` | `export function composeRelation(` | The relation a chain of two bridges asserts, or `'no-composite-claim'` when the composition table makes no assertion for that pair. |
 | `regimeHolds` | `function` | `export function regimeHolds(` | Check a regime against measured group values.  A group with no supplied value, or a non-finite one, is UNCHECKED — not violated and not satisfied. See {@link RegimeCheck} for why the distinction is load-bearing. A regime with no inequalities returns `true` with `checked: 0`: there was nothing to check and nothing went unchecked, so the claim "every inequality was checked and satisfied" is vacuously true rather than unknown, and `checked` says that nothing was checked. A caller that counts coverage reads `checked`, never `ok` alone.  A violation outranks an absence: once one inequality is CHECKED and fails, the regime does not hold, whatever the unmeasured coordinates would say. |
 
 ### Type members
@@ -859,7 +863,7 @@ K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank
 | `ApproximationBound` | `type` | `export type ApproximationBound = import('../relations/types.js').ApproximationBound;` | A Lipschitz-plus-offset error bound with a mandatory horizon. |
 | `AtlasBridge` | `interface` | `export interface AtlasBridge {` | Field set = Blueprint v2 §3.1 Bridge record + citations. |
 | `AtlasFamily` | `interface` | `export interface AtlasFamily {` | One atlas family: its models, the bridges between them, and the claimed bridges that were refuted. A rejection is evidence, not an omission, so it travels with the family rather than being dropped. |
-| `AtlasModel` | `interface` | `export interface AtlasModel {` | One model in the atlas.  The first nine fields are Phase 0's `AtlasModel` verbatim. The last three are the Phase 3 additions and are omitted, never emptied, when unrecorded. |
+| `AtlasModel` | `interface` | `export interface AtlasModel {` | One model in the atlas.  Omit unrecorded boundary data, initial data and symmetries. An explicit empty list means the model has no conditions of that kind. |
 | `AtlasRejection` | `interface` | `export interface AtlasRejection {` | A claimed bridge the atlas records as REJECTED, with the reason. |
 | `BoundPair` | `interface` | `export interface BoundPair {` | The `K`/`delta` pair an `ApproximationBound` composes through. |
 | `ComposedPath` | `interface` | `export interface ComposedPath {` | Result of {@link composeBoundPath}. |

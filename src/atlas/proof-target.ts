@@ -1,7 +1,7 @@
 /**
- * Lean statement skeleton for one chain candidate.
+ * Lean targets for the conditional Landauer photon proposal and chain drafts.
  *
- * The text names the theorem chain in the order the caller recorded,
+ * For a chain, the text names the theorem chain in the order the caller recorded,
  * checked against the compiled manifest copy. It is a target. The proof
  * body is absent. Nothing here is written into the catalog, the
  * formal-reference overlay, or the Lean manifest.
@@ -18,9 +18,14 @@
  * @module atlas/proof-target
  */
 
+import { canonicalByTarget } from '../canonical/registry.js';
 import type { ChainCandidate } from '../composition/chain-candidate.js';
+import { describeDerivedClaim } from '../composition/consequence.js';
+import type { ProposedBridge } from '../composition/proposed-bridges.js';
+import { divide, exactlyEquals } from '../dimensional/algebra.js';
+import { ACTION, DIMENSIONLESS, ENERGY, FREQUENCY, TEMPERATURE } from '../dimensional/types.js';
 import type { FormalRefKind } from '../relations/types.js';
-import { physjsTheorem } from './physjs-ref.js';
+import { physjsLeanFile, physjsTheorem } from './physjs-ref.js';
 
 /** Marker before the draft object the manifest checker can read. @internal */
 export const PROOF_TARGET_DRAFT_BEGIN = 'PROOF-TARGET-DRAFT-BEGIN';
@@ -155,8 +160,70 @@ export function proofTargetDraft(
   };
 }
 
+/** Accept only the reviewed canonical elimination, including the dimensionless ln 2. */
+function photonTarget(p: ProposedBridge): string {
+  if (p.id !== 'IC-erasure-energy--photon-energy--nu' || p.status !== 'unadjudicated') {
+    throw new Error('proof target: unsupported proposal, expected unadjudicated Landauer photon');
+  }
+  const { identification, sourceEquationIds, solvedFor } = p.derivedFrom;
+  if (identification.a !== 'erasure-energy' || identification.b !== 'photon-energy' ||
+      identification.dim !== '[energy]') {
+    throw new Error('proof target: missing erasure-energy and photon-energy identification');
+  }
+  const sources = [identification.a, identification.b].map(canonicalByTarget);
+  if (sourceEquationIds.length !== sources.length ||
+      sources.some((matches, i) => matches.length !== 1 || matches[0].id !== sourceEquationIds[i])) {
+    throw new Error('proof target: require unique canonical source equations for erasure and photon energy in that order');
+  }
+  if (solvedFor !== 'nu' || p.target.name !== 'nu' || p.dimensionalSignature !== '[frequency]' ||
+      !exactlyEquals(p.target.dim, FREQUENCY)) {
+    throw new Error('proof target: expected ordinary frequency nu in Hz');
+  }
+  if (p.governing.length !== 1 || p.governing[0].name !== 'temperature' ||
+      !exactlyEquals(p.governing[0].dim, TEMPERATURE)) {
+    throw new Error('proof target: expected temperature in kelvin as the sole input');
+  }
+  const ast = p.scalarAst;
+  const factors = [['k_B', divide(ENERGY, TEMPERATURE)], ['ln2', DIMENSIONLESS],
+    ['temperature', TEMPERATURE]] as const;
+  const numerator = ast?.kind === 'op' && ast.op === '/' && ast.args.length === 2
+    ? ast.args[0] : undefined;
+  const denominator = ast?.kind === 'op' ? ast.args[1] : undefined;
+  if (numerator?.kind !== 'op' || numerator.op !== '*' || numerator.args.length !== factors.length ||
+      !factors.every(([name, dim], i) => {
+        const term = numerator.args[i];
+        return term?.kind === 'symbol' && term.name === name && exactlyEquals(term.dim, dim);
+      }) || denominator?.kind !== 'symbol' || denominator.name !== 'h' ||
+      !exactlyEquals(denominator.dim, ACTION)) {
+    throw new Error('proof target: unsupported expression, expected k_B * ln2 * temperature / h');
+  }
+
+  if (describeDerivedClaim(p).relation === 'known-law') {
+    throw new Error('proof target: this proposal re-derives a known law');
+  }
+  // Locate the shared module via its indexed declaration. The be-16 result
+  // supplies no energy identification and is not used as a proof of PE-1.
+  const file = physjsLeanFile('PhysJS.Landauer.erasure_eq');
+  return [
+    `import lean.${file.replace(/\.lean$/, '')}`,
+    '',
+    '-- PE-1 v1, conditional scalar identity only. No emission claim.',
+    '-- SI: k in J/K, h in J s, T in K, ν in Hz. Both energies in J.',
+    '-- E_min is the isothermal quasi-static one-bit bound.',
+    'example (k h T ν E_min E_ph : ℝ)',
+    '    (hk : 0 < k) (hh : 0 < h) (hT : 0 ≤ T)',
+    '    (bound : E_min = k * T * Real.log 2) (planck : E_ph = h * ν)',
+    '    (identify : E_min = E_ph) :',
+    '    ν = k * T * Real.log 2 / h ∧ 0 ≤ ν := by',
+    '  exact PhysJS.Landauer.photon_frequency k h T ν E_min E_ph hk hh hT bound planck identify',
+    '',
+  ].join('\n');
+}
+
 /**
- * Lean 4 statement skeleton and the theorem chain it would compose.
+ * Emit an executable Lean example for the supported conditional proposal,
+ * or a Lean statement skeleton for a chain with explicit seed theorems.
+ * @throws Error for unsupported proposals, altered expressions or invalid seeds.
  *
  * The comment lines and the JSON between the markers are
  * {@link proofTargetDraft}. The returned text is not written anywhere.
@@ -166,7 +233,14 @@ export function proofTargetDraft(
 export function emitProofTarget(
   candidate: ChainCandidate,
   seedTheorems: readonly string[],
+): string;
+export function emitProofTarget(proposal: ProposedBridge): string;
+export function emitProofTarget(
+  candidate: ChainCandidate | ProposedBridge,
+  seedTheorems?: readonly string[],
 ): string {
+  if (!('kind' in candidate)) return photonTarget(candidate);
+  if (!seedTheorems) throw new Error('proof target: chain requires seed theorems');
   const draft = proofTargetDraft(candidate, seedTheorems);
   const theorem = dimensionalTheorem(candidate);
   const lines: string[] = [

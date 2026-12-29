@@ -14,30 +14,28 @@ The project generator writes it for `src/` only, and it tracks the owner of each
 
 ## Summary
 
-The report holds 12 groups: 2 runtime names and 10 type names. The report tags every group
+The scanner can mark a shared name
 `TRUE_DUPLICATE`, because it cannot tell a forwarding alias from a second definition. Source
 reading gives a finer result.
 
 | Group | Names | Kind of duplicate | Action |
 |---|---|---|---|
 | Command registration | `command` | One name per module, by convention | None |
-| Hash wrapper | `sha256Hex` | A thin wrapper around one implementation | None |
-| Type forwarding aliases | 10 type names | An alias to one type | None |
+| Hash re-export | `sha256Hex` | One implementation forwarded by another module | None |
+| Type forwarding aliases | Shared relation types | An alias to one type | None |
 
-No group holds two independent implementations.
+To detect independent implementations, follow the import or alias to the body that defines the behavior.
 
 ## Runtime names
 
-### `command`: 28 files
+### `command`
 
 Each command module under `src/cli/commands/` exports `const command`. The registry reads
-that export through `registerCommand`. The directory holds 32 files. Four are helpers that
-export no command: `index.ts`, `_atlas-route.ts`, `_atlas-map.ts` and `_discovery-opts.ts`.
-`index.ts` is a side-effect barrel. It holds one `import './<name>.js'` line for each of the 28
-command modules. A new command adds its module and one line to the barrel. The shape of
+that export through `registerCommand`. Helper modules do not register commands.
+`index.ts` imports command modules for their registration side effects. A new command adds its module and one line to the barrel. The shape of
 `command` comes from `src/cli/command.ts`.
 
-### `sha256Hex`: 2 files
+### `sha256Hex`
 
 `src/core/hash.ts` holds the one SHA-256 implementation. It accepts a `string` or a `Buffer`.
 `src/composition/canonical-json.ts` imports that function and re-exports it under the same
@@ -45,7 +43,7 @@ name (`export { sha256Hex }`); it has no body of its own. `src/composition/probe
 `src/composition/probe/serialize.ts` forward the re-export for the probe subpath. Read the hash
 from `src/core/hash.ts` when you need the implementation.
 
-## Type names: 10 groups
+## Type names
 
 Each group is a forwarding alias. The alias has the form
 `export type X = import('../relations/<file>.js').X`. One declaration of each type exists, and
@@ -85,11 +83,11 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim | Value | Source |
 |---|---|---|
-| totalExports | 4003 | `dependency-graph.json` `statistics.totalExports` |
-| totalReExports | 1425 | `dependency-graph.json` `statistics.totalReExports` |
+| totalExports | 4020 | `dependency-graph.json` `statistics.totalExports` |
+| totalReExports | 1428 | `dependency-graph.json` `statistics.totalReExports` |
 
 Both claims count the whole repository. The `dependency-graph.json` in the Source column is the output of `repo-tools map`. The committed `docs/architecture/dependency-graph.json` is a different file, which `bun run docs:deps` writes for `src/`.
 
-**Claims the gate cannot hold.** The group counts (12 groups, 2 runtime, 10 type) come from
+**Claims the gate cannot hold.** The group counts come from
 `duplicate-symbols.json`, which the gate does not read. The verdict of each group comes from a
 reading of the source files named above.

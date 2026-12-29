@@ -1,5 +1,5 @@
 /**
- * Stress-energy tensor and cosmological constant AST nodes (v0.6.0 Phase 2).
+ * Stress-energy tensor and cosmological constant AST nodes.
  *
  * Locked to lower-lower variance (Decision #2). Symmetry locked as
  * explicit field (Decision #12). Antisymmetric T_μν⁺ (Belinfante-Rosenfeld)

@@ -5,7 +5,7 @@
  * space via `axisOf`, so `mergeAxes` fuses a contiguous run of ENGINE axes (not
  * sorted-key positions) — correct even on a transposed tensor.
  *
- * Design: docs/planning/v0.14-MergeAxes-SplitAxis-Design.md (engine-axis-space,
+ * Design: docs/archive/planning/v0.14-MergeAxes-SplitAxis-Design.md (engine-axis-space,
  * post-prerequisite). Adam MUST-FIX #2/#3/#5/#6 folded.
  */
 import { describe, it, expect } from 'vitest';

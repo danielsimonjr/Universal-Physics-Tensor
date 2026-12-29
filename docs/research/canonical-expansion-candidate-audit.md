@@ -1,7 +1,7 @@
 # Canonical L-Layer Expansion — Monomial-Fit Candidate Audit
 
 **Date:** 2026-07-03 · **Gating Task-0** for the L-layer expansion
-(`docs/superpowers/specs/2026-07-03-canonical-l-layer-expansion-design.md`, r2).
+(`docs/archive/superpowers/specs/2026-07-03-canonical-l-layer-expansion-design.md`, r2).
 Purpose: classify the standard textbook laws in each target area by whether they
 fit the L0 monomial model, yielding the HONEST monomial-compliant count + the
 executable batch list. Non-monomials are logged as the L1-sum/L2 backlog, NOT
@@ -91,7 +91,7 @@ relativistic γ-family (E², time dilation, length contraction, p=γmv, E=γmc²
 Q-value, SEMF. These are where the L1-sum / L2 field-equation tier earns its
 place; logged here so they are not lost.
 
-## Execution addendum (2026-07-03) — a THIRD "doesn't fit L0" class found during encoding
+## A third class outside the monomial model (2026-07-03)
 
 Two exclusion rules the initial audit missed, surfaced by the Buckingham engine
 during the pilot + fluids batches (both catches made BEFORE bad entries shipped):

@@ -26,6 +26,7 @@ describe('covariant-derivative preview (v0.4.0 building block)', () => {
 
     const result = validate(dg);
     expect(result.ok).toBe(true);
+    expect(result.inferredDimension).toEqual({ ...DIMENSIONLESS, L: -1 });
     expect(result.freeIndices.size).toBe(3);
     expect(result.freeIndices.get('μ')).toEqual({ upper: 0, lower: 1 });
     expect(result.freeIndices.get('ν')).toEqual({ upper: 0, lower: 1 });

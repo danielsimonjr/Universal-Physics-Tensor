@@ -199,7 +199,7 @@ describe('api-reference', () => {
     expect(other).not.toContain('| `findPerihelion` |');
     expect(other).not.toContain('| `CONFRONTATION_RIGOR` |');
 
-    const codata = sectionAfter(page, 'v0.5.1 — canonical flat CODATA 2022');
+    const codata = sectionAfter(page, 'CODATA 2022 and SI constants');
     expect(codata).toContain('| `M_SUN_SI` |');
     expect(codata).toContain('| `GM_SUN_SI` |');
     expect(codata).toContain('| `M_E_SI` |');
@@ -212,10 +212,10 @@ describe('api-reference', () => {
     expect(numerical).toContain('| `integrateGeodesicGL4` |');
     expect(numerical).toContain('| `DuplicateCoordinateWarning` |');
 
-    const confrontation = sectionAfter(page, 'The confrontation registry:');
+    const confrontation = sectionAfter(page, 'Confrontation registry');
     expect(confrontation).toContain('| `CONFRONTATION_RIGOR` |');
 
-    const composition = sectionAfter(page, 'v0.8.0 — Composition graph');
+    const composition = sectionAfter(page, 'Composition graph and edge composition');
     expect(composition).toContain('| `M_SUN_KG` |');
   });
 
@@ -229,11 +229,26 @@ describe('api-reference', () => {
     expect(heading!).not.toMatch(/^### ──/);
   });
 
-  it('wrapped banner continuation is prose, not a markdown list item', () => {
-    const page = committedPage();
-    expect(page).not.toMatch(/^\+ LabeledTensor/m);
-    expect(page).toContain('LabeledTensor wrapper)');
-    expect(page).toContain('### v0.7 Proposal 1 — Intelligent Index layer (UniversalIndex + Axes');
+  it('renders complete section headings without dangling clauses', () => {
+    const headings = committedPage().split('\n').filter(line => line.startsWith('### '));
+    expect(headings).toContain('### Intelligent Index layer');
+    for (const heading of headings) {
+      expect(heading, heading).not.toMatch(/(?:\b(?:the|a|of|into|through|and|for)|[+—,])$/i);
+      expect(heading.match(/\(/g)?.length ?? 0, heading).toBe(heading.match(/\)/g)?.length ?? 0);
+    }
+  });
+
+  it('renders a wrapped banner continuation as prose without a markdown list marker', () => {
+    const path = 'index.ts';
+    const original = committed(path);
+    const title = '// Intelligent Index layer\n';
+    const mutated = original.replace(title, title + '// + LabeledTensor wrapper probe.\n');
+    expect(mutated).not.toBe(original);
+    withSrc({ [path]: mutated }, () => {
+      const section = sectionAfter(renderApiReference(), 'Intelligent Index layer');
+      expect(section).toContain('LabeledTensor wrapper probe.');
+      expect(section).not.toMatch(/^\+ LabeledTensor/m);
+    });
   });
 
   it('CONTROL: changing one TSDoc summary changes the rendered page, so --check fails on drift', () => {
@@ -309,7 +324,7 @@ describe('api-reference', () => {
     withSrc({ [path]: mutated }, () => {
       const drifted = renderApiReference();
       expect(checkWouldFail(drifted)).toBe(true);
-      const codata = sectionAfter(drifted, 'v0.5.1 — canonical flat CODATA 2022');
+      const codata = sectionAfter(drifted, 'CODATA 2022 and SI constants');
       expect(codata).toContain('| `S13_CLAUSE_PROBE` |');
       expect(codata).toContain('| `M_SUN_SI` |');
       expect(codata).toContain('| `B_WIEN_SI` |');

@@ -1,5 +1,5 @@
 /**
- * Scalar `ExprNode` substitution (v0.12 symbolic composition).
+ * Scalar `ExprNode` substitution.
  *
  * `substitute(expr, name, replacement)` replaces every `{kind:'symbol', name}`
  * leaf with `replacement`, recursing the scalar arms (`op` / `integral` /

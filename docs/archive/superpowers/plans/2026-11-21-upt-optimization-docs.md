@@ -1,8 +1,8 @@
-> Archived 2026-12-28: completed (evidence: sprints S1–S14 ticked in ACTIVE.md; CHANGELOG.md `[17.0.0]`).
+# Archived plan — UPT optimization, reduction, MathTS units, and user docs
 
-# UPT optimization, reduction, MathTS units, and user docs
+Check the implementation against `tests/examples/tutorials.test.ts`, `tests/cases/dead-runners.test.ts` and `tests/cli/help-fast-path.test.ts`.
 
-The design is [`docs/superpowers/specs/2026-11-21-upt-optimization-docs-design.md`](../specs/2026-11-21-upt-optimization-docs-design.md). This file is the work. It authorizes nothing until an `ACTIVE.md` row names the sprint. Each sprint is one pull request (squash-merge only). Do not bump `package.json`, do not edit `bun.lock`, and do not publish.
+The design is [`docs/archive/superpowers/specs/2026-11-21-upt-optimization-docs-design.md`](../specs/2026-11-21-upt-optimization-docs-design.md).
 
 ## Rules for every sprint
 
@@ -324,7 +324,7 @@ S1, S5, S9, S11, and S12 have no upstream sprint. A single worker still runs the
    - Install snippet matching the README (`npm install universal-physics-tensor`, `npx upt help`).
    - The five commands in the README "First five minutes" section with the same verified outputs (`2.0060666807106475`, the `derive` prefactor line, `6.16842971641034e-8`, the Chandrasekhar line `2.895722231692708e+30`).
    - Clone & build paragraph: Bun `1.4.2` (`packageManager`), `bun install`, `bun run build`, `node bin/upt.mjs`.
-   - Links to [`../CLI.md`](../CLI.md) and [`catalog.md`](catalog.md). **Do not** link `docs/user/tutorials/` yet — S14 adds that link when it creates the directory.
+   - Link the [CLI reference](../../../CLI.md), [catalog guide](../../../user/catalog.md) and [tutorials](../../../user/tutorials/evaluate-a-bridge.md).
 2. `docs/user/catalog.md` ("Equation and Constant Catalog Guide"):
    - **Equations section:** bridge records (`data/bridge-catalog.json`, cited as `BE-<id>`, CLI spelling `be-<id>`, projected as `BRIDGE_EQUATIONS`), canonical equations (`CE-pendulum-period` from `src/canonical/registry.ts`), and atlas records (`upt atlas ab-pendulum-linear`). Show runnable commands: `upt search pendulum`, `upt explain hawking-temperature mass=1Msun`, `upt evaluate be-63 mu_e=2`, `upt canonical`, and `upt atlas ab-pendulum-linear`. Explain that records without an evaluator still exist in the catalog/atlas and that `upt evaluate` with no id lists evaluable bridges and applied cases.
    - **Physical constants section:** document `src/core/constants.ts`, `CONSTANT_ROWS` (`src/dimensional/constant-rows.ts`), `PhysicalConstants`, and `CANONICAL_CONSTANTS`. Explain the three provenance tiers: (a) 2019 exact SI constants (`C_SI`, `H_SI`, `E_SI`, `K_B_SI`, `N_A_SI`), (b) CODATA 2022 measured constants sourced from `@danielsimonjr/mathts-functions` (`G_SI`, `M_ELECTRON_SI`, `M_PROTON_SI`, `ALPHA_SI`, `EPSILON_0_SI`, `MU_0_SI`, etc.), and (c) conventional astrophysical/cosmological constants (`M_SUN_SI`, `GM_SUN_SI`, `H0_SI`). Call out key user gotchas: in formulas bare `e` is the elementary charge (`exp(1)` is Euler's number; `euler` is refused), `HBAR_SI` is exact `H_SI / (2π)` rather than a truncated decimal, and `--units=si|natural|geometrized` switches unit conventions (`upt eval`, `upt explain`, `upt derive`). Include one runnable `upt eval` command using a constant (e.g., `upt eval "hbar*c/(1*fm)"` or `upt eval "2*pi*sqrt(L/g)" L=1 g=9.80665`).
@@ -380,7 +380,7 @@ S1, S5, S9, S11, and S12 have no upstream sprint. A single worker still runs the
 **Steps.**
 
 1. Add `scripts/api-reference.ts` (reusing `publicSymbolMeta` / the symbol resolver from `scripts/public-tsdoc-gaps.ts` and `fileDocs` from `tools/code-docs-ratchet/check.ts`, which expose per-symbol kind, declaration header, and TSDoc summary). Generate `docs/user/api.md` covering the **full public API surface**:
-   - Top note linking [`getting-started.md`](getting-started.md), [`catalog.md`](catalog.md), and [`../architecture/API.md`](../architecture/API.md) (the narrative engineering reference), with no hosted URL claims.
+   - Top note linking [Getting started](../../../user/getting-started.md), [Catalog](../../../user/catalog.md), and [API](../../../architecture/API.md) (the narrative engineering reference), with no hosted URL claims.
    - **Root runtime exports (`universal-physics-tensor`)** — all 233 snapshot names grouped by `src/index.ts` section banner, showing export kind (`function`, `class`, `const`, `namespace`), declaration header/signature extracted from source, and TSDoc summary.
    - **Root type exports (`universal-physics-tensor`)** — all 248 `export type` / `interface` names (including mixed-clause inline `type` specifiers), showing kind and TSDoc summary.
    - **`atlas` namespace (`import { atlas } from 'universal-physics-tensor'`)** — all 33 members of `src/atlas/public.ts` with kind and TSDoc summary.

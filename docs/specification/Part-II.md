@@ -2,7 +2,7 @@
 
 > **Status note:** Each written-up equation carries a Status line. Where one is missing, treat the equation as unvalidated. The formulations are drawn from the literature where cited, or are original proposals.
 
-> **Spec-scope note:** The specification writes up the 40 cross-domain bridges in the catalog `data/bridge-catalog.json`. Part I §II and this part hold those write-ups. A standard bridge stays a catalog record and has no heading here.
+> **Spec-scope note:** The specification writes up the cross-domain bridges in the catalog `data/bridge-catalog.json`. Part I §II and this part hold those write-ups. A standard bridge stays a catalog record and has no heading here.
 
 ## V. Cross-domain bridges
 
@@ -10,7 +10,7 @@
 
 **Bridge Equation 21: AdS/CMT Correspondence Equation**
 
-> **Proof status as of 2026-10-01.** Kind is `bridge`: the theorem states the catalogued equation. The catalog path passes this reference, so catalog evidence and edge evidence include `formally-proved`. [`PhysJS.Kss.saturating`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Kss.lean) states the equality η/s = ℏ/(4π k_B). The inequality η/s ≥ ℏ/(4π k_B) is a different statement.
+> **Proof scope** (source review, 2026-10-01). Kind is `bridge`: the theorem states the catalogued equation. The catalog path passes this reference, so catalog evidence and edge evidence include `formally-proved`. [`PhysJS.Kss.saturating`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Kss.lean) states the equality η/s = ℏ/(4π k_B). The inequality η/s ≥ ℏ/(4π k_B) is a different statement.
 
 - **Status**: Established. The holographic dictionary for retarded Green's functions in AdS/CMT (anti-de Sitter / condensed matter correspondence) is a well-understood result (Son and Starinets 2002, *JHEP* 0209:042, arXiv:hep-th/0205051 — the canonical two-author paper; the formula below is the retarded-Green's-function recipe from that paper). The companion three-author paper (Policastro-Son-Starinets 2002, *JHEP* 0209:043, arXiv:hep-th/0205052) applies the recipe to AdS hydrodynamics. See also Iqbal and Liu 2009 (arXiv 0903.2596, *Fortsch. Phys.* 57). The canonical momentum-space dimension is `[L]^{d−2Δ}`. Derivation: the boundary two-point function ⟨O(x)O(0)⟩_R of an operator of conformal dimension Δ scales as `|x|^{−2Δ}` (dim `[L]^{−2Δ}`), and Fourier-transforming with measure `dt d^{d−1}x` (dim `[L]^d`) gives `G_R(ω,k)` dim `[L]^{d−2Δ}`. The `r^{2Δ−d}` factor in the displayed formula is the bulk-radial scaling that exactly cancels the bulk-field's leading-mode `r^{−(d−Δ)}` to extract the boundary correlator's coefficient — that radial factor has dim `[L]^{2Δ−d}` but is *internal* to the limit; the *result* G_R(ω,k) has dim `[L]^{d−2Δ}`.
 - **Context**: Holographic duality between strongly correlated electrons and gravitational systems
@@ -34,7 +34,7 @@ where:
 
 **Bridge Equation 22: Topological Entanglement Entropy - Quantum Gravity Link**
 
-> **Proof status as of 2026-10-01.** Kind is `derivation-step`. [`PhysJS.ToricCode.toric`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/ToricCode.lean) states that four anyons of quantum dimension 1 have D = 2 and γ = ln 2. The Kitaev–Preskill theorem is missing in Mathlib. The lemma is not a quantum-gravity boundary.
+> **Proof scope** (source review, 2026-10-01). Kind is `derivation-step`. [`PhysJS.ToricCode.toric`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/ToricCode.lean) states that four anyons of quantum dimension 1 have D = 2 and γ = ln 2. The Kitaev–Preskill theorem is missing in Mathlib. The lemma is not a quantum-gravity boundary.
 
 > **AST encoding (Tier 5):** [`data/bridge-catalog.json`](../../data/bridge-catalog.json) (catalog record 22, evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts))
 
@@ -61,23 +61,26 @@ where:
 
 **Bridge Equation 23: Strange Metal - Black Hole Duality (SYK Planckian dissipation)**
 
-> **Proof status as of 2026-10-01.** There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. The missing piece is the SYK Planckian linear-in-T resistivity.
-
-- **Status**: Speculative. **Reformulated 2026-05-06.** Replaced the algebraically-vacuous `ρ(T) = ρ_0 + AT + B √(ℏ/(k_B T τ_P))` form (where the third term collapses to `B · 1` under the definitional identity `τ_P · k_B T = ℏ`) with the canonical SYK / Planckian-dissipation linear-in-T resistivity. The `m*` carrier effective-mass prefactor is required by the canonical Drude+Planckian decomposition; without it SI dimensional analysis yields `m³/(s·C²)` rather than the required `Ω·m = kg·m³/(s·C²)`. The remaining `phenomenological-ansatz` known_issue is for the *bridge-equation framing* (using SYK Planckian dissipation as the condensed-matter ↔ holography duality), not for the linear-in-T phenomenology itself, which is empirically established (Bruin 2013 *Science* 339:804; Legros 2019 *Nature Phys.* 15:142). Maldacena-Stanford 2016 (arXiv:1604.07818) gives the emergent SL(2,R) conformal symmetry; the explicit Green's function form follows standard SYK textbook references.
-- **Context**: Planckian dissipation in strange metals: linear-in-T resistivity from a SYK / holographic relaxation rate `ℏ/τ ~ k_B T` (Sachdev-Ye-Kitaev limit; Hartnoll-Hofman holographic strange-metal phenomenology).
-- **Mathematical Formulation** (canonical Drude + SYK Planckian-dissipation form):
+The [catalog expression](../../data/bridge-catalog.json) assumes a normal metal
+with an additive residual resistivity and a linear transport rate. The proposed
+connection to holography is speculative. The transport parameterization is
 
 <img src="https://i.upmath.me/svg/%5Crho(T)%20%3D%20%5Crho_0%20%2B%20%5Cfrac%7Bm%5E*%20k_B%20T%7D%7Bn_e%20e%5E2%20%5Chbar%7D%20%5Ccdot%20%5Calpha_%7B%5Ctext%7BSYK%7D%7D" alt="\rho(T) = \rho_0 + \frac{m^* k_B T}{n_e e^2 \hbar} \cdot \alpha_{\text{SYK}}" />
 
-where:
+Here ρ₀ is the residual resistivity, m* the effective mass, n_e the carrier
+density and e the magnitude of the electronic charge. The Drude factor
+m*/(n_e e²) converts the rate α_SYK k_B T/ℏ to resistivity in Ω·m.
+The dimensionless α_SYK is an input. In particular, k_B T/ℏ sets a rate
+scale. The [chaos bound](https://arxiv.org/abs/1503.01409) constrains growth
+of an out-of-time-order correlator and contains a factor 2π. It does not fix
+the charge relaxation rate.
 
-- <img src="https://i.upmath.me/svg/%5Crho_0" alt="\rho_0" /> is the residual resistivity
-- <img src="https://i.upmath.me/svg/m%5E*" alt="m^*" /> is the carrier effective mass (Drude prefactor; required for SI dimensional consistency `[ρ] = Ω·m`)
-- <img src="https://i.upmath.me/svg/k_B%20T%2F%5Chbar" alt="k_B T/\hbar" /> is the Planckian relaxation rate (saturating the Maldacena–Shenker–Stanford chaos bound `λ_L ≤ 2π k_B T / ℏ`)
-- <img src="https://i.upmath.me/svg/n_e" alt="n_e" /> is the carrier density and `e` the electric charge
-- <img src="https://i.upmath.me/svg/%5Calpha_%7B%5Ctext%7BSYK%7D%7D" alt="\alpha_{\text{SYK}}" /> is a SYK-model dimensionless coefficient (~ O(1)) depending on the chosen SYK-q variant; for q=4 the conformal two-point function is `G(τ) ∝ |τ|^{-1/2}`
-
-This form (i) recovers the empirical linear-in-T strange-metal resistivity, (ii) commits to a specific microscopic origin (SYK Schwinger-Dyson at strong coupling) consistent with the Hartnoll-Hofman 2010 holographic momentum-relaxed strange-metal model (arXiv:0912.0008), and (iii) connects to black-hole physics via Maldacena-Stanford's emergent near-extremal-AdS₂ dual.
+[Hartnoll (2015), Eqs. 12–14](https://arxiv.org/pdf/1405.3651) uses a
+diffusion argument and describes the limits of a Drude interpretation.
+See the [scientific review](../research/Catalog-Judgments-Record.md#transport-and-scrambling)
+and [material data](../research/phase3-dataset-verification.md#transport-coefficients-for-be-23)
+for the distinction between scaling, measured slopes and microscopic mechanisms.
+BE-23 has no PhysJS formalRef. The transport model alone supplies no derivation of the duality.
 
 ### Category G: Quantum Biology Bridges
 
@@ -103,7 +106,7 @@ where:
 
 **Bridge Equation 30: Entanglement - Geometry Equation (FLM first-law / linear-response)**
 
-> **Proof status as of 2026-10-01.** Kind is `derivation-step`. [`PhysJS.Entanglement.first_variation`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Entanglement.lean) is d/dt of S along a smooth curve of full-rank density matrices that stay diagonal in a fixed basis. The lemma is not the holographic first law. Ryu–Takayanagi is not in Mathlib, and chaining the area-law lemma does not identify the modular Hamiltonian with an area variation.
+> **Proof scope** (source review, 2026-10-01). Kind is `derivation-step`. [`PhysJS.Entanglement.first_variation`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Entanglement.lean) is d/dt of S along a smooth curve of full-rank density matrices that stay diagonal in a fixed basis. The lemma is not the holographic first law. Ryu–Takayanagi is not in Mathlib, and chaining the area-law lemma does not identify the modular Hamiltonian with an area variation.
 
 - **Status**: **Speculative (canonical formula, speculative QG-emergence framing). Reformulated 2026-05-06.** The previous form `g_{μν}(x) = η_{μν} + κ Σ_{ij} ⟨x|Tr_j(ρ_{ij} log ρ_{ij})|x⟩` was structurally ill-formed (rank-2 LHS vs scalar RHS, non-normalizable `|x⟩`, dimensionally wrong κ); replaced with the canonical **first-law-of-entanglement / FLM linear-response form**: `δS_EE(R) = ⟨δH_R⟩` where H_R is the modular Hamiltonian of the reduced density matrix on region R. Blanco-Casini-Hung-Myers 2013 (arXiv:1305.3182) states the form explicitly: "ΔS = ΔH for the first order variation of the entanglement entropy ΔS and the expectation value of the modular Hamiltonian ΔH". FLM 2013 (arXiv:1307.2892) uses this as the linear-response input to bulk one-loop corrections in AdS/CFT. The framework keeps `speculative` (not `established`) because the linear-response identity is canonical only inside its derivation domain (AdS/CFT, ball-shaped regions in conformally-flat space, etc.); the *use* of this identity as the basis for ER=EPR-style entanglement-geometry equivalence outside the strict AdS/CFT regime — which is the framing UPT proposes — remains conjectural. The phenomenological-ansatz tag is for the framing extension, not the linear-response math itself. See `tests/bridges/be-30-reformulation.test.ts` for the reformulation pin.
 - **Context**: How spacetime emerges from quantum entanglement (FLM first-law / linear-response form)
@@ -122,22 +125,25 @@ where:
 
 **Bridge Equation 31: Causal Set - Continuum Limit**
 
-> **Proof status as of 2026-10-01.** There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. The missing piece is the Benincasa–Dowker d = 4 discrete Ricci scalar.
+The [catalog relation](../../data/bridge-catalog.json) estimates the four-dimensional
+Ricci scalar at an element p. For each past element y, count the elements strictly
+between y and p. N_k(p) is the number of y with exactly k such elements.
 
-<img src="https://i.upmath.me/svg/R%28p%29%20%3D%20%5Cfrac%7B4%7D%7B%5Csqrt%7B6%7D%7D%20%5Cell_P%5E%7B-2%7D%20%5Cleft%5B1%20-%20N_0%28p%29%20%2B%209%20N_1%28p%29%20-%2016%20N_2%28p%29%20%2B%208%20N_3%28p%29%5Cright%5D%20%5Cquad%20%28d%3D4%29" alt="R(p) = \frac{4}{\sqrt{6}} \ell_P^{-2} \left[1 - N_0(p) + 9 N_1(p) - 16 N_2(p) + 8 N_3(p)\right] \quad (d=4)" />
+<img src="https://i.upmath.me/svg/R%28p%29%20%3D%20%5Cfrac%7B8%7D%7B%5Csqrt%7B6%7D%7D%20%5Cell_P%5E%7B-2%7D%20%5Cleft%5B1%20-%20N_0%28p%29%20%2B%209%20N_1%28p%29%20-%2016%20N_2%28p%29%20%2B%208%20N_3%28p%29%5Cright%5D%20%5Cquad%20%28d%3D4%29" alt="R(p) = \frac{8}{\sqrt{6}} \ell_P^{-2} \left[1 - N_0(p) + 9 N_1(p) - 16 N_2(p) + 8 N_3(p)\right] \quad (d=4)" />
 
-- **Status**: Speculative. Benincasa-Dowker (arXiv:1001.2725) established discrete-to-continuum limits for causal set action and Ricci scalar. **Reformulated 2026-05-05:** replaced the originally-stated `R = (2/√π)(N/V^{2/4} - k_1 - k_2(ρ²ℓ_P⁴)^{1/4})` form — which contained both a `V^{2/4}→V^{1/2}` typo and a dimensional mismatch in the `(ρ²ℓ_P⁴)^{1/4}` term against Ricci-scalar dimensions `[L^{-2}]` — with the canonical Benincasa-Dowker d=4 inclusion-exclusion formula. The published Benincasa-Dowker (2010 *Phys. Rev. Lett.* 104:181301) form is additive (no sprinkling-density division). Status remains *speculative* because (a) the d≠4 generalization requires re-deriving coefficients and (b) using BD's discrete Ricci scalar as a *bridge equation* between causal-set discreteness and continuum spacetime — i.e., committing to causal-set dynamics as UPT's microstructure — is original to this catalog and is not in BD itself.
-- **Context**: Discrete to continuous spacetime transition
+[Benincasa and Dowker (2010), Eq. 2](https://arxiv.org/pdf/1001.2725#page=2)
+define the discrete wave operator B. Its continuum target is □ − R/2.
+Applying it to the constant field −2 gives the local estimator for R.
+[Dowker and Glaser (2013), Eqs. 2 and 40](https://arxiv.org/pdf/1305.2588)
+give the same factor. The coefficient 4/√6 belongs to B(−1), used in the
+action. See the [normalization review](../research/Catalog-Judgments-Record.md#curvature-and-regime-labels).
 
-- **Mathematical Formulation** (Benincasa-Dowker 2010, d=4):
-
-<img src="https://i.upmath.me/svg/R(p)%20%3D%20%5Cfrac%7B4%7D%7B%5Csqrt%7B6%7D%7D%20%5Cell_P%5E%7B-2%7D%20%5Cleft%5B1%20-%20N_0(p)%20%2B%209%20N_1(p)%20-%2016%20N_2(p)%20%2B%208%20N_3(p)%5Cright%5D" alt="R(p) = \frac{4}{\sqrt{6}} \ell_P^{-2} \left[1 - N_0(p) + 9 N_1(p) - 16 N_2(p) + 8 N_3(p)\right]" />
-
-where:
-
-- <img src="https://i.upmath.me/svg/N_k(p)" alt="N_k(p)" /> counts causal-set inclusive intervals of cardinality `k+2` below point `p` (dimensionless integer counts)
-- <img src="https://i.upmath.me/svg/%5Cell_P" alt="\ell_P" /> is the Planck length; the prefactor `4/√6` is the d=4 dimension-specific coefficient (different in d=2)
-- The d=2 form has different coefficients; numerical convergence studied in Glaser-Surya 2014 *Class. Quantum Grav.* 31:045007
+The source spacing ℓ sets the sprinkling density ℓ⁻⁴. The catalog uses the
+Planck length for this spacing by assumption. Recovering smooth curvature
+requires a suitable sprinkling mean and control of boundary contributions.
+Individual unsmeared samples may fluctuate strongly. Inferring cosmological
+dynamics or a specific underlying quantum theory remains speculative.
+BE-31 has no PhysJS formalRef. The normalization check concerns the discrete operator.
 
 The original form (preserved here as historical record):
 
@@ -149,7 +155,7 @@ contained the `V^{2/4}→V^{1/2}` typo and the dimensionally-mismatched `(ρ²�
 
 **Bridge Equation 34: Kibble-Zurek Mechanism in Curved Spacetime**
 
-> **Proof status as of 2026-10-01.** Kind is `derivation-step`. [`PhysJS.KibbleZurek.exponent`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/KibbleZurek.lean) is the freeze-out power only. The lemma does not include the Boltzmann factor and does not repair the missing 1/a^d.
+> **Proof scope** (source review, 2026-10-01). Kind is `derivation-step`. [`PhysJS.KibbleZurek.exponent`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/KibbleZurek.lean) is the freeze-out power only. The lemma does not include the Boltzmann factor and does not repair the missing 1/a^d.
 
 > **AST encoding (Tier 5):** [`data/bridge-catalog.json`](../../data/bridge-catalog.json) (catalog record 34, evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts))
 
@@ -170,7 +176,7 @@ where:
 
 **Bridge Equation 41: Swampland Distance Conjecture Equation**
 
-> **Proof status as of 2026-10-01.** There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. The missing piece is the swampland distance-conjecture mass tower.
+> **Proof scope** (source review, 2026-10-01). There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. The missing piece is the swampland distance-conjecture mass tower.
 
 > **AST encoding (Tier 5):** [`data/bridge-catalog.json`](../../data/bridge-catalog.json) (catalog record 41, evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts))
 
@@ -190,7 +196,7 @@ where:
 
 **Bridge Equation 42: Firewall Complement Principle**
 
-> **Proof status as of 2026-11-16.** Kind is `derivation-step`. The manifest theorem is `PhysJS.BuckinghamClassics.hawking_rs_exponent_unique` (`lean/BuckinghamClassics.lean`): the exponent tuple `(-1, 1, 1, -1)` on `(schwarzschild-radius, hbar, c, k_B)` is the unique rational tuple of a temperature, for the edge `be-42-via-rs`. The prefactor `1/(4π)` is not derived. The cross-check [`PhysJS.HawkingUnruh.dictionary`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/HawkingUnruh.lean) is the nested statement `dictionary` of the same entry; it names BE-57 and states T_H(2GM/c²) = T_H(M) together with T_U(c⁴/(4GM)) = T_H(M). The Hawking temperature is not proved: PhysJS `docs/feasibility/be-42.md` at pin `2e09357f9674bc60b60b378155a1623c27dc7b04` records that PhysLean has no Schwarzschild surface gravity and no KMS condition, a units monomial leaves the coefficient unfixed, and assuming surface gravity together with the KMS factor repeats the dictionary. BE-57 has no formalRef of its own.
+> **Proof scope** (source review, 2026-11-16). Kind is `derivation-step`. The manifest theorem is `PhysJS.BuckinghamClassics.hawking_rs_exponent_unique` (`lean/BuckinghamClassics.lean`): the exponent tuple `(-1, 1, 1, -1)` on `(schwarzschild-radius, hbar, c, k_B)` is the unique rational tuple of a temperature, for the edge `be-42-via-rs`. The prefactor `1/(4π)` is not derived. The cross-check [`PhysJS.HawkingUnruh.dictionary`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/HawkingUnruh.lean) is the nested statement `dictionary` of the same entry; it names BE-57 and states T_H(2GM/c²) = T_H(M) together with T_U(c⁴/(4GM)) = T_H(M). The Hawking temperature is not proved: PhysJS `docs/feasibility/be-42.md` at pin `2e09357f9674bc60b60b378155a1623c27dc7b04` records that PhysLean has no Schwarzschild surface gravity and no KMS condition, a units monomial leaves the coefficient unfixed, and assuming surface gravity together with the KMS factor repeats the dictionary. BE-57 has no formalRef of its own.
 
 - **Status**: Highly speculative. Firewall paradox is unresolved. The specific "complement principle" formulation here is not a standard result; the decomposition |psi> = a|smooth> + b|firewall> is a tautological superposition without physics content unless f(observer, protocol) is independently specified.
 - **Context**: Black hole information without firewalls
@@ -205,7 +211,7 @@ with observer-dependent state decomposition:
 
 **Bridge Equation 43: ER=EPR Wormhole-Entropy Bound**
 
-> **Proof status as of 2026-10-01.** Kind is `bridge`: the theorem states the catalogued equation. The catalog path passes this reference, so catalog evidence and edge evidence include `formally-proved`. [`PhysJS.PlanckArea.area_law`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/PlanckArea.lean) states k_B A/(4 ℓ_P²) = k_B c³ A/(4 G ℏ) for ℓ_P² = ℏ G/c³. The lemma is not ER=EPR.
+> **Proof scope** (source review, 2026-10-01). Kind is `bridge`: the theorem states the catalogued equation. The catalog path passes this reference, so catalog evidence and edge evidence include `formally-proved`. [`PhysJS.PlanckArea.area_law`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/PlanckArea.lean) states k_B A/(4 ℓ_P²) = k_B c³ A/(4 G ℏ) for ℓ_P² = ℏ G/c³. The lemma is not ER=EPR.
 
 - **Status**: **Speculative (canonical Bekenstein-Hawking bound, ER=EPR framing remains conjectural). Reformulated 2026-05-06.** The previous form `dℓ_wormhole/dt = -γ S_entanglement + δ ∫ T_μν u^μ u^ν dV` was structurally malformed (sign-backwards from the standard ER=EPR heuristic; entropy + stress-energy-integral cannot combine into length/time without unphysical coefficient roles for γ and δ). Replaced with the canonical **ER=EPR wormhole-entropy-bound form**: `S_entanglement ~ A_wormhole / (4 ℓ_P²)` — the Bekenstein-Hawking entropy bound (Bekenstein 1973 *Phys. Rev. D* 7:2333; Hawking 1975 *Commun. Math. Phys.* 43:199) applied to the minimal cross-section of an Einstein-Rosen bridge. Maldacena-Susskind 2013 (arXiv:1306.0533) states the canonical ER=EPR equivalence: "two distant black holes are connected through the interior via a wormhole, or Einstein-Rosen bridge...interpreted as maximally entangled states of two black holes that form a complex EPR pair." Stanford-Susskind 2014 *Phys. Rev. D* 90:126007 (arXiv:1406.2678, "Complexity and Shock Wave Geometries") develops complexity-volume duality on top; the companion Susskind-Zhao 2014 paper (arXiv:1408.2823, "Switchbacks and the Bridge to Nowhere") extends to switchback geometries. Status remains `speculative` because the ER=EPR conjecture itself remains conjectural outside the strict eternal-black-hole / thermofield-double AdS/CFT regime; the bound formula is canonical Bekenstein-Hawking, the framing is the speculative element. See `tests/bridges/be-43-reformulation.test.ts` for the reformulation pin.
 - **Context**: Entanglement-wormhole equivalence: entanglement entropy bounded by wormhole cross-section area (ER=EPR canonical form)
@@ -224,7 +230,7 @@ where:
 
 **Bridge Equation 45: Trans-Planckian Censorship Constraint**
 
-> **Proof status as of 2026-10-01.** There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. The missing piece is the trans-Planckian censorship bound on the number of inflationary e-foldings.
+> **Proof scope** (source review, 2026-10-01). There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. The missing piece is the trans-Planckian censorship bound on the number of inflationary e-foldings.
 
 - **Status**: Speculative / non-standard. The Trans-Planckian Censorship Conjecture (Bedroya-Vafa 2019, arXiv:1909.11063) bounds inflationary e-foldings via `N_e < ln(M_P / H_inf)`. The formula as written here adds an extra term `-gamma log(r / 0.01)` with no derivation; this extension is original to this framework and has no published reference. Additionally, the log base is unspecified — TCC uses natural logarithm (ln), not log base 10. Revisions should cite arXiv:1909.11063 and either remove the extra term or derive it.
 - **Context**: Quantum gravity constraints on inflation
@@ -243,7 +249,7 @@ where:
 
 **Bridge Equation 47: Big Bang Nucleosynthesis - Dark Sector Coupling**
 
-> **Proof status as of 2026-10-01.** There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. The missing piece is the dark-sector transfer term in the light-element abundance equation.
+> **Proof scope** (source review, 2026-10-01). There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. The missing piece is the dark-sector transfer term in the light-element abundance equation.
 
 > **AST encoding (Tier 5):** [`data/bridge-catalog.json`](../../data/bridge-catalog.json) (catalog record 47, evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts))
 
@@ -267,7 +273,7 @@ A bare `e` in the formulas below is the elementary charge. Euler's number is wri
 
 **Bridge Equation 56: Casimir effect (quantum-vacuum force between plates)** *(Category A: Quantum-Classical Bridges)*
 
-> **Proof status as of 2026-10-01.** There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. PhysJS main at that commit has no Casimir file. The missing piece is the mode sum that produces `π²/240`. Units give `F/A = C ℏ c / d⁴` and do not fix `C = −π²/240`. That unfixed constant is not a Lean derivation-step at this pin.
+> **Proof scope** (source review, 2026-10-01). There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. PhysJS main at that commit has no Casimir file. The missing piece is the mode sum that produces `π²/240`. Units give `F/A = C ℏ c / d⁴` and do not fix `C = −π²/240`. That unfixed constant is not a Lean derivation-step at this pin.
 
 > **Evaluator:** catalog record 56 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -297,7 +303,7 @@ where:
 
 **Bridge Equation 57: Unruh effect (acceleration-induced thermality)** *(Category I: Emergent Spacetime)*
 
-> **Proof status as of 2026-10-01.** There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. [`PhysJS.HawkingUnruh.dictionary`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/HawkingUnruh.lean) is the catalog formalRef on BE-42. It names BE-57 and states `T_U(a) = ℏ a / (2π c k_B)` together with `T_U(c⁴/(4 G M)) = T_H(M)`. `T_U(c⁴/(2 G M))` is not `T_H(M)`. The lemma is not the Unruh effect as a theorem about the Rindler wedge. Units give `T = C ℏ a / (c k_B)`. `C = 1/(2π)` is not fixed by units, and that monomial is not a derivation-step on this id.
+> **Proof scope** (source review, 2026-10-01). There is no PhysJS formalRef for this catalog id at pin `2e09357f9674bc60b60b378155a1623c27dc7b04`. [`PhysJS.HawkingUnruh.dictionary`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/HawkingUnruh.lean) is the catalog formalRef on BE-42. It names BE-57 and states `T_U(a) = ℏ a / (2π c k_B)` together with `T_U(c⁴/(4 G M)) = T_H(M)`. `T_U(c⁴/(2 G M))` is not `T_H(M)`. The lemma is not the Unruh effect as a theorem about the Rindler wedge. Units give `T = C ℏ a / (c k_B)`. `C = 1/(2π)` is not fixed by units, and that monomial is not a derivation-step on this id.
 
 > **Evaluator:** catalog record 57 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -327,7 +333,7 @@ where:
 
 **Bridge Equation 58: Johnson-Nyquist noise / fluctuation-dissipation theorem** *(Category H: Non-Equilibrium Statistical Mechanics)*
 
-> **Proof status as of 2026-10-01.** Kind is `limit`. [`PhysJS.JohnsonNyquist.tendsto_classical`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/JohnsonNyquist.lean) states that `S_V = 4 k_B T R` is the `ω → 0⁺` limit of the quantum parent `S_V^q(ω) = 4 R ℏ ω / (exp(ℏ ω / (k_B T)) − 1)`, for `k_B T > 0` and `ℏ ≠ 0`. The same expression with `+ 1` in the denominator does not tend to `4 k_B T R`. The lemma is not the fluctuation–dissipation theorem. The parent is a premise. Units do not derive the exponential.
+> **Proof scope** (source review, 2026-10-01). Kind is `limit`. [`PhysJS.JohnsonNyquist.tendsto_classical`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/JohnsonNyquist.lean) states that `S_V = 4 k_B T R` is the `ω → 0⁺` limit of the quantum parent `S_V^q(ω) = 4 R ℏ ω / (exp(ℏ ω / (k_B T)) − 1)`, for `k_B T > 0` and `ℏ ≠ 0`. The same expression with `+ 1` in the denominator does not tend to `4 k_B T R`. The lemma is not the fluctuation–dissipation theorem. The parent is a premise. Units do not derive the exponential.
 
 > **Evaluator:** catalog record 58 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -360,7 +366,7 @@ where:
 
 **Bridge Equation 61: Wiedemann-Franz law (Lorenz number)** *(Category F: Condensed Matter - High Energy Bridges)*
 
-> **Proof status as of 2026-10-01.** Kind is `derivation-step`. [`PhysJS.Sommerfeld.integral_eq`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Sommerfeld.lean) states that `∫_ℝ x² exp(x) / (1 + exp(x))² dx = π²/3`. The integrand is even, so the integral over the positive half-line is half of `π²/3`. Claiming the half-line equals `π²/3` fails. The lemma is not the transport law that identifies the Lorenz number with that integral. Units give `L = C (k_B/e)²` and do not give `C = π²/3`.
+> **Proof scope** (source review, 2026-10-01). Kind is `derivation-step`. [`PhysJS.Sommerfeld.integral_eq`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Sommerfeld.lean) states that `∫_ℝ x² exp(x) / (1 + exp(x))² dx = π²/3`. The integrand is even, so the integral over the positive half-line is half of `π²/3`. Claiming the half-line equals `π²/3` fails. The lemma is not the transport law that identifies the Lorenz number with that integral. Units give `L = C (k_B/e)²` and do not give `C = π²/3`.
 
 > **Evaluator:** catalog record 61 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -392,7 +398,7 @@ where:
 
 **Bridge Equation 63: Chandrasekhar mass (white-dwarf degeneracy limit)** *(Category I: Emergent Spacetime)*
 
-> **Proof status as of 2026-10-01.** Kind is `bridge`: the theorem states the catalogued equation. The catalog path passes this reference, so catalog evidence and edge evidence include `formally-proved`. [`PhysJS.Chandrasekhar.prefactor`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Chandrasekhar.lean) states that with `n = ρ/(μ_e m_u)`, `p_F = ℏ (3π² n)^{1/3}`, and `P = (1/4) n p_F c`, the pressure is `P = K_ρ ρ^{4/3}`, and for the `n = 3` Lane–Emden scale the central density cancels, leaving `M = (ω₃⁰ √(3π)/2) (ℏ c/G)^{3/2} (μ_e m_u)^{−2}`. `ω₃⁰` stays symbolic. The decimal `2.01824` is not in the theorem. `√π/2` in place of `√(3π)/2` fails when `ω₃⁰ ≠ 0`, and dropping `ω₃⁰` fails when `ω₃⁰ ≠ 1`. The lemma is not stellar rotation or magnetic support.
+> **Proof scope** (source review, 2026-10-01). Kind is `bridge`: the theorem states the catalogued equation. The catalog path passes this reference, so catalog evidence and edge evidence include `formally-proved`. [`PhysJS.Chandrasekhar.prefactor`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Chandrasekhar.lean) states that with `n = ρ/(μ_e m_u)`, `p_F = ℏ (3π² n)^{1/3}`, and `P = (1/4) n p_F c`, the pressure is `P = K_ρ ρ^{4/3}`, and for the `n = 3` Lane–Emden scale the central density cancels, leaving `M = (ω₃⁰ √(3π)/2) (ℏ c/G)^{3/2} (μ_e m_u)^{−2}`. `ω₃⁰` stays symbolic. The decimal `2.01824` is not in the theorem. `√π/2` in place of `√(3π)/2` fails when `ω₃⁰ ≠ 0`, and dropping `ω₃⁰` fails when `ω₃⁰ ≠ 1`. The lemma is not stellar rotation or magnetic support.
 
 > **Evaluator:** catalog record 63 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -423,7 +429,7 @@ where:
 
 **Bridge Equation 64: Eddington luminosity (radiation-pressure limit)** *(Category I: Emergent Spacetime)*
 
-> **Proof status as of 2026-10-01.** Kind is `derivation-step`. [`PhysJS.Eddington.balance_iff`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Eddington.lean) states that, for `r > 0`, `σ_T > 0`, and `c > 0`, `L σ_T / (4π r² c) = G M m_p / r²` if and only if `L = 4π G M m_p c / σ_T`. The Thomson force and the gravitational force are premises. Twice that luminosity fails the same balance when the constants in the formula are positive. The lemma is not a claim that the luminosity is a hard cap. Once both forces are inverse-square, the `r²` cancellation is the lemma. Units do not say the balance is a maximum.
+> **Proof scope** (source review, 2026-10-01). Kind is `derivation-step`. [`PhysJS.Eddington.balance_iff`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Eddington.lean) states that, for `r > 0`, `σ_T > 0`, and `c > 0`, `L σ_T / (4π r² c) = G M m_p / r²` if and only if `L = 4π G M m_p c / σ_T`. The Thomson force and the gravitational force are premises. Twice that luminosity fails the same balance when the constants in the formula are positive. The lemma is not a claim that the luminosity is a hard cap. Once both forces are inverse-square, the `r²` cancellation is the lemma. Units do not say the balance is a maximum.
 
 > **Evaluator:** catalog record 64 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -459,7 +465,7 @@ where:
 
 **Bridge Equation 65: Jeans mass (gravitational collapse criterion)** *(Category I: Emergent Spacetime)*
 
-> **Proof status as of 2026-10-01.** Kind is `derivation-step`. [`PhysJS.Jeans.mass_eq`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Jeans.lean) derives the encoded mass from the virial convention `3 M k T / (μ m_u) = 3 G M² / (5 R)` and `M = 4π R³ ρ / 3`, with positive parameters. The catalog writes that `k` as `k_B`. Replacing `5` by `3` fails. The lemma is not the virial theorem. Units give the monomial `M ∼ (k_B T / (G μ m_u))^{3/2} ρ^{−1/2}`. The `5` and the `3/(4π)` are not fixed by units.
+> **Proof scope** (source review, 2026-10-01). Kind is `derivation-step`. [`PhysJS.Jeans.mass_eq`](https://github.com/danielsimonjr/PhysJS/blob/2e09357f9674bc60b60b378155a1623c27dc7b04/PhysJS/Jeans.lean) derives the encoded mass from the virial convention `3 M k T / (μ m_u) = 3 G M² / (5 R)` and `M = 4π R³ ρ / 3`, with positive parameters. The catalog writes that `k` as `k_B`. Replacing `5` by `3` fails. The lemma is not the virial theorem. Units give the monomial `M ∼ (k_B T / (G μ m_u))^{3/2} ρ^{−1/2}`. The `5` and the `3/(4π)` are not fixed by units.
 
 > **Evaluator:** catalog record 65 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -490,7 +496,7 @@ where:
 
 **Bridge Equation 68: Tolman–Ehrenfest effect (static thermal equilibrium)** *(Category I: Emergent Spacetime)*
 
-> **Proof status as of 2026-10-03.** Kind is `bridge`: the theorem states the catalogued equation. The catalog path passes this reference, so catalog evidence and edge evidence include `formally-proved`. [`PhysJS.TolmanEhrenfest.hydrostatic_constant`](https://github.com/danielsimonjr/PhysJS/blob/d917fa328039d19c3659f74ea73569effb3ed4fb/PhysJS/TolmanEhrenfest.lean) states that on a static interval with `g_00 < 0`, hydrostatic balance and the equilibrium Gibbs relation give `T √(−g_00)` equal at the endpoints. The 1930 writing `T √g_44` agrees when `g_44 = −g_00`. `Real.sqrt g_00 = 0` when `g_00 < 0`, so the product without the minus is 0. `d ln T = 0` is not `g dr/c²`. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. The lemma is not a horizon temperature and not `PhysJS.HawkingUnruh.dictionary`. `T ‖ξ‖ = const` is out of scope. The hydrostatic equation is not derived from `∇_μ T^{μν} = 0`, and the Gibbs relation is not derived from an equation of state.
+> **Proof scope** (source review, 2026-10-03). Kind is `bridge`: the theorem states the catalogued equation. The catalog path passes this reference, so catalog evidence and edge evidence include `formally-proved`. [`PhysJS.TolmanEhrenfest.hydrostatic_constant`](https://github.com/danielsimonjr/PhysJS/blob/d917fa328039d19c3659f74ea73569effb3ed4fb/PhysJS/TolmanEhrenfest.lean) states that on a static interval with `g_00 < 0`, hydrostatic balance and the equilibrium Gibbs relation give `T √(−g_00)` equal at the endpoints. The 1930 writing `T √g_44` agrees when `g_44 = −g_00`. `Real.sqrt g_00 = 0` when `g_00 < 0`, so the product without the minus is 0. `d ln T = 0` is not `g dr/c²`. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. The lemma is not a horizon temperature and not `PhysJS.HawkingUnruh.dictionary`. `T ‖ξ‖ = const` is out of scope. The hydrostatic equation is not derived from `∇_μ T^{μν} = 0`, and the Gibbs relation is not derived from an equation of state.
 
 > **Evaluator:** catalog record 68 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -520,7 +526,7 @@ where:
 
 **Bridge Equation 70: Einstein relation (drift–diffusion)** *(Category H: Non-Equilibrium Statistical Mechanics)*
 
-> **Proof status as of 2026-10-03.** Kind is `bridge`. [`PhysJS.EinsteinRelation.diffusion_eq`](https://github.com/danielsimonjr/PhysJS/blob/ee753df77bd5b29b7207443181606b6004bfcf6a/lean/EinsteinRelation.lean) states that a nonzero field at which the drift flux `μ n E` cancels the diffusion flux `D dn/dx`, on the Boltzmann profile `n = n_ref exp(−q V/(k_B T))`, gives `D = μ k_B T / q`. Dropping `q` fails when `q ≠ 1`. The force-mobility writing needs `μ_force = μ/q`. Stokes–Einstein and the Fermi-liquid form are different equations. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-03). Kind is `bridge`. [`PhysJS.EinsteinRelation.diffusion_eq`](https://github.com/danielsimonjr/PhysJS/blob/ee753df77bd5b29b7207443181606b6004bfcf6a/lean/EinsteinRelation.lean) states that a nonzero field at which the drift flux `μ n E` cancels the diffusion flux `D dn/dx`, on the Boltzmann profile `n = n_ref exp(−q V/(k_B T))`, gives `D = μ k_B T / q`. Dropping `q` fails when `q ≠ 1`. The force-mobility writing needs `μ_force = μ/q`. Stokes–Einstein and the Fermi-liquid form are different equations. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 70 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -549,7 +555,7 @@ where:
 
 **Bridge Equation 73: Kelvin relation (Peltier–Seebeck)** *(Category F: Condensed Matter - High Energy Bridges)*
 
-> **Proof status as of 2026-10-03.** Kind is `bridge`. [`PhysJS.KelvinRelation.peltier_eq`](https://github.com/danielsimonjr/PhysJS/blob/ee753df77bd5b29b7207443181606b6004bfcf6a/lean/KelvinRelation.lean) states that for the linear fluxes `J_e` and `J_q`, the open-circuit Seebeck coefficient `S = E/∇T` and the isothermal Peltier coefficient `Π = J_q/J_e` satisfy `Π = S T` when `L12 = L21`. That equality is `ThermoelectricOnsager.onsager`, a structure field naming microscopic reversibility, not an axiom. Without it the two coefficients disagree. The first Thomson relation `μ = T dS/dT` is not this equation, and neither is a measured thermopower. The linear fluxes are hypotheses. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-03). Kind is `bridge`. [`PhysJS.KelvinRelation.peltier_eq`](https://github.com/danielsimonjr/PhysJS/blob/ee753df77bd5b29b7207443181606b6004bfcf6a/lean/KelvinRelation.lean) states that for the linear fluxes `J_e` and `J_q`, the open-circuit Seebeck coefficient `S = E/∇T` and the isothermal Peltier coefficient `Π = J_q/J_e` satisfy `Π = S T` when `L12 = L21`. That equality is `ThermoelectricOnsager.onsager`, a structure field naming microscopic reversibility, not an axiom. Without it the two coefficients disagree. The first Thomson relation `μ = T dS/dT` is not this equation, and neither is a measured thermopower. The linear fluxes are hypotheses. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 73 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -578,7 +584,7 @@ where:
 
 **Bridge Equation 82: Shockley diode equation** *(Category F: Condensed Matter - High Energy Bridges)*
 
-> **Proof status as of 2026-10-04.** Kind is `bridge`. [`PhysJS.ShockleyDiode.shockley_eq`](https://github.com/danielsimonjr/PhysJS/blob/92f87257a1e3086a48cdc19fe4361cc1c5909d49/lean/ShockleyDiode.lean) states that quasi-equilibrium multiplies the equilibrium flux by `exp(e V/(η k_B T))`. Ideality 1 sets `η = 1`. Detailed balance sets the reverse flux equal to the forward flux at `V = 0`, and low injection keeps that reverse flux under bias. The net current is `I = I_s (exp(e V/(k_B T)) − 1)`. Zero bias carries zero current. Ideality 2 is not this current when `e V ≠ 0`. `e` is the elementary charge. Not a diffusion-length ODE. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-04). Kind is `bridge`. [`PhysJS.ShockleyDiode.shockley_eq`](https://github.com/danielsimonjr/PhysJS/blob/92f87257a1e3086a48cdc19fe4361cc1c5909d49/lean/ShockleyDiode.lean) states that quasi-equilibrium multiplies the equilibrium flux by `exp(e V/(η k_B T))`. Ideality 1 sets `η = 1`. Detailed balance sets the reverse flux equal to the forward flux at `V = 0`, and low injection keeps that reverse flux under bias. The net current is `I = I_s (exp(e V/(k_B T)) − 1)`. Zero bias carries zero current. Ideality 2 is not this current when `e V ≠ 0`. `e` is the elementary charge. Not a diffusion-length ODE. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 82 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -594,7 +600,7 @@ where:
 
 **Bridge Equation 83: Thomson coefficient** *(Category F: Condensed Matter - High Energy Bridges)*
 
-> **Proof status as of 2026-10-04.** Kind is `bridge`. [`PhysJS.Thomson.thomson_eq`](https://github.com/danielsimonjr/PhysJS/blob/92f87257a1e3086a48cdc19fe4361cc1c5909d49/lean/Thomson.lean) states that the Kelvin relation `Π(t) = S(t) t`, which is `PhysJS.KelvinRelation.peltier_eq` read along temperature, and the Thomson split `μ = dΠ/dT − S`, give `μ = T dS/dT` by the product rule. `dΠ/dT` is not `μ` when `S T ≠ 0`. Not a second copy of `Π = S T`. The functional Kelvin relation and the Thomson split are hypotheses. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`. The file reads the Kelvin relation along temperature. The catalog dependency is Bridge Equation 73. The quantities do not meet, so the edges do not compose.
+> **Proof scope** (source review, 2026-10-04). Kind is `bridge`. [`PhysJS.Thomson.thomson_eq`](https://github.com/danielsimonjr/PhysJS/blob/92f87257a1e3086a48cdc19fe4361cc1c5909d49/lean/Thomson.lean) states that the Kelvin relation `Π(t) = S(t) t`, which is `PhysJS.KelvinRelation.peltier_eq` read along temperature, and the Thomson split `μ = dΠ/dT − S`, give `μ = T dS/dT` by the product rule. `dΠ/dT` is not `μ` when `S T ≠ 0`. Not a second copy of `Π = S T`. The functional Kelvin relation and the Thomson split are hypotheses. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`. The file reads the Kelvin relation along temperature. The catalog dependency is Bridge Equation 73. The quantities do not meet, so the edges do not compose.
 
 > **Evaluator:** catalog record 83 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -610,7 +616,7 @@ where:
 
 **Bridge Equation 87: Capacitor voltage variance** *(Category H: Non-Equilibrium Statistical Mechanics)*
 
-> **Proof status as of 2026-10-04.** Kind is `bridge`. [`PhysJS.CapacitorNoise.noise_eq`](https://github.com/danielsimonjr/PhysJS/blob/92f87257a1e3086a48cdc19fe4361cc1c5909d49/lean/CapacitorNoise.lean) states that `dU/dV = C V` and `U(0) = 0` integrate to `U = (C/2) V²`. The normalized Boltzmann weight of that energy is the Gaussian of mean 0 and variance `k_B T/C`, because the partition function is the Gaussian integral. The mean square on that law is `⟨v²⟩ = k_B T/C`, and `(C/2)` of it is `(1/2) k_B T`. `(3/2) k_B T/C` is not this variance. Dropping the energy half replaces it by `k_B T/(2 C)`. Not three kinetic degrees of freedom. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-04). Kind is `bridge`. [`PhysJS.CapacitorNoise.noise_eq`](https://github.com/danielsimonjr/PhysJS/blob/92f87257a1e3086a48cdc19fe4361cc1c5909d49/lean/CapacitorNoise.lean) states that `dU/dV = C V` and `U(0) = 0` integrate to `U = (C/2) V²`. The normalized Boltzmann weight of that energy is the Gaussian of mean 0 and variance `k_B T/C`, because the partition function is the Gaussian integral. The mean square on that law is `⟨v²⟩ = k_B T/C`, and `(C/2)` of it is `(1/2) k_B T`. `(3/2) k_B T/C` is not this variance. Dropping the energy half replaces it by `k_B T/(2 C)`. Not three kinetic degrees of freedom. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 87 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -626,7 +632,7 @@ where:
 
 **Bridge Equation 118: Parker critical radius** *(Category D: Field Unification Bridges)*
 
-> **Proof status as of 2026-10-05.** Kind is `bridge`. [`PhysJS.ParkerCritical.critical_radius`](https://github.com/danielsimonjr/PhysJS/blob/d519c2c6504e7fbbd2cf6932f9e52981ce595a0f/lean/ParkerCritical.lean) states that an isothermal spherical wind factors as (v − c_s²/v) dv = (2 c_s²/r − G M/r²) dr. The critical point is both factors vanishing: v² = c_s² and r_c = G M/(2 c_s²). The 2 is spherical divergence. A vanishing coefficient alone does not force the geometric side to vanish. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-05). Kind is `bridge`. [`PhysJS.ParkerCritical.critical_radius`](https://github.com/danielsimonjr/PhysJS/blob/d519c2c6504e7fbbd2cf6932f9e52981ce595a0f/lean/ParkerCritical.lean) states that an isothermal spherical wind factors as (v − c_s²/v) dv = (2 c_s²/r − G M/r²) dr. The critical point is both factors vanishing: v² = c_s² and r_c = G M/(2 c_s²). The 2 is spherical divergence. A vanishing coefficient alone does not force the geometric side to vanish. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 118 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -640,7 +646,7 @@ where:
 
 **Bridge Equation 127: Subthreshold swing** *(Category D: Field Unification Bridges)*
 
-> **Proof status as of 2026-10-05.** Kind is `bridge`. [`PhysJS.SubthresholdSwing.swing_eq`](https://github.com/danielsimonjr/PhysJS/blob/8515c621d1c6e6d31c2eea4467181eb85d58234b/lean/SubthresholdSwing.lean) states that ln(I2/I1) = e (ψ2 − ψ1)/(k_B T) and the capacitive divider ψ2 − ψ1 = C_ox/(C_ox + C_d) (Vg2 − Vg1). One decade, I2/I1 = 10, gives S = ln(10) (k_B T/e) (1 + C_d/C_ox). Dropping C_d is not the swing when C_d ≠ 0. Not the ideal diode of be-82. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-05). Kind is `bridge`. [`PhysJS.SubthresholdSwing.swing_eq`](https://github.com/danielsimonjr/PhysJS/blob/8515c621d1c6e6d31c2eea4467181eb85d58234b/lean/SubthresholdSwing.lean) states that ln(I2/I1) = e (ψ2 − ψ1)/(k_B T) and the capacitive divider ψ2 − ψ1 = C_ox/(C_ox + C_d) (Vg2 − Vg1). One decade, I2/I1 = 10, gives S = ln(10) (k_B T/e) (1 + C_d/C_ox). Dropping C_d is not the swing when C_d ≠ 0. Not the ideal diode of be-82. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 127 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -654,7 +660,7 @@ where:
 
 **Bridge Equation 130: Thermoelectric generator efficiency** *(Category D: Field Unification Bridges)*
 
-> **Proof status as of 2026-10-05.** Kind is `bridge`. [`PhysJS.ThermoelectricGenerator.efficiency_eq`](https://github.com/danielsimonjr/PhysJS/blob/8515c621d1c6e6d31c2eea4467181eb85d58234b/lean/ThermoelectricGenerator.lean) states that hot-junction heat is Q = S Th I − I² R/2 − K ΔT with ΔT = Tc − Th, and load power is P = I (S (Th − Tc) − I R). The Joule 1/2 and the 2 in P' are derivatives. Stationarity P' Q = P Q' at I = S Δ/(R (1 + m)), with m = √(1 + Z Tm), Z = S²/(R K), Δ = Th − Tc, and Tm = (Th + Tc)/2, gives η = (1 − Tc/Th) (m − 1)/(m + Tc/Th). Matched load m = 1 is not stationary when Z Tm ≠ 0. The Carnot factor alone is not this efficiency. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-05). Kind is `bridge`. [`PhysJS.ThermoelectricGenerator.efficiency_eq`](https://github.com/danielsimonjr/PhysJS/blob/8515c621d1c6e6d31c2eea4467181eb85d58234b/lean/ThermoelectricGenerator.lean) states that hot-junction heat is Q = S Th I − I² R/2 − K ΔT with ΔT = Tc − Th, and load power is P = I (S (Th − Tc) − I R). The Joule 1/2 and the 2 in P' are derivatives. Stationarity P' Q = P Q' at I = S Δ/(R (1 + m)), with m = √(1 + Z Tm), Z = S²/(R K), Δ = Th − Tc, and Tm = (Th + Tc)/2, gives η = (1 − Tc/Th) (m − 1)/(m + Tc/Th). Matched load m = 1 is not stationary when Z Tm ≠ 0. The Carnot factor alone is not this efficiency. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 130 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -672,7 +678,7 @@ These equations link thermal radiation to quantum electromagnetism, an entropy t
 
 **Bridge Equation 164: Planck spectrum**
 
-> **Proof status as of 2026-10-14.** Kind is `bridge`. [`PhysJS.PlanckSpectrum.planck_eq`](../../lean/PlanckSpectrum.lean) derives the mean energy `h ν/(exp(x) − 1)` of the levels `n h ν` with Boltzmann weights `exp(−n x)`, `x = h ν/(k_B T)`, and proves the Bose factor `1/(exp(x) − 1) = Σ_{n≥1} exp(−n x)`. The mode density `8 π ν²/c³` for two polarizations is a hypothesis. Their product is `u (exp(hν/k_B T) − 1) c³ = 8 π h ν³`. The frequency integral is a different record. One polarization is not this density. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-14). Kind is `bridge`. [`PhysJS.PlanckSpectrum.planck_eq`](../../lean/PlanckSpectrum.lean) derives the mean energy `h ν/(exp(x) − 1)` of the levels `n h ν` with Boltzmann weights `exp(−n x)`, `x = h ν/(k_B T)`, and proves the Bose factor `1/(exp(x) − 1) = Σ_{n≥1} exp(−n x)`. The mode density `8 π ν²/c³` for two polarizations is a hypothesis. Their product is `u (exp(hν/k_B T) − 1) c³ = 8 π h ν³`. The frequency integral is a different record. One polarization is not this density. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 164 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -701,7 +707,7 @@ where:
 
 **Bridge Equation 165: Stefan–Boltzmann constant**
 
-> **Proof status as of 2026-10-06.** Kind is `bridge`. [`PhysJS.StefanBoltzmann.stefan_boltzmann_eq`](https://github.com/danielsimonjr/PhysJS/blob/10e48f140c0e9fad3c50e5e5538124c52b3e732c/lean/StefanBoltzmann.lean) states that `∫_0^∞ x³/(exp(x) − 1) dx = π⁴/15`, from `Σ n^{−4} = π⁴/90` and `Γ(4) = 6`. The hemisphere integrals give the factor `c/4`. With `h = 2 π ℏ`, `σ = π² k_B⁴/(60 ℏ³ c²) = 2 π⁵ k_B⁴/(15 h³ c²)`. The mode density `8π` is the hypothesis of the Planck spectrum, not re-proved here. This value is not a radiometer measurement. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-06). Kind is `bridge`. [`PhysJS.StefanBoltzmann.stefan_boltzmann_eq`](https://github.com/danielsimonjr/PhysJS/blob/10e48f140c0e9fad3c50e5e5538124c52b3e732c/lean/StefanBoltzmann.lean) states that `∫_0^∞ x³/(exp(x) − 1) dx = π⁴/15`, from `Σ n^{−4} = π⁴/90` and `Γ(4) = 6`. The hemisphere integrals give the factor `c/4`. With `h = 2 π ℏ`, `σ = π² k_B⁴/(60 ℏ³ c²) = 2 π⁵ k_B⁴/(15 h³ c²)`. The mode density `8π` is the hypothesis of the Planck spectrum, not re-proved here. This value is not a radiometer measurement. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 165 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -729,7 +735,7 @@ where:
 
 **Bridge Equation 166: Wien displacement constant**
 
-> **Proof status as of 2026-10-06.** Kind is `bridge`. [`PhysJS.WienDisplacement.wien_eq`](https://github.com/danielsimonjr/PhysJS/blob/10e48f140c0e9fad3c50e5e5538124c52b3e732c/lean/WienDisplacement.lean) states that `spectral(x) = x⁵/(exp(x) − 1)` has derivative zero for `x > 0` exactly when `5 − x = 5 exp(−x)`. That equation has a unique positive root and the root lies in `(4, 5)`. The decimal is not evaluated. `x = 0` is an extraneous root. The displacement constant is `b k_B x = h c`. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-06). Kind is `bridge`. [`PhysJS.WienDisplacement.wien_eq`](https://github.com/danielsimonjr/PhysJS/blob/10e48f140c0e9fad3c50e5e5538124c52b3e732c/lean/WienDisplacement.lean) states that `spectral(x) = x⁵/(exp(x) − 1)` has derivative zero for `x > 0` exactly when `5 − x = 5 exp(−x)`. That equation has a unique positive root and the root lies in `(4, 5)`. The decimal is not evaluated. `x = 0` is an extraneous root. The displacement constant is `b k_B x = h c`. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 166 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -757,7 +763,7 @@ where:
 
 **Bridge Equation 167: Sackur–Tetrode entropy**
 
-> **Proof status as of 2026-10-06.** Kind is `bridge`. [`PhysJS.SackurTetrode.sackur_tetrode`](https://github.com/danielsimonjr/PhysJS/blob/10e48f140c0e9fad3c50e5e5538124c52b3e732c/lean/SackurTetrode.lean) states that `n_Q = λ_T^{−3}` uses `PhysJS.ThermalDeBroglie.wavelength_eq` and is not re-proved here. Stirling `ln N! = N ln N − N` is a hypothesis, and `U = (3/2) N k_B T` is equipartition. They give `S = N k_B (ln(n_Q/n) + 5/2)`. The Stirling series is not this statement. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-06). Kind is `bridge`. [`PhysJS.SackurTetrode.sackur_tetrode`](https://github.com/danielsimonjr/PhysJS/blob/10e48f140c0e9fad3c50e5e5538124c52b3e732c/lean/SackurTetrode.lean) states that `n_Q = λ_T^{−3}` uses `PhysJS.ThermalDeBroglie.wavelength_eq` and is not re-proved here. Stirling `ln N! = N ln N − N` is a hypothesis, and `U = (3/2) N k_B T` is equipartition. They give `S = N k_B (ln(n_Q/n) + 5/2)`. The Stirling series is not this statement. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 167 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -786,7 +792,7 @@ where:
 
 **Bridge Equation 168: Saha ionization constant**
 
-> **Proof status as of 2026-10-14.** Kind is `bridge`. [`PhysJS.Saha.saha_eq`](../../lean/Saha.lean) derives `n₊ n_e/n_A = (g₊ g_e/g_A) λ_e^{−3} exp(−I/(k_B T))` from the equilibrium `μ_A = μ₊ + μ_e` of classical ideal gases with `μ_i = E_i + k_B T ln(n_i λ_i³/g_i)`, the atom and the ion sharing one wavelength. The thermal factor is `PhysJS.ThermalDeBroglie.wavelength_eq`, so with `g₊ g_e = g_A` it is `K = (2 π m k_B T/h²)^{3/2} exp(−I/(k_B T))`. The electron statistical weight `2` and the internal partition functions are the weights `g_i`, which the catalog formula sets to one. The thermal wavelength is not re-proved. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-14). Kind is `bridge`. [`PhysJS.Saha.saha_eq`](../../lean/Saha.lean) derives `n₊ n_e/n_A = (g₊ g_e/g_A) λ_e^{−3} exp(−I/(k_B T))` from the equilibrium `μ_A = μ₊ + μ_e` of classical ideal gases with `μ_i = E_i + k_B T ln(n_i λ_i³/g_i)`, the atom and the ion sharing one wavelength. The thermal factor is `PhysJS.ThermalDeBroglie.wavelength_eq`, so with `g₊ g_e = g_A` it is `K = (2 π m k_B T/h²)^{3/2} exp(−I/(k_B T))`. The electron statistical weight `2` and the internal partition functions are the weights `g_i`, which the catalog formula sets to one. The thermal wavelength is not re-proved. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 168 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -814,7 +820,7 @@ where:
 
 **Bridge Equation 169: Richardson–Dushman current**
 
-> **Proof status as of 2026-10-06.** Kind is `bridge`. [`PhysJS.RichardsonDushman.richardson_eq`](https://github.com/danielsimonjr/PhysJS/blob/10e48f140c0e9fad3c50e5e5538124c52b3e732c/lean/RichardsonDushman.lean) states that `∫_a^∞ exp(−c x) dx = exp(−c a)/c` is proved. The current is the hypothesis `4 π m e/h³` times one factor `k_B T` from each tail, so `J h³ exp(φ/(k_B T)) = 4 π m e k_B² T²`. Here `e` is the elementary charge. The Boltzmann tail replaces Fermi–Dirac. The reflection coefficient is `1`. A reflection of `1/2` is a different number. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-06). Kind is `bridge`. [`PhysJS.RichardsonDushman.richardson_eq`](https://github.com/danielsimonjr/PhysJS/blob/10e48f140c0e9fad3c50e5e5538124c52b3e732c/lean/RichardsonDushman.lean) states that `∫_a^∞ exp(−c x) dx = exp(−c a)/c` is proved. The current is the hypothesis `4 π m e/h³` times one factor `k_B T` from each tail, so `J h³ exp(φ/(k_B T)) = 4 π m e k_B² T²`. Here `e` is the elementary charge. The Boltzmann tail replaces Fermi–Dirac. The reflection coefficient is `1`. A reflection of `1/2` is a different number. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 169 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -842,7 +848,7 @@ where:
 
 **Bridge Equation 170: Onsager reciprocity**
 
-> **Proof status as of 2026-10-14.** Kind is `bridge`. [`PhysJS.OnsagerReciprocity.onsager_eq`](../../lean/OnsagerReciprocity.lean) derives `L12 = L21` from detailed balance `π_i W_ij = π_j W_ji` of the jump rates, with each kinetic coefficient the initial slope `Σ π_i A_b(i) W_ij A_a(j)` of an equilibrium cross-correlation. A three-state cycle without detailed balance has unequal coefficients. The mixed partials of `Φ = ½ L11 X1² + L12 X1 X2 + ½ L22 X2²` are both `L12`, the macroscopic form. The thermoelectric instance applies `PhysJS.KelvinRelation.peltier_eq` and does not re-prove `Π = S T`. An antisymmetric cross term produces no entropy. The magnetic case `L12(B) = L21(−B)` is not this row. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
+> **Proof scope** (source review, 2026-10-14). Kind is `bridge`. [`PhysJS.OnsagerReciprocity.onsager_eq`](../../lean/OnsagerReciprocity.lean) derives `L12 = L21` from detailed balance `π_i W_ij = π_j W_ji` of the jump rates, with each kinetic coefficient the initial slope `Σ π_i A_b(i) W_ij A_a(j)` of an equilibrium cross-correlation. A three-state cycle without detailed balance has unequal coefficients. The mixed partials of `Φ = ½ L11 X1² + L12 X1 X2 + ½ L22 X2²` are both `L12`, the macroscopic form. The thermoelectric instance applies `PhysJS.KelvinRelation.peltier_eq` and does not re-prove `Π = S T`. An antisymmetric cross term produces no entropy. The magnetic case `L12(B) = L21(−B)` is not this row. The proof is complete. The axioms are propext, Classical.choice, and Quot.sound. Catalog evidence and edge evidence include `formally-proved`.
 
 > **Evaluator:** catalog record 170 in [`data/bridge-catalog.json`](../../data/bridge-catalog.json), evaluated by [`evaluateRelation`](../../src/composition/evaluate-relation.ts)
 
@@ -878,7 +884,7 @@ These additional equations fill crucial gaps in the tensor structure according t
 
 ### 6.1 Tensor Index Assignment
 
-Each written-up bridge maps to a tensor component. The component is the catalog category cluster, the letter on the catalog record, via [`src/bridges/tensor-index.ts`](../../src/bridges/tensor-index.ts). The `bridges` tuple does not select it. That tuple is advisory. The formula's tensor rank and its `dimensional_signature` do not open a further component. Bridge Equation 34 (`quantum` → `cosmological`, category J) stays in the quantum-classical component. Bridge Equation 17 is a scalar contraction of a rank-3 torsion tensor and stays in category D. The six patterns below are the clusters of the 40 cross-domain bridges this specification writes up. A standard record is not in these lists. No new pattern is introduced.
+Each written-up bridge maps to a tensor component. The component is the catalog category cluster, the letter on the catalog record, via [`src/bridges/tensor-index.ts`](../../src/bridges/tensor-index.ts). The `bridges` tuple does not select it. That tuple is advisory. The formula's tensor rank and its `dimensional_signature` do not open a further component. Bridge Equation 34 (`quantum` → `cosmological`, category J) stays in the quantum-classical component. Bridge Equation 17 is a scalar contraction of a rank-3 torsion tensor and stays in category D. The six patterns below are the clusters of the cross-domain bridges this specification writes up. A standard record is not in these lists. No new pattern is introduced.
 
 1. **Quantum-classical bridges (12, 34, 56)**:
    <img src="https://i.upmath.me/svg/%5Cboldsymbol%7B%5CPi%7D%5E%7B%5Ctext%7Bquantum%7D%2C%5Ctext%7Bclassical%7D%2C%5Cgamma%2C%5Cdelta%2C%5Cepsilon%2C%5Czeta%7D" alt="\boldsymbol{\Pi}^{\text{quantum},\text{classical},\gamma,\delta,\epsilon,\zeta}" />
@@ -942,7 +948,7 @@ The bridge equations form a consistency matrix <img src="https://i.upmath.me/svg
 
 #### 6.2.1 Entry-construction recipe — illustrative
 
-> **Why this is needed:** the balance-theoretic check that replaced `det(C) != 0 ∧ λ_k ≥ 0` is well-defined as a structural test (Harary 1953), but it is **operationally empty** without a recipe for assigning the actual `C_ij ∈ {-1, 0, +1}` to the 780 unordered pairs among the 40 cross-domain bridges this specification writes up. "Mutually reinforcing / independent / contradictory" is not an operational predicate — it requires per-pair physics judgment. The candidate recipe below applies to two worked example pairs and is **illustrative, not authoritative**: full population of that matrix requires the per-pair physics judgment of a domain expert, which is precisely the deep open question the framework is supposed to address.
+> **Why this is needed:** the balance-theoretic check that replaced `det(C) != 0 ∧ λ_k ≥ 0` is well-defined as a structural test (Harary 1953), but it is **operationally empty** without a recipe for assigning the actual `C_ij ∈ {-1, 0, +1}` to the `n(n−1)/2` unordered pairs among the cross-domain bridges this specification writes up. "Mutually reinforcing / independent / contradictory" is not an operational predicate — it requires per-pair physics judgment. The candidate recipe below applies to two worked example pairs and is **illustrative, not authoritative**: full population of that matrix requires the per-pair physics judgment of a domain expert, which is precisely the deep open question the framework is supposed to address.
 
 **Candidate recipe (illustrative).** Given two bridge equations `BE_i` and `BE_j`, assign:
 
@@ -972,7 +978,7 @@ The bridge equations form a consistency matrix <img src="https://i.upmath.me/svg
 | Mutual inconsistency? | None known; BE-22 is a special-case-of pattern of BE-14 in low dimension. |
 | **`C_{BE-22, BE-14}` (illustrative)** | **`+1`** (mutually reinforcing — both express the same area-scaling principle in different dimensional regimes). |
 
-**Caveat.** The two worked examples above demonstrate that the recipe can be applied operationally for at least some pairs, but they do not constitute a *proof* that the recipe is well-defined for all 780 unordered pairs among the 40 cross-domain bridges this specification writes up. In practice, populating the full matrix requires:
+**Caveat.** The two worked examples above demonstrate that the recipe can be applied operationally for at least some pairs, but they do not constitute a *proof* that the recipe is well-defined for all `n(n−1)/2` unordered pairs among the cross-domain bridges this specification writes up. In practice, populating the full matrix requires:
 - a per-pair physics judgment (domain expertise; not all pairs admit a clean verdict),
 - a tie-breaking convention for borderline cases (e.g., whether marginal symbol-family overlap counts as `+1` or `0`),
 - and a versioning convention for entries that change as bridge equations themselves are reformulated (e.g., BE-30 `R3 invalid` makes all `C_{30, *}` entries undefined; the matrix must be re-evaluated when canonical forms change).

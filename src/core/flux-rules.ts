@@ -1,5 +1,5 @@
 /**
- * Flux-rule scaffolding for v0.7 Proposal 2 — Sparse Semantic Catalog.
+ * Validate sparse semantic catalog cells against flux rules.
  *
  * Defines:
  *   - `FluxRuleKind` discriminated tag (@internal)
@@ -14,7 +14,7 @@
  * catalog adapter — it operates on `BridgeEquationEntry`, not `Cell`,
  * per Decision #3 (resolves Adam-V3).
  *
- * Design: docs/planning/v0.7-Proposal-2-Design.md (redraft commit
+ * Design: docs/archive/planning/v0.7-Proposal-2-Design.md (redraft commit
  * 01632b5). Decisions #5, #6, #8 are load-bearing here.
  *
  * @module core/flux-rules
@@ -61,19 +61,12 @@ export interface FluxReport {
 }
 
 /**
- * Thrown from `UniversalTensor.addCell` (Phase 2) when a Rule 2
- * (L/B/E coordinate-matching) violation fires. Rule 2 is ERROR-tier:
- * a `BridgeCell` with `source === target`, a `LawCell` with empty
- * `scales × forces`, or an `EmergenceCell` with `indices.length < 2`
- * fail-atomic.
+ * Thrown when `UniversalTensor.addCell` rejects a cell before modifying storage.
+ * Coordinate checks reject a bridge with identical endpoints, a law with
+ * empty `scales × forces` or an emergence with fewer than two indices.
  *
- * Rule 3 (Causality) is ERROR-tier as of v0.10.0 (user decision
- * 2026-06-11, promoted from the v0.7 WARNING tier after verifying the
- * live 23-cell submittable catalog has zero reverse arrows): a
- * `BridgeCell` whose source scale is COARSER than its target
- * (reverse of the canonical emergence direction) now fail-atomics.
- * Suppression for a deliberate reverse bridge goes through the
- * `causalityWhitelist` (entries earn their place via design review).
+ * The causality rule rejects bridges from coarser to finer scales unless
+ * the reviewed `causalityWhitelist` permits the direction (2026-06-11 decision).
  *
  * @public
  */
@@ -98,8 +91,8 @@ export class FluxViolationError extends Error {
  * kind forces a compile-time update to every `switch` over this
  * union via the `_exhaustive: never` discipline.
  *
- * - v0.7 (P2): `'dimensional-consistency' | 'lbe-coordinate' | 'causality'`
- * - v0.8 (P5): adds `'regime-consistency'` — fires from `addCell`
+ * - `'dimensional-consistency'`, `'lbe-coordinate'` and `'causality'` check the catalog and cell constraints.
+ * - `'regime-consistency'` fires from `addCell`
  *   when a cell's attached regimes contradict the cell's coordinate
  *   axes (e.g., a `LawCell` with `scales: ['classical']` attached
  *   to a `quantum` regime via `attachRegimesToCell`).

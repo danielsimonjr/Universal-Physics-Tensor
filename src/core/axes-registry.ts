@@ -4,7 +4,7 @@
  *
  * Phase 1 of v0.7 Proposal 1 (Intelligent Index Layer).
  *
- * Per Decision #4 (`docs/planning/v0.7-Proposal-1-Design.md`),
+ * Per Decision #4 (`docs/archive/planning/v0.7-Proposal-1-Design.md`),
  * `Axes` is computed exactly once per Node process. Both the outer
  * namespace and each per-axis sub-object are `Object.freeze`d:
  * mutation attempts in strict mode throw `TypeError`. The values
@@ -12,7 +12,7 @@
  * `id`s assigned at module load); same-object identity across
  * import sites is the load-bearing guarantee.
  *
- * Census basis: `docs/architecture/archive/v0.7-p1-baseline.md` Task 0.1.
+ * Census basis: `docs/archive/architecture/v0.7-p1-baseline.md` Task 0.1.
  *   - 4 scales × 5 forces × 5 symmetries × 4 information measures
  *     = 18 stable references total
  *   - dimension/topology axes are integer-valued and NOT enumerable

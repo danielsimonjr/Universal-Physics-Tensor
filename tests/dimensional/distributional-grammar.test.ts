@@ -12,7 +12,7 @@
  *
  * Both are SCALAR (a tensor child is rejected with TensorInScalarOpError) and
  * NON-numerical (lowering throws). Design + Adam+Eve vet:
- * docs/planning/v0.14-Distributional-Grammar-Design.md.
+ * docs/archive/planning/v0.14-Distributional-Grammar-Design.md.
  */
 import { describe, it, expect } from 'vitest';
 import { validate, validateEquation } from '../../src/dimensional/validator.js';

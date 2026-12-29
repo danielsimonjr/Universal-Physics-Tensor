@@ -1,5 +1,6 @@
 /**
- * Numerical partial derivative — two-way dispatch (v0.3.5-Design.md §6).
+ * Numerical partial derivatives on grids and functions.
+ * See v0.3.5-Design.md §6.
  *   'grid'         — centered finite-difference over a GridField.
  *   'numerical-fn' — centered finite-difference over a caller-supplied fn.
  *   'symbolic'     — no CAS in v0.3.5; consumes an explicit pre-supplied

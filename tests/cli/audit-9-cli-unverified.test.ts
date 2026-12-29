@@ -1,5 +1,5 @@
 /**
- * The 9.0.0 audit, §6 CLI, the "Unverified" list (docs/audit/2026-10-09-codebase-audit-9.0.0.md).
+ * The 9.0.0 audit, §6 CLI, the "Unverified" list (docs/archive/audit/2026-10-09-codebase-audit-9.0.0.md).
  *
  * The reviewer stopped before checking these, so each block here is one invocation (or one
  * source rule) that was run for the first time. The CLI is exercised in-process against the

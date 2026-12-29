@@ -1,7 +1,7 @@
 /**
  * Task 5 (v0.5.0 Phase 1c-i): RiemannTensorNode AST + validator.
  *
- * Spec: docs/planning/v0.5.0-Implementation-Plan.md §Task 5, Design §3 Task 1c.
+ * Spec: docs/archive/planning/v0.5.0-Implementation-Plan.md §Task 5, Design §3 Task 1c.
  *
  * Pin-point fixture pin (M7) lives in tests/fixtures/schwarzschild.test.ts
  * (added in Task 0 with the coordinate-basis Carroll-formula

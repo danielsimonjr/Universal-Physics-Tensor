@@ -21,9 +21,7 @@ import { NONMONOMIAL } from './entries/nonmonomial.js';
 
 /**
  * Every canonical equation in the registry. The L1 entries are grouped by
- * physics domain (relativity / EM / thermo / atomic / …); the former
- * `l1-gravity-thermo` and `l1-quantum-em` batch files were folded into these
- * domain-named modules in the 2026-06-22 god-file split.
+ * physics domain, including relativity, electromagnetism and thermodynamics.
  */
 export const CANONICAL_EQUATIONS: readonly CanonicalEquation[] = [
   ...DIMENSIONAL_CLASSICS,

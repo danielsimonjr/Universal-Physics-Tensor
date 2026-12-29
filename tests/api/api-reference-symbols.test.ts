@@ -18,7 +18,7 @@
  * with a planted stale name.
  *
  * Dated records are not read: `docs/persona-sessions/` (model sessions against published
- * versions), `docs/architecture/archive/` and `docs/planning/` (per-release design records)
+ * versions), `docs/archive/` and `docs/planning/` (per-release design records)
  * quote the surface of their day, and a record is not rewritten (AGENTS.md, law 8).
  *
  * @module tests/api/api-reference-symbols
@@ -38,7 +38,7 @@ const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as {
 };
 
 /** Dated records, left out by directory (see the module comment). */
-const DATED_RECORDS = ['docs/persona-sessions', 'docs/architecture/archive', 'docs/planning'];
+const DATED_RECORDS = ['docs/persona-sessions', 'docs/archive', 'docs/planning'];
 
 /** Type names a `.d.ts` exports: `export type { A, B }` clauses, `export type X`/`export interface X`, and inline `type` members. */
 function typeExportsOf(text: string): Set<string> {

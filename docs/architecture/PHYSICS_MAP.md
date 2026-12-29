@@ -6,7 +6,7 @@
 > The drift gate treats a missing Verification section as a failure, so the opt-out is
 > stated here explicitly rather than left to be inferred from its absence.
 
-Current catalog and edge counts, and the places the same concept is implemented twice, are `INTEGRATION_MAP.md`. The counts in this essay come from `upt map`. The Regenerating section lists the commands.
+Inspect catalog membership in [the catalog](../../data/bridge-catalog.json). Run the [regeneration commands](#regenerating) to measure graph connectivity for the selected source. A catalog record can have several relations or no graph edge.
 
 UPT's bridge/law catalog is a **graph**. Round nodes are *quantities*
 (`mass`, `temperature`, `photon-energy`, …). Box nodes are *equations* —
@@ -16,25 +16,19 @@ junction whose source quantities point in and whose target points out.
 (`CATALOG_GRAPH` / `CANONICAL_GRAPH` / `proposedBridges()`), as Mermaid
 or Graphviz-DOT **source text**, or as rendered SVG.
 
-> **Read this map honestly.** It is *deliberately disjointed*. The catalog is
-> sparse — one anchored cluster hubbed on a few quantities, plus a long tail of
-> isolated equations that share no quantity with anything else. The rank-6
-> tensor framing is *aspirational* about connectivity the catalog does not yet
-> have, and most cross-cluster "links" the discovery tools surface are
-> dimensional coincidences, not physics (see `upt discover` and
-> `docs/research/`). The map's job is to show that structure truthfully, **not**
-> to imply a unified theory.
+> **Reading a connection.** An edge records a shared quantity. A component
+> can contain many laws without establishing a physical equivalence between
+> their models. Check the regime, observable and assumptions of each
+> proposed link. An isolated equation may lack a shared observable even
+> when its variables have the same dimensions as variables elsewhere.
 
 ## The standard-physics (canonical) layer
 
-The textbook L-layer alone — every node a `law` (blue). Even established
-physics is only loosely connected. The layer has an 81-law core hubbed on
-`mass`, `temperature`, `length`, `force`, and other widely-shared quantities.
-The layer also has three small two-law clusters (`radioactive-decay ↔ half-life`
-on the decay constant, `thomson-cross-section ↔ classical-electron-radius`,
-and the flat Friedmann equation with its curvature form). It also has 22 isolated laws, listed in the
-map's `isolated` group below, that share no quantity with any other law in
-this layer.
+In the canonical graph, blue junctions represent textbook laws. Follow a
+shared quantity such as mass to see how laws connect. Radioactive decay and
+half-life, for example, share a decay constant. The `isolated` group holds
+laws without a shared quantity in this graph. Change the source to check
+whether a bridge connects one of them to another component.
 
 ```mermaid
 flowchart LR
@@ -673,15 +667,12 @@ flowchart LR
 
 ## The bridge catalog and the full map
 
-Two larger, more disjointed graphs exist. One is the 160-bridge catalog
-(`--source=catalog`, 159 edges → 133 components). The other is the combined
-laws-plus-bridges graph (`--source=both`, 268 edges → 146 components, over
-the 109-law canonical L-layer). Rendered SVG shows them better than the
-inline view. Both the DOT sources and the rendered SVGs are committed
-under [`maps/`](./maps/):
+Use `--source=catalog` to inspect catalog relations. Use `--source=both`
+to see which groups those relations connect to the canonical laws. The
+[map directory](./maps/) holds the rendered SVGs and their DOT sources.
 
 - catalog — [`maps/catalog.svg`](./maps/catalog.svg) · [`maps/catalog.dot`](./maps/catalog.dot)
-- canonical (109-law L-layer) — [`maps/canonical.svg`](./maps/canonical.svg) · [`maps/canonical.dot`](./maps/canonical.dot)
+- canonical — [`maps/canonical.svg`](./maps/canonical.svg) · [`maps/canonical.dot`](./maps/canonical.dot)
 - laws + bridges — [`maps/both.svg`](./maps/both.svg) · [`maps/both.dot`](./maps/both.dot)
 
 **`upt map` defaults to `--source=both`** — a pure connectivity question gets
@@ -729,7 +720,7 @@ swap of two adjacent letters counts as one edit (`lenght` → `length`).
 node bin/upt.mjs map --source=canonical --equation "period = 2*pi*sqrt(length/gravity)"
 #   ✓ dimensionally consistent: [time]
 #   ✓ agrees with CE-pendulum-period (Pendulum period), prefactor included: yours/canonical = 1 at 3 fixed points
-#   ● your equation joins the ANCHORED cluster of 82 via {gravity, length, period}
+# Inspect which cluster the gravity, length and period quantities connect to.
 node bin/upt.mjs map --source=canonical --equation "period = mass"
 #   ⚠ dimensional MISMATCH: RHS is [mass] but the target is [time]
 node bin/upt.mjs map --source=canonical --equation "period = uu / gravity"
@@ -737,9 +728,8 @@ node bin/upt.mjs map --source=canonical --equation "period = uu / gravity"
 #   ⚠ 'uu' is unknown — by its inferred dimension, did you mean: v, speed, velocity, sound-speed, flow-velocity?
 ```
 
-The active formula parser extracts the free variables. That parser is the
-MathTS expression parser when the optional peer is installed, and the
-built-in parser otherwise.
+The MathTS expression parser extracts the free variables. The dimensional
+check uses the declared meanings of those variables.
 
 ## Regenerating
 

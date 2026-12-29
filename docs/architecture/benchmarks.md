@@ -6,14 +6,12 @@
 > The drift gate treats a missing Verification section as a failure, so the opt-out is
 > stated here explicitly rather than left to be inferred from its absence.
 
-This file records benchmark baselines and per-release gate results from
-v0.4.5 onward. v0.4.5 established the original AD baselines. No threshold
-gates existed then; they were reference points for regression detection
-starting in v0.5.0. Subsequent sections append per-release benchmark runs
-and PASS/FAIL gate verdicts, including the v0.6.0 BR-2 migration sections
-below.
+Compare timings only for the same workload and machine. Keep preparation
+outside the measured callback when the benchmark targets the operation
+alone. Read the gate criteria alongside the timings. A reference run
+without a threshold cannot establish that a regression gate passed.
 
-## Measurement notes
+## Measurement notes for the AD baseline
 
 - Runner: `vitest bench` v4.1.4 (tinybench), Node 18+, Windows 11
 - Machine: the dev box (platform-specific; not a cloud CI machine)
@@ -26,17 +24,17 @@ below.
 - vitest 4.1.4 verbose reporter does not display per-bench hz tables for async
   bench callbacks (only the BENCH Summary with relative comparisons is shown).
   Absolute hz values are not captured in this baseline.
-  **Update 2026-05-23 (v0.7 follow-up)**: **RESOLVED at vitest 4.1.7**.
-  Commit `28f6f8b` bumped vitest from 4.1.4 to 4.1.7. After that
-  bump, the per-bench hz column prints for async benches as well. The 4.1.4
-  limitation was a vitest patch-level bug, not a structural async-vs-sync
-  split. Re-run any v0.4.5 baseline against the new vitest to capture
-  absolute hz numbers.
+  For the reporter comparison, see commit `28f6f8b` (2026-05-23). Vitest
+  4.1.7 displayed throughput for async benches. This rules out a general
+  limitation of asynchronous benchmarks. The comparison cannot recover
+  absolute measurements from a run that omitted them.
 - MathTSEngine: optional dep (`@danielsimonjr/mathts-tensor` +
   `@danielsimonjr/mathts-autograd`) not installed on this machine — skipped
   gracefully with `[bench/ad] MathTSEngine unavailable` warning.
 
-## v0.4.5 AD baseline — `fn(x) = x*x`, Float64ReferenceEngine
+## Automatic differentiation of `fn(x) = x*x`
+
+Reference implementation — Float64ReferenceEngine, v0.4.5.
 
 Run date: 2026-05-17  
 Function: element-wise self-multiplication (`engine.mul(t, t)`)  
@@ -77,17 +75,19 @@ Not measured — optional dependency absent. The skip path prints:
 [bench/ad] MathTSEngine unavailable — skipping MathTS AD benchmarks.
 ```
 
-MathTS benches will appear in this table once the optional dep is installed.
+Exclude this run from comparisons between engines. It supplies no MathTS timing.
 
 ---
 
-## v0.4.5 BE-37 Shapiro RK4 baseline — `bench/be37-eikonal.bench.ts`
+## Shapiro delay and the zero-delay stub
+
+Reference workload — BE-37, `bench/be37-eikonal.bench.ts`, v0.4.5.
 
 Run date: 2026-05-17.  
 Machine: the dev box (Windows 11, vitest bench v4.1.4 tinybench).  
 Physical scenario: solar grazing ray — M_sun = 1.989e30 kg, R_near = 1.0e9 m, R_far = 1.5e11 m (~1 AU).
 
-**F1 note:** This run benches two functions. The two paths named below are the record from before the catalog engine. The method that remains is the covariant-eikonal method, `evaluateCovariantEikonalNumerical` in `src/numerical/covariant-eikonal.ts`, used by catalog relation be-37.
+**F1 scope.** This run compares an RK4 calculation with a stub. Neither timing measures the cost of a GL4 integration in `evaluateCovariantEikonalNumerical` (`src/numerical/covariant-eikonal.ts`).
 
 1. `evaluateBE37EikonalNumerical` (`src/bridges/equations/be-37-shapiro-delay.ts`) is the actual
    RK4 Shapiro-delay evaluator (4096 fixed steps, no arguments, scenario hardcoded internally)
@@ -134,7 +134,9 @@ BE-37 covariant eikonal — v0.4.0 structural preview (stub baseline):
 
 ---
 
-## v0.4.5 Schwarzschild geodesic RK4 baseline — `bench/geodesic.bench.ts`
+## Schwarzschild geodesic integration with RK4
+
+Reference workload — `bench/geodesic.bench.ts`, v0.4.5.
 
 Run date: 2026-05-17.  
 Machine: the dev box (Windows 11, vitest bench v4.1.4 tinybench).  
@@ -181,7 +183,9 @@ Schwarzschild radial infall — 10k RK4 steps:
 
 ---
 
-## v0.6.0 BR-2 baseline (pre-migration)
+## Estimating the Christoffel fraction of integration time
+
+Reference workload — BR-2 baseline for v0.6.0.
 
 Run date: 2026-05-19
 Machine: the dev box (Windows 11, vitest bench v4.1.4 tinybench, Node 22)
@@ -283,7 +287,9 @@ correct optimization target.
 
 ---
 
-## v0.6.0 BR-2 post-migration (RK4 gate) — Phase 2 Task 2.11
+## Flat and nested Christoffel storage in RK4
+
+Gate reference — BR-2, v0.6.0, Phase 2 Task 2.11.
 
 Run date: 2026-05-19
 Machine: the dev box (Windows 11, vitest bench v4.1.4 tinybench, Node 22)
@@ -347,14 +353,13 @@ change (`c2fc0fc`) reuses one scratch buffer and removes the per-call allocation
 timings predate it.
 
 The post-BR-2 1k-step result (61.31 hz, 16.3 ms mean) also improves substantially over
-the original v0.4.5 baseline (19.0 hz, 52.6 ms mean at 1k steps). That improvement
-reflects both BR-2 and the incremental improvements landed in v0.5.x since that
-baseline.
+the v0.4.5 baseline (19.0 hz, 52.6 ms mean at 1k steps). That comparison
+includes other changes. Use the paired BR-2 runs to isolate the storage effect.
 
 ### Gate verdict: PASS
 
 - **RK4 end-to-end improvement: +507% (well above the ≥5% threshold)**
-- Correctness: Task 2.8 proved flat ≡ nested bit-for-bit; full suite is green post-migration.
+- The Task 2.8 comparison found bit-for-bit agreement between flat and nested outputs. The test suite passed for the measured revision.
 - No regression on any step count.
 
 **BR-2 PASSES the Task 2.11 gate.** The migration from `number[4][4][4]` to `Float64Array(64)` in
@@ -364,13 +369,12 @@ per-step nested allocation).
 
 ---
 
-## v0.6.1 baselines (PO-1 / PO-2 / PD-grid)
+## Stage allocation, curvature lowering and finite differences
 
-Three bench harnesses added in v0.6.1 Phase 5 (carried forward from v0.5.1's
-deferred Phase 7). Per v0.6.1 Design Decision #5, **informational-only — no
-threshold gates**. Numbers below are captured at HEAD on the v0.6.1 sprint
-branch; future commits that touch the corresponding hot paths can compare
-against them.
+Reference workloads — PO-1, PO-2 and PD-grid, v0.6.1.
+
+The PO-1, PO-2 and PD-grid measurements have no threshold gates. Compare
+the same hot path under the recorded conditions.
 
 Environment: Linux 6.18.5, Node 22.22.2, vitest 4.1.4, tinybench-backed.
 
@@ -403,8 +407,8 @@ r = 3·r_s, M = M_sun.
 
 Finding: **the Ricci contraction is essentially free** relative to the
 FD-Riemann assembly (1.01× — within bench noise). The FD pipeline
-dominates the curvature-lowering cost; future optimization energy should
-target christoffelAt / dGammaAt / buildRiemann, not contractRiemannJS.
+dominates the curvature-lowering cost in this workload. Profile
+`christoffelAt`, `dGammaAt` and `buildRiemann` separately to isolate that cost.
 
 ### PD-grid — `pderivNumericalFn` order=2 vs order=4 sweep
 
@@ -428,7 +432,9 @@ smooth inputs. The tradeoff favors the catastrophic-cancellation cases
 that motivated the flip (c²·g_tt on Schwarzschild), and it stays
 acceptable for routine use.
 
-## v0.7.1 PO-1 post-O-2 (Picard ping-pong) — Phase 5 Task 5.2
+## Reusing Picard iteration buffers
+
+Reference workload — PO-1 after O-2, v0.7.1, Phase 5 Task 5.2.
 
 **Commit**: `707a2f7` (perf: O-2 Picard ping-pong buffer pre-allocation).
 **Branch**: `claude/changelog-todo-sync-9PdMg`.
@@ -445,38 +451,32 @@ iteration instead of allocating fresh `number[][]` per Picard step.
 Single-vs-batch ratio post-O-2: ~98.9× (matches the 100-loop count to
 within bench noise; allocator pressure remains steady-state).
 
-Honest framing: the brainstorm's "2-5×" prediction assumed paired O-1
-(Schwarzschild `gInverseFn` / `dgInverseFn` → `Float64Array` migration,
-the BR-2 sibling). O-1 is DEFERRED to v0.7.2 — the migration surface is
-~20+ callsites including many tests with direct `gInv[μ][ν]` indexing
-that need coordinated rewriting. The O-2-only speedup is genuine but
-sub-O-1's projected ceiling.
+The projected 2–5× gain assumed both Picard buffer reuse (O-2) and flat
+Schwarzschild `gInverseFn` and `dgInverseFn` storage (O-1). The run
+isolated O-2. It provides no measurement of the combined gain.
 
-## v0.7.1 O-3 + O-6 baselines (measure-only, no threshold gates)
+## Measuring the Kretschmann scalar and the horizon-crossing pipeline
 
-Two new bench harnesses added for v0.7.1 (per design Decision #5 —
-informational baselines for future optimization):
+Reference workloads — O-3 and O-6, v0.7.1, without threshold gates.
 
-- `bench/kretschmann-symmetry.bench.ts` — Kretschmann scalar compute
-  cost @ r=3·r_s (Mercury) + r=1.5·r_s (near horizon) + full pipeline
-  (Riemann FD-build + Kretschmann). Future symmetry-exploiting variant
-  (Riemann has 20 independent components in 4D, not 256) can compare
-  against the all-raise+contract baseline.
-- `bench/painleve-gullstrand-pipeline.bench.ts` — PG metric closure
-  cost across far-field / AT-horizon / inside-horizon + full pipeline
-  (Riemann FD-build + Kretschmann via PG). PG is the only coordinate
-  system that stays regular at r=r_s and inside; bench establishes
-  per-evaluation cost for future near-horizon physics work.
+Choose the harness by the operation under test.
+
+- `bench/kretschmann-symmetry.bench.ts` measures the Kretschmann scalar
+  at r = 3r_s and 1.5r_s and the full finite-difference Riemann pipeline.
+  Separate the contraction cost from the cost of building the tensor.
+- `bench/painleve-gullstrand-pipeline.bench.ts` measures the metric closure
+  and full pipeline outside, at and inside the horizon. Painlevé–Gullstrand
+  coordinates keep the metric regular across r = r_s.
 
 No baseline tables here — runs are per-machine; consumers measure at
 their site. The harnesses exist as regression-detection points only.
 
-## computeKretschmann factored-raising optimization (2026-06-11)
+## Factored index raising in `computeKretschmann`
 
-The O-3 carry-forward landed as an EXACT loop-factoring, not as the
-symmetry pair-iteration originally sketched. The design rejected the
-symmetry pair-iteration: the FD-built Riemann is only approximately
-antisymmetric, and `K = 4·Σ_{ρ<σ}Σ_{μ<ν}` is exact only under exact
+Run date: 2026-06-11.
+
+The finite-difference Riemann tensor is approximately antisymmetric.
+The symmetry reduction `K = 4·Σ_{ρ<σ}Σ_{μ<ν}` is exact only under exact
 antisymmetry. The loop-factoring instead replaces the naive O(4⁸)
 four-index raise inside the contraction with four successive
 single-index raisings (4 × 4⁵ mult-adds) plus one 256-term contraction.
@@ -495,14 +495,15 @@ Same-machine before/after (`bench/kretschmann-symmetry.bench.ts`,
 | computeKretschmann @ r=1.5·r_s (compute-only) | 1,592.10 | **48,700.28** | **30.6×** |
 | riemannLowerAt + computeKretschmann @ r=3·r_s |   765.13 |  **1,644.63** | **2.15×** |
 
-The full pipeline is now dominated by the FD Riemann build, as expected.
+In this measurement the finite-difference Riemann build dominated the full pipeline.
 
-## S1 in-process baselines — `catalog-eval.bench.ts` and `unit-table.bench.ts`
+## Catalog evaluation and unit parsing
+
+Reference workloads — S1 in-process baselines.
 
 Run date: 2026-11-21.
 Machine: this cloud agent VM (Linux, Node v22.23.4, Bun 1.4.2, vitest bench 4.1.12 / tinybench).
-No threshold gates. These are the S1 harness baselines: later optimization sprints
-compare against a re-run on the same machine, not against CI.
+These measurements have no threshold gates. Use a repeat run on the same machine for comparison.
 
 **catalog-eval** (`bench/catalog-eval.bench.ts`): one `evaluateBridge` pass over the
 121 bridge catalog evaluators (`BRIDGE_EVALUATORS`), sample inputs copied from

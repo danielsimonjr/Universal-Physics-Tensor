@@ -13,9 +13,9 @@
  * same-object identity at the consumer surface: `Axes.scale.quantum`
  * is a stable reference created exactly once per module load.
  *
- * Design: `docs/planning/v0.7-Proposal-1-Design.md` Decisions #2,
+ * Design: `docs/archive/planning/v0.7-Proposal-1-Design.md` Decisions #2,
  * #4, #10. Empirical census at
- * `docs/architecture/archive/v0.7-p1-baseline.md`.
+ * `docs/archive/architecture/v0.7-p1-baseline.md`.
  *
  * Per Eve verification (proposals doc has ZERO `prime` / `arrow`
  * mentions), v0.7.0 ships only the §2.2 sketch fields:
@@ -26,9 +26,8 @@
  */
 
 /**
- * The four physics-axis namespaces v0.7.0 ships in the `Axes`
- * registry. Plus two integer axes (`dimension`, `topology`) that
- * are not enumerable (see Phase 0 axis census).
+ * Axis names include the physics namespaces in `Axes` and two
+ * non-enumerable integer axes, `dimension` and `topology`.
  *
  * @public
  */

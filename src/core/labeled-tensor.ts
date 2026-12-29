@@ -15,7 +15,7 @@
  * contract them and it does not return their outer product. Indices
  * whose names differ stay free axes.
  *
- * Design: `docs/planning/v0.7-Proposal-1-Design.md` Decisions
+ * Design: `docs/archive/planning/v0.7-Proposal-1-Design.md` Decisions
  * #1, #3, #5, #6, #7, #9.
  *
  * Cross-Phase Invariants preserved:
@@ -156,9 +156,7 @@ export class IndexNameMismatchError extends UPTError {
 
 /**
  * Thrown by `reshape` when the requested shape would change the
- * tensor rank. v0.7.0 allows only axis-by-axis size change;
- * rank-changing reshape is deferred to v0.8.0+ (`mergeAxes` /
- * `splitAxis` helpers).
+ * tensor rank. Use `mergeAxes` to combine axes or `splitAxis` to divide an axis.
  *
  * @public
  */

@@ -21,11 +21,10 @@ so library code and the CLI read one catalog.
 Two records can look similar but behave differently: some bridges are
 **evaluable** (they carry a closed form and declared inputs, so
 `upt evaluate be-63 mu_e=2` returns a number with a unit), and others are
-**catalog records without an evaluator** — they still assert a relation, carry
-evidence and citations, and appear in `upt search`, `upt map`, `upt audit` and
-the atlas, but there is nothing to evaluate yet. That is not a defect: the
-catalog records what is claimed and how well it is grounded, not only what is
-computable.
+**catalog records without an evaluator**. Read these as statements with
+evidence and citations. Use `upt search` to locate the record and `upt audit`
+to inspect its support. A catalog entry alone does not supply a computable
+formula.
 
 `upt evaluate` with no id prints what *is* evaluable, one section per kind:
 
@@ -60,8 +59,7 @@ bridge ids that restate or recover it.
 
 `upt canonical` prints the registry as a table (one row per entry, with the
 fidelity tier, the physics domain, the id and the partner bridges), followed
-by a coverage line that counts how many catalog bridges have no canonical
-partner yet and does not name those partners:
+by a coverage line counting catalog bridges without a canonical partner:
 
 ```bash
 upt canonical
@@ -122,6 +120,24 @@ bound:
 witnesses, counterexamples, the formal reference and the review status — every
 section prints, and `upt atlas ab-pendulum-linear --run` also executes the
 in-process registered witnesses.)
+
+### Comparing predictions in a shared regime
+
+Run `upt regime oscillators --at theta0=0.2 --compare=pendulum-period --periods=1 --tolerance=0.003`.
+The comparison uses the ideal pendulum and the linear spring released from rest.
+Use a bare angle in radians and take `k/m = g/ℓ`, so both clocks use the same
+linear period `T0 = 2π√(ℓ/g)`. The map is `x = ℓθ`. Supply elapsed time in units
+of T0, with `0 ≤ t/T0 < 4/θ₀²` and `0 < θ₀ ≤ 0.5`.
+
+The predicted periods at 0.2 rad are approximately 1.002506 T0 and 1 T0.
+The relative difference uses the linear period as denominator. The requested
+tolerance of 0.003 yields agreement. Changing it to 0.002 yields disagreement
+inside the same interval and within the bridge’s wider error budget. The
+comparison says nothing about agreement in phase or position.
+
+Use `--json` to read `result.comparison`. The comparison records missing inputs,
+invalid points and expired horizons separately. The existing overlap report and
+exit status describe regime membership independently of this optional comparison.
 
 ### Finding records
 

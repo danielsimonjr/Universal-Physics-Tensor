@@ -7,6 +7,10 @@ import lean.Dimensional
 import lean.Einstein
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 `be-17`. Derivation step. The torsion–spin inversion, not the field equation.
@@ -181,5 +185,89 @@ theorem wrong_dictionary {ι : Type*} [Fintype ι] (κ : ℝ) (T S : ι → ℝ)
     exact hbad
   field_simp [hκ, hT] at this
   exact hκ4 this
+
+/-! ## Algebraic field equation with traces
+
+Trautman, Einstein–Cartan Theory, equations (24)–(25), in four
+dimensions. Indices are ordered upper, lower, lower. Take the trace
+on the first and last slots. Use the spin current in the normalization
+of the algebraic equation with coupling κ, with the last two indices
+antisymmetric. The trace calculation itself needs no metric.
+-/
+
+/-- Components with one upper index and two lower indices. -/
+abbrev Components := Fin 4 → Fin 4 → Fin 4 → ℝ
+
+noncomputable def contracted (s : Components) (i : Fin 4) : ℝ :=
+  ∑ a : Fin 4, s a i a
+
+noncomputable def liftTrace (v : Fin 4 → ℝ) : Components :=
+  fun a i j => (if a = i then v j else 0) - (if a = j then v i else 0)
+
+noncomputable def spinSource (s : Components) : Components :=
+  fun a i j => s a i j + liftTrace (contracted s) a i j / 2
+
+/-- The dimension enters here, through 1 − 4. -/
+lemma contracted_lift (v : Fin 4 → ℝ) (i : Fin 4) :
+    contracted (liftTrace v) i = -3 * v i := by
+  unfold contracted liftTrace
+  rw [Finset.sum_sub_distrib]
+  simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] <;> ring
+
+/-- Solve the algebraic Cartan equation. The spin source in the scalar
+inversion must include the trace correction unless the trace vanishes. -/
+theorem solve_cartan (κ : ℝ) (Q s : Components)
+    (field : ∀ a i j, Q a i j + liftTrace (contracted Q) a i j = κ * s a i j) :
+    ∀ a i j, Q a i j = κ * spinSource s a i j := by
+  have traceEq (i : Fin 4) : contracted Q i = -(κ * contracted s i) / 2 := by
+    have h : (∑ a : Fin 4, (Q a i a + liftTrace (contracted Q) a i a)) =
+        ∑ a : Fin 4, κ * s a i a := Finset.sum_congr rfl fun a _ => field a i a
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum] at h
+    change contracted Q i + contracted (liftTrace (contracted Q)) i =
+      κ * contracted s i at h
+    rw [contracted_lift] at h
+    linarith only [h]
+  intro a i j
+  have h := field a i j
+  unfold spinSource
+  unfold liftTrace at h ⊢
+  rw [traceEq i, traceEq j] at h
+  split_ifs at h ⊢ <;> linarith only [h]
+
+/-- In an orthonormal Lorentz frame the weights can be products of
+three metric signs. The contraction need not be positive. -/
+theorem weighted_inversion {ι : Type*} [Fintype ι] (κ : ℝ) (Q s : Components)
+    (field : ∀ a i j, Q a i j + liftTrace (contracted Q) a i j = κ * s a i j)
+    (hκ : κ ≠ 0) (a i j : ι → Fin 4) (w : ι → ℝ) :
+    (∑ x, w x * spinSource s (a x) (i x) (j x) ^ 2) =
+      (∑ x, w x * Q (a x) (i x) (j x) ^ 2) / κ ^ 2 := by
+  rw [eq_div_iff (pow_ne_zero 2 hκ), Finset.sum_mul]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  rw [solve_cartan κ Q s field]
+  ring
+
+/-- A pure trace source at κ = 1 satisfies the full equation but violates
+the naive proportionality. Both tensors are antisymmetric in the last pair. -/
+theorem trace_control :
+    ∃ Q s : Components,
+      (∀ a i j, Q a i j + liftTrace (contracted Q) a i j = 1 * s a i j) ∧
+      Q 0 0 1 = 1 ∧ spinSource s 0 0 1 = 1 ∧ s 0 0 1 = -2 := by
+  let Q := liftTrace (fun _ => 1)
+  let s := liftTrace (fun _ => -2)
+  have h : ∀ a i j, Q a i j + liftTrace (contracted Q) a i j = 1 * s a i j := by
+    intro a i j
+    have htr (k : Fin 4) : contracted Q k = -3 := by
+      unfold Q
+      rw [contracted_lift, mul_one]
+    change liftTrace (fun _ => 1) a i j + liftTrace (contracted Q) a i j =
+      1 * liftTrace (fun _ => -2) a i j
+    simp only [liftTrace, htr]
+    split_ifs <;> norm_num
+  have hq : Q 0 0 1 = 1 := by norm_num [Q, liftTrace]
+  refine ⟨Q, s, h, hq, ?_, ?_⟩
+  · have he := solve_cartan 1 Q s h 0 0 1
+    rw [one_mul, hq] at he
+    exact he.symm
+  · norm_num [s, liftTrace]
 
 end PhysJS.EinsteinCartan

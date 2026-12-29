@@ -1,6 +1,6 @@
 # Layering refactor
 
-> Status and dates for this document are in `NOTES.md` and `CHANGELOG.md`. The gap list is [`Bridge-Gap-Inference.md`](Bridge-Gap-Inference.md). Stage 4 says a catalog reference passed into `deriveEvidence` lights `formally-proved`, including a property and a cross-check, and the fifteen `physjsFormalRef` keys are this note's starting allowlist; what the code does today is `src/atlas/derive-evidence.ts`.
+> The gap list is [`Bridge-Gap-Inference.md`](Bridge-Gap-Inference.md). Stage 4 says a catalog reference passed into `deriveEvidence` lights `formally-proved`, including a property and a cross-check, and the fifteen `physjsFormalRef` keys are this note's starting allowlist; check the rule against `src/atlas/derive-evidence.ts`.
 
 This note specifies a staged refactor of import direction. It changes no
 code, no public export, and no cell of the composition table. Approval is
@@ -19,7 +19,7 @@ reason. This note adds a direction rule on top of the barrel rule.
 It builds on the module map in `docs/architecture/ARCHITECTURE.md`, the
 generated graph in `docs/architecture/DEPENDENCY_GRAPH.md`, the Phase 1
 overlay in `ROADMAP.md` ("Relation contracts as an additive overlay"), and
-the public-surface decision in `docs/planning/Atlas-API-Review.md` (S6.7).
+the public-surface decision in `docs/archive/planning/Atlas-API-Review.md` (S6.7).
 
 ## What this keeps
 
@@ -141,7 +141,7 @@ Nine canonical entry modules import `sym` from
 `nonmonomial`, `atomic`, `relativity`, `statistical-mechanics`.
 `_be-helpers.ts` re-exports `sym` from `dimensional/ast-builders.ts`.
 `dimensional-classics.ts` and `_l1-build.ts` already import the dimensional
-module. The nine are a same-tier edge, so the gate allows them. `todo.md`
+module. The nine are a same-tier edge, so the gate allows them. `docs/archive/todo.md`
 records the earlier dedup that left this re-export in place so those
 importers would keep compiling. Retargeting them at `ast-builders.ts` is
 optional cleanup, because loading `_be-helpers` also loads the bridge
@@ -238,7 +238,7 @@ classes stay on `src/atlas/public.ts` through the existing re-export.
 
 Move these modules, again with shims at the old paths:
 
-| Module | Imports today | Note |
+| Module | Imports at the source baseline | Note |
 |---|---|---|
 | `conventions.ts` | `Conventions` only | `checkConventions` moves with it. |
 | `composition-table.ts` | `RelationType` only | The 8×8 table. It does not import `src/composition/`. |
@@ -284,7 +284,7 @@ Destination: `cli`. Both modules exist to feed `upt map`. `poster-source.ts`
 imports `VizJunction` from `graph-viz.ts`. Placing it in `atlas` would make
 `atlas` depend on the composition view type, and `deriveEdgeEvidence` reads
 `BRIDGE_EQUATIONS` and `adjudicateBridgeEntry`, which `atlas` does not
-import today. `cli` may import `atlas`, `bridges`, and `composition`. The
+import under this design. `cli` may import `atlas`, `bridges`, and `composition`. The
 fill-colour table stays in `graph-viz.ts`.
 
 The relation filter can stay in `composition` once `RelationType` lives in

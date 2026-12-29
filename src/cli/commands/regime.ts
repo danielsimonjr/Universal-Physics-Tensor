@@ -43,6 +43,18 @@ const FLAGS: FlagSpec[] = [
     repeatable: true,
     description: 'Mark one prose premise contradicted. The others stay unspecified.',
   },
+  {
+    name: '--compare', valueStyle: 'either',
+    description: 'Compare pendulum-period for ideal motion released from rest with k/m = g/ℓ.',
+  },
+  {
+    name: '--periods', valueStyle: 'either',
+    description: 'Elapsed time t/T0 for --compare, in linear periods.',
+  },
+  {
+    name: '--tolerance', valueStyle: 'either',
+    description: 'Nonnegative relative prediction tolerance for --compare.',
+  },
   JSON_FLAG,
 ];
 
@@ -72,7 +84,11 @@ const HELP = `upt regime <family> [--at group=value ...] [--assume premise ...] 
         A value is a number, a unit, or a constant expression (theta0=pi/2,
         t=1s). A bare number is already in the coordinate's unit.
         T, temperature, temp, and T_K are kelvin: an energy on that name is k_B T.
-        e.g.  upt regime <name> --at theta0=0.2
+        For a period comparison use bare radians for theta0. Agreement is
+        tested against the requested tolerance, independently of the bridge
+        error budget. A disagreement does not change the regime exit status.
+        e.g.  upt regime <name> --at theta0=0.2 --compare=pendulum-period --periods=1 --tolerance=0.003
+              upt regime <name> --at theta0=0.2
               upt regime <name> --deny lossless`;
 
 /**
@@ -91,6 +107,7 @@ export function parseAt(
   raw: readonly string[],
   command: string,
   notes?: string[],
+  comparingPeriod = false,
 ): Record<string, number> {
   const assignments = splitAssignments(command, raw, 'group=value');
   const siblings = assignments.map((a) => ({ name: a.name, raw: a.raw }));
@@ -98,6 +115,9 @@ export function parseAt(
   for (const a of assignments) {
     try {
       const read = api.readNamedBinding(a.name, a.raw, { siblings });
+      if (comparingPeriod && (a.name !== 'theta0' || read.dimensioned)) {
+        throw new CliError('upt regime: pendulum-period accepts only theta0 in bare radians');
+      }
       if (a.raw === '' || !Number.isFinite(read.value)) {
         throw new CliError(`upt ${command}: '${a.token}' is not a finite number`);
       }
@@ -228,8 +248,25 @@ async function run(ctx: CommandCtx): Promise<number> {
     );
   }
 
+  const compare = args.flags.get('compare')?.[0];
+  const periodBridge = 'ab-pendulum-linear';
+  const period = compare ? await import('../../atlas/translation-registry.js') : undefined;
+  if (compare !== undefined && (compare !== 'pendulum-period' ||
+      !registration.records.some(r => r.id === periodBridge && r.kind === 'bridge'))) {
+    throw new UsageError('upt regime: use --compare=pendulum-period in the family containing ' + periodBridge);
+  }
+  function control(name: 'periods' | 'tolerance') {
+    const raw = args.flags.get(name)?.[0];
+    if (raw === undefined) return undefined;
+    if (!compare || !raw.trim() || !Number.isFinite(Number(raw)) || Number(raw) < 0) {
+      throw new UsageError('upt regime: --' + name + ' requires --compare and a nonnegative finite number');
+    }
+    return Number(raw);
+  }
+  const periods = control('periods');
+  const tolerance = control('tolerance');
   const atNotes: string[] = [];
-  const point = parseAt(api, assignments, 'regime', atNotes);
+  const point = parseAt(api, assignments, 'regime', atNotes, compare !== undefined);
   for (const note of atNotes) err(note);
   const stated = Object.keys(point);
   const assume = args.flags.get('assume') ?? [];
@@ -250,10 +287,11 @@ async function run(ctx: CommandCtx): Promise<number> {
   const records = registration.records;
 
   const { values: resolved, unknown } = resolveAtPoint(api, point, records.map((r) => r.regime));
+  const matchesComparison = (d: string) => period?.PERIOD_ASSUMPTIONS.some(p => matches(d, p)) ?? false;
   const unmatched = [
     ...assume.map((d) => ({ flag: '--assume', d })),
     ...deny.map((d) => ({ flag: '--deny', d })),
-  ].filter(({ d }) => !records.some((r) => (r.sideConditions ?? []).some((p) => matches(d, p))));
+  ].filter(({ d }) => !matchesComparison(d) && !records.some((r) => (r.sideConditions ?? []).some((p) => matches(d, p))));
 
   const verdicts = records.map((r) => {
     const check = api.regimeHolds(r.regime, resolved);
@@ -330,6 +368,11 @@ async function run(ctx: CommandCtx): Promise<number> {
   const uncovered =
     stated.length === 0 ? null : api.uncoveredRegions(registration.name, records, samples);
 
+  const comparison = period?.comparePendulumPeriods({
+    theta0: resolved.theta0, periods, tolerance,
+    denied: deny.some(matchesComparison) ||
+      verdicts.some(v => v.id === periodBridge && v.premises.deniedByUser.length > 0),
+  });
   if (wantJson) {
     emitJson(
       {
@@ -338,13 +381,14 @@ async function run(ctx: CommandCtx): Promise<number> {
           "an 'unknown' verdict is a failure to confirm validity, NEVER validity: a coordinate the " +
           'point did not supply was not checked, and an unchecked inequality is not a satisfied one. ' +
           'Uncovered regions are reported only over the box --at states; none is synthesized.',
-        options: { family: registration.name, at: point, assume, deny },
+        options: { family: registration.name, at: point, assume, deny, ...(compare ? { compare, periods, tolerance } : {}) },
         result: {
           resolvedPoint: resolved,
           unknownCoordinates: unknown,
           unmatchedDeclarations: unmatched.map(({ flag, d }) => ({ flag, declaration: d })),
           records: verdicts,
           overlaps,
+          ...(comparison ? { comparison } : {}),
           uncovered:
             uncovered === null
               ? null
@@ -418,6 +462,17 @@ async function run(ctx: CommandCtx): Promise<number> {
   }
 
   out('');
+  if (comparison) {
+    out('Pendulum and linear spring period predictions: ' + comparison.kind);
+    if ('reason' in comparison) out('  ' + comparison.reason);
+    else {
+      out('  ' + comparison.assumptions.join(', ') + '. ' + comparison.map);
+      out(`  Periods in T0: pendulum ${comparison.pendulum}, spring ${comparison.linear}.`);
+      out(`  Relative difference ${comparison.difference}, requested tolerance ${comparison.tolerance}.`);
+      out(`  Bridge budget ${comparison.bridgeBudget}, valid for t/T0 < ${comparison.horizonExclusive}.`);
+    }
+    out('');
+  }
   if (uncovered === null) {
     out('Uncovered regions: no box stated. Pass --at to say where you want to know about;');
     out('  a synthesized box would measure this tool’s guess, not the atlas.');

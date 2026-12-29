@@ -1,33 +1,17 @@
 # Tier-5 AST-Encoding Triage Memo
 
-**Original date:** 2026-05-04 (Wave 1)
-**Last refresh:** 2026-05-11 — Wave Z closure (catalog at 40/40; 0 invalid; 0 null dimensional_signature; 0 undefined tractability_class)
-**Author:** Tier-5 rollout agent (Opus 4.7, 1M context); refreshed by main loop
+## Encoding criteria
 
-## ✅ CATALOG CLOSED — Wave Z final state (2026-05-11)
+For each equation require a dimensional signature, an expression whose grammar
+represents the claimed operation, guarded evaluation and a round-trip check.
+A typed placeholder must identify the missing operation. Preserve the boundary
+between validating a scalar surrogate and validating the full physical model.
+Use the [catalog](../../data/bridge-catalog.json) for adopted expressions.
 
-The Tier-5 encoding rollout reached **full coverage**. Every BE-N entry
-in `src/bridges/index.ts` (N ∈ {11..50}, 40 bridges total) now has:
+## Worked encoding decisions
 
-- a non-null `dimensional_signature`,
-- an AST module in `src/bridges/equations/be-N-*.ts`,
-- a numerical evaluator with input-validation guards,
-- per-bridge encoding tests plus participation in the cross-cutting
-  round-trip / orphan-invariant / dim-map size tests.
-
-**Final invariants** (master `b358257`):
-
-| Metric | Value |
-|---|---|
-| AST encodings | **40 / 40** |
-| `dimensional_signature === null` count | 0 |
-| `status === 'invalid'` count | 0 |
-| `tractability_class === 'undefined'` count | 0 |
-| Test suite | 1161 / 1161 passing |
-| Status distribution | 6 established · 31 speculative · 3 highly-speculative · 0 invalid |
-
-The Wave Z arc that closed the catalog comprised 8 atomic commits
-(2026-05-07 through 2026-05-11):
+These commit references identify the encodings examined in the Wave Z assessment
+(2026-05-07 through 2026-05-11).
 
 | Wave | Commit | Bridges | Notes |
 |---|---|---|---|
@@ -40,40 +24,14 @@ The Wave Z arc that closed the catalog comprised 8 atomic commits
 | Z-G | `4651504` | **BE-28** reformulated | Onsager σ (user-accepted relabeling) |
 | review | `1e0efbf`, `65c548e`, `b358257` | — | Final paper review + Gemini Pro cross-validation + docstring corrections |
 
-**Both OpenAI o3 and Gemini Pro independently cross-validated** the
-three highest-stakes reformulations (BE-16, BE-37, BE-28) as
-defensible. See CHANGELOG `## [Unreleased]` for the full record.
+The review of BE-16, BE-37 and BE-28 assessed whether the replacements could be
+defended. A replacement does not vindicate its predecessor. See the
+[original assessments](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/f94153960ef02275bc3ef2058f5eaf893b12b5f3/docs/planning/Tier-5-Encoding-Triage.md#L42-L71) for review provenance.
 
-The historical Wave-1-through-Wave-P triage analysis below is preserved
-as the **closed-state archive**. It documents the path that brought the
-catalog from 2/40 (Wave 1 baseline) to 40/40 (Wave Z closure). The
-encodability classifications in the triage table (`yes-ready`,
-`no-tensor`, `no-functional`, `no-r2-gap`, etc.) reflect the
-**pre-encoding** classification — most of those classifications have
-since been resolved by the encoding strategies developed during
-Waves T-W (typed-stubs for tensor contractions; squared-form for
-fractional exponents; integral primitive for soft-hair-style boundary
-integrals) and Wave Z reformulations (replacing broken / contested
-forms with canonical literature replacements).
+## Literature-based reformulations
 
----
-
-## Historical archive — pre-closure triage (preserved for traceability)
-
-**Wave P-D baseline (2026-05-06):** post Wave P-D, 477 tests passing,
-11 entries with `dimensional_signature` (BE-11, 14, 18, 19, 22, 26,
-34, 41, 47, 48 — BE-25 removed under Wave P-D R-D2 IIT reformulation:
-Φ has no SI signature); 9 bridges had AST encodings (BE-11, 14, 19,
-22, 25 stale-but-preserved, 26, 34, 41, 47).
-
-**Wave 1 baseline:** `6cadffb`, 240 tests, 6 entries with
-`dimensional_signature`, 2 encodings (BE-11, 14).
-
-## Wave P Reformulation Pivot — Final State (2026-05-06)
-
-**12 bridges reformulated under the Wave P strategic pivot** (complete
-bridges to canonical literature forms when one exists, rather than
-preserving R3-invalid):
+Compare each candidate with a literature model. Define the changed quantities and
+regime before testing an encoding.
 
 | Wave | BEs reformulated | Canonical form |
 |------|-------------------|------------------|
@@ -89,10 +47,9 @@ Plus 2 earlier-loop reformulations (outside the Wave P sequence):
 | Wave 2 (BE-22) | 22 | Kitaev-Preskill / Levin-Wen `S(R) = αL − γ` |
 | Wave I.B C4 | 38 | Milgrom MOND `μ(x) = x/√(1+x²)` (non-relativistic) |
 
-**Total reformulations across all waves: 14** (4 P-A + 3 P-B + 3 P-C + 2 P-D + 2 earlier).
+### Why replacing the formula changes the claim
 
-**Final invalid count after Wave P-D: 2** (BE-16 + BE-37). Both are
-genuinely unreformulable:
+The following objections concern the original complexity and VSL formulations.
 
 - **BE-16** (Complexity-Entropy) is algebraically self-refuting:
   combining `I = Tr(ρ log ρ) = -S_vN` with the master relation forces
@@ -102,15 +59,10 @@ genuinely unreformulable:
   physical proposal, and Albrecht-Magueijo / Moffat / Barrow VSL
   frameworks are non-equivalent (no canonical form to commit to).
 
-**Final catalog status distribution (40 bridges):**
-`established` × 8, `speculative` × 27, `highly-speculative` × 3,
-`invalid` × 2.
-
 ## Scope
 
 This memo triages bridge equations BE-15 through BE-50 against the
-current operator-blind AST (`src/dimensional/validator.ts`). Honest-
-claude rule: if a bridge's *spec form* requires primitives the AST does
+operator-blind AST in the source assessment (`src/dimensional/validator.ts`). If a bridge's *spec form* requires primitives the AST does
 not have (operator algebra, tensor indices, path integrals, functional
 derivatives, inequalities), it is marked unencodable rather than forced.
 Bridges flagged for R2 reformulation in their `notes` are also excluded;
@@ -136,7 +88,7 @@ encoding their broken spec form would lock in the gap.
 - `no-r3-invalid` — the entry has been dispositioned R3 invalid. Two
   unfixable known_issues mark it; not encodable, not reformulable.
   Preserved as historical record. (Currently: BE-37; see brief at
-  `BE-37-VSL-Disposition-Brief.md`.)
+  [the superseded brief](../archive/planning/BE-37-VSL-Disposition-Brief.md).)
 
 ## Triage table
 
@@ -164,7 +116,7 @@ encoding their broken spec form would lock in the gap.
 | 34 | established | `yes-ready` | `n_defect = (τ_Q/τ_0)^{−dν/(1+zν)} · exp(−m c²/(k_B T_reh))`. Pure scalar; non-trivial exponent involves dimensionless ratios + Boltzmann factor. |
 | 35 | established | `no-tensor` | 4-point CFT correlator `⟨O₁O₂O₃O₄⟩ = Σ C₁₂ C₃₄ g_{Δ,ℓ}(u,v)` — operator-valued correlation function with conformal block structure; no scalar reduction. |
 | 36 | speculative (Wave P-C R-C3) | `no-tensor` | **Reformulated 2026-05-06** to canonical Bekenstein 2004 TeVeS relativistic MOND with three-field action `S = S_g + S_φ + S_A + S_matter`. Tensor-valued; not in scalar AST scope. tractability_class: `numerical-tractable`. |
-| 37 | **invalid (genuinely unreformulable)** | `no-r3-invalid` | **R3 disposition applied 2026-05-05.** Two unfixable known_issues: (1) Ellis-Uzan 2005 operational-meaninglessness (arXiv:gr-qc/0305099); (2) non-equivalence of Albrecht-Magueijo / Moffat / Barrow VSL frameworks. See `docs/planning/BE-37-VSL-Disposition-Brief.md`. **Final invalid bridge alongside BE-16.** |
+| 37 | **invalid (genuinely unreformulable)** | `no-r3-invalid` | **R3 disposition applied 2026-05-05.** Two unfixable known_issues: (1) Ellis-Uzan 2005 operational-meaninglessness (arXiv:gr-qc/0305099); (2) non-equivalence of Albrecht-Magueijo / Moffat / Barrow VSL frameworks. See `docs/archive/planning/BE-37-VSL-Disposition-Brief.md`. **Final invalid bridge alongside BE-16.** |
 | 38 | speculative (Wave I.B C4) | `yes-ready` | **Reformulated 2026-05-05** to canonical Milgrom MOND `μ(x) = x/√(1+x²)`. tractability_class: `numerical-tractable`. |
 | 39 | speculative | `no-functional` | Functional renormalization-group flow at the schematic level only; truncation must be specified. |
 | 40 | established | `yes-ready` | Composite Higgs potential `V(h) = −αf² sin²(h/f) + βf⁴[sin⁴(h/f) − sin²(h/f)cos²(h/f)]`. Treating `sin(h/f)`, `cos(h/f)` as dimensionless symbols (since h/f is dimensionless), the potential is a polynomial in those × powers of f. The status_text in `notes` flags "dimensionally inhomogeneous as written" — we MUST verify the encoding is dimensionally homogeneous; if not, this becomes `no-r2-gap`. **Verified during encoding scratch:** treating sin/cos as dimensionless yields `[energy²]`-vs-`[energy⁴]` mixing — inhomogeneous. **Re-classified `no-r2-gap`** post-investigation. |
@@ -227,10 +179,11 @@ hidden powers of f². The `notes` field already calls this out as
 would lock in the gap. Honest-claude: skip — it stays `no-r2-gap` until
 a domain expert commits to a homogeneous reformulation.)
 
-## Wave-1 plan
+## Archived Wave 1 controls
 
-The 6 `yes-ready` candidates that pass the (a) `yes-ready` × (b)
-not-R2-gap × (c) bracket-checkable triple gate:
+The initial assessment (2026-05-04) selected these cases for independent checks.
+Apply the tests to the cited formulas only. For example, the Orch-OR control
+cannot validate an IIT model.
 
 1. **BE-19** Quantum Bounce — Friedmann + bounce term; bracket-check: at
    `ρ = ρ_crit`, RHS reduces to `Λ/3`; at `Λ = 0, ρ << ρ_crit`, recovers
@@ -249,10 +202,7 @@ not-R2-gap × (c) bracket-checkable triple gate:
    `dimensional_signature: '[L^-3 T^-1]'`; encode each term of the ODE and
    verify the balance.
 
-These six are atomic, bracket-checkable, and not on the R2 gap list.
-Each gets one TDD-strict commit.
-
-## Skipped explicitly (Wave 1 disposition; some have moved since)
+## Limits of the original grammar
 
 - **BE-22** (topological entanglement) — *Wave-1 status: skipped due to
   log-of-length-ratio dimensionless-handling.* **2026-05-05: reformulated
@@ -263,9 +213,6 @@ Each gets one TDD-strict commit.
 - **BE-49** (Quantum Darwinism) — quantum mutual information not in AST.
 - **BE-40** (Composite Higgs) — re-classified `no-r2-gap` after scratch.
 
-## Future waves
+## Grammar extensions
 
-After Wave 1, BE-39 might become encodable if a functional-derivative
-primitive lands, BE-21 if the AST learns metric-component-blind tensor
-contractions, and BE-20 if a dispersion-relation primitive lands.
-The owner will decide.
+Before representing BE-39, BE-21 or BE-20, specify the functional derivative, tensor contraction or dispersion relation that the source formula requires. Test the operation independently of its scalar reduction.

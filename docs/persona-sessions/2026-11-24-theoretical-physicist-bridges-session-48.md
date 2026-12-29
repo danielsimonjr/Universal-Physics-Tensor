@@ -4,7 +4,6 @@ Persona: Theoretical physicist (outside the rotation)
 
 Package under test: universal-physics-tensor@18.1.0 (installed from npm), Node v24.22.3. Model-led session. Filed findings reproduced on two clean installs.
 
-Next persona: Engineering physicist (next rotation).
 
 ## What was run
 

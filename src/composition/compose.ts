@@ -1,6 +1,6 @@
 /**
- * Composition graph — the composition operator (v0.8.0 T2/T4, per
- * docs/planning/v0.8.0-Design.md §3 + r2 deltas).
+ * Compose edges at a shared quantity.
+ * See docs/archive/planning/v0.8.0-Design.md §3 and the r2 deltas.
  *
  * `composeEdges(first, second)` pipes `first`'s output quantity into a
  * matching source of `second`, producing a NEW `BridgeEdge` (design
@@ -110,7 +110,7 @@ export interface QuantityIdentification {
 }
 
 /**
- * Registered identifications (v0.8.0 CT-1). Each entry is a physics
+ * Registered quantity identifications. Each entry is a physics
  * judgment intended for review — see CONTRIBUTING.md.
  *
  * @public
@@ -202,7 +202,7 @@ export function effectiveAttributes(
 
 /**
  * A recorded aliasing judgment for one duplicate source name in a
- * composition (v0.11 Option D). `'shared'` = one input deliberately
+ * composition. `'shared'` = one input deliberately
  * feeds both slots (e.g. ST-2: one M is both the lens and the r_s
  * source). `renameSecond` = split the collision: the SECOND operand's
  * quantity is renamed, and the composed evaluator remaps the renamed

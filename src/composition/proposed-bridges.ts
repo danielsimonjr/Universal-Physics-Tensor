@@ -24,7 +24,7 @@
  * equations (a) have a non-null `dimensional.monomial` (determinate) and (b) are
  * `epistemicStatus: 'fully-quantitative'` (so the eliminated prefactor is a
  * closed numeric constant, not an operator-valued stub — this gates out
- * `CE-jarzynski`). See `docs/planning/v0.24.0-{Design,Review-Findings}.md`.
+ * `CE-jarzynski`). See `docs/archive/planning/v0.24.0-{Design,Review-Findings}.md`.
  *
  * INTERNAL tooling — deliberately NOT re-exported from `src/index.ts`.
  *
@@ -725,6 +725,11 @@ export function toProposedEntry(p: ProposedBridge): ProposedBridgeEntry {
         ? ` Also derivable from: ${p.alsoDerivableFrom.join('; ')}.`
         : ''),
   };
+}
+
+/** Reproduce the default `discover --derive --source=both` run for review. @internal */
+export function combinedProposals(): readonly ProposedBridge[] {
+  return deriveProposedBridges(rankDiscoveries([...CATALOG_GRAPH, ...CANONICAL_GRAPH]));
 }
 
 /** The result of the first {@link proposedBridges} call. The derivation runs when a caller first reads the result, not when the module loads. */

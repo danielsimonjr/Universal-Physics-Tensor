@@ -6,10 +6,7 @@
  */
 
 /** A scalar, arbitrarily nested arrays of scalars, or a flat
- *  `Float64Array` (admitted v0.9.0 Task 1.1 for the O-1/O-6
- *  flat-metric migrations — `flattenNA` iterates leaves with
- *  `for...of`, which Float64Array satisfies at runtime). The plain-JS
- *  shape that crosses the public boundary of the numerical module.
+ *  `Float64Array` of components in row-major order.
  *  @public */
 export type NestedArray = number | NestedArray[] | Float64Array;
 

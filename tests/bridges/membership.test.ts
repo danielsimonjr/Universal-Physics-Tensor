@@ -1,6 +1,6 @@
 /**
  * v0.8.0 Phase 4 — bridge-membership criterion + catalog adjudication
- * (G-2, P-4). See docs/architecture/v0.8.0-catalog-adjudication.md.
+ * (G-2, P-4). See docs/archive/architecture/v0.8.0-catalog-adjudication.md.
  */
 import { describe, it, expect } from 'vitest';
 import { BRIDGE_EQUATIONS } from '../../src/bridges/index.js';

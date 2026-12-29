@@ -186,3 +186,39 @@ describe('the single-family defects, fixed', () => {
     expect(r.out).toContain('ab-stiff-string');
   });
 });
+
+describe('upt atlas verification', () => {
+  const proposal = 'IC-erasure-energy--photon-energy--nu';
+  it('reports a dependency queue and distinct discovery and catalog inventories', async () => {
+    const r = await run(['atlas', '--verification', '--json']);
+    expect(r.code, r.err).toBe(0);
+    const { result } = JSON.parse(r.out);
+    expect(result.catalog).toHaveLength(BRIDGE_EQUATIONS.length);
+    expect(result.proposals.items.find((p: {id: string}) => p.id === proposal).status).toBe('unadjudicated');
+    expect(result.queue.find((q: {id: string}) => q.id === 'single-photon-emission').state).toBe('blocked');
+    expect(result.queue.find((q: {id: string}) => q.id === proposal).risk).toBe('identification');
+    expect(result.queue.find((q: {id: string}) => q.id === 'ab-pendulum-linear').risk).toBe('scope');
+    expect(result.queue.find((q: {id: string}) => q.id === 'time-map').risk).toBe('replay');
+    expect(result.composition.kind).toBe('bound');
+    const text = await run(['atlas', '--verification']);
+    expect(text.out).toContain('wrong_dictionary_plus_one');
+    expect(text.out).toContain('No single-photon mechanism');
+    expect(text.out).toContain('definition unchanged');
+    expect(text.out).toContain('review risk: identification');
+    expect(text.out).toContain('rejected as a coincidence');
+    expect(text.out).not.toContain('[object Object]');
+  });
+
+  it('emits only the supported Lean input and refuses incompatible views', async () => {
+    const result = await run(['atlas', proposal, '--lean-target']);
+    expect(result.code, result.err).toBe(0);
+    expect(result.out).toMatch(/^import lean.Landauer/);
+    expect(result.out).toContain('identify : E_min = E_ph');
+    for (const args of [['--lean-target'], ['--verification', '--run'], ['--verification', 'be-11'],
+      ['--lean-target', 'be-58'], ['--lean-target', proposal, '--json']]) {
+      const failure = await run(['atlas', ...args]);
+      expect(failure.code).not.toBe(0);
+      expect(failure.out).not.toContain('import lean.');
+    }
+  });
+});

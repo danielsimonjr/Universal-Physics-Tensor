@@ -1,10 +1,10 @@
 # The UPT PI Instrument — What It Rejects, What It Confronts, Where the Frontier Is
 
-**Date:** 2026-07-04 · **Scope:** the physicist-facing output of the PI-instrument
-program — UPT read not as a unification engine but as an **honest falsification
-instrument**: a trustworthy *no*, an extraordinary *yes*. Every figure below
-regenerates from a `upt` command named in-line; nothing is asserted without a
-reproducer.
+**Study sample, 2026-07-04.** The command outputs below describe the catalog
+used for this study. For BE-23 the sample used a single encoded reference.
+Its zero residual reflects the chosen encoding. It gives no precision evidence.
+See the [material-specific analysis](phase3-dataset-verification.md#transport-coefficients-for-be-23)
+and run `upt confront be-23` for the individual inferred coefficients.
 
 ## Premise
 
@@ -56,7 +56,7 @@ distribution header, because the spine is a hierarchy, not 19 equal confirmation
 | BE-37 | GR Shapiro delay (PPN γ) vs Cassini (Bertotti 2003) | **within 1σ** (0.91σ) |
 | BE-51 | GR light deflection (PPN γ) vs VLBI (Lambert 2009) | **within 1σ** (0.67σ) |
 | BE-35 | Conformal-bootstrap 3D-Ising ν vs experiment (Pelissetto-Vicari 2002) | **within 1σ** (0.015σ) |
-| BE-23 | Planckian dissipation α vs overdoped cuprates (Legros 2019) | α = 1.0 ± 0.4, residual 0.00σ |
+| BE-23 | Planckian dissipation α vs overdoped cuprates (Legros 2019) | Encoded α = 1.0 ± 0.4 (study assumption only) |
 | BE-11 | Decoherence master eq. vs collisional decoherence (Hornberger 2003) | parameter-free 9-gas agreement within ~15% |
 | BE-55 | Quantum-Hall universality — graphene vs GaAs (Janssen 2012) | topological quantization material-independent to **8.6×10⁻¹¹** |
 | BE-58 | Johnson-Nyquist S_V=4k_BTR via JNT k_B (Flowers-Jacobs 2017) | **within 1σ** (0.81σ) |

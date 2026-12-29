@@ -3,6 +3,8 @@ upt — Universal Physics Tensor bridge-inference CLI
 Usage:
   upt atlas [<bridge-id>] [--run] [--json]
        upt atlas --evidence [--stored | --run] [--json]
+       upt atlas --verification [--json]
+       upt atlas IC-erasure-energy--photon-energy--nu --lean-target
         One atlas bridge with every qualification visible: relation, premises
         and conclusion, transformation and inverse, side conditions, regime
         inequalities, bound with its horizon and uniformity, what it preserves and loses,
@@ -39,6 +41,10 @@ Usage:
               upt atlas ab-walk-diffusion --run
               upt atlas --evidence --run
 Flags:
+  --verification
+        Show the scoped proof queue, assumptions and physical blockers. JSON also includes both inventories.
+  --lean-target
+        Emit the conditional Lean example for IC-erasure-energy--photon-energy--nu by proposal id.
   --run
         Execute the in-process registered witnesses. Exit 3 if one is refuted.
   --evidence
@@ -926,7 +932,11 @@ Flags:
         A value is a number, a unit, or a constant expression (theta0=pi/2,
         t=1s). A bare number is already in the coordinate's unit.
         T, temperature, temp, and T_K are kelvin: an energy on that name is k_B T.
-        e.g.  upt regime <name> --at theta0=0.2
+        For a period comparison use bare radians for theta0. Agreement is
+        tested against the requested tolerance, independently of the bridge
+        error budget. A disagreement does not change the regime exit status.
+        e.g.  upt regime <name> --at theta0=0.2 --compare=pendulum-period --periods=1 --tolerance=0.003
+              upt regime <name> --at theta0=0.2
               upt regime <name> --deny lossless
 Flags:
   --at=VALUE (repeatable) (or --at VALUE)
@@ -935,6 +945,12 @@ Flags:
         Record a prose premise as your declaration. It is not evidence and it is not evaluated.
   --deny=VALUE (repeatable) (or --deny VALUE)
         Mark one prose premise contradicted. The others stay unspecified.
+  --compare=VALUE (or --compare VALUE)
+        Compare pendulum-period for ideal motion released from rest with k/m = g/ℓ.
+  --periods=VALUE (or --periods VALUE)
+        Elapsed time t/T0 for --compare, in linear periods.
+  --tolerance=VALUE (or --tolerance VALUE)
+        Nonnegative relative prediction tolerance for --compare.
   --json
         Write a JSON envelope to stdout instead of the text report.
 
@@ -1040,7 +1056,7 @@ Flags:
   --json
         Write a JSON envelope to stdout instead of the text report.
 
-  upt symbolic [--simplify]
+  upt symbolic [--simplify] [--chain=ID --render=FORMAT]
         Compose bridges' SYMBOLIC (AST) forms, not just their numeric
         evaluators (the Observable contract). Shows the CT-1 / CT-1b chains
         composed by substitution, dimensionally validated and evaluable.
@@ -1050,9 +1066,16 @@ Flags:
         reproduces the printed value, a LaTeX form (\frac for every
         division) and a symbol table: each symbol's meaning, value, SI unit
         and the source of a constant or the point an input is evaluated at.
+        To write only the selected equation to stdout, use e.g.
+        upt symbolic --chain=CT-1 --render=svg
+        Add --simplify to render the folded equation.
 Flags:
   --simplify
         Fold each composed AST with MathTS, then check the fold dimensionally and numerically.
+  --chain=VALUE
+        Select one equation for --render by exact ID, CT-1 (erasure energy) or CT-1b (temperature).
+  --render=VALUE
+        Write one equation as svg or mathml using optional @danielsimonjr/sciengjs. Requires --chain and excludes --json.
   --json
         Write a JSON envelope to stdout instead of the text report.
 

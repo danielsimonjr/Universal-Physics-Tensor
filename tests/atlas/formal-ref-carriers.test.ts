@@ -83,3 +83,74 @@ describe('formalRefCarriers', () => {
     );
   });
 });
+
+import { orderObligations, verificationPilot } from '../../src/atlas/formal-ref-carriers.js';
+
+describe('the verification pilot', () => {
+  it('derives transitive prerequisites, stale downstream reviews and independent work', () => {
+    const tasks = [
+      { id: 'chain', requires: ['lc'], claim: 'approximate' },
+      { id: 'lc', requires: ['time'], claim: 'spring' },
+      { id: 'rlc', requires: ['time'], claim: 'damped' },
+      { id: 'time', requires: [], claim: 't → αt' },
+      { id: 'other', requires: [], claim: 'limit' },
+    ];
+    const rows = orderObligations(tasks);
+    const frozen = Object.fromEntries(rows.map(r => [r.id, r.version]));
+    expect(rows[0].id).toBe('time');
+    expect(rows[0].unlocks.sort()).toEqual(['chain', 'lc', 'rlc']);
+    expect(orderObligations(tasks, frozen).every(t => t.review === 'unchanged')).toBe(true);
+    tasks[3].claim = 't → t/α';
+    const next = orderObligations(tasks, frozen);
+    expect(next.filter(r => r.review === 'stale').map(r => r.id).sort()).toEqual(['chain', 'lc', 'rlc', 'time']);
+    expect(next.find(r => r.id === 'other')!.review).toBe('unchanged');
+  });
+
+  it('breaks equal-work ties by review risk without changing the claim or clearing a blocker', () => {
+    const tasks = [
+      { id: 'a', requires: [], risk: 'replay' },
+      { id: 'b', requires: [], risk: 'scope' },
+      { id: 'c', requires: [], risk: 'identification' },
+      { id: 'blocked', requires: [], risk: 'identification', blocker: 'missing physical law' },
+    ] as const;
+    const first = orderObligations(tasks);
+    expect(first.map(row => row.id)).toEqual(['c', 'b', 'a', 'blocked']);
+    const frozen = Object.fromEntries(first.map(row => [row.id, row.version]));
+    const next = orderObligations(tasks.map(row => row.id === 'c' ? { ...row, risk: 'replay' as const } : row), frozen);
+    expect(next.map(row => row.id)).toEqual(['b', 'a', 'c', 'blocked']);
+    expect(next.every(row => row.review === 'unchanged')).toBe(true);
+    expect(next.at(-1)?.state).toBe('blocked');
+  });
+
+  it('keeps dependencies, maturity, reuse and effort ahead of the review tie-break', () => {
+    const tasks = [
+      { id: 'child', requires: ['parent'], risk: 'identification', maturity: 'conditional' },
+      { id: 'derive', requires: [], risk: 'identification', effort: 'derive' },
+      { id: 'replay', requires: [], risk: 'replay', effort: 'check' },
+      { id: 'parent', requires: [], risk: 'replay', effort: 'derive' },
+    ] as const;
+    expect(orderObligations(tasks).map(row => row.id)).toEqual(['parent', 'replay', 'derive', 'child']);
+  });
+
+  it('rejects unknown, duplicated and circular justification independently of imports', () => {
+    const a = { id: 'a', requires: ['b'] };
+    expect(() => orderObligations([a])).toThrow(/missing.*b/);
+    expect(() => orderObligations([a, a])).toThrow(/duplicate.*a/);
+    expect(() => orderObligations([a, { id: 'b', requires: ['a'] }])).toThrow(/a.*b.*a/);
+    const chain = orderObligations([{id:'a', requires:[], blocker:'unknown law'}, {id:'b', requires:['a']}]);
+    expect(chain[1].blockedBy).toEqual(['a']);
+  });
+
+  it('keeps the catalog, proposals and partial statements separate', () => {
+    const v = verificationPilot();
+    expect(v.catalog.length).toBe(BRIDGE_EQUATIONS.length);
+    const snapshot = readFileSync(resolve(root, 'tests/cli/golden/discover-derive.txt'), 'utf8');
+    expect(v.proposals.items.map(p => p.id)).toEqual([...snapshot.matchAll(/^  (IC-\S+)$/gm)].map(m => m[1]));
+    expect(v.queue.every(task => task.review === 'unchanged')).toBe(true);
+    expect(v.proposals.items.every(p => p.status === 'unadjudicated')).toBe(true);
+    expect(v.queue.find(q => q.id === 'be-58')!.requires).toContain('nyquist-limit');
+    expect(v.queue.find(q => q.id === 'be-61')!.blockedBy).toContain('be-61');
+    expect(v.queue.find(q => q.id === 'time-map')!.unlocks).toContain('ab-damped-rlc');
+    expect(v.composition.kind).toBe('bound');
+  });
+});

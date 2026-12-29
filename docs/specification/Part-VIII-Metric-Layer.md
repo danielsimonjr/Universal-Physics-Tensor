@@ -185,7 +185,7 @@ The v0.2.1 scalar form is RETAINED for numerical-evaluator continuity; the struc
 >
 > All three v0.3.0 node kinds (`metric-tensor`, `tensor-symbol`, `kronecker-delta`) participate in this refactor. The flag lives in the spec so the v0.5.0 design pass starts with this constraint in view.
 >
-> **Deferral update (2026-05-20).** As of v0.6.0 this refactor has **not** shipped — both v0.5.0 and v0.6.0 were released without it. `metric-tensor`, `tensor-symbol`, and `kronecker-delta` still carry a flat `dim: Dimension`; the per-component-dimension support promised "for v0.5.0+" remains **deferred** (the v0.6.0 `stress-energy-validators.ts` work added a per-component `componentDim` channel only for the new `stress-energy` node, not the structured-`dim` refactor of the three v0.3.0 kinds). Treat this flag as an open carry-forward, not imminent v0.5.0 scope — see `todo.md` for the live status of this deferred item.
+> **Deferral update (2026-05-20).** As of v0.6.0 this refactor has **not** shipped — both v0.5.0 and v0.6.0 were released without it. `metric-tensor`, `tensor-symbol`, and `kronecker-delta` still carry a flat `dim: Dimension`; the per-component-dimension support promised "for v0.5.0+" remains **deferred** (the v0.6.0 `stress-energy-validators.ts` work added a per-component `componentDim` channel only for the new `stress-energy` node, not the structured-`dim` refactor of the three v0.3.0 kinds). Treat this flag as an open carry-forward, not imminent v0.5.0 scope — see `docs/archive/todo.md` for the live status of this deferred item.
 
 ## §VIII.11 SemVer posture for v0.3.0
 

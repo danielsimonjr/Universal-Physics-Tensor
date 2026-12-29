@@ -27,10 +27,11 @@ This document provides a comprehensive dependency graph of all files, components
 12. [Entry Dependencies](#entry-dependencies)
 13. [Numerical Dependencies](#numerical-dependencies)
 14. [Relations Dependencies](#relations-dependencies)
-15. [Dependency Matrix](#dependency-matrix)
-16. [Circular Dependency Analysis](#circular-dependency-analysis)
-17. [Visual Dependency Graph](#visual-dependency-graph)
-18. [Summary Statistics](#summary-statistics)
+15. [Visualization Dependencies](#visualization-dependencies)
+16. [Dependency Matrix](#dependency-matrix)
+17. [Circular Dependency Analysis](#circular-dependency-analysis)
+18. [Visual Dependency Graph](#visual-dependency-graph)
+19. [Summary Statistics](#summary-statistics)
 
 ---
 
@@ -51,6 +52,7 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **numerical**: 44 files
 - **relations**: 8 files
+- **visualization**: 1 file
 
 ---
 
@@ -407,7 +409,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/atlas/diffusion/bridges-closure.ts` - Atlas Phase 4 — the five diffusion-family bridges added to close Sprint 4's
+### `src/atlas/diffusion/bridges-closure.ts` - Diffusion limits and restrictions for Langevin, telegraph and heat equations.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -581,15 +583,24 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../bridges/catalog-load.js` | `catalogEntries, catalogEdgeKey` | Import |
+| `../core/hash.js` | `sha256Hex` | Import |
+| `../composition/consequence.js` | `describeDerivedClaim` | Import |
+| `../composition/proposed-bridges.js` | `combinedProposals` | Import |
+| `./oscillators/bridges-exact.js` | `BRIDGE_DAMPED_RLC, BRIDGE_SPRING_LC` | Import |
+| `./translation-registry.js` | `composePendulumPeriod` | Import |
+| `./proof-target.js` | `emitProofTarget` | Import |
+| `./physjs-reviewed.js` | `PILOT_REVIEW` | Import |
+| `./physjs-entries.generated.js` | `PHYSJS_ENTRIES, LEAN_TOOLCHAIN, LEAN_MATHLIB, LEAN_PHYSLIB` | Import |
 | `../bridges/index.js` | `BRIDGE_EQUATIONS` | Import |
-| `../canonical/registry.js` | `CANONICAL_EQUATIONS` | Import |
+| `../canonical/registry.js` | `CANONICAL_EQUATIONS, canonicalById` | Import |
 | `../relations/types.js` | `FormalRef` | Import (type-only) |
 | `./catalog-formal-ref.js` | `catalogFormalRef` | Import |
 | `./families.js` | `ATLAS_FAMILIES` | Import |
-| `./physjs-ref.js` | `physjsFormalRef, physjsTheorem` | Import |
+| `./physjs-ref.js` | `physjsFormalRef, physjsTheorem, physjsFidelity` | Import |
 
 **Exports:**
-- Functions: `formalRefCarriers`
+- Functions: `formalRefCarriers`, `orderObligations`, `pilotLeanTarget`, `verificationPilot`
 
 ---
 
@@ -736,7 +747,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/atlas/model.ts` - The `Model` record — Phase 3's promotion of the Phase 0 `AtlasModel`.
+### `src/atlas/model.ts` - State spaces, dynamics, observables and regimes of atlas models.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -789,7 +800,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../core/mathts-read.js` | `numberFrom` | Import |
 | `../physjs-ref.js` | `physjsFormalRef` | Import |
-| `../regime.js` | `makeRegime` | Import |
+| `../regime.js` | `makeRegime, regimeHolds, regimeOverlap` | Import |
 | `../types.js` | `MissingHorizonError` | Import |
 | `../types.js` | `ApproximationBound, AtlasBridge, RelationContract, Regime` | Import (type-only) |
 | `./bridges-exact.js` | `relationContractOf` | Import |
@@ -798,8 +809,8 @@ The codebase is organized into the following modules:
 | `../../dimensional/types.js` | `ACCELERATION, LENGTH, MASS` | Import |
 
 **Exports:**
-- Functions: `makeApproximation`, `pendulumPeriodErrorAt`, `dampedOffsetBoundAt`
-- Constants: `AB_PENDULUM_LINEAR`, `AB_DAMPED_MASSLESS`, `LIMIT_BRIDGES`, `LIMIT_CONTRACTS`
+- Functions: `makeApproximation`, `pendulumPeriodErrorAt`, `dampedOffsetBoundAt`, `comparePendulumPeriods`
+- Constants: `AB_PENDULUM_LINEAR`, `AB_DAMPED_MASSLESS`, `LIMIT_BRIDGES`, `LIMIT_CONTRACTS`, `PERIOD_ASSUMPTIONS`
 
 ---
 
@@ -1049,7 +1060,7 @@ The codebase is organized into the following modules:
 ### `src/atlas/physjs-reviewed.ts` - The reviewed Lean manifest rows (`formal/lean/manifest.json`), pinned per key.
 
 **Exports:**
-- Constants: `PHYSJS_SANITY_LEMMA_KEYS`, `PHYSJS_REVIEWED_ROWS`
+- Constants: `PHYSJS_SANITY_LEMMA_KEYS`, `PHYSJS_REVIEWED_ROWS`, `PILOT_REVIEW`
 
 ---
 
@@ -1097,22 +1108,27 @@ The codebase is organized into the following modules:
 - Classes: `PosterStatementError`
 - Interfaces: `PosterEntry`
 - Functions: `buildPosterRegistry`, `posterEntry`, `posterId`
-- Constants: `POSTER_MODEL_UNRECORDED`, `UNIDENTIFIED`, `POSTER_ENTRIES`, `HIDDEN_NODES`, `SUPPORTING_STATEMENTS`, `POSTER_ALL_STATEMENTS`, `POSTER_REGISTRY`
+- Constants: `POSTER_MODEL_UNRECORDED`, `POSTER_ENTRIES`, `HIDDEN_NODES`, `SUPPORTING_STATEMENTS`, `POSTER_ALL_STATEMENTS`, `POSTER_REGISTRY`
 
 ---
 
-### `src/atlas/proof-target.ts` - Lean statement skeleton for one chain candidate.
+### `src/atlas/proof-target.ts` - Lean targets for the conditional Landauer photon proposal and chain drafts.
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../canonical/registry.js` | `canonicalByTarget` | Import |
 | `../composition/chain-candidate.js` | `ChainCandidate` | Import (type-only) |
+| `../composition/consequence.js` | `describeDerivedClaim` | Import |
+| `../composition/proposed-bridges.js` | `ProposedBridge` | Import (type-only) |
+| `../dimensional/algebra.js` | `divide, exactlyEquals` | Import |
+| `../dimensional/types.js` | `ACTION, DIMENSIONLESS, ENERGY, FREQUENCY, TEMPERATURE` | Import |
 | `../relations/types.js` | `FormalRefKind` | Import (type-only) |
-| `./physjs-ref.js` | `physjsTheorem` | Import |
+| `./physjs-ref.js` | `physjsLeanFile, physjsTheorem` | Import |
 
 **Exports:**
 - Interfaces: `ProofTargetDraft`
-- Functions: `proofTargetDraft`, `emitProofTarget`
+- Functions: `proofTargetDraft`, `emitProofTarget`, `emitProofTarget`, `emitProofTarget`
 - Constants: `PROOF_TARGET_DRAFT_BEGIN`, `PROOF_TARGET_DRAFT_END`
 
 ---
@@ -1234,6 +1250,13 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./oscillators/bridges-limits.js` | `AB_PENDULUM_LINEAR` | Import |
+| `./oscillators/bridges-exact.js` | `BRIDGE_SPRING_LC` | Import |
+| `./oscillators/norm-transport.js` | `W1TAU_FIXTURE` | Import |
+| `./oscillators/norms.js` | `RELATIVE_PERIOD_NORM` | Import |
+| `./path-bound.js` | `boundPath, horizonOnRoute` | Import |
+| `./regime.js` | `regimeHolds` | Import |
+| `./statement.js` | `contextUnion, Context` | Import |
 | `./oscillators/phase-carriage.js` | `SPRING_LC_PHASE_CARRIAGE` | Import |
 | `./oscillators/phase-translation.js` | `PENDULUM_PHASE_TRANSLATION` | Import |
 | `./oscillators/position-translation.js` | `PENDULUM_POSITION_TRANSLATION` | Import |
@@ -1241,10 +1264,13 @@ The codebase is organized into the following modules:
 | `./witness-dominance.js` | `runDominanceWitness` | Import |
 | `./witness-numeric.js` | `runNumericWitness` | Import |
 | `./witness-result.js` | `WitnessRunResult` | Import (type-only) |
+| `./oscillators/bridges-limits.js` | `PERIOD_ASSUMPTIONS, comparePendulumPeriods` | Re-export |
 
 **Exports:**
-- Functions: `translationsOf`, `carriageOf`, `runTranslationCheck`
+- Interfaces: `PendulumPeriodRequest`
+- Functions: `translationsOf`, `carriageOf`, `runTranslationCheck`, `pendulumPeriodPilot`, `composePendulumPeriod`
 - Constants: `OBSERVABLE_TRANSLATIONS`, `OBSERVABLE_CARRIAGES`
+- Re-exports: `PERIOD_ASSUMPTIONS`, `comparePendulumPeriods`
 
 ---
 
@@ -1275,7 +1301,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/atlas/waves/bridges-closure.ts` - Atlas Phase 4 — the three wave-family bridges added to close Sprint 4's
+### `src/atlas/waves/bridges-closure.ts` - Klein–Gordon and stiff-string limits and restrictions.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1517,7 +1543,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/bridges/catalog-adapter.ts` - Catalog adapter: ingests `BRIDGE_EQUATIONS` into the v0.7-p2 sparse
+### `src/bridges/catalog-adapter.ts` - Map catalog records to sparse `BridgeCell` values.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -1763,7 +1789,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/bridges/membership.ts` - Bridge-membership criterion (v0.8.0 G-2) — the computable form.
+### `src/bridges/membership.ts` - Determine bridge membership from endpoint regime attributes.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -2518,10 +2544,11 @@ The codebase is organized into the following modules:
 | `../args.js` | `FlagSpec` | Import (type-only) |
 | `../command.js` | `registerCommand, Command, CommandCtx` | Import |
 | `../flag-help.js` | `commandHelp, JSON_FLAG` | Import |
-| `../errors.js` | `CliError, EXIT_CHECK_FAILED` | Import |
+| `../errors.js` | `CliError, UsageError, EXIT_CHECK_FAILED` | Import |
 | `../output.js` | `emitJson` | Import |
 | `./_atlas-map.js` | `atlasEvidenceText, buildAtlasEvidenceView, loadStoredResults, runResults, WitnessResults` | Import |
 | `../published-url.js` | `publishedUrl` | Import |
+| `../../atlas/formal-ref-carriers.js` | `*` | Import |
 
 **Exports:**
 - Functions: `summarizeWitnessRuns`
@@ -3000,6 +3027,7 @@ The codebase is organized into the following modules:
 | `../errors.js` | `CliError, EXIT_CHECK_FAILED, UsageError` | Import |
 | `../output.js` | `emitJson` | Import |
 | `../bindings.js` | `splitAssignments` | Import |
+| `../../atlas/translation-registry.js` | `*` | Import |
 
 **Exports:**
 - Functions: `parseAt`, `resolveAtPoint`, `showInequality`
@@ -3051,7 +3079,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/cli/commands/symbolic.ts` - `upt symbolic` — compose bridges' SYMBOLIC (AST) forms, not just their
+### `src/cli/commands/symbolic.ts` - Compose the registered symbolic chains. Rendering consumes a single printed
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -3059,9 +3087,11 @@ The codebase is organized into the following modules:
 | `../args.js` | `FlagSpec` | Import (type-only) |
 | `../command.js` | `registerCommand, Command, CommandCtx` | Import |
 | `../flag-help.js` | `commandHelp, JSON_FLAG` | Import |
+| `../errors.js` | `CliError, UsageError` | Import |
 | `../output.js` | `emitJson` | Import |
 | `../../dimensional/validator.js` | `ExprNode` | Import (type-only) |
 | `../expr-print.js` | `EVAL_STUBS, primaryUnitLabel, printDisplay, printEval, printLatex, latexName` | Import |
+| `../../visualization/notation.js` | `*` | Import |
 
 **Exports:**
 - Constants: `command`
@@ -4023,7 +4053,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/compose-surface.ts` - v0.11 surface barrel for the namespacing-gate symbols (keeps
+### `src/composition/compose-surface.ts` - Public exports for source-name collisions and alias dispositions.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4038,7 +4068,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/compose-symbolic.ts` - Symbolic bridge composition (v0.12 — the Observable contract).
+### `src/composition/compose-symbolic.ts` - Symbolic bridge composition through a shared observable.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4063,7 +4093,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/compose.ts` - Composition graph — the composition operator (v0.8.0 T2/T4, per
+### `src/composition/compose.ts` - Compose edges at a shared quantity.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4130,7 +4160,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/consistency.ts` - Composition graph — shared-source consistency relations (v0.8.0
+### `src/composition/consistency.ts` - Shared-source consistency relations.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4248,7 +4278,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/enumerate.ts` - Phase-D novel-candidate enumeration (v0.10.0 T3 — Part-IX §6's
+### `src/composition/enumerate.ts` - Enumerate candidate compositions for review under Part IX §6.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4321,7 +4351,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/expr-eval.ts` - Scalar `ExprNode` value evaluator (v0.12 symbolic composition).
+### `src/composition/expr-eval.ts` - Scalar `ExprNode` value evaluator.
 
 **External Dependencies:**
 | Package | Import |
@@ -4373,7 +4403,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/expr-subst.ts` - Scalar `ExprNode` substitution (v0.12 symbolic composition).
+### `src/composition/expr-subst.ts` - Scalar `ExprNode` substitution.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4518,7 +4548,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/index.ts` - Composition graph (v0.8.0) — graph-lite `Quantity` / `BridgeEdge` /
+### `src/composition/index.ts` - Composition graph exports for quantities, edges and composition.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5338,7 +5368,7 @@ The codebase is organized into the following modules:
 
   ```text
   toMonomial, fromMonomial, latexFromMono, isolateLeaf, resolveSources, deriveProposedBridges,
-  dedupByNormalForm, promoteProposal, toProposedEntry, proposedBridges
+  dedupByNormalForm, promoteProposal, toProposedEntry, combinedProposals, proposedBridges
   ```
 
 
@@ -5375,7 +5405,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/quantity.ts` - Composition graph — quantity nodes (v0.8.0 T2, per
+### `src/composition/quantity.ts` - Quantity nodes in the composition graph.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5599,7 +5629,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/core/flux-rules.ts` - Flux-rule scaffolding for v0.7 Proposal 2 — Sparse Semantic Catalog.
+### `src/core/flux-rules.ts` - Validate sparse semantic catalog cells against flux rules.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5686,7 +5716,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/core/regime-registry.ts` - `RegimeType` extension system — v0.8 Proposal 5.
+### `src/core/regime-registry.ts` - Register and resolve model regimes.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5713,7 +5743,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/core/regimes-builtins.ts` - Built-in regime registrations — Phase 2 of v0.8 Proposal 5.
+### `src/core/regimes-builtins.ts` - Built-in regime registrations.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5915,7 +5945,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/connection-validators.ts` - Per-kind validation for v0.4.0 connection-layer AST nodes.
+### `src/dimensional/connection-validators.ts` - Per-kind validation for connection-layer AST nodes.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5934,7 +5964,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/connection.ts` - v0.4.0 connection-layer helpers (composite-formula builders that produce
+### `src/dimensional/connection.ts` - Build Christoffel symbols from metric expression trees.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5980,7 +6010,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/curvature-composite.ts` - Curvature composite-AST factory (v0.6.0 Phase 3, Task 3.9).
+### `src/dimensional/curvature-composite.ts` - Curvature composite-AST factory.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -5992,7 +6022,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/curvature-invariants.ts` - Kretschmann scalar AST node + validator (v0.6.0 Phase 3, Task 3.5).
+### `src/dimensional/curvature-invariants.ts` - Kretschmann scalar AST node + validator.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6009,7 +6039,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/curvature.ts` - Curvature-derived helpers — Ricci and Einstein (v0.5.0 Phase 1d).
+### `src/dimensional/curvature.ts` - Curvature-derived helpers — Ricci and Einstein.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6064,7 +6094,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/einstein-equation.ts` - Einstein field equation AST node (v0.6.0 Phase 2, Task 2.3).
+### `src/dimensional/einstein-equation.ts` - Einstein field equation AST node.
 
 **External Dependencies:**
 | Package | Import |
@@ -6218,7 +6248,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/killing-validators.ts` - Killing-vector machinery (v0.6.0 Phase 1, Tasks 1.1–1.2).
+### `src/dimensional/killing-validators.ts` - Killing-vector machinery.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6297,7 +6327,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/metric-validators.ts` - Per-kind validation for v0.3.0 metric-layer AST nodes.
+### `src/dimensional/metric-validators.ts` - Per-kind validation for metric-layer AST nodes.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6316,7 +6346,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/metric.ts` - User-facing constructors and ergonomic helpers for v0.3.0 metric-layer
+### `src/dimensional/metric.ts` - Metric AST constructors and helpers for raising and lowering indices.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6406,7 +6436,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/stress-energy-validators.ts` - Stress-energy tensor and cosmological constant AST nodes (v0.6.0 Phase 2).
+### `src/dimensional/stress-energy-validators.ts` - Stress-energy tensor and cosmological constant AST nodes.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6454,7 +6484,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/tensor.ts` - Tensor AST node types and helpers — v0.2.0 algebra layer.
+### `src/dimensional/tensor.ts` - Tensor AST node types and algebra helpers.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6611,7 +6641,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/dimensional/weyl-validators.ts` - Per-kind validation for the v0.6.0 WeylTensorNode.
+### `src/dimensional/weyl-validators.ts` - Per-kind validation for the WeylTensorNode.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -6941,7 +6971,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/christoffel-flat.ts` - Flat-array Christoffel evaluator (v0.6.0 Phase 2, Task 2.8 — BR-2 BREAKING).
+### `src/numerical/christoffel-flat.ts` - Flat-array Christoffel evaluator.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7002,7 +7032,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/curvature-lowering-helpers.ts` - Numerical helpers for Riemann-curvature lowering (Task 6 [U] / v0.5.0 1c-ii).
+### `src/numerical/curvature-lowering-helpers.ts` - Numerical helpers for Riemann-curvature lowering.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7057,7 +7087,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/einstein-equation.ts` - Einstein field equation residual evaluator (v0.6.0 Phase 2, Task 2.4).
+### `src/numerical/einstein-equation.ts` - Einstein field equation residual evaluator.
 
 **External Dependencies:**
 | Package | Import |
@@ -7272,7 +7302,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/index.ts` - Public surface of the UPT numerical-contraction backend (v0.3.5).
+### `src/numerical/index.ts` - Public surface of the UPT numerical-contraction backend.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7326,7 +7356,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/killing.ts` - Killing-equation numerical verification (v0.6.0 Phase 1, Task 1.3).
+### `src/numerical/killing.ts` - Killing-equation numerical verification.
 
 **External Dependencies:**
 | Package | Import |
@@ -7369,7 +7399,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/kretschmann.ts` - Kretschmann scalar numerical contraction (v0.6.0 Phase 3, Task 3.6;
+### `src/numerical/kretschmann.ts` - Kretschmann scalar contraction by successive index raising.
 
 **External Dependencies:**
 | Package | Import |
@@ -7475,7 +7505,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/null-ic.ts` - Null initial-condition (null-IC) reconstruction helper (v0.6.0 Phase 1, Task 1.5).
+### `src/numerical/null-ic.ts` - Null initial-condition (null-IC) reconstruction helper.
 
 **Exports:**
 - Functions: `reconstructNullPr`
@@ -7508,7 +7538,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/pderiv.ts` - Numerical partial derivative — two-way dispatch (v0.3.5-Design.md §6).
+### `src/numerical/pderiv.ts` - Numerical partial derivatives on grids and functions.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7632,7 +7662,7 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `@danielsimonjr/mathts-functions` | `lgamma, mean, std` |
+| `@danielsimonjr/mathts-functions` | `betaln, lgamma, mean, std` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7657,7 +7687,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/tensor-engine.ts` - The TensorEngine contract. `MathTSEngine` implements it. See docs/planning/
+### `src/numerical/tensor-engine.ts` - The TensorEngine contract implemented by `MathTSEngine`.
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -7676,7 +7706,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/numerical/weyl-lowering.ts` - Weyl tensor numerical lowering (v0.6.0 Phase 3, Task 3.2).
+### `src/numerical/weyl-lowering.ts` - Weyl tensor numerical lowering.
 
 **Exports:**
 - Functions: `computeWeylTensor`
@@ -7784,6 +7814,21 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `FormalRef`, `RegimeInequality`, `Regime`, `ApproximationBound`, `Counterexample`, `Conventions`
 - Constants: `ALL_EVIDENCE_TAGS`, `FORMAL_REF_KINDS`
+
+---
+
+## Visualization Dependencies
+
+### `src/visualization/notation.ts` - Display quantities and tensor equations without changing the values used by solvers.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../core/cell.js` | `CellBase` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `QuantityNotation`
+- Functions: `formatQuantityLatex`, `renderNotation`
 
 ---
 
@@ -7939,6 +7984,10 @@ graph TD
         N64[...3 more]
     end
 
+    subgraph Visualization
+        N65[notation]
+    end
+
     N0 --> N49
     N0 --> N48
     N3 --> N49
@@ -7977,17 +8026,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total TypeScript Files | 399 |
-| Total Modules | 13 |
-| Total Lines of Code | 92957 |
-| Total Exports | 2913 |
-| Total Re-exports | 1425 |
+| Total TypeScript Files | 400 |
+| Total Modules | 14 |
+| Total Lines of Code | 93609 |
+| Total Exports | 2925 |
+| Total Re-exports | 1427 |
 | Total Classes | 87 |
-| Total Interfaces | 533 |
-| Total Functions | 982 |
+| Total Interfaces | 535 |
+| Total Functions | 993 |
 | Total Type Guards | 17 |
 | Total Enums | 0 |
-| Type-only Imports | 545 |
+| Type-only Imports | 547 |
 | Runtime Circular Deps | 0 |
 | Type-only Circular Deps | 0 |
 

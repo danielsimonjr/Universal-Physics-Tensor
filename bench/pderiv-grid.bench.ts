@@ -2,7 +2,7 @@
  * PD-grid bench — `pderivNumericalFn` order=2 vs order=4 on a Schwarzschild
  * spatial grid.
  *
- * Carried forward from v0.5.1 (deferred per `todo.md` → "Bench harnesses").
+ * Carried forward from v0.5.1 (deferred per `docs/archive/todo.md` → "Bench harnesses").
  * Cross-validates the v0.6.0 default-order flip (2→4 — FD-flip): does the
  * higher-order default carry a measurable per-call cost relative to the
  * 2nd-order stencil it replaced?

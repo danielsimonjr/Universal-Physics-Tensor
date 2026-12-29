@@ -10,15 +10,19 @@ Measure whether UPT's observation-driven search recovers predictive equations th
 4. Record outcomes independently for each method. A candidate that passes the exploratory criterion and the challenge is a recovery on a positive case and a false positive on a negative case. A candidate that fails the challenge is refuted. A method with no eligible exploratory output abstains. Retain per-case results and report family-weighted rates so a large family cannot dominate the score. An uncaught runner error fails the run. A completed search with no eligible fit abstains.
 5. Publish the frozen input hashes and exact commit. Repeat against the same packet in CI to detect regressions. Once results are used for tuning, the packet is a regression set. A new blind round requires fresh untouched families. File reproducible engine or harness defects with the smallest safe reproducer and keep sealed answers out of GitHub issues.
 
-## Delivery
+## Evidence and replay
 
-Build the projection, baseline, scorer and controls first. Verify that answer-bearing fields are rejected and that changing challenge responses cannot change selection. Exercise the runner on existing synthetic controls and label those results as development evidence. Ingest separately curated families for the first blind round after those controls pass.
+Use the [independently curated synthetic packet review](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/858)
+and the [comparison record](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/860)
+for the scope of those evaluations. A replay of public cases checks regression
+behavior. Any new blind score requires separately curated families. Reject answer-bearing
+fields and verify that changing challenge responses leaves the selection unchanged.
 
 ## Run the harness
 
 Build with `bun run build` and run `node tools/equation-recovery/run.mjs PACKET.json KEY.json`. The packet is a JSON array. Each case has `id`, `target`, `governing`, `exploratory`, `challenge`, and `synthetic`. Quantity objects have `name` and `unit`. Each observation has `inputs`, `observed`, and a positive `sigma`, all numerical in the declared units. Use opaque IDs such as `c1` for cases, `q1` for variables and `f1` for families. The scoring key maps case IDs to objects with `family` and boolean `positive`. The runner reads that key only after it has fitted and evaluated every case.
 
-Use `node tools/equation-recovery/control.mjs` for the public development controls. The regular repository CI runs these on PRs, default-branch pushes and the daily schedule. The curator runs the blind packet from a checkout pinned to a commit and records that commit with the output. Publish aggregate results during the blind round. Keep per-case diagnoses and the curation ledger restricted until the evaluation is closed.
+Use `node tools/equation-recovery/control.mjs` for the public development controls. The [CI workflow](../../.github/workflows/ci.yml) defines the automated replay triggers. The curator runs the blind packet from a checkout pinned to a commit and records that commit with the output. Publish aggregate results during the blind round. Keep per-case diagnoses and the curation ledger restricted until the evaluation is closed.
 
 Within each case and split, the runner rejects exact copies of an observation with identical inputs, observed value and uncertainty. Independent measurements at the same inputs may differ in observed value or uncertainty. The curator is responsible for verifying their independence. Challenge inputs must differ from exploratory inputs.
 

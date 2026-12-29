@@ -53,7 +53,7 @@ beyond search snippets, and its §4.5; Einstein 1915 p. 833 (where α is defined
 Five of six sampled comments credit their source with something it does not say. The defect has one
 form: the repository's own derivation, convention or classification, written as the source's statement. The
 sample is small, but a rate of 5 in 6 means the nine unsampled comments probably carry the same defect.
-Checking them is filed in `todo.md` for Mothership's decision.
+Checking them is filed in `docs/archive/todo.md` for Mothership's decision.
 
 ## Census of all 15 comments
 
@@ -125,9 +125,9 @@ type depended on any changed text.
 
 - **F1.** BE-35's encoded residual `C²·[g(u,v) − g(v,u)]` omits the `v^d` / `u^d` prefactors of
   Rattazzi et al. eq. (4.3), and crossing holds for the sum over operators, not for one block. Filed in
-  `todo.md`.
+  `docs/archive/todo.md`.
 - **F2.** BE-48's `name` (verbatim spec heading) and `context` still credit the linear law to CSL.
-  Filed in `todo.md`.
+  Filed in `docs/archive/todo.md`.
 
 ## Mechanical quote check
 

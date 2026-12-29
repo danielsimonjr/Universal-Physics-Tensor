@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest';
 import {
   AB_DAMPED_MASSLESS,
   AB_PENDULUM_LINEAR,
+  comparePendulumPeriods,
   LIMIT_BRIDGES,
   makeApproximation,
 } from '../../src/atlas/oscillators/bridges-limits.js';
@@ -418,5 +419,40 @@ describe('both limit bridges — K = 1 is the identity on the observable of the 
     const before = supDist(xa, xb);
     const after = supDist(xa.map(doubled), xb.map(doubled));
     expect(after / before).toBeGreaterThan(AB_DAMPED_MASSLESS.bound!.K);
+  });
+});
+
+
+describe('period comparison in a shared regime', () => {
+  const point = { theta0: 0.2, tolerance: 0.003, periods: 1 };
+  const bridge = AB_PENDULUM_LINEAR;
+
+  it('compares the closed form with an independent trajectory measurement', () => {
+    const result = comparePendulumPeriods(point);
+    expect(result.kind).toBe('agree');
+    if (result.kind !== 'agree') throw new Error('missing period prediction');
+    expect(result.pendulum).toBeCloseTo(measurePendulumPeriodRatio(point.theta0), 8);
+    expect(result.bridgeBudget).toBeGreaterThan(result.difference);
+    expect(comparePendulumPeriods({ ...point, theta0: 0 }).kind).toBe('outside-domain');
+    expect(comparePendulumPeriods({ ...point, theta0: 4e-8, tolerance: 1.5e-16 }).kind).toBe('unresolved');
+    expect(comparePendulumPeriods({ ...point, theta0: 1e-12 }).kind).toBe('unresolved');
+  });
+
+  it('refuses disjoint intervals and an unshared coordinate rather than assuming agreement', () => {
+    const compareOn = (group: string) => comparePendulumPeriods(point, {
+      ...bridge, regime: { ...bridge.regime, inequalities: [{ group, op: '>', bound: Math.PI }] },
+    });
+    expect(compareOn('theta0').kind).toBe('disjoint');
+    expect(compareOn('x').kind).toBe('unresolved');
+  });
+
+  it('requires the registered map, observable, clock and relative period norm', () => {
+    for (const change of [
+      { transformation: '' }, { conclusion: 'model-lc' }, { bound: undefined },
+      { bound: { ...bridge.bound!, norm: 'phase' } },
+      { bound: { ...bridge.bound!, horizonAt: undefined } },
+    ]) {
+      expect(comparePendulumPeriods(point, { ...bridge, ...change }).kind).toBe('unresolved');
+    }
   });
 });

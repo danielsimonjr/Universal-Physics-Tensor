@@ -5,7 +5,7 @@
  * (junction by name / by identification; exact dimension equality),
  * the min-confidence demotion algebra, domain piping (design D-5),
  * 3-edge chaining (design D-2), and the `regimesDiffer` membership
- * primitive. See docs/planning/v0.8.0-Design.md §3.
+ * primitive. See docs/archive/planning/v0.8.0-Design.md §3.
  */
 import { describe, it, expect } from 'vitest';
 import {

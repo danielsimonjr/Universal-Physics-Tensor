@@ -82,20 +82,18 @@ product ideas. Severity: **W** = wrong or silently misleading about physics;
   to N1, not a regression of it).
 - npm-package contents / published tarball (clone + build only).
 
-## Disposition
+## Regression checks
 
-Fixed on branch `cursor/persona-cli-fixes-b6c5` (2026-09-26), one finding per
-commit. Dispositions:
+The [retest](cli-physicist-persona-0.47.1-post-fix.md) of 2026-09-26 used branch `cursor/persona-cli-fixes-b6c5`. Use these behaviors to interpret the finding identifiers.
 
-| ID | Disposition |
+| Finding | Behavior under test |
 |---|---|
-| W1 | Fixed. `peelConstantAliases` in `canonical-compare.ts`; sources that restate a governing constant (speed-of-light ↔ c) bind to the SI value so the prefactor check still runs. |
-| W2 | Fixed. `rewriteCatalogHyphens` before parse; subtract-error hint names the underscore form. |
-| W3 / I3 | Fixed. `formatConnectedSummary` ranks by shared-quantity overlap, caps the list, states the structural caveat. |
-| L1 | Fixed. `parseDimensionSpec` accepts named `*` / `/` products (power/area, length*temperature). |
-| L2 / I1 | Fixed. `upt canonical --vars` prints target and governing names. |
-| L3 / I4 | Fixed. `upt probe scan` defaults to searchable-only; empty case points at `upt discover` / `--all`. |
-| L4 | Fixed. Formula alias `T` → `temperature`; CE-wien AST symbol aligned with governing name. |
-| Q1 | Fixed. PROMISING print order: consequence signal, then magnitude-backed, then score. |
-| Q2 | Fixed. CONTRIBUTING.md 44 → 55. |
-| I2 | Covered by W2's subtract-error hint. |
+| W1 | A governing constant bound to its SI value still permits a prefactor check. |
+| W2, I2 | Catalog hyphens are recognized before parsing, with an underscore hint for ambiguous subtraction. |
+| W3, I3 | The connected summary ranks by shared quantities and states the structural caveat. |
+| L1 | Named unit products and quotients can be parsed in a dimension specification. |
+| L2, I1 | `upt canonical --vars` exposes target and governing names. |
+| L3, I4 | The probe distinguishes searchable cases and explains how to inspect exclusions. |
+| L4 | The temperature alias agrees with the governing name in the Wien formula. |
+| Q1 | Candidates are ordered by consequence signal, magnitude support and score. |
+| Q2 | The contribution guide refers to the catalog for its coverage. |

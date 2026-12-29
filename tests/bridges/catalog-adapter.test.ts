@@ -125,14 +125,14 @@ describe('scanCatalog', () => {
 
   it('lists the rows whose bridges tuple names no PhysicalScale, each with that reason', () => {
     // Updated 2026-05-23 (BRIDGE-PHYSICS-AUDIT §3 naming pass per
-    // docs/architecture/archive/v0.7-physics-judgment-proposals.md §3).
+    // docs/archive/architecture/v0.7-physics-judgment-proposals.md §3).
     // Unsubmitted = entries with NEITHER axis mappable to strict
     // PhysicalScale ('quantum' | 'mesoscopic' | 'classical' |
     // 'cosmological'):
     //   - 8 unknown-tuple entries (5 rejected per src/bridges/rejected.ts
     //     + 3 contested): BE-28, 29, 32, 35, 40, 44, 46, 50 — BE-42 was
     //     reversed to ['gravity','quantum'] 2026-06-11 (v0.8.0 Phase 4
-    //     adjudication, docs/architecture/v0.8.0-catalog-adjudication.md)
+    //     adjudication, docs/archive/architecture/v0.8.0-catalog-adjudication.md)
     //   - 2 newly-named-but-unmappable: BE-30 [information,gravity],
     //     BE-38 [information,gravity]
     //   - 11 other freeform-label entries from the pre-audit catalog

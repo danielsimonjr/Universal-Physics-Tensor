@@ -1,5 +1,5 @@
 /**
- * Weyl tensor numerical lowering (v0.6.0 Phase 3, Task 3.2).
+ * Weyl tensor numerical lowering.
  *
  * Formula (n=4, expanded form — design Decision #4):
  *

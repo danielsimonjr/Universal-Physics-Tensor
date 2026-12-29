@@ -20,6 +20,11 @@ const vars = new Map<string, Dimension>([['x', LEN], ['t', TIME]]);
 const sym = (name: string, dim: Dimension) => ({ kind: 'symbol', name, dim });
 
 describe('scalarNodeToExpr', () => {
+  it("rejects a MathTS operator with no dimensional representation", () => {
+    const tree = b.op("clamp", [b.symbol("x"), b.number(0), b.number(1)]);
+    expect(() => scalarNodeToExpr(tree, vars)).toThrow(/operator .clamp. has no UPT form/);
+  });
+
   it('maps symbols to the governing dimension and numbers to dimensionless literals', () => {
     const tree = b.op('*', [b.number(2), b.op('/', [b.symbol('x'), b.symbol('t')])]);
     expect(scalarNodeToExpr(tree, vars)).toEqual({

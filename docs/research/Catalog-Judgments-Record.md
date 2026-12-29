@@ -1,147 +1,247 @@
-# Catalog judgments record
+# Catalog judgments and scientific review
 
-Written against commit 2fa530ab. Each file and line is read at that commit. `CHANGELOG.md` grows at its head, so a line number in that file moves with each new entry.
+This [review for #914](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/914)
+compares the [questions in CONTRIBUTING](../../CONTRIBUTING.md) with primary
+sources and the [catalog](../../data/bridge-catalog.json). It is an AI review,
+without independent human physicist approval. A proposed interpretation here
+does not grant membership, novelty, empirical evidence or formal coverage.
 
-This file records the judgment that the repository already holds for each item of the `ACTIVE.md` row "Record catalog judgments".
-A judgment is not a gate. No code reads this file.
-The file invents no verdict.
-Where the repository holds no verdict, the record says "No verdict is recorded" and names the search that found none.
+## Recorded decisions and scope
 
-## Bridge 44 (soft hair)
+The [inventory of 2026-11-16](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/bd53650cb40859d7e587a350eaeb8f3548f7b05a/docs/research/Catalog-Judgments-Record.md)
+examined commit `2fa530ab`. It preserves the search terms, quotes and historical
+line references. The [assignment of 2026-10-01](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/244)
+concerned recording judgments. The [earlier specification](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/bd53650cb40859d7e587a350eaeb8f3548f7b05a/docs/specification/Part-II.md)
+records the BE-23 and BE-31 formal-reference check of 2026-10-01 against
+PhysJS `2e09357f9674bc60b60b378155a1623c27dc7b04`. The
+[corresponding catalog snapshot](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/bd53650cb40859d7e587a350eaeb8f3548f7b05a/data/bridge-catalog.json)
+preserves the earlier coefficient conventions and model interpretations.
+These are the prior decisions relevant here.
 
-**Question:** "Is the encoded `Q_soft²` L²-norm a genuine information↔gravity bridge, or internal to classical radiation theory?" (`CONTRIBUTING.md:36-38`)
+- The [adjudication table](../archive/architecture/v0.8.0-catalog-adjudication.md)
+  accepts BE-42 as a mass-to-temperature bridge, upholds rejection of
+  BE-28/29/32/35/40 and leaves BE-44/46/50 contested. In particular,
+  [Jarzynski (1997)](https://doi.org/10.1103/PhysRevLett.78.2690) relates
+  nonequilibrium work statistics to an equilibrium free energy. That distinction
+  is real but was outside the classification axes. The reconsideration of
+  BE-29 has a recorded outcome. The [Jensen consequence](../../lean/Jarzynski.lean)
+  does not by itself establish the equality.
+- The [physics audit](../archive/architecture/BRIDGE-PHYSICS-AUDIT-v2.md)
+  treated the BE-22 and BE-31 regime tuples as marginal. It proposed a
+  classical endpoint for BE-31. The adjudication of unknown tuples did not
+  decide either rename. An [archived response on BE-23](../archive/architecture/bridge-audit/responses/entry-23-adam.txt)
+  already distinguished phenomenology from an SYK derivation. The historical
+  inventory found no separate Hartnoll comparison.
+- The [first](v0.10.0-novel-candidates.md) and
+  [expanded](v0.11.0-novel-candidates.md) candidate lists record machine
+  proposals. Neither contains the requested human verdict lines. Calling the
+  radius route “clean” refers to avoiding a name collision. The
+  [composition audit, C8](../archive/audit/2026-10-09-codebase-audit-9.0.0.md)
+  separately retracts an unreachable alias rule. The
+  [orphan-connector decisions](orphan-connector-adjudication.md) address
+  distinct proposals, including pairs that share units but lack a physical map.
 
-**Recorded judgment:** The adjudication table records bridge 44 as "**CONTESTED → unadjudicated**" (`docs/architecture/v0.8.0-catalog-adjudication.md:40`).
-The row gives the reason: "Adjudicating it mechanically would smuggle in the conclusion." (same line)
+[Catalog membership](../../src/bridges/membership.ts) interprets the tuple
+with a [rejection overlay](../../src/bridges/rejected.ts). The
+[graph comparison](../../src/composition/quantity.ts) instead examines
+recorded endpoint attributes. A proposed regime in a title, or the occurrence
+of ℏ, is insufficient to identify two physical endpoints. The
+[membership controls](../../tests/bridges/membership.test.ts) preserve the
+distinction between unadjudicated and rejected.
 
-**Evidence:**
-- "Which charge is meant, and whether the encoded square is that charge." (`docs/planning/Unproven-Bridges-Lean-Feasibility.md:442`)
-- "The adjudication note leaves the id contested for this reason." (`docs/planning/Unproven-Bridges-Lean-Feasibility.md:442`)
-- The catalog entry for id 44 starts at `data/bridge-catalog.json:1587` and carries `"contested": true`.
-- "BE-44/46/50 contested, recorded as standing physicist-review tasks." (`CHANGELOG.md:8349-8350`)
+## Contested interpretations
 
-**State:** The repository records bridge 44 as contested and unadjudicated.
+### BE-44 — soft charge and radiation
 
-## Bridge 46 (multiverse measure)
+[Hawking, Perry and Strominger (2016)](https://arxiv.org/abs/1601.00921)
+motivate the information question through soft degrees of freedom. Their
+[charge construction, Eqs. 2.14–2.17](https://arxiv.org/pdf/1611.09175)
+separates angularly weighted flux and a term linear in derivatives of the
+Bondi news. The supertranslation parameter f is a scalar on the sphere.
+A vector Y belongs to a different generator. Specifying which symmetry,
+matching data and charge are meant matters.
 
-**Question:** "is anthropic selection a regime?" (`CONTRIBUTING.md:41-42`)
+The catalog notes describe a scalar reduction ∫n(u)² du. The graph has no
+BE-44 relation. The square is insensitive to replacing n by −n, whereas
+a nonzero linear soft contribution changes sign. A positive norm can
+describe radiation even if the integrated signed news vanishes. It loses
+angular information too. Conservation laws could constrain outgoing states,
+but these scalar data cannot distinguish the corresponding charge sectors
+or demonstrate information recovery. **Leave unadjudicated.** A stronger
+claim needs the charge functional with its boundary data and a demonstrable
+map to a distinguishable information observable.
 
-**Recorded judgment:** The adjudication table records bridge 46 as "**CONTESTED → unadjudicated**" (`docs/architecture/v0.8.0-catalog-adjudication.md:41`).
-The row gives the reason: "Not decidable by the criterion as stated." (same line)
+### BE-46 — observer selection
 
-**Evidence:**
-- "Specific measure proposals (scale-factor cutoff, proper-time cutoff, etc.) are untestable without further theoretical development; without a determination of W, the equation has no operational predictive content." (`data/bridge-catalog.json:1688`, the `description` of the id 46 entry, which starts at `:1670`)
-- "BE-44/46/50 contested, recorded as standing physicist-review tasks." (`CHANGELOG.md:8349-8350`)
+[Vilenkin (1995), Eq. 1](https://arxiv.org/pdf/gr-qc/9406010) explicitly
+multiplies nucleation weight by a population factor and normalizes.
+[De Simone et al. (2008)](https://arxiv.org/abs/0805.2173) predict a
+distribution using a specified cutoff and structure-formation conditions.
+This supports a possible link from ensemble dynamics to observations, conditional
+on both a measure and an observer model.
 
-**State:** The repository records bridge 46 as contested and unadjudicated.
+The catalog's functional expression leaves the weight open. The executable
+`be-46` uses A exp(−α/Λ). For fixed A, α > 0 this tends to A at large positive
+Λ. Its integral over an unbounded positive axis with flat measure diverges.
+A finite range or another prior can change that result. Neither the
+normalization nor an observer count follows from the exponential. Varying
+the selection rule at fixed underlying dynamics changes the observational
+distribution. **Leave unadjudicated.** A proposed bridge would need a specified
+ensemble, regulator, reference class and normalized prediction for a named
+observation. The regime axis for observer selection is itself disputed.
 
-## Bridge 50 (Wheeler-Feynman)
+### BE-50 — time symmetry and the absorber
 
-**Question:** "does the absorber boundary condition's thermodynamic-arrow claim make the encoded time-symmetry residual regime-spanning?" (`CONTRIBUTING.md:43-45`)
+[Wheeler and Feynman (1945)](https://doi.org/10.1103/RevModPhys.17.157)
+and their [direct-action formulation (1949)](https://doi.org/10.1103/RevModPhys.21.425)
+motivate the counterargument that the response of a macroscopic absorber
+can select retarded radiation from symmetric microscopic interactions.
+The executable `be-50` and [Lean statement](../../lean/TimeSymmetric.lean)
+concern the half-sum. The older notes discuss a different diagnostic,
+(r − a)/(r + a). For r = 1 and a = −1 the half-sum exists and the diagnostic
+is undefined. Swapping r and a preserves the half-sum and reverses the sign
+of a defined diagnostic. Neither calculation selects a time direction.
 
-**Recorded judgment:** The adjudication table records bridge 50 as "**CONTESTED → unadjudicated**" (`docs/architecture/v0.8.0-catalog-adjudication.md:42`).
-The row gives the reason: "The encoded time-symmetry residual sits on the internal side; the bridge claim lives in the boundary condition the AST does not encode." (same line)
+**Leave unadjudicated.** A claim about an irreversible arrow requires an
+absorber response, boundary conditions and an observable such as the sign
+of energy flow under time reversal. The scalar relation establishes no such
+result, and a classical argument alone does not supply a quantum field theory.
 
-**Evidence:**
-- "`be-50` stays `proposed` because it is unadjudicated." (`CHANGELOG.md:1657`)
-- "The id is contested. This lemma does not decide the contest." (`src/atlas/physjs-entries.generated.ts:674`; a test pins the first sentence at `tests/atlas/physjs-manifest.test.ts:70`)
+## Curvature and regime labels
 
-**State:** The repository records bridge 50 as contested and unadjudicated.
+**BE-22.** [Kitaev and Preskill (2006), Eqs. 1–2](https://arxiv.org/pdf/hep-th/0510092)
+give S = αL − γ + … and γ = log D for a large smooth region in a gapped
+two-dimensional topological phase. The graph retains the leading terms.
+[Ryu and Takayanagi (2006)](https://arxiv.org/abs/hep-th/0603001)
+provide a genuine route between entanglement and bulk geometry in a different
+setting. The resemblance of the boundary terms motivates the holographic
+tuple. A topologically ordered lattice system can have γ = log 2 without
+an assigned gravitational dual. BE-22 specifies no bulk extremal surface,
+boundary theory dictionary or gravitational coupling. Treat
+`quantum → holography` as a research framing only. There is insufficient
+evidence for a holographic identification from the entropy law alone.
 
-## Novel-candidate verdicts
+**BE-31.** The graph maps counts of causal intervals to a local curvature
+estimator. Classical Lorentzian geometries need not be cosmological.
+The continuum endpoint is therefore better described as classical geometry.
+A discrete order by itself also does not specify quantum dynamics.
+A quantum-gravity interpretation is plausible as a proposal about the
+underlying spacetime. The narrower mathematical result does not justify
+changing the recorded `quantum → cosmological` tuple mechanically.
+Neither tuple was changed by this review.
 
-**Question:** "Each needs a physicist's call: physically meaningful, trivially true, or nonsense?" (`CONTRIBUTING.md:66-67`, step 7 at `:62`)
+The scalar normalization is separately decidable. Let D = 1 − N₀ + 9N₁ −
+16N₂ + 8N₃, where Nₖ counts past intervals with k interior elements.
+[Benincasa and Dowker (2010), Eq. 2 and p. 3](https://arxiv.org/pdf/1001.2725)
+give B(1) = −4D/(√6 ℓ²) and use the constant field −2 for curvature.
+The continuum operator is □ − R/2 under the stated assumptions. Thus the
+**Ricci estimator is B(−2) = 8D/(√6 ℓ²)**. [Dowker and Glaser (2013),
+Eqs. 2 and 40–41](https://arxiv.org/pdf/1305.2588) independently distinguish
+the scalar estimator from the action coefficient.
 
-**Recorded judgment:** No verdict is recorded.
-The two candidate files ask for verdict lines: "Reviewed rows get a verdict line added beneath the table." (`docs/research/v0.10.0-novel-candidates.md:35-36`) and "Verdicts get appended below." (`docs/research/v0.11.0-novel-candidates.md:35`).
-A case-insensitive search of both files for `verdict`, `reviewed`, `outcome`, `genuine`, `reject`, `keep` and `clean one` finds only those protocol lines and a header at `v0.10.0-novel-candidates.md:8`.
-No text follows the protocol paragraph in either file.
+[Surya (2019), Eqs. 32–35](https://arxiv.org/pdf/1903.11544#page=37) calls
+4D/√6 the dimensionless discrete curvature in an action sum. Eq. 32 gives
+−R/2 for the continuum action of B on unity, with density normalization.
+Using that summand divided by ℓ² as the graph's `ricci-scalar` would yield
+half the intended value. The [chain control](../../tests/review/round3-owner-decisions.test.ts)
+uses one link and one two-step predecessor so D = 9. The single-link case
+D = 0 cannot discriminate the two factors. The catalog equates ℓ to its
+Planck-length input. The physical interpretation of that assumption and
+the continuum limit of noisy individual samples remain outside this check.
 
-**Evidence:**
-- The candidate id `be-42-via-rs>>be-12` is at `docs/research/v0.10.0-novel-candidates.md:14` and `docs/research/v0.11.0-novel-candidates.md:19`.
-- The tracker row at `todo.md:2491-2493` calls `be-42-via-rs>>be-12` "the clean one". No candidate file holds that phrase.
-- `NOTES.md:187` states that "no candidate has been adjudicated by a physicist (there is no human reviewer, above)".
+## Transport and scrambling
 
-**State:** Neither candidate file holds a verdict line.
+**BE-23.** [Hartnoll (2015), Eqs. 12–14](https://arxiv.org/pdf/1405.3651)
+argues for a diffusion bound in incoherent metals. Assuming approximate
+saturation, weak thermoelectric mixing and weak temperature dependence of
+the susceptibility and velocity scale yields linear resistivity. Matching
+it to Drude transport gives an effective time of order ℏ/(k_B T). The
+paper explicitly cautions against treating this as a quasiparticle lifetime.
+It does not derive a universal slope k_B/(ℏ n) in SI resistivity units.
 
-## Quantity-identification review
+[Legros et al. (2019), p. 4](https://arxiv.org/pdf/1805.02512#page=4)
+give the direct route to the graph equation. Assume additive residual
+resistivity, a single effective m*/n and an inelastic transport rate
+α k_B T/ℏ. The slope is α m* k_B/(n e² ℏ). Doubling m* at fixed n and α
+doubles the slope without changing the inferred time. The comparison with
+[material-specific slopes](phase3-dataset-verification.md#transport-coefficients-for-be-23)
+tests this interpretation separately from the source review.
 
-**Question:** "**Review the quantity identifications and alias dispositions** in `src/composition/compose.ts` (`QUANTITY_IDENTIFICATIONS` and `SOURCE_ALIAS_DISPOSITIONS`) — each is an explicit physics judgment" (`CONTRIBUTING.md:49-51`)
+[The SYK model](https://arxiv.org/abs/1604.07818) supplies a strongly
+interacting example with an interesting scrambling rate. The
+[chaos bound](https://arxiv.org/abs/1503.01409) concerns a growth exponent,
+not the transport time. Spatially extended charged models could motivate
+a connection. A quantum-mechanical model of Majorana fermions alone lacks
+the spatial electric current and transport calculation needed to make it.
+Keep α free and the duality speculative. The phenomenological form is
+defensible conditional on the Drude assumptions.
 
-**Recorded judgment:** No verdict is recorded.
-The search covers the whole repository, without `node_modules`, `dist` and `.git`, for `QUANTITY_IDENTIFICATIONS`.
-The hits are the registry in `src/composition/compose.ts`, code that reads the registry, and documents that describe the registry.
-The other hits are the issue template `.github/ISSUE_TEMPLATE/3-quantity-identification.yml` and tracker rows.
-No line records an agreement with, or a rebuttal of, an entry.
+## Quantity identifications and prior alias decisions
 
-**Evidence:**
-- The tracker row reads "`QUANTITY_IDENTIFICATIONS` review (currently the T_H ≡ T judgment + each future migration naming)." (`todo.md:2494-2495`)
-- `docs/design/bridge-reduction-pass.md:37-38` calls the registry "the reviewed list `composeSymbolic` already consults". The line describes the registry; the line holds no review record.
+The [composition implementation](../../src/composition/compose.ts) has two
+different decisions to make. `QUANTITY_IDENTIFICATIONS` maps an output to an
+input with a different name. `SOURCE_ALIAS_DISPOSITIONS` addresses duplicate
+external inputs after a junction has been found. An accepted name does not
+supply a physical state or convert units. The following assessment covers
+the directed identifications encountered in this review.
 
-**State:** The repository holds the review as a question and records no review result.
+| Identification | Defensible use | Counterexample or required limitation |
+|---|---|---|
+| `hawking-temperature` → `temperature` | [Hawking (1975)](https://doi.org/10.1007/BF02345020) gives a thermodynamic temperature referenced to infinity. This is a valid temperature input when the receiving law uses the same frame and an appropriate thermal state. | A stationary local bath in gravitational equilibrium obeys [Tolman’s redshift law](https://doi.org/10.1103/PhysRev.35.904). For Schwarzschild radius rₛ and r > rₛ, T_local = T∞/√(1 − rₛ/r). At 2rₛ the ratio is √2. Outgoing radiation filtered by scattering need not thermalize a sample. Erasure at a horizon cannot be inferred by setting a local bath temperature to T∞. |
+| `unruh-temperature` → `temperature` | [Unruh (1976)](https://doi.org/10.1103/PhysRevD.14.870) motivates the thermal response of a uniformly accelerated detector in Minkowski vacuum, in its proper time. | An inertial observer in the same vacuum need not see a thermal gas. Finite switching or changing acceleration requires an explicit response calculation. This map cannot identify two physical reservoirs. |
+| `thermal-de-broglie-wavelength` → `thermal-wavelength` | The [canonical entry](../../src/canonical/entries/dimensional-classics.ts) and BE-12 refer to the nonrelativistic ideal-gas scale. Integrating exp(−p²/(2m k_B T)) with phase-space measure d³p/h³ gives λ⁻³, λ = h/√(2πm k_B T) = √(2πℏ²/(m k_B T)). | The canonical entry specifies a proportionality. A name match cannot establish a numerical coefficient. The same particle mass, temperature and normalization must be supplied. A bath-dependent decoherence length or an individual particle's h/p need not equal λ. |
 
-## Bridge 23 against Hartnoll 2015
+The [canonical map](bridges-vs-canonical-map.md) records the wavelength
+identification. The [connector review](orphan-connector-adjudication.md)
+keeps CI-1 through CI-7 separate. Quench domain size and equilibrium
+correlation length describe different protocols. A proton tunneling mass
+and a band mass belong to different Hamiltonians. Dephasing and mutation
+count different events. Neither boundary nor wormhole entanglement entropy
+is generally the thermodynamic entropy of a black hole without a state
+and surface dictionary. A hopping prefactor need not equal the Debye cutoff,
+even after converting angular to cyclic frequency. Equating a measured
+gravitational wave speed with c would erase the test of their difference.
+These are reasons to retain the distinctions, not a proof that no more
+specific models can connect the quantities.
 
-**Question:** "**Check BE-23 (SYK Planckian dissipation)** against Hartnoll 2015 (*Nat. Phys.* 11:54) — is the encoded linear-in-T resistivity form the canonical one?" (`CONTRIBUTING.md:46-48`)
+The source-alias registry contains no standing resolution for the mass
+collision. The older ST-2 interpretation can reasonably use one lens mass
+for its radius and deflection. However, `law-schwarzschild-radius>>be-51`
+has no junction. BE-51 consumes mass and impact parameter. Its inputs do
+not include the radius. The code throws `CompositionJunctionError` before
+checking duplicate sources. An alternative expression using the radius
+would need a distinct physical and algebraic review. The
+[composition tests](../../tests/composition/compose.test.ts) check that
+registered dispositions can reach the gate.
 
-**Recorded judgment:** No verdict is recorded for this check.
-The search covers every file type, without `node_modules` and `.git`, for `Hartnoll`.
-The hits are 19 files.
-They are the catalog record, `docs/specification/Part-II.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, five issue templates, four planning documents and the two trackers.
-The other hits are the citation strings of `tests/composition/compose-relation.golden.json` and three files under `docs/architecture/archive/bridge-audit/`.
-Those three are the catalog snapshot, the entry 23 prompt and the entry 23 response.
-No line states the result of the check that `CONTRIBUTING.md:46-48` asks for.
+## Candidate pairs and independent checks
 
-**Evidence:**
-- The catalog entry for id 23 starts at `data/bridge-catalog.json:581`. The encoded formula is at `:593`.
-- The entry `description` calls the form "the canonical strange-metal phenomenology" and cites the Hartnoll 2015 review (`data/bridge-catalog.json:599`).
-- An archived reviewer response (`docs/architecture/archive/bridge-audit/responses/entry-23-adam.txt:47`) says: "Therefore, the formula is canonical as a phenomenological model, but it is not a derived equation of the SYK model itself." No file links that response to the `CONTRIBUTING.md` task.
-  A search of the repository, without `node_modules` and `.git`, for `entry-23-adam` finds no file other than this one.
-- "Hartnoll 2015 reviews the phenomenology and does not derive a unique `α`." (`docs/planning/Unproven-Bridges-Lean-Feasibility.md:196`)
-- The recorded data comparison for id 23 uses Legros et al. 2019, not Hartnoll 2015: predicted 1, observed 1, sigma 0.4, within the observed range (`data/bridge-catalog.json:14637-14647`).
+For the two cited candidate lists, replay `composeEdges` on the
+[catalog graph](../../src/composition/catalog-graph.ts) with no injected
+identifications or aliases. Use each of `be-42` and `be-42-via-rs` as the
+first operand and each row below as the second. The first route uses mass M.
+The second uses rₛ. Substituting rₛ = 2GM/c² gives the same
+T_H = ℏc/(4πk_B rₛ). These are alternative parameterizations of one
+temperature. They supply no independent validation of one another.
 
-**State:** The repository records a data comparison against Legros et al. 2019 and no result of the Hartnoll 2015 check.
+| Second operand | From M | From rₛ | Scientific assessment |
+|---|---|---|---|
+| `be-12` | Refused, `CompositionAliasError` for mass | Defined | Conditional ideal-gas identity λ² = 8π²ℏ rₛ/(mc) for a separate particle of mass m. Requires k_B T ≪ mc² and a suitable bath. It is not a prediction of the wavelength spectrum of Hawking photons. |
+| `be-23` | Defined | Defined | A conditional Drude substitution gives an increment proportional to 1/M for fixed material parameters. No graph input specifies thermalization, a normal-state temperature window or a coupling from a black hole to the charge carriers. The transport papers above do not establish this link. |
+| `be-27` | Defined | Defined | The expression reduces to T_H + Σ_active/k_B. At zero activity it returns the input. [Cugliandolo, Kurchan and Peliti (1997)](https://doi.org/10.1103/PhysRevE.55.3898) motivate effective temperatures through response and correlations. A free noise energy without an observable and time scale supplies no identified active system. |
+| `be-33` | Defined | Defined | Given the [quantum-critical scaling assumption](https://doi.org/10.1103/PhysRevB.48.7183), ξ = ξ_ref (T_H/T_ref)^(−1/z) scales as M^(1/z). A finite detuning or finite sample size can cut off this growth. Neither critical tuning nor an interacting sample follows from the radiation temperature. |
 
-## Bridge 29 membership
+Each defined route retained the graph's `highly-speculative` classification.
+The assessments are conditional substitutions. None of the cited component
+papers establishes the coupled experiment, and this targeted review is not
+a literature-wide novelty search.
 
-**Question:** "**Adam-MEDIUM** BE-29 Jarzynski NOT-A-BRIDGE reconsider — Adam argues Jarzynski IS a non-eq ↔ eq bridge; "single-regime statmech" undersells the content." (`CHANGELOG.md:8597`)
-
-**Recorded judgment:** The adjudication table records bridge 29 as "**NOT-A-BRIDGE (upheld)**" (`docs/architecture/v0.8.0-catalog-adjudication.md:36`).
-The same row says: "Resolves the deferred Adam-MEDIUM reconsider: upheld."
-The changelog records the same result: "BE-28/29/32/35/40 NOT-A-BRIDGE upheld with reasons + citations (BE-29 resolves the deferred Adam-MEDIUM reconsider)" (`CHANGELOG.md:8347-8349`).
-
-**Evidence:**
-- The catalog entry 29 is "Jarzynski free-energy equality (canonical 1997 form)" (`data/bridge-catalog.json:851`), with `bridges` `["unknown","unknown"]` (`:854-857`).
-- "Recommendations 1 and 3 remain physicist surfaces." (`docs/research/BE-29-Landauer-Recovery.md:110`)
-- "Two carry a property and do not light the tag: `be-29` `PhysJS.Jarzynski.jensen_work` (`⟨W⟩ ≥ ΔF` by Jensen, not Jarzynski's equality), `be-11` `PhysJS.Lindblad.preserve`." (`NOTES.md:357`)
-
-**State:** The adjudication table records bridge 29 as NOT-A-BRIDGE (upheld) and records the reconsider as resolved.
-
-## Bridges 22 and 31 rename review
-
-**Question:** "**Two marginal cases** (BE-22, BE-31) where a stricter audit might prefer NOT-A-BRIDGE. Both have plausible framings in the named direction; neither needs immediate action. Flag for v0.8 audit consideration." (`docs/architecture/BRIDGE-PHYSICS-AUDIT-v2.md:759-761`)
-
-**Recorded judgment:** No verdict is recorded.
-The audit puts the item under the heading "Three lowest-priority gaps to defer to v0.8" (`docs/architecture/BRIDGE-PHYSICS-AUDIT-v2.md:866`).
-The item says: "Both defensible as-is; per-bridge review during a v0.8 audit pass." (`:869-870`)
-The v0.8 adjudication covers nine `['unknown','unknown']` entries (`CHANGELOG.md:8344`). A search of `docs/architecture/v0.8.0-catalog-adjudication.md` for `BE-22`, `BE-31`, `be-22` and `be-31` finds no line.
-
-**Evidence:**
-- In the audit, a "rename" is a regime-tuple assignment: "**17 `unknown↔unknown` renames** applied (BE-21/22/26/27/30/31/33/34/37/38/39/41/43/45/47/48/49)." (`docs/architecture/BRIDGE-PHYSICS-AUDIT-v2.md:27`)
-- For BE-31 the audit table proposes "[quantum, classical] would be slightly tighter", rated "LOW (preference)" (`docs/architecture/BRIDGE-PHYSICS-AUDIT-v2.md:494`).
-- The changelog lists "Eve-E8 BE-22/31 marginal renames." under "**Eve gap findings deferred** (low-priority ride-alongs):" (`CHANGELOG.md:8603`, under the heading at `:8599`).
-- The catalog tuples are `["quantum","holography"]` for be-22 (`data/bridge-catalog.json:529-532`) and `["quantum","cosmological"]` for be-31 (`:947-950`).
-- "The rename review of bridges 22 and 31 does not change the formulas below." (`docs/planning/Unproven-Bridges-Lean-Feasibility.md:51`)
-
-**State:** The repository holds the bridge 22 and 31 review as a deferred audit item and records no per-bridge result.
-
-## Tracker state
-
-`todo.md:2486` says: "Moved to `ACTIVE.md` on 2026-10-01. These judgments are not gates, and an agent does not invent the verdict."
-The ticked rows under that line are `todo.md:2488`, `:2491`, `:2494` and `:2496`.
-Commit 482a51d0 ticks them. Its subject is "Close the human-reviewer gates and make ACTIVE.md the live task list. (#244)".
-The ticks record the move to `ACTIVE.md`, not a completed judgment. This record does not edit `todo.md`.
-
-## Scope
-
-The bridge 42 membership reversal landed in the v0.8 adjudication (`CHANGELOG.md:8344-8347`). This file does not repeat it.
+**Mass collision control.** For `be-42>>be-12`, compare two caller-supplied
+alias options without registering either. Set M = 10¹¹ kg and 4 × 10¹¹ kg.
+With `renameSecond: 'particle-mass'` at m = 1.67262192369 × 10⁻²⁷ kg,
+[evaluating the edge](../../src/composition/edge.ts) gives 1.57044 × 10⁻¹⁵ m
+and 3.14088 × 10⁻¹⁵ m. The radius route gives the same two values.
+With `shared`, both give 2.03105 × 10⁻³⁴ m because M cancels and the result
+is 4π√(ℏG/c³). This is an algebraic sensitivity control, not evidence that
+the object acts as its own gas particle. A separate mass is essential for
+the suggested interpretation. Keep the default refusal.

@@ -1,8 +1,6 @@
 # docs/essays — Speculative Application Essays
 
-Companion folder for the highly-speculative APPLICATION/RISK essay content
-relocated out of the core formal specification on 2026-06-11, per
-`docs/archive/planning/v0.8.0-Improvement-Plan.md` G-4 (essay relegation).
+These thought experiments explore the assumptions behind speculative applications and risks. The source for the separation from the specification is [G-4 of the improvement plan](../archive/planning/v0.8.0-Improvement-Plan.md), 2026-06-11.
 
 | File | Relocated from | Content |
 |---|---|---|

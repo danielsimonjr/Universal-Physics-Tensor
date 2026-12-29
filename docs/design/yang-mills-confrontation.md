@@ -1,9 +1,7 @@
 # BE-53 Yang–Mills confrontation
 
 Design for confronting the Yang–Mills β-function bridge with a measured
-running coupling. The release slot is recorded in `todo.md`. This note
-is the design. No implementation follows from the file existing.
-Approval and what has landed are recorded outside this file.
+running coupling.
 
 This note does not widen the composition table, add a symbol, edit
 `src/canonical`, or change the shape of `--at`. It does not change the
@@ -94,9 +92,6 @@ change. None of them calls a network or ships a dataset.
   that already pins `b₀` for SU(3) with six flavors still passes, and
   that pin is not relabeled as a confrontation.
 
-## 5. Approval
+## 5. Implementation references
 
-Approval of this note accepts the split between the one-loop
-coefficient and a confrontation, and the refusal when the table or the
-running procedure is absent. It does not accept an implementation, a
-dataset, a running procedure, or a release.
+See `src/bridges/caller-table.ts` and `src/cli/commands/confront.ts`.

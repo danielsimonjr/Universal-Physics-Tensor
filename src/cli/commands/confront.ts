@@ -107,6 +107,13 @@ type Outcome = ReturnType<CommandCtx['api']['listConfrontations']>[number]['run'
  * fields only.
  */
 function statisticOf(o: Outcome): { object: string; criterion: string; observed: string } {
+  if (o.kind === 'table' && o.comparisonBasis === 'encoded-reference') {
+    return {
+      object: 'model-dependent inference ± reported error',
+      criterion: 'absolute difference in reported error bars, no compatibility decision',
+      observed: 'inferred per material from transport slopes',
+    };
+  }
   if (o.comparisonBasis === 'encoded-reference') {
     return { object: 'encoded reference', criterion: 'no compatibility decision', observed: 'source statement encoded without a measured comparison value' };
   }
@@ -333,7 +340,7 @@ async function run(ctx: CommandCtx): Promise<number> {
   }
   for (const { bridgeId, title, rigor, outcome } of results) {
     out(`  be-${bridgeId} [${rigor}]: ${title}`);
-    if (outcome.comparisonBasis === 'encoded-reference') {
+    if (outcome.comparisonBasis === 'encoded-reference' && outcome.kind !== 'table') {
       out('    encoded reference · no measured comparison value · no compatibility decision');
     } else switch (outcome.kind) {
       case 'value': {
@@ -390,15 +397,17 @@ async function run(ctx: CommandCtx): Promise<number> {
         if (wantSensitivity) out(`    sensitivity: n/a for ${outcome.kind}-kind`);
         break;
       }
-      case 'table':
+      case 'table': {
+        const encoded = outcome.comparisonBasis === 'encoded-reference';
         out(`    ${outcome.rows.length} rows (${outcome.units}):`);
         for (const row of outcome.rows) {
           out(
-            `      ${row.label}: predicted ${api.formatQuantity(row.predicted)} · observed ${api.formatQuantity(row.observed)} ± ${api.formatQuantity(row.sigma)} · ${api.formatQuantity(row.residualInSigma, 3)}σ`
+            `      ${row.label}: ${encoded ? 'reference' : 'predicted'} ${api.formatQuantity(row.predicted)} · ${encoded ? 'inferred' : 'observed'} ${api.formatQuantity(row.observed)} ± ${api.formatQuantity(row.sigma)} · ${api.formatQuantity(row.residualInSigma, 3)}${encoded ? ' error bars' : 'σ'}`
           );
         }
         if (wantSensitivity) out(`    sensitivity: n/a for ${outcome.kind}-kind`);
         break;
+      }
     }
     const st = statisticOf(outcome);
     out(`    statistic: ${st.object} · criterion: ${st.criterion} · observed: ${st.observed}`);

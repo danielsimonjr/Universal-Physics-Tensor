@@ -1,23 +1,20 @@
 # Universal Physics Tensor — Scientific Bridge Discovery Program (v1)
 
-**Status:** Codebase-grounded strategic implementation plan (second audit, 2026-08-19)  
-**Package at audit:** `universal-physics-tensor@0.44.1` on `master`  
-**Target:** a multi-release **0.x program** (this document’s “v1” is the program name, not an npm `1.0.0` bump)  
+**Reference implementation.** The 2026-08-19 audit examined `universal-physics-tensor@0.44.1`.
+
 **Purpose:** give UPT a scientifically conservative way to (a) keep its existing coincidence-rejecting identification funnel honest, and (b) add a *separate* expression/residual search pipeline that locates structured gaps, generates physically constrained candidates, attempts to falsify them, and ranks measurements that would discriminate survivors.
 
 > **Scientific boundary:** UPT is a hypothesis-generation, hypothesis-auditing, and experiment-prioritization instrument. It does not autonomously establish a new law of nature. A machine-generated candidate remains a candidate until independent scientific review, independent evidence, and appropriate replication justify a stronger status.
 
-> **SemVer boundary:** Historical notes in `todo.md` use “v1.0” for an unrelated P6 composition milestone. This program does **not** retarget that milestone, does **not** imply `package.json` → `1.0.0`, and does **not** stabilize new public APIs before Phase 12. Until then every new type, CLI verb, and schema is experimental and off `src/index.ts`.
+> **SemVer boundary:** Historical notes in `docs/archive/todo.md` use “v1.0” for an unrelated P6 composition milestone. This program does **not** retarget that milestone, does **not** imply `package.json` → `1.0.0`, and does **not** stabilize new public APIs before Phase 12. Until then every new type, CLI verb, and schema is experimental and off `src/index.ts`.
 
 ---
 
-## 0. Audit history
+## 0. Design constraints
 
-This document has been audited twice. Trust this revision over the 2026-08 first-pass rewrite and over the original roadmap.
+### 0.1 Reuse and interpretation
 
-### 0.1 First correction (kept)
-
-The original roadmap had a sound scientific direction but proposed a parallel UPT-inside-UPT. Those corrections remain binding:
+The [audit](../archive/planning/Scientific-Bridge-Discovery-v1-AUDIT.md) motivates the following constraints.
 
 1. Do not build a second UPT inside UPT (`constraints/`, `discovery/`, `evidence/` hierarchies).
 2. Do not replace existing epistemic types (`CanonicalEquation.epistemicStatus`, `BridgeEquationStatus`, `VettedCandidate.verdict`, `AdjudicationVerdict`).
@@ -40,7 +37,7 @@ The original roadmap had a sound scientific direction but proposed a parallel UP
 19. The active engineering backlog and this roadmap stay separate (`ACTIVE.md`).
 20. “No credible candidate found” is a successful scientific outcome.
 
-### 0.2 Second audit (2026-08-19) — what the first pass still got wrong
+### 0.2 Failure modes and corrections
 
 The first rewrite was reviewed as a standalone design. Re-reading `src/`, `cli/`, `docs/research/`, and the frozen discovery-hardening / PI-instrument results shows the plan still proposed a **second discovery product on top of a mature identification funnel**, while talking as if that funnel should be “evolved.” That is a category error. Concrete collisions:
 
@@ -50,7 +47,7 @@ The first rewrite was reviewed as a standalone design. Re-reading `src/`, `cli/`
 | 2 | CLI `upt discover run`, `upt discover candidates`, `upt discover falsify`. | `upt discover` already exists and is the identification vetter. `upt candidates` already exists (raw same-dimension pairs). The CLI is a **flat** verb registry (`src/cli/command.ts`); there is no nested-subcommand dispatcher. | New work uses a new verb `upt probe`. Never hijack `discover` / `candidates` / `ground` / `connectors` / `predict`. |
 | 3 | `IdentifiabilityAssessment.status = identifiable \| …` with optional `rank`. | `classifyIdentifiability` answers a **graph-structural** question (`given` / `under-determined` / `exactly-determined` / `over-determined`) over `BridgeEdge`s. It is not Jacobian rank of free parameters vs data. | Keep both concepts. Do not reuse the existing type for parametric identifiability. |
 | 4 | New `src/research/` and `src/data/`. | `docs/research/` is the scientist-facing research corpus. Repo-root `data/` already holds `bridge-catalog.json` + `bridge-catalog.schema.json`. `src/` has ten physics modules and no generic “data” layer. | No `src/research/`, no `src/data/`. Run schemas live next to the existing catalog artifact pattern under `data/`. Probe code lives under `src/composition/probe/`. |
-| 5 | `docs/architecture/adr/` for Phase 0A. | There is **no** ADR directory. Repo standard is `docs/planning/<Name>-Design.md` (+ Implementation-Plan + Review-Findings) and, for SDD programs, `docs/superpowers/specs/`. | Phase 0A writes `docs/planning/Scientific-Bridge-Discovery-v1-Integration.md`. |
+| 5 | `docs/architecture/adr/` for Phase 0A. | There is **no** ADR directory. Design notes belong in `docs/planning/`. Earlier development briefs are in `docs/archive/superpowers/specs/`. | Phase 0A writes `docs/planning/Scientific-Bridge-Discovery-v1-Integration.md`. |
 | 6 | Tranche A “two rediscovery fixtures” + “existing discovery/retrodiction/dimensional machinery only” + §23 pendulum/Newton/Kepler ladder. | Existing machinery cannot rediscover a pendulum equation. It can rediscover/reject `a ≡ b`. The pendulum ladder needs a generator that does not exist until Phase 3. | Split fixtures by product. Tranche A scores **hand-authored** expression candidates against blind fixtures; it does not rebuild `discovery-calibration.test.ts`. |
 | 7 | Phase 3 generates; Phase 5 adds holdouts and multiple-hypothesis control. | Discovery-hardening Unit B was **cancelled** because a coincidence generator produced ~730 expected chance hits. Generating first and calibrating later repeats that failure. | Budgets, abstention, holdout isolation, and MHC *metadata* ship with the first generator. Full FDR machinery can deepen later; uncalibrated search cannot ship first. |
 | 8 | Phase 11 “scientist workbench and visualization.” | `upt map --format=mermaid\|dot\|svg` already exists. `docs/planning/Future-Production-Hardening.md` parks interactive viz in a **separate future repo**. | Phase 11 is CLI reports + reuse of `graph-viz`. No in-package workbench UI. |
@@ -79,7 +76,7 @@ UPT should answer a more useful question than “what equations can be combined?
 
 That question splits into **two products**. Mixing them is how the first-pass plan would have destroyed a working coincidence-rejector.
 
-### 1.1 Product A — identification funnel (shipped, frozen)
+### 1.1 Product A — identification funnel contract
 
 **Question:** are two same-dimension quantities in different graph clusters the same physical quantity?
 
@@ -1085,7 +1082,7 @@ UPT must prove it can **rediscover known structure, find planted corrections, an
 
 ### 23.1 Two benchmark families (do not mix)
 
-**Family A (already shipped).** Identification calibration:
+**Family A.** Identification calibration:
 
 - `tests/composition/discovery-calibration.test.ts`
 - canonical-only `contradictory = 0`
@@ -1582,7 +1579,7 @@ Every scientist-facing feature needs at least one worked example showing: what i
 
 ## 32. Governance and review gates
 
-Project convention: both the design and the implementation plan get independent Adam+Eve review; the plan does not inherit the design’s fixes (`todo.md` §Conventions). This document is the program design. Phase 0A’s integration note is the module-mapping design. Code phases get Task-0 gates.
+Project convention: both the design and the implementation plan get independent Adam+Eve review; the plan does not inherit the design’s fixes (`docs/archive/todo.md` §Conventions). This document is the program design. Phase 0A’s integration note is the module-mapping design. Code phases get Task-0 gates.
 
 ### Scientific-review required
 
@@ -1645,7 +1642,7 @@ A Product A identification that remains a decoy is also a successful chain: gap 
 
 ---
 
-## 34. First implementation tranche after plan approval
+## 34. Integration prerequisites
 
 Do **not** begin by integrating a symbolic-regression package. Do **not** begin by editing `discovery.ts`. Do **not** begin by adding `upt discover run`.
 

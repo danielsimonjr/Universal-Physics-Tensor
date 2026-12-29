@@ -25,7 +25,8 @@ The npm package ships `dist/`, `bin/`, `data/`, the README and the licence, so
 full usage and flags (not a one-line list). `upt help <command>` (or
 `upt <command> --help`) prints that one command. An `e.g.` line appears only
 when that command's help text has one.
-Nothing else is needed: Node >=22.12.0 is the only requirement.
+Use a Node release that satisfies the package’s `engines.node` range.
+Check it before installing with `npm view universal-physics-tensor engines.node`.
 
 ## First five minutes
 
@@ -105,19 +106,39 @@ atlas bridges:
       inspect: upt atlas ab-pendulum-linear
 ```
 
+## Render one symbolic equation
+
+Run `npx upt symbolic` to inspect both composed equations, their units and
+the provenance of each constant. Install the optional SciEngJS peer alongside
+UPT to send a single equation to stdout as a standalone SVG or presentation
+MathML document.
+
+```bash
+npm install @danielsimonjr/sciengjs
+npx upt symbolic --chain=CT-1 --render=svg
+npx upt symbolic --chain=CT-1b --simplify --render=mathml
+```
+
+Append `> energy.svg` to the first rendering command to save the Landauer
+erasure energy. The second renders the Hawking temperature after substituting
+the Schwarzschild radius and simplifying. Use the exact chain ID in each
+case. Omit both rendering flags for the full report, or use `--json` alone
+to read both LaTeX forms programmatically. A rendered equation omits the
+report's physical assumptions and confidence information.
+
 ## Run the CLI from a clone
 
-The npm package is enough for `upt`. To work on the library itself, clone the
-repository: the package manager is Bun (`package.json` pins `bun@1.4.2`; Node
-does not install it — get it from <https://bun.sh/install>), then
+For development, clone the repository and [install Bun](https://bun.sh/install).
+Use the version that `packageManager` specifies in [package.json](../../package.json).
+From the repository root,
 
 - `bun install` installs the dependencies,
 - `bun run build` compiles TypeScript to `dist/`,
 - and `node bin/upt.mjs <command>` runs the CLI from the clone exactly as
   `npx upt <command>` runs the installed package.
 
-On a machine that has Node but not Bun, `npm install --no-package-lock` and
-`npm run build` also work for a clone (the lockfile is `bun.lock` only).
+Use `bun install --frozen-lockfile` to reproduce the dependency graph in
+`bun.lock`, including the private workbench package.
 
 ## Where to go next
 

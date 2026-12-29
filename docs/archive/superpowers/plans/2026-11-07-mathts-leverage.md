@@ -1,6 +1,6 @@
-> Archived 2026-12-28: completed (evidence: CHANGELOG.md `[11.0.0]`–`[13.0.0]` — MathTS delegation shipped).
+# Archived plan — MathTS leverage: delete local math that MathTS provides
 
-# MathTS leverage: delete local math that MathTS provides
+Check the implementation against `tests/numerical/mathts-gaps.test.ts` and `src/diff/bridge-ast-gradient.ts`.
 
 ## Goal
 
@@ -37,7 +37,7 @@ Order: U0 first, then lowest risk first. Each row names the local routine, the M
 | U8 | `flatToNestedImpl` (`src/numerical/connection-lowering-helpers.ts`) | tensor `Tensor.fromNested` / `toNested` | `[]`, NaN entries, a data length that is not the product of the shape (must still refuse) |
 | U9 | the bridge AST gradient (`src/diff/bridge-ast-gradient.ts`) | functions `compileScalarGradient` over expression `createScalarBuilder` | every (bridge, variable) pair of the catalog; the exponent-symbol refusal stays a UPT pre-check before MathTS sees the AST; the bench must not slow |
 
-U9 is the large task. U9 changes the public API: the gradient export is `@public` in `src/index.ts`, and MathTS returns a number where UPT returns a Promise. U9 runs only after an ADR-level decision between a breaking change and a Promise wrapper. A spike first measures the bench. The spike lists every test that pins the Promise result or the error class. The spike decides the unused integral arm. The spike result goes back to planning before any code.
+The U9 spike (`scripts/u9-gradient-spike.ts`) informed the synchronous `compileScalarGradient` API decision (`ACTIVE.md`, 2026-11-07). Verify all catalog pairs, error classes and exponent-symbol refusal before changing that contract.
 
 ## Kept local, with the reason
 

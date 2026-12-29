@@ -3,7 +3,6 @@
 Persona: Undergraduate physics student (outside the rotation)
 Area: the library API and the advanced CLI commands
 Package under test: universal-physics-tensor@16.0.0 (installed from npm)
-Next persona: Condensed-matter physicist (rotation position 2 of 7, after session 19)
 
 A model persona ran this round against the published package, not a human reviewer. The persona is new to the package. It learns the package from the README, the help text and the error messages only. It ran in an empty directory: `npm i universal-physics-tensor@16.0.0`. `npm ls` and `upt version` printed 16.0.0. Node was v26.13.0. Sessions 22 to 26 ran in parallel, one subject area each. Each bug below was reproduced on a second, separate install, and again on a third install, before its issue was filed. Known issues #684 and #736 to #745 were not reported again.
 

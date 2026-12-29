@@ -61,7 +61,7 @@ This document states no count that changes. The sources of the counts follow.
 | Data-confronted bridges | the `confrontations` array of `data/bridge-catalog.json` |
 | TensorEngine implementations | one (`MathTSEngine`) |
 
-The modules are `atlas`, `bridges`, `canonical`, `cases`, `cli`, `composition`, `core`, `diff`, `dimensional`, `entry` (`src/index.ts`), `numerical`, `relations` and `root` (`src/cli-api.ts`). The `Verification` section holds the counts that `repo-tools check` gates.
+Use the module table below to find the owner of an operation. The generated [dependency graph](DEPENDENCY_GRAPH.md) lists files and imports by module.
 
 ### Module Distribution
 
@@ -79,6 +79,7 @@ The modules are `atlas`, `bridges`, `canonical`, `cases`, `cli`, `composition`, 
 | `cases/` | Qualified applied cases that connect catalog reductions to end-to-end CLI scenarios |
 | `entry/` | `src/index.ts` — public re-export surface |
 | `relations/` | Shared relation vocabulary: types, composition table, regime algebra, convention check, and category morphisms. `src/atlas/` re-exports the names that moved. |
+| `visualization/` | Scientific and engineering notation for displaying a calculated quantity through the `./visualization/notation` export |
 | `root` | `src/cli-api.ts` — the CLI API barrel that command modules consume through `CommandCtx` |
 
 ---
@@ -87,7 +88,7 @@ The modules are `atlas`, `bridges`, `canonical`, `cases`, `cli`, `composition`, 
 
 ### 1. AST-First
 
-Every bridge equation that has a symbolic form is an `ExprNode` tree. A few catalog entries have no expression. The tree is the artifact — numerical evaluation and dimensional validation are operations applied to it, not the other way around. The AST-first design means that a bridge can be validated symbolically without ever touching floating-point arithmetic. The design also means that new validators (e.g., a future index-structure checker) can be added without modifying any bridge module.
+Every bridge equation that has a symbolic form is an `ExprNode` tree. For a record without an expression, read its metadata and supporting references directly. The tree is the artifact — numerical evaluation and dimensional validation are operations applied to it, not the other way around. The AST-first design means that a bridge can be validated symbolically without ever touching floating-point arithmetic. The design also means that new validators (e.g., a future index-structure checker) can be added without modifying any bridge module.
 
 ### 2. Honest Framing
 
@@ -113,7 +114,7 @@ The bridges module has two distinct layers that should not be confused:
 
 **Evaluator layer**: `src/bridges/evaluators.ts` projects `BRIDGE_EVALUATORS` from the catalog. `src/bridges/relation-eval.ts` evaluates the expression. `src/bridges/rhs-registry.ts` builds `BRIDGE_RHS_BY_ID` from the same expression. `evaluateRelation` (`src/composition/evaluate-relation.ts`) is the public call. `src/numerical/covariant-eikonal.ts` integrates a covariant eikonal for a null ray. The function is a public numerical evaluator. The closed-form relation of catalog entry be-37 does not call it. `bridge-coverage-audit.md` records the per-bridge coverage audit.
 
-**Membership layer**: `src/bridges/membership.ts` makes catalog membership computable — *a bridge is an edge whose endpoint quantities differ in at least one regime attribute* (`adjudicateBridgeEntry` / `adjudicateCatalog`). `src/bridges/rejected.ts` is the negative catalog: BE-28/29/32/35/40 are adjudicated NOT-A-BRIDGE there, while BE-44/46/50 are contested/unadjudicated. BE-42 (Hawking temperature) is adjudicated a bridge (`['gravity','quantum']`). Full disposition: [the catalog adjudication report](v0.8.0-catalog-adjudication.md).
+**Membership layer**: `src/bridges/membership.ts` makes catalog membership computable — *a bridge is an edge whose endpoint quantities differ in at least one regime attribute* (`adjudicateBridgeEntry` / `adjudicateCatalog`). `src/bridges/rejected.ts` records negative decisions and their reasons. Consult [the adjudication report](../archive/architecture/v0.8.0-catalog-adjudication.md) for the reasoning behind individual decisions.
 
 **Confrontation layer**: `src/bridges/confrontations.ts` projects each catalog confrontation, including the GW-speed bound and the Planckian-dissipation comparison. The outcome is the recorded comparison. Residual arithmetic stays in `src/bridges/observations/types.ts`.
 
@@ -277,7 +278,7 @@ The engine architecture follows a strict three-part structure:
 
 A catalog record in `data/bridge-catalog.json` is the equation. `src/bridges/catalog-load.ts` reads it through `src/core/data-file.ts`, which checks every data file against the schema beside it (`data/<name>.schema.json`) when it loads. `src/bridges/expr-parse.ts` builds the expression tree. `src/bridges/relation-eval.ts` evaluates it. `evaluateRelation` (`src/composition/evaluate-relation.ts`) is the public call.
 
-`src/bridges/index.ts` exports `BRIDGE_EQUATIONS`, the projection of the catalog rows. Bridge metadata (`dimensional_signature`, `status`, `known_issues`, `type`, `formalKey`) lives on the record. `membership.ts` adjudicates bridge-vs-law membership mechanically, with the `rejected.ts` negative catalog as overlay (see [the catalog adjudication report](v0.8.0-catalog-adjudication.md)).
+`src/bridges/index.ts` exports `BRIDGE_EQUATIONS`, the projection of the catalog rows. Bridge metadata (`dimensional_signature`, `status`, `known_issues`, `type`, `formalKey`) lives on the record. `membership.ts` adjudicates bridge-vs-law membership mechanically, with the `rejected.ts` negative catalog as overlay (see [the catalog adjudication report](../archive/architecture/v0.8.0-catalog-adjudication.md)).
 
 ---
 
@@ -298,7 +299,7 @@ When a caller invokes `validate(node)`:
 
 ## Automatic Differentiation Architecture
 
-### What is implemented
+### Closure derivatives
 
 `MathTSEngine` implements the optional `forwardGrad` and `reverseGrad` methods of the `TensorEngine` interface. These operate on **user-supplied function closures** of the form `(x: EngineTensor) => EngineTensor`. The caller wraps the computation they want to differentiate in a closure; the engine handles the bookkeeping.
 
@@ -307,9 +308,9 @@ When a caller invokes `validate(node)`:
 
 Both return `Promise`.
 
-### What is NOT implemented
+### Closure derivatives and expression trees
 
-AD does not differentiate `ExprNode` trees symbolically: differentiating an `ExprNode` to produce another `ExprNode` is not implemented. In the lowering, `derivativeStrategy: 'computed'` (the default) on a `MetricTensorNode` treats a raw-tensor metric as constant, ∂g = 0. The exact derivative of a bridge's RHS AST is a separate numeric path, `bridgeGradientAST` (`src/diff/`), through MathTS `compileScalarGradient`.
+Engine AD returns numerical derivatives. To differentiate an expression tree, choose the path that matches the representation. In the lowering, `derivativeStrategy: 'computed'` (the default) on a `MetricTensorNode` treats a raw-tensor metric as constant, ∂g = 0. The exact derivative of a bridge's RHS AST is a separate numeric path, `bridgeGradientAST` (`src/diff/`), through MathTS `compileScalarGradient`.
 
 ### MathTSEngine delegation
 
@@ -343,7 +344,7 @@ The suite also includes fast-check property tests (e.g., dimension-algebra and c
 
 ---
 
-Dated historical records live in `docs/architecture/archive/`. See `OVERVIEW.md` for the high-level orientation. See `COMPONENTS.md` for the per-file component breakdown. See `DATAFLOW.md` for concrete data-flow traces. See `API.md` for the public API reference.
+Dated historical records live in `docs/archive/architecture/`. See `OVERVIEW.md` for the high-level orientation. See `COMPONENTS.md` for the per-file component breakdown. See `DATAFLOW.md` for concrete data-flow traces. See `API.md` for the public API reference.
 
 ---
 

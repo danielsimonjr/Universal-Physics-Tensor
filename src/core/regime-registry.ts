@@ -1,5 +1,5 @@
 /**
- * `RegimeType` extension system — v0.8 Proposal 5.
+ * Register and resolve model regimes.
  *
  * Per P5 Decision #1, this module ships the extension MECHANISM
  * (`defineRegime`, `lookupRegime`, `listRegimesByAxis`,
@@ -42,7 +42,7 @@ export interface RegimeProvenance {
 /**
  * The base shape every registered regime carries. Implementation
  * detail: callers always interact via the per-axis convenience
- * APIs (`defineScale`, `defineForce`, ... — Phase 3) which
+ * APIs (`defineScale`, `defineForce`, …) which
  * narrow `axis` to a literal at the type level.
  *
  * Per P5 Decision #2 (locked field set): `axis`, `tag`,

@@ -1,12 +1,8 @@
 # Atlas Phase 0 — design note (oscillator pilot)
 
-**Executes:** [`Atlas-Roadmap-Implementation-Plan.md`](Atlas-Roadmap-Implementation-Plan.md)
+**Executes:** [`Atlas-Roadmap-Implementation-Plan.md`](../archive/planning/Atlas-Roadmap-Implementation-Plan.md)
 Sprint 0, itself executing [`ROADMAP.md`](../../ROADMAP.md) Phase 0.
-**Baseline:** `universal-physics-tensor@0.45.2`, `master` at `58f1023`, suite ≈ 3,700 across ~353 files.
-Authorized by the Sprint 0 line in
-[`ACTIVE.md`](../../ACTIVE.md). Entry condition for Wave 1 is Adam returning GREEN, or a YELLOW whose
-items are resolved here.
-**Target:** v0.46.
+The oscillator pilot uses the [source baseline](https://github.com/danielsimonjr/Universal-Physics-Tensor/tree/58f1023) for reproducibility. Resolve substantive design objections before implementation.
 
 This note fixes six things the plan requires the Lead to fix before any brief is dispatched: the
 module layout, the type set, the model registry with every bridge endpoint, the throwaway-types
@@ -19,7 +15,7 @@ decision, the curation-cost log, and the witness table with its numeric expectat
 Everything lands under `src/atlas/`. The Phase 0 pilot adds no root export: the symbols it
 introduces are `@internal`, and it re-exports nothing from `src/index.ts`. The
 `universal-physics-tensor/atlas` subpath stays the internal surface. Phase 6's API review
-([`Atlas-API-Review.md`](Atlas-API-Review.md)) promotes Tier 1 as the `atlas` namespace from
+([`Atlas-API-Review.md`](../archive/planning/Atlas-API-Review.md)) promotes Tier 1 as the `atlas` namespace from
 `src/atlas/public.ts`, re-exported from `src/index.ts`. That namespace is the later public
 surface.
 
@@ -53,7 +49,7 @@ data/schemas/atlas-record.v0.json   draft-07, DOCUMENTATION only (no validator i
 2. Nothing under `src/` may reference `fixtures/atlas` together with `scorer`. The existing
    `tests/composition/probe/import-graph.test.ts` guard is extended, not copied loosely.
 3. The pilot adds no `@public` tag and no root export. A `@public` atlas symbol is Tier 1 in
-   [`Atlas-API-Review.md`](Atlas-API-Review.md): the `atlas` namespace from `src/atlas/public.ts`,
+   [`Atlas-API-Review.md`](../archive/planning/Atlas-API-Review.md): the `atlas` namespace from `src/atlas/public.ts`,
    re-exported from `src/index.ts`. That namespace does not violate the pilot's boundary.
 
 ---
@@ -136,7 +132,7 @@ is a Phase 0 pilot type. If Phase 1's relation-contract work disagrees with any 
 Phase 0 type is **replaced, not adapted**. There is no migration obligation, no deprecation
 window, and no back-compat shim, because the pilot adds no public root export and the only
 consumers are Phase 0's own tests. What Phase 6 puts on `src/index.ts` is the Tier 1 `atlas`
-namespace in [`Atlas-API-Review.md`](Atlas-API-Review.md).
+namespace in [`Atlas-API-Review.md`](../archive/planning/Atlas-API-Review.md).
 
 The point of the pilot is to **measure what these types cost to curate** (§5), not to ship them.
 A type that survives Phase 1 survives on merit, not on the cost of changing it.
@@ -150,7 +146,7 @@ one another, and the overlay never changes a row's `status` — BE-37 and BE-48 
 ## 5. Curation-cost log
 
 The measurable output of the pilot. One row per bridge, written at wrap by the Lead into
-`docs/planning/Atlas-Phase-0-Curation-Cost.md`:
+`docs/archive/planning/Atlas-Phase-0-Curation-Cost.md`:
 
 | Column | Meaning |
 |---|---|
@@ -193,10 +189,17 @@ re-derives — not the agent.
 | **W8b** | `ab-damped-massless` | numeric | **The lost initial condition shows in the VELOCITY, not the position.** `m = 1e-3, k = b = 1`, `x(0)=1, x'(0)=v0`, `v0 ∈ {0, 5}`. Position, `t ≥ 5m/b`: `abs(x_full − x_red) < 2(1+v0)·m` (truth 9.9e-4, 5.9e-3 vs bounds 2e-3, 1.2e-2) — an `O((1+v0)m)` offset that does **not** vanish. Velocity: at `t = 0.5 m/b`, `v0 = 5`, `abs(x'_full − x'_red) > 1` (truth 3.6); at `t = 5 m/b`, `< 0.05` (truth 0.034). Boundary layer thickness `~m/b`. |
 | **W9** | `ab-chain-wave` | numeric | Lattice `ω(q) = 2√(κ/m)·abs(sin(qa/2))`, continuum `ω = c q`, `c² = κa²/m`. For `κ = m = a = 1`, `qa ∈ {0.1, 0.2, 0.4, 0.632, 0.8, 0.95, 0.999}` (the declared regime is `qa < 1`): relative error `1 − ω_lattice/ω_cont` equals `(qa)²/24` **within `(qa)²/80` of itself**. The relative deviation is `−(qa)²/80 + (qa)⁴/13440 − …`, an alternating series, so its magnitude stays at or below `(qa)²/80`; a flat 0.5% bound fails for `qa > 0.634`. Band edge at `qa = π` has `ω = 2√(κ/m)`; the continuum has no band edge — that is the information-loss witness. |
 
-**Provenance of the list.** Ids `1–9` with suffixes are Blueprint v2 §6 check ids. `W6` is the
-Blueprint's "check 6" (associativity, §4.3). **`W7c` is added by this plan**, because the
-Blueprint's `verify_pilot.py` is not in hand and its fifteenth check is unidentified — so `W7c`
-is ours and is labelled as ours rather than attributed to the Blueprint.
+**Witness provenance.** Daniel Simon Jr., *Physics Equation Atlas: Blueprint v2*
+(20 September 2026), §6, pp. 8–9, specifies checks 1, 1a, 1b, 2, 2b, 7, 7b, 8,
+8b, 9 and 3 for the oscillator bridges and rejection. Its two supporting examples
+give 4 (a chirped Gaussian) and 5 (imaginary time). Section 4.3, p. 7, supplies
+6 (associativity). These fourteen identifiers can be checked against the text.
+
+The [source PDF](Atlas-Phase-3-Design.md#poster-source-and-fidelity) lists
+`verify_pilot.py` as a companion on p. 16 but embeds no files. Neither the
+repository nor the available source collection supplied the script. The fifteenth
+check remains unidentified. **W7c is an independent UPT integration control.**
+Passing it establishes no equivalence with the missing check.
 
 ---
 

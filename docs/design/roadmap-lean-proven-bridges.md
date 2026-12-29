@@ -1,17 +1,17 @@
 # Lean-proved bridges
 
-This note schedules work the corpus already specifies. Each fact below lives in
-the document it names. Approval, and what has landed, are recorded outside
-this file. This note changes no code, no canonical entry, and no cell of the
-composition table.
+**Archived roadmap.** Use the ranked examples to interpret the scope
+of individual statements. The source of truth for proof inputs is
+[`formal/lean/manifest.json`](../../formal/lean/manifest.json). See the
+[feasibility inventory](../planning/Unproven-Bridges-Lean-Feasibility.md)
+for gaps and controls.
 
 ## Decisions this note joins
 
 - The first Lean targets are rank 1 of
   [`docs/research/phase-4-formalref-scoping.md`](../research/phase-4-formalref-scoping.md)
   §4.3, taken by route A in §4.5.
-- The Lean 4 project is this repository's `lean/` (it moved from PhysJS in
-  11.0.0), built and axiom-audited by CI. The project requires Mathlib and
+- Build and axiom-audit the Lean project in `lean/` through CI. Require Mathlib and
   the Physlib package (the library the owner calls PhysLean), both as direct
   requires. That standing fact is `MEMORY.md`. The scoping report's correction
   records the same assignment.
@@ -46,7 +46,7 @@ composition table.
 | `ROADMAP.md` | Phase exits, evidence rules, and the §8 pointers |
 | `MEMORY.md` | Where the Lean project lives, and what it requires |
 | `TOOLS.md`, `formal/physlib/README.md` | The axiom gate, and the pinned Physlib checkout it measures |
-| `todo.md` | be-16, be-23, be-38, and the criterion-3 residual follow-up |
+| `docs/archive/todo.md` | be-16, be-23, be-38, and the criterion-3 residual follow-up |
 | `src/atlas/`, `src/bridges/`, `src/canonical/` | The records. This note does not re-list them |
 
 ## The first five
@@ -439,37 +439,24 @@ engineering specification.
    nested object and is not that reference. `deriveEvidence` does not read
    `covers`. A catalog id is not passed to that predicate. A proof of one
    part does not tag the bridge.
-3. **A private proof and a public record.** Scoping §2 records PhysJS as
-   private at the last read, and §4.4 leaves visibility open. A `formalRef`
-   into a repository a reader cannot fetch is unchecked for that reader.
-   This schedule leaves publication open. It also inherits the scoping
-   report's limit on what that report has read.
-4. **Catalog confrontations.** be-16, be-23, and be-38 are queued in
-   `todo.md` on a missing source or a tautology gate. Criterion 3's
-   residual-form follow-up is queued there too, behind the Amendment 8 pins.
-   Its scores stay in `ROADMAP.md` §7. Lean proofs of atlas bridges leave
-   those rows as they stand. The catalog bridge equations are the owner's own
+3. **Source access.** Resolve each reference against its recorded revision.
+   If a reader cannot fetch that revision, the reference remains unchecked for that reader.
+4. **Catalog confrontations.** Require independent sources and reject tautological
+   comparisons for be-16, be-23 and be-38. Preserve the preregistration constraints
+   on residual-form analysis. A Lean proof does not discharge those obligations.
+   The catalog bridge equations are the owner's own
    encodings (scoping report, owner decision). No external formal source is
    expected for the speculative bridges. The milestone 2b rows are textbook
    relations those encodings carry. A proof of one certifies the part its
    covers line names. It does not vet the rest. BE-36's MOND/TeVeS title is
    the framing that record already documents.
 
-Stale sentences that disagreed with this schedule are corrected in the files
-that held them: the scoping report, `ROADMAP.md` §8, the Phase 4 exit cell in
-`docs/planning/Atlas-Phase-4-Design.md`, `MEMORY.md`, and `TOOLS.md`. The
-research index lists the scoping report.
+## How to check the original decisions
 
-## Open questions
-
-1. Publish PhysJS, or keep the resolution check credentialed until it is
-   public?
-2. Confirm that milestone 1 follows §4.3 rank 1. The other candidate is the
-   README list together with the substitution row. Taking that candidate
-   withdraws the do-not-count recommendation in the scoping report.
-3. Adopt milestone 2b after ranks 1a and 2: the counted rows, the
-   manifest-only properties, the uncounted cross-checks, and the stretch
-   tier.
-4. Adopt the catalog `formalRef` note: a further statement nested on
-   schema v1, the BE-38 rename, the deep-MOND prose fix as a prerequisite
-   of that row, and no rename of BE-36.
+- Use the in-tree Lean project and manifest to resolve the proof sources.
+  The original PhysJS hosting question does not govern that check.
+- Check the five rank-1 records above in `src/atlas/waves` and
+  `src/atlas/diffusion`. The substitution row remains outside the count.
+- Distinguish the catalog reduction and property references from bridge
+  statements. Nested statements stay nested. Use the theorem, kind and
+  covers line for the individual claim, independently of the bridge title.

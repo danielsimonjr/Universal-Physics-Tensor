@@ -1,14 +1,12 @@
-> Archived 2026-12-28: completed (evidence: lean/ is this repository's sole proof tree and PhysJS main holds no lean/ (NOTES.md 2026-11-24); the plan itself is recorded in CHANGELOG.md `[12.0.0]`).
-
 # Lean proofs in UPT
 
-This document is a plan. It authorizes nothing: `ACTIVE.md` is the gate, and none of the pull requests below is opened by this file. It does not merge, tag, publish, or release. It does not edit PhysJS.
+**Archived migration.** Check the local project against `formal/lean/manifest.json` with `bun scripts/lean-index.ts --check`.
 
 The Lean proofs are this repository's `lean/`. PhysJS `main` is a TypeScript physics engine. Its README and `CONTRIBUTING.md` point at this `lean/`. The tag `lean-archive` is the last PhysJS commit that changed the proofs. UPT is the single source. A later pull request does not copy those files again, and it does not keep a second tree in sync.
 
 The procedure for adding or retargeting one reference is `WORKFLOWS.md` (Adding or changing a Lean `formalRef`). This plan does not add a step to that procedure. Counts and the release-tag comparison live in `NOTES.md`.
 
-## What was read
+## Source of each proof input
 
 ### This repository
 
@@ -16,9 +14,9 @@ The lake project is the repository root, not a package nested under `lean/`.
 
 | File | Role |
 |---|---|
-| `lakefile.toml` | Package name `PhysJS`. Direct `require`s of Mathlib (`rev = "v4.34.1"`) and Physlib (`leanprover-community/physlib`, `af484f78ee0701290595f8bf892b157b10d64940`). `srcDir = "."`, `roots = ["lean"]`, `globs = ["lean.*"]`. |
-| `lean-toolchain` | `leanprover/lean4:v4.34.1` |
-| `lake-manifest.json` | Locked package revisions. Mathlib's `inputRev` is `v4.34.1`. |
+| `lakefile.toml` | Package `PhysJS` requires Mathlib and Physlib directly. Keep `srcDir = "."`, `roots = ["lean"]`, `globs = ["lean.*"]`. |
+| `lean-toolchain` | Lean compiler selected for the build. |
+| `lake-manifest.json` | Resolved dependency revisions, including Mathlib and Physlib. |
 | `lean.lean` | Aggregator module `lean`. Imports every file under `lean/`. |
 | `lean/<File>.lean` | One module `lean.<File>`, declarations in `namespace PhysJS.<Name>`. |
 | `formal/lean/manifest.json` | Schema `upt-lean-manifest/v1`. Toolchain, Mathlib, Physlib, and one entry per key: `theorem`, `kind`, `covers`, `coverage`, `leanProof`, `axioms`, plus nested statements. No commit field. |
@@ -27,24 +25,20 @@ The lake project is the repository root, not a package nested under `lean/`.
 
 `package.json` `files` does not list `lean`. The npm package does not ship the proofs.
 
-Two files are in this tree and absent from `lean-archive`: `lean/DiffusionMode.lean` and `lean/SteadyProfile.lean`. Every other `lean/<File>.lean` name is on that tag. The archive commit also has `lean.lean` at its root.
+### Archive boundary
+
+Use the PhysJS `lean-archive` tag and Git history to trace imported modules.
+Resolve active declarations through the UPT index, including local modules such as
+`lean/DiffusionMode.lean` and `lean/SteadyProfile.lean`. The archived
+`docs/archive/plans/THIN_PROOFS_PLAN.md` records the rationale for strengthening a proof.
+UPT owns the theorem sources and CI. Keep the physics engine and its external
+repository policy outside the migration.
 
 ### PhysJS at `lean-archive`
 
 The archive tree is a lake project with the same shape: `lakefile.toml`, `lean-toolchain` `leanprover/lean4:v4.34.1`, Mathlib `v4.34.1`, Physlib `af484f78ee0701290595f8bf892b157b10d64940`, modules `lean.<File>`, theorem names `PhysJS.*`. Its manifest lived at `manifest/bridges.json`, with `manifest/lean-files.json` and `scripts/manifest-kind.ts` checking that each kind is the kind line in the Lean file.
 
 Its CI job `lake build and axiom audit` (`.github/workflows/ci.yml` on that tag) runs on every pull request and on `main`. It calls `leanprover/lean-action` with `use-mathlib-cache: true`, `axiom-audit-root: lean`, and `axiom-audit-allow: propext,Classical.choice,Quot.sound`. The audit fails on `sorryAx`, `Lean.ofReduceBool`, or any other axiom.
-
-### PhysJS `main` afterward
-
-`main` has no `lean/`, no `lakefile.toml`, and no `lean-toolchain`. It keeps:
-
-- The README and `CONTRIBUTING.md` pointer at this repository's `lean/`.
-- The tag `lean-archive`, and the git history of the proofs.
-- `docs/plans/THIN_PROOFS_PLAN.md`, a snapshot of a strengthening pass. It is not a second source of theorems. Theorem names in this repository's `lean/` are the pointers.
-- The physics-engine packages (`core/`, `functions/`).
-
-Archiving the PhysJS GitHub repository is the owner's decision. This plan does not archive it and does not open a PhysJS pull request.
 
 ## Layout
 
@@ -56,7 +50,9 @@ On Windows the library root `lean` and Lean's own `Lean` are one directory name,
 
 ## Toolchain, Mathlib, CI
 
-The pins are the three lines above: `lean-toolchain`, Mathlib `v4.34.1`, Physlib `af484f78ee0701290595f8bf892b157b10d64940`. `formal/lean/manifest.json` repeats them. `bun scripts/lean-index.ts --check` fails when the manifest's three pins are not the lake project's. `docs-fresh` runs that check. It does not fetch PhysJS.
+Require the toolchain, Mathlib and Physlib in `formal/lean/manifest.json` to agree
+with the root Lake project. The docs check runs `bun scripts/lean-index.ts --check`
+against these files without fetching PhysJS.
 
 CI job `lake build and axiom audit` in `.github/workflows/ci.yml`:
 
@@ -130,7 +126,7 @@ The files and the theorems a later reader looks up:
 | be-168 | `lean/Saha.lean` | `PhysJS.Saha.saha_eq` |
 | be-170 | `lean/OnsagerReciprocity.lean` | `PhysJS.OnsagerReciprocity.onsager_eq` |
 
-This series does not edit those files. The PhysJS snapshot `docs/plans/THIN_PROOFS_PLAN.md` describes a strengthening pass against an earlier tree. The theorems in the table, and the limit and counterexample theorems in the same files, are the statements on this branch. A further physics strengthening is a separate plan. It is not a step of moving the tree.
+This series does not edit those files. The PhysJS snapshot `docs/archive/plans/THIN_PROOFS_PLAN.md` describes a strengthening pass against an earlier tree. The theorems in the table, and the limit and counterexample theorems in the same files, are the statements on this branch. A further physics strengthening is a separate plan. It is not a step of moving the tree.
 
 ## Docs
 
@@ -138,9 +134,9 @@ Living procedure: `WORKFLOWS.md`, `MEMORY.md`, `TOOLS.md`, and the specification
 
 Leave in place: dated proof-status blocks and the specification changelog, which keep the pin they were written with; `CHANGELOG.md` entries that record an earlier pin; design notes under `docs/planning/` that described the vendored manifest. Those documents are history. Editing them so they describe `lean/` would hide the pin they recorded.
 
-## Ordered series
+## Migration checks
 
-Each row is already the tree. The check is what a later session runs before deciding the row is still satisfied. Opening the row again copies a source that already lives here, or edits PhysJS, which this plan does not do.
+Use these invariants to check a migration or a change to proof locations.
 
 1. **Import, with history.** `lean/<File>.lean` matches the archive names, plus `DiffusionMode.lean` and `SteadyProfile.lean`. `git log --follow` on a file shows the PhysJS commits. Check: `git log --follow -- lean/Eyring.lean` names `danielsimonjr/PhysJS#N`.
 
@@ -154,7 +150,7 @@ Each row is already the tree. The check is what a later session runs before deci
 
 6. **Cross-repo pin removed.** No `PHYSJS_COMMIT` and no fetch of PhysJS in `src/` or `.github/`. Permalinks use `LEAN_SOURCE_TAG`. Check: `bun scripts/generate-physjs-table.ts --check`.
 
-7. **PhysJS is a pointer.** Already true on PhysJS `main`, including the `lean-archive` tag. No pull request in this series edits that repository.
+7. **External pointer.** Keep the PhysJS archive reference for attribution. The migration operates inside UPT.
 
 8. **Thin ids flagged.** The table above. No pull request in this series changes those proofs.
 

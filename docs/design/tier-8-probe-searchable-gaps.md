@@ -1,10 +1,7 @@
 # Tier 8 — probe-searchable frontier gaps
 
 Design for what `upt probe scan` offers a person who wants to search an
-expression, and for what it refuses to pretend is searchable. The release
-slot is recorded in `todo.md`. This note is the design. Implementation
-beyond the contract below follows approval of this note. Approval and what
-has landed are recorded outside this file.
+expression, and for what it refuses to pretend is searchable.
 
 This note does not widen the composition table, add a Stefan–Boltzmann
 symbol, or change the shape of `--at`.
@@ -94,8 +91,6 @@ A drift guard on the catalog graph:
 A new applied case adds one expression gap and nothing else. A change
 that marks a wrapper searchable fails the guard.
 
-## 5. Approval
+## 5. Implementation references
 
-Approval of this note accepts the contract in §2 and the refusals in §3.
-It does not accept a new search, a searchable Product A wrapper, or a
-release. Those are separate decisions.
+See `src/composition/probe/expression-gaps.ts` and `tests/composition/probe/expression-gaps.test.ts`.

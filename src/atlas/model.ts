@@ -1,5 +1,5 @@
 /**
- * The `Model` record — Phase 3's promotion of the Phase 0 `AtlasModel`.
+ * State spaces, dynamics, observables and regimes of atlas models.
  *
  * ROADMAP Phase 3 makes the MODEL the unit rather than the equation: state
  * space, dynamics, observables, parameters, boundary/initial data, symmetry
@@ -29,8 +29,8 @@ import type { Regime } from './types.js';
 /**
  * One model in the atlas.
  *
- * The first nine fields are Phase 0's `AtlasModel` verbatim. The last three
- * are the Phase 3 additions and are omitted, never emptied, when unrecorded.
+ * Omit unrecorded boundary data, initial data and symmetries. An explicit
+ * empty list means the model has no conditions of that kind.
  *
  * @public
  */

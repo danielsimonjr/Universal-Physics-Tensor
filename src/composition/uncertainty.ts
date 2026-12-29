@@ -28,10 +28,8 @@ import type { ApproximationBound } from '../relations/types.js';
 /**
  * Optional extras for {@link propagateUncertainty}.
  *
- * INTERNAL, not public. Sprint 2's boundary is that nothing new reaches
- * `src/index.ts` before Phase 6. This shipped tagged public, which failed
- * `tests/api/public-tag-vs-index-invariant.test.ts`: a symbol advertised as
- * public but unreachable from the barrel is a promise the package cannot keep.
+ * The bound describes model error. The propagated sigma describes
+ * random spread. Callers decide how to combine these quantities.
  *
  * @internal
  */

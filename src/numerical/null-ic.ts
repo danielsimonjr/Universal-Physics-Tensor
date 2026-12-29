@@ -1,5 +1,5 @@
 /**
- * Null initial-condition (null-IC) reconstruction helper (v0.6.0 Phase 1, Task 1.5).
+ * Null initial-condition (null-IC) reconstruction helper.
  *
  * Extracted from `covariant-eikonal.ts` (lines 314–326) so that PC-1.5
  * bench harnesses measure the **actual production reconstruction** rather than

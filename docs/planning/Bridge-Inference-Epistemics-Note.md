@@ -64,7 +64,7 @@ describes itself.
 
 The M-1 finding (Eve, 2026-06-11; banner in
 `src/composition/quantities.ts`, design response in
-`v0.10.0-Units-Normalization-Design-Note.md` r2) is not a bookkeeping
+[unit normalization design](../archive/planning/v0.10.0-Units-Normalization-Design-Note.md) r2) is not a bookkeeping
 nuisance. It is direct proof that **the dimensional vector is too coarse
 to certify a physical identity**:
 

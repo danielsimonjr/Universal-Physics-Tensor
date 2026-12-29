@@ -8,7 +8,45 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Documentation
+
+- Archive the 6.0.0 integration design with its completed phases. Link the [tools guide](tools/README.md) to the scripts and their inputs.
+- Move completed plans, older task ledgers and frozen audits into the [documentation archive](docs/archive/README.md). Check local links, archived hashes and executable examples in a [focused workflow](.github/workflows/docs-only.yml) on changes confined to `docs/`.
+- Reconcile the poster with Appendix A of *Physics Equation Atlas: Blueprint v2*. The manuscript identifies fourteen checks. UPT’s additional integration check remains independent.
+- Record the source review, model controls and bounded formalization plans for the eight cases in [the feasibility study](docs/planning/Unproven-Bridges-Lean-Feasibility.md). Keep the empirical and formal limits explicit.
+
+- Organize the documentation and research indexes by question. Separate completed work from the [tracked follow-ups](ACTIVE.md#tracked-follow-ups) and retain the original sources, dated measurements and negative results.
+- Generate API descriptions from durable source comments. The verification pilot review covers the revised guide and source comments with the same statement versions, Lean inputs and scientific scope.
+
+### Formal verification
+
+- Separate the equilibrium spectral assumptions, electronic open-circuit transport, collision rate and four-dimensional trace convention from their consequences in the existing Lean modules. Catalog evidence stays limited to the reviewed components.
+
+- Use the risk of overstating a claim to order otherwise equal verification tasks. Both CLI views name the risk. Reordering review work leaves proof scope and evidence unchanged.
+
+- Prove the PE-1 frequency relation conditional on the equality of two energies. The positive witness and counterexample separate algebraic consistency from single-photon emission. The pilot review records physical assumptions and counterexamples. No catalog row or evidence tag changed.
+
 ### Added
+
+- Render an individual supported symbolic chain with SciEngJS as SVG or MathML. Compare ideal pendulum and spring periods within their shared regime using an explicit tolerance and elapsed time.
+- Replace the BE-23 aggregate with inferred Planckian coefficients for seven materials. Pin the numeric fields for each row in the [comparison fixture](tests/fixtures/confrontation-numbers.golden.json) using [Legros et al., Table 1](https://arxiv.org/pdf/1805.02512#page=15). All other fixture entries are unchanged. Reproduce the erasure and galaxy data checks without treating conditional samples or fitted inputs as independent tests.
+
+- `upt atlas --verification` lists the assumptions, proofs and unresolved physics for the pilot. The report traces changed dependencies and separates discoveries from the catalog. A checked proposal example and a restricted period transport exercise both paths. The Lean index can now verify a completed build and axiom audit against the reviewed sources.
+
+- The private FourJS workbench displays two axes of a numerical tensor and identifies each selected component. The offline example computes a sixth moment with MathTS and embeds its equation as SciEngJS MathML. The optional notation entry point renders equations and scientific or engineering quantities to SVG and MathML.
+
+### Corrections
+
+- ~~The four-layer count with prefactor 4/√6 estimates the Ricci scalar.~~ The Benincasa–Dowker operator on −1 targets half the curvature. BE-31 uses −2, giving 8/√6 with the layer signs of the discrete operator.
+- ~~Hartnoll’s diffusivity argument fixes the Drude slope, the SYK interaction order fixes α and Planckian transport saturates the chaos bound.~~ The slope needs a transport model. Relaxation time and the scrambling exponent are different observables. See the [source review](docs/research/Catalog-Judgments-Record.md).
+- ~~The two reported 2025 malonaldehyde splitting values are interchangeable after unit conversion.~~ They disagree after conversion. The [paired sensitivity calculation](docs/research/bohr-width-validation/README.md) uses independent spectroscopy and keeps the width interpretation unresolved.
+- Prevent the Part VIII coverage checker from counting a documentation example as a test. Check both the metric derivative’s free indices and its inverse-length dimension.
+
+### Changed
+
+- Pin all six MathTS packages. The scalar converter rejects operators outside the dimensional grammar. The resistor-noise check now compares the dilogarithm near zero to the analytical expansion because the updated implementation fixes the old loss of precision. Formula parsing collects symbols and calls in one traversal and bounds symbol classification to 2,048 entries. The development lockfile includes the patched Vite release.
+
+### Earlier additions
 
 - The code-docs gate counts exported constants. `repo-tools docs check src` reported 1795 exported symbols and did not check the 410 exported constants. The file `src/.code-docs.json` now holds `{ "constants": true }`, and the checker reports 2205 symbols. The checker reads that file at the root argument of its command, so a `.code-docs.json` at the repository root has no effect. The pre-push hook, a local run and any CI step read the one file and need no flag. The constants had 60 MUST issues: 51 with no doc comment and 9 with a comment that has a tag and no summary line. Each of the 60 now has a doc comment of one to three sentences (9 in `src/atlas`, 11 in `src/canonical/entries`, 29 in `src/cli/commands`, 9 in `src/cli`, 1 in `src/dimensional`, 1 in `src/numerical`). The diff of `src/` holds comment lines only: the 9 comments that had a tag and no summary keep the `@internal` tag and gain a summary. No value or behavior changes. The pre-push hook now also fails when the `scope:` line of the checker does not name constants. A checker before 2.11.0 ignores the `constants` key and prints PASS with no constant checked, so the exit status and the PASS line alone cannot tell. The hook names 2.11.0 as its minimum. The pin of the `architecture-docs claims` CI job, the census command in `TOOLS.md` and the commands in the `docs/architecture/API.md` verification block move from 2.6.1 to 2.11.0. On the unchanged tree 2.11.0 passes `repo-tools check . --docs=docs/architecture` with the same 17 claims in 8 documents, so no claim moves. The only generated file that changes is `totalLinesOfCode` in the dependency graph, from the added comment lines. No CI job runs `repo-tools docs check src`. The in-repo ratchet of the `code-docs ratchet (non-required)` job compares each changed export, constants included, with its base ref.
 - `tests/atlas/onnx-vector-cache.test.ts` pins the model identity of the ONNX vector cache through the embedder. A vector file holds no model name; its file name is the SHA-256 of the format, the model id, the dtype, the model file stamp and the texts. Five tests show that another model id with the same texts, dtype and model file stamp is a miss and writes its own files, that each model then reads its own files with no model load, that a foreign file of another width at a key is a miss and is replaced, that a reply of the wrong length is refused as `reply-not-a-vector` with nothing stored, and that a hand-built file in the format of release 18.3.0 is a hit. Before, the 18 tests of the file passed with the model id removed from the key, and with the format number changed.
@@ -20,9 +58,16 @@ from v0.1.0 onward.
 
 ### Fixed
 
+- Large central binomial coefficients lost precision under the new MathTS log-gamma implementation. The lattice walk retains log-gamma through 1,024 steps to preserve the archived diffusion result. Larger walks use log-beta with a short product in logarithms for tails below ten. The tests keep the absolute error tolerance of 1e-10 and cover the transition. The package checks now exercise the notation subpath and verify that optional renderers stay out of the root import.
+
 - `tests/examples/tutorials.test.ts` starts each command and each fence once. The tests of the file shared no result, so 22 Node processes started for 11 distinct runs, and a process start costs seconds on a loaded machine. `runCli` and `runFence` now keep one result for each argument list and each source, and the last test fails when a command or fence starts twice. The mutated CONTROL fences are distinct sources and still run.
 - `rationalize` (`src/composition/rational-exponent.ts`) ends a call at once when no fraction of the cap lies within the tolerance. A walk to the two neighbours of the number in the Farey sequence of the cap proves it, in a few steps; the neighbours are read back before the proof counts, and the tolerance carries four units of double rounding. Before, every miss ran `Fraction.fromNumber` and a scan of 720 denominators, and the clean-prefactor rule asks for a miss 30 times for each number it refuses, so `tests/composition/clean-prefactor.test.ts` spent most of its time there. A number with a hit takes the unchanged path, so no result changes: the measured chance-hit pins (53 of 20000 and 19 of 20000) hold.
 - The point witnesses of the phase and position translations (`W7p@point`, `W7x@point`) integrate each resolution once. The check and its control differ in the target or the bound only, and each ran the same RK4 motions again. The samples are bit-identical to those before the change. The tests keep their limits, and none is retried or skipped.
+
+### Documentation
+
+- Retracted the Part XI PE-3 claim that ~~511 keV is the electron pair-production and inverse-Compton threshold~~ (#904). It is the electron rest energy. The specification now gives the nuclear recoil correction and explains why inverse Compton scattering can occur at lower photon energies. The proposal remains unpromoted.
+- The verification pilot for #903 separates mathematical results from physical assumptions and lists prerequisites and review steps. No evidence classification changed.
 
 ## [18.3.0] - 2026-12-04
 
@@ -1037,7 +1082,7 @@ These notes stood under `[Unreleased]` when v8.0.0 was tagged, and their code is
 
 - **The dependency generator follows `export * as`.** Part of the unreleased 6.0.0 break. `docs:deps` records `export * as <name> from` as an internal dependency, the same way it records `export * from`. `src/atlas/public.ts` leaves the unused-file list for that reason, and it leaves the "no test import" list because tests of the package root now reach the namespace. A fixture module imported only that way is not unused, and the same fixture with the line removed is unused. The new test failed on the parent tree: the fixture reported `src/only-via-star-as.ts` as unused, and the committed unused-file section still contained `src/atlas/public.ts`. `docs/architecture/duplicate-owners.md` is the generated live list. No scan is registered yet.
 
-- **Integration design for 6.0.0.** `docs/planning/v6.0.0-Design.md` decides the target architecture for the ten duplicated concepts in the integration map: which module owns each one, how explain, evaluate, search, derive, discover, and audit flow afterward, the public breaks, the MathTS prerequisite, and the phases. It does not change `src/`. The owner accepted it on 2026-10-04. `upt evaluate` converts an energy in a kelvin slot through `readNamedBinding`. The Larmor radius is a magnitude and cyclotron frequency stays signed. `BridgeEquations`, `evaluateEinsteinRelation`, and the other per-bridge APIs are removed with no compatibility shims. Ideal-gas `N` stays a dimensionless input. A missing MathTS scalar-expression builder is added in MathTS before phase 6 lowers, and publishing MathTS stays the owner's job. The map's edit-distance row, the unread sound-speed group factor, the ideal-gas count dropped by the monomial, and the private RK4 list were incomplete and are corrected in the map. After the temperature reading outside `upt eval` landed, the map's temperature paragraph names those callers. `upt evaluate` still rejects that energy.
+- **Integration design for 6.0.0.** [the integration design](docs/archive/planning/v6.0.0-Design.md) decides the target architecture for the ten duplicated concepts in the integration map: which module owns each one, how explain, evaluate, search, derive, discover, and audit flow afterward, the public breaks, the MathTS prerequisite, and the phases. It does not change `src/`. The owner accepted it on 2026-10-04. `upt evaluate` converts an energy in a kelvin slot through `readNamedBinding`. The Larmor radius is a magnitude and cyclotron frequency stays signed. `BridgeEquations`, `evaluateEinsteinRelation`, and the other per-bridge APIs are removed with no compatibility shims. Ideal-gas `N` stays a dimensionless input. A missing MathTS scalar-expression builder is added in MathTS before phase 6 lowers, and publishing MathTS stays the owner's job. The map's edit-distance row, the unread sound-speed group factor, the ideal-gas count dropped by the monomial, and the private RK4 list were incomplete and are corrected in the map. After the temperature reading outside `upt eval` landed, the map's temperature paragraph names those callers. `upt evaluate` still rejects that energy.
 
 - **Integration map of the 5.0.0 tree.** `docs/architecture/INTEGRATION_MAP.md` records how the modules connect at runtime and where the same concept is implemented more than once (unit reading, evaluators, bridge registries, aliases, prefactors, local math beside MathTS, the two JSON canonicalizers, the PhysJS pin). The map is a measurement for a later design. It does not change `src/`. `duplicate-symbols.md` and the architecture verification blocks were corrected from that measurement because they still quoted an older file count.
 

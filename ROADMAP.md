@@ -1,11 +1,6 @@
 # UPT Roadmap — from bridge catalog to verified physics atlas
 
-**Status:** strategic direction, not a release-blocking backlog. The live task list
-is [`ACTIVE.md`](ACTIVE.md). [`todo.md`](todo.md) is the historical ledger. A phase
-below becomes engineering work only when it is an open task in `ACTIVE.md`. Nothing
-here is authorized by being written here.
-
-**Baseline:** `universal-physics-tensor@0.45.2` on `master`, 2026-09-20.
+The roadmap describes the atlas design and its acceptance criteria. [Section 7](#7-phase-status) indexes completed work and links to its evidence. See [ACTIVE.md](ACTIVE.md) for authorized tasks, [NOTES.md](NOTES.md) for measured outcomes and [CHANGELOG.md](CHANGELOG.md) for release history.
 
 **Sources.** This roadmap is informed by three documents written 2026-09-20, in order of
 revision:
@@ -28,55 +23,24 @@ revision:
    a six-phase roadmap with exit criteria.
 
 Where the three disagree, Blueprint v2 wins. Where Blueprint v2 disagrees with a repo
-invariant (`CLAUDE.md`, the second audit in
+invariant (`AGENTS.md`, the second audit in
 [`Scientific-Bridge-Discovery-v1.md`](docs/planning/Scientific-Bridge-Discovery-v1.md) §0.2),
 the repo invariant wins and the deviation is recorded in §3 below.
 
 ---
 
-## 1. Where UPT stands against the proposal
+## 1. How to read the atlas
 
-This inventory is the 2026-09-20 baseline, from before `src/atlas/` landed. Later phase state is in [`NOTES.md`](NOTES.md).
-
-UPT already has the dimension layer, the firewall, the L-layer, and quantitative
-confrontation; it lacks relation types, regimes, hyperedges, models, and formal references.
-The inventory, so no phase rebuilds what exists:
-
-| Proposal concept | What UPT has today | Gap |
+| Question | Authoritative source | Limitation |
 |---|---|---|
-| Dimension space ℚ⁷, Buckingham null space | `src/dimensional/` (7 base dimensions, rational exponents, `buckingham.ts` exact-rational π enumerator, `validator.ts` homogeneity check on every catalog RHS) | The linear structure is done and gated. The proposal's semantic rules on top of it (temperature offsets, log arguments, unit-system conversion maps) are only partly covered: `CanonicalForms` has `logBase` / `quantityKind`; there are no conversion maps. |
-| Statement with typed syntax tree | `ExprNode` AST (`ast-types.ts`), `CanonicalEquation.scalarAst` (L1) / `fieldEquation` (L2), `BridgeEdge.symbolic` | Original source expression is not kept beside the normalized form; no symbol namespace record. |
-| Model as the unit, not the equation | `CanonicalEquation.regime` (tensor-cell coordinates) + `assumptions: string[]`; `BridgeEquationEntry.bridges: [regime, regime]` | No `Model` record (state space, dynamics, observables, boundary data). Equations are the unit. |
-| Regime records: inequalities on dimensionless groups | `ValidityDomain { description, predicate }` on every `BridgeEdge` (v0.8 G-8) | The predicate is an opaque function on raw inputs. It is not expressed on named dimensionless groups traceable to the dimension matrix, so regimes cannot be queried, intersected, or plotted per family. |
-| Eight relation types with contracts | `BridgeEdge.kind: 'bridge' \| 'law'`; `EdgeConfidence`; `CanonicalEquation.epistemicStatus` (L0/L1/L2 fidelity) | No relation type. A GR→Newton approximation, a spring↔LC equivalence, and a Wick-rotation continuation would all be `kind: 'bridge'`. |
-| Composition defined only where a law exists | `composeEdges` / `composeSymbolic` chain any two edges through a junction quantity; `minConfidence` demotes | Composition is always defined. The proposal's safety property, "anything else → no composite claim", does not exist. |
-| `(K, δ)` affine error propagation with horizon | `composition/uncertainty.ts` (`propagateUncertainty`), `consistency.ts`, `retrodiction.ts` | Propagates input uncertainty through a chain; does not carry a per-edge Lipschitz constant, uniform error, norm, domain, or time horizon. |
-| Evidence tags (several may apply), no aggregate score | `BridgeEquationStatus` (4 values), `EdgeConfidence` (3), `ConfrontationOutcome` + `residualInSigma` + rigor tiers (`confrontations.ts`), `KnownIssue[]`, `RejectedBridgeAdjudication`, `AdjudicationVerdict` | Evidence is spread over five typed surfaces, each honest, none a vector on one record. There is no `symbolically-checked` / `convention-checked` / `formally-proved` tag. |
-| Counterexamples as part of a bridge | `bridges/rejected.ts` (rejected identifications), `known_issues` | A rejection is a separate registry entry, not a field on the bridge it breaks. |
-| Conventions first-class | `CanonicalForms` disambiguators (`areaOrRadius`, `logBase`, `quantityKind`) | Sign, metric signature, Fourier normalization, SI vs Gaussian are not recorded or checked. |
-| Hyperedges: many premises, one conclusion | `BridgeEdge.sources: Quantity[]` → `target: Quantity` (n-ary in quantities) | n-ary in *quantities*, not in *statements*. "Newton II + Hooke ⊢ oscillator equation" cannot be recorded. |
-| Association layer (shared constants, symbols, history), never counted as a bridge | `docs/research/` repeatedly finds that cross-cluster links are dimensional coincidences; `upt discover` axis-clash gate rejects them | The finding exists as research prose and funnel verdicts, not as a typed `Association` record distinct from `BridgeEdge`. |
-| Authority rule: rules, search, LLMs propose; only independent validation promotes | The firewall: no machine verdict mutates `BRIDGE_EQUATIONS` or `CANONICAL_EQUATIONS`; `proposed-bridges.ts` is `'unadjudicated'`; Product B candidates are `h-*` with an append-only status history | Already the house rule. Keep it. |
-| Explorer with filters by relation type and evidence tag | `upt map --format=mermaid\|dot\|svg`, `--source`, `--proposed` | Filters by source and status only. |
-| Storage: one record per file in git, generated graph views | `data/bridge-catalog.json` is the catalog record, checked against `data/bridge-catalog.schema.json` at load; `src/canonical/entries/*.ts` hold the canonical equations; the graph views are generated from them | One JSON file holds every catalog record rather than one record per file. `CATALOG_GRAPH` and the evaluators are projections of that file, not a second source. |
-| Formal layer (Lean 4 / Physlib links) | None | Nothing links to a checked statement. |
-| Invalid-bridge benchmark, independently authored, κ-reported | `tests/composition/discovery-calibration.test.ts` (Product A's Family A pins), Family B fixtures under `tests/fixtures/discovery/` (five cases) | Both benchmark families test *identification* and *expression search*. Neither tests relation-type validity or the eight failure kinds. |
-| Pilot: oscillator family, five relation types | `CE-simple-harmonic-frequency`, `CE-lc-resonance`, `CE-oscillator-energy`, `CE-spring-potential-energy` in the canonical registry | The equations exist as L-layer laws. The spring↔LC bridge, its damping side condition, the cubic-spring rejection, the singular m→0 limit, and the chain→wave coarse-graining do not. |
+| What is the equation? | [Catalog](data/bridge-catalog.json) and [canonical registry](src/canonical/registry.ts) | Matching dimensions can leave a coefficient or function undetermined. |
+| What does it mean? | [Models](src/atlas/model.ts), [statements and contexts](src/atlas/statement.ts) and [regimes](src/atlas/regime.ts) | Missing context remains unknown. |
+| Which maps compose? | [Relation contracts](src/atlas/types.ts), [translations](src/atlas/translation-registry.ts) and [error bounds](src/atlas/path-bound.ts) | Check direction, the transported observable, the domain and the horizon. |
+| What supports the claim? | [Derived evidence](src/atlas/derive-evidence.ts), [Lean manifest](formal/lean/manifest.json) and [measurement comparisons](src/bridges/confrontations.ts) | Mathematical proof, physical interpretation and empirical support answer different questions. |
+| How do I challenge it? | [Verification pilot](docs/planning/Unproven-Bridges-Lean-Feasibility.md), [study protocol](docs/research/atlas-benchmark-preregistration.md) and [results](docs/research/atlas-study-results.md) | Report abstentions, negative results and uncertainty alongside successful checks. |
 
-Two things the proposal asks for that UPT already answers better than the proposal expects:
-
-- **A trustworthy "no" on one question.** Product A has adjudicated 0 of 8 quantity
-  identifications genuine and falsified 90 by funnel verdict
-  (`docs/research/pi-instrument-results.md`). That coincidence-rejecting discipline transfers,
-  but it answers `a ≡ b`, not relation validity: no existing gate tests the eight failure kinds
-  the proposal's "invalid-bridge rejection versus best LLM baseline" headline needs. That is
-  Phase 5's job. The test has since run, and the atlas did NOT beat the LLM baselines
-  (`docs/research/atlas-study-results.md`).
-- **Quantitative confrontation.** Nineteen real-data confrontations with a declared rigor
-  hierarchy (`upt confront`). The proposal's "empirically supported (with regime)" tag has a
-  numeric backing here that the proposal does not require.
-
----
+The [proposal comparison of 2026-09-20](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/5948bc282eccc357a2576f8b346c8a3f997cd9b4/ROADMAP.md#1-where-upt-stands-against-the-proposal) explains the original design choices.
+The [identification study](docs/research/pi-instrument-results.md) found no genuine new identification in its adjudicated sample. The [invalid-bridge study](docs/research/atlas-study-results.md) did not demonstrate superiority to the language-model baselines. These are distinct experiments.
 
 ## 2. Decisions carried from the proposal
 
@@ -128,20 +92,20 @@ against UPT's vocabulary.
 ## 3. Repo invariants that constrain how the proposal lands
 
 Blueprint v2 was written for a fresh Python-and-git project. UPT is not that, and the
-following are binding (from `CLAUDE.md` and the discovery plan's second audit):
+following are binding (from `AGENTS.md` and the discovery plan's second audit):
 
 | Proposal says | UPT does instead | Why |
 |---|---|---|
 | SymPy, NumPy/SciPy, `verify_pilot.py` | Vitest witnesses in TypeScript; symbolic checks via `@danielsimonjr/mathts-expression` (a required dependency), reporting `unresolved` when the simplifier cannot reduce a difference | No Python in the codebase. |
 | YAML records, one per file | One schema-checked JSON record for the catalog (`data/bridge-catalog.json` with its JSON Schema under `data/`); TypeScript modules under `src/canonical/entries/` for the canonical equations | A schema-checked data file is already the record; YAML adds a parser dependency. |
-| Lean 4 + Physlib in the toolchain; "≥5 formal proofs with no holes" | A `formalRef` field pointing at an external checked statement, with a statement-fidelity flag; no proof assistant in-tree | Out-of-tree tooling is the rule for every backend (discovery plan §10–11). Whether a proof "has no holes" is verified where the proof lives. UPT records the reference and the fidelity review, not the proof. |
+| Formal statements | [Lean sources](lean/) are checked by the pinned [CI workflow](.github/workflows/ci.yml). | A `formalRef` covers only the reviewed statement. |
 | Property-graph / RDF view, explorer web pages | `upt map` extensions and CLI reports; RDF/JSON-LD as an *export* only | In-package UI is parked in `Future-Production-Hardening.md`; no interactive viz here. |
 | Frontier-LLM baselines with a CAS tool | Run out of process; results land in `docs/research/` with the reproducer command | Untrusted external engines are plugins, never in-tree. |
 | New `ScientificRelationRecord` envelope (discovery plan §3) and new atlas records | **One** additive overlay, not two. The discovery plan's `RelationKind` / `AuditState` / `EvidenceProfile` sketch and the atlas `Bridge` / `Evidence` record are the same object and must be reconciled in the Phase 1 design note. | Two overlays pointing at the same `BridgeEdge` is the "parallel UPT inside UPT" the second audit forbade. |
 | Replace status with evidence tags | Derive evidence tags from the existing surfaces (validator, confrontations, rejections) beside `BridgeEquationStatus` / `EdgeConfidence`; never store them on a row, never adapt one type into the other | Eve forbade the `confidenceToStatus` adapter (`src/core/cell.ts`); existing epistemic types are not replaced (audit corrections #11 and #16). |
 | Nested CLI (`atlas regime`, `atlas path`) | Flat verbs (`upt regime`, `upt path`, …), `FlagSpec`-parsed, `--json` envelope | The CLI is a flat registry; frozen verbs (`discover`, `candidates`, `ground`, `connectors`, `predict`, `confront`) are never hijacked. |
-| No forced migration | Existing 41 graph edges, 55 catalog rows (`BridgeEquationEntry`), and 109 canonical entries all receive the optional overlay fields in Phase 1 and start as `relation: undefined` / `auditState: 'not-yet-audited'` until audited (evidence tags are derived, never stored); 17 catalog rows have no graph edge, so the row is the per-bridge home | No fabricated metadata (audit correction #16, §3.1). Coverage is reported as schema / audited / verified. |
-| Product A is "the discovery hypothesis" | Product A stays frozen. Link prediction over the typed graph is a Phase 6 study, and its held-out-recovery claim is the only one made | Audit corrections #1 and #17. |
+| No forced migration | Optional relation fields supplement the catalog and the canonical registry. | Preserve the behavior of callers that supply no relation. |
+| Product A is "the discovery hypothesis" | Product A stays frozen. Link prediction over the typed graph is a separate study, and its held-out-recovery claim is the only one made | Audit corrections #1 and #17. |
 
 ---
 
@@ -150,17 +114,9 @@ following are binding (from `CLAUDE.md` and the discovery plan's second audit):
 Phase numbering does **not** match Blueprint v2 §9 one-to-one. The mapping: Phase 0 → BP 0
 (package); Phases 1, 2, 3 → BP 1 (schema and corpus) split into overlay, regimes, and
 hyperedges because each lands on existing types; Phase 4 → BP 2 (checked bridges); Phase 5 →
-BP 3 (benchmark); Phase 6 → BP 4 + 5 (study, release). Version windows are indicative.
-This document makes no delivery commitment. Per-bridge curation cost is not a gate.
+BP 3 (benchmark) and Phase 6 → BP 4 + 5 (study and release). The [workflows](WORKFLOWS.md) define the review, test and release procedures.
 
-Every phase: design note → Adam (design vet) → implementation plan → TDD with scoped vitest →
-Eve (value-level verification) → stale-docs gate → CHANGELOG → `bun run docs:deps` → wrap.
-Additive changes to existing public types (optional fields on `BridgeEdge`, a new throw path
-in `composeEdges`) are allowed; new modules stay off `src/index.ts` until Phase 6 review.
-
-### Phase 0 — Pilot package: the oscillator family (target: v0.46)
-
-Status: the table in §7.
+### Phase 0 — Pilot package: the oscillator family
 
 **Goal.** Prove the five relation contracts on one family where curation is cheap and every
 contract is exercised, before designing types for all of physics.
@@ -179,7 +135,7 @@ contract is exercised, before designing types for all of physics.
   |---|---|---|---|---|
   | 1 | Spring ↔ LC circuit | exact equivalence | `u = x/x₀` or `q/q₀`, `τ = ω₀t`; both give `u″ + u = 0`; `m↔L`, `k↔1/C` | 1, 1a, 1b (substitution identity; inverse scale maps and initial conditions, per the revised proposal §5) |
   | 2 | Damped spring ↔ RLC | equivalence with side condition | `u″ + 2ζu′ + u = 0` iff `b/√(mk) = R√(C/L)` | 2, 2b (adding `R` to bridge 1 breaks it) |
-  | 3 | Pendulum → linear oscillator | approximation, non-uniform in time | relative period error `θ₀²/16`; phase error reaches 90° after ~100 cycles | 7, 7b (0.002506 vs 0.002500 at 0.2 rad; horizon `t ≪ 16T₀/θ₀²`) |
+  | 3 | Pendulum → linear oscillator | approximation, non-uniform in time | leading relative period error `θ₀²/16`, with a separate bound for the full period error | 7, 7b (0.002506 vs 0.002500 at 0.2 rad; horizon `0 ≤ t < 4T₀/θ₀²` for positive amplitude) |
   | 4 | Damped oscillator, `m → 0` | singular limit | order drops 2→1; boundary layer `~m/b`; velocity initial condition cannot be imposed on the reduced model | 8, 8b (roots → `−k/b` and `≈ −b/m`; lost initial condition) |
   | 5 | Mass–spring chain → wave equation | coarse-graining | `c² = κa²/m`; dispersion error `(qa)²/24`; information above `q ≈ π/a` lost | 9 (dispersion relation vs continuum) |
   | ✗ | Cubic spring ↔ linear LC | **rejected** | `ε = βx₀²/k` survives nondimensionalization and depends on amplitude | 3 (Buckingham group survives) |
@@ -201,9 +157,7 @@ and per-bridge curation cost are not exit criteria (owner, 2026-10-01).
 **Explicitly out.** No changes to `BridgeEdge`, `composeEdges`, or the catalog. The pilot is
 allowed to be throwaway if Phase 1 shows the types were wrong.
 
-### Phase 1 — Relation contracts as an additive overlay (target: v0.47–v0.48)
-
-Status: the table in §7.
+### Phase 1 — Relation contracts as an additive overlay
 
 **Goal.** Give every edge a relation type with a contract, evidence as a tag vector, a
 conventions record, and the composition table, without replacing any existing type.
@@ -246,7 +200,7 @@ conventions record, and the composition table, without replacing any existing ty
 cited sources). Coverage report distinguishes schema / audited / verified. The five pilot
 bridges re-register through the overlay unchanged.
 
-### Phase 2 — Regime records and error-carrying paths (target: v0.49–v0.50)
+### Phase 2 — Regime records and error-carrying paths
 
 **Goal.** Make "at my operating point, which models are valid, and where does each stop" a
 query, and make path error a computed bound.
@@ -263,17 +217,15 @@ query, and make path error a computed bound.
 - `(K, δ)` on approximation edges. A path bound is `boundPath`, not `propagateUncertainty`.
   `propagateUncertainty` does not implement the uniformity gate. The composition table was
   not widened.
-- Regime overlap analysis per family: uncovered regions, overlaps where two models disagree.
-  Reported via `upt regime <family> [--at group=value …]` and `upt path <from> <to>` (new flat
-  verbs, `--json` envelope, exit 2 on unknown flags).
+- Use `upt regime <family>` to inspect uncovered samples and interval overlap on shared coordinates. [Compare pendulum and spring periods](docs/user/catalog.md#comparing-predictions-in-a-shared-regime) in a common norm, domain and clock using an explicit tolerance.
 - `upt map` gains `--relation=<type>` and `--evidence=<tag>` filters.
 
 **Exit criteria.** The oscillator family's regime space renders from the CLI; the pendulum
-bridge's horizon is enforced (a query past `16T₀/θ₀²` returns the bound as invalid); the GR
+bridge's horizon is enforced (the exclusive cutoff `4T₀/θ₀²` is `16T₀` at 0.5 rad); the GR
 evidence spine's three tests (perihelion, light deflection, Shapiro delay) are re-expressible as regime inequalities on
 `r_s/r` and `v/c` without changing their confrontation numbers.
 
-### Phase 3 — Hyperedges, models, and the poster as a typed index (target: v0.51–v0.52)
+### Phase 3 — Hyperedges, models, and the poster as a typed index
 
 **Goal.** Record derivations with several premises, add the `Model` record, and ship the
 16-equation poster as an educational index with its supporting nodes, correctly typed.
@@ -318,7 +270,7 @@ nodes with relation-type edges and association edges drawn differently; each bri
 the assumptions the Appendix names; the graph "predicts" the hidden nodes in the sense that
 removing one leaves a premise dangling, and a test asserts that.
 
-### Phase 4 — Verification workflow and checked bridges (target: v0.53–v0.55)
+### Phase 4 — Verification workflow and checked bridges
 
 **Goal.** Twenty admitted bridges across at least five relation types, each with a
 reproducible witness, and the statement-fidelity safeguard applied to every formal reference.
@@ -327,15 +279,12 @@ reproducible witness, and the statement-fidelity safeguard applied to every form
 
 - The five-step workflow as code paths: parse-and-resolve (keep original beside normalized),
   applicability (dimensions, conventions, domains, side conditions: division needs nonzero,
-  squaring adds solutions), relation check (symbolic via MathTS peer when present, numeric via
+  squaring adds solutions), relation check (symbolic via MathTS, numeric via
   vitest with convergence reported, formal via `formalRef`), statement fidelity, review and
   version.
-- Symbolic witnesses through `compose-symbolic.ts` / `expr-simplify.ts` and the optional
-  `mathts-expression` peer; a timeout or peer absence yields `unresolved`, never a pass.
-- `formalRef?: { system: 'lean4-physlib' | 'lean4-physjs' | 'other'; statement: string; version: string; axioms:
-  string[]; fidelity: 'two-formalizers' | 'back-translation' | 'sanity-lemmas' | 'unreviewed'; kind: 'bridge' | 'property' | 'cross-check' | 'reduction' | 'limit' | 'derivation-step'; url: string; covers: string }`.
-  The live references are `lean4-physjs`. At least five bridges carry a `formalRef` with fidelity other than `unreviewed`. `formally-proved` is derived only when `kind` is `bridge` and the fidelity is other than `unreviewed`. A property and a cross-check derive their own labels. A reduction, a limit, and a derivation-step derive none of those. The proof
-  itself lives out of tree; UPT does not run a proof assistant.
+- Symbolic checks use the MathTS expression layer. A timeout leaves a claim unresolved.
+- Read a `formalRef` alongside its declaration, hypotheses, `covers`, `kind` and fidelity. Only a reviewed bridge statement is eligible for `formally-proved`. Properties and cross-checks have separate labels. Limits, reductions and derivation steps stay scoped to those components.
+- Use the [verification procedure](WORKFLOWS.md#checking-the-verification-pilot) to distinguish an executed build and axiom audit from a skipped step.
 - CI demotes a bridge whose witness fails: `symbolically-checked` is recomputed from witness results. `formally-proved` is recomputed from `kind` and `fidelity`, never from a witness and never hand-set.
 - Families beyond oscillators: elementary diffusion and elementary waves (the proposal's
   first release scope), using the existing `fluids-waves.ts` entries as the L-layer.
@@ -344,77 +293,24 @@ reproducible witness, and the statement-fidelity safeguard applied to every form
 a reviewed `formalRef`; zero bridges tagged `formally-proved` without a `formalRef`.
 Per-bridge curation cost is not an exit criterion (owner, 2026-10-01).
 
-### Phase 5 — The invalid-bridge benchmark (target: v0.56)
+### Phase 5 — The invalid-bridge benchmark
 
-**Goal.** A frozen benchmark that the atlas, formula similarity, and LLM conditions are
-scored against. This is a third benchmark family, separate from Product A's identification
-pins and Product B's expression fixtures. The human study (independent item authors and
-human κ raters) was dropped by the owner on 2026-10-01. The harness stays.
+**Goal.** Evaluate invalid-bridge rejection independently of quantity-identification and expression-recovery tests.
 
-**Deliverables.**
+**Protocol.** Separate public inputs from scorer-only answers. Hold out a complete family and include renamed variables and equivalent syntax. Cover missing premises, domain and convention errors, notation collisions, dimensional coincidences, non-uniform limits, false inverses and analogies presented as equivalences.
 
-- Failure taxonomy, sampled evenly: omitted premise; domain violation; convention mismatch;
-  notation collision; dimensional coincidence; non-uniform limit presented as uniform; false
-  inverse (quantization as inverse of a limit); analogy promoted to equivalence.
-- Fixtures at `tests/fixtures/atlas/<case>/{public,scorer}/`, mirroring the discovery layout;
-  the scorer half is never read by the generator side.
-- Independent authorship and Cohen's κ were the human study. That study was dropped
-  (owner, 2026-10-01) and is not an exit criterion. The harness, including the contested
-  set, stays.
-- Leakage controls: frozen held-out set; at least one entire model family held out; renamed
-  variables and equivalent syntax included.
-- Power: 60 items (the revised proposal's 60 valid + 60 invalid) gives a Wilson interval too wide to separate methods; the target
-  is 200 per class with a paired design and McNemar's test. If curation cost makes 200
-  unreachable, the study reports the interval it can afford rather than the claim it cannot.
-- Pre-stated criteria, fixed before data collection: zero false promotions to
-  `formally-proved` (any instance blocks release); invalid-bridge rejection vs the best LLM
-  baseline, paired difference with a 95% interval excluding zero; recall at depth 10 vs
-  embeddings; abstention reported and preferred to a wrong accept; practical value (time and
-  error rate for tracing a known derivation with the atlas versus ordinary references).
-  Per-bridge curation cost is not a criterion (owner, 2026-10-01). The "if curation cost
-  makes 200 unreachable" sentence above is not a gate.
+**Acceptance criteria.** Register thresholds, sample size and the held-out family before scoring. Report false promotions, paired differences, confidence intervals, recall at depth ten and abstentions. The [pre-registration and amendments](docs/research/atlas-benchmark-preregistration.md) govern the interpretation of the [study results](docs/research/atlas-study-results.md). Agreement between model raters cannot establish agreement between independent human physicists.
 
-**Exit criteria.** Held-out family fixed; thresholds frozen in a pre-registration note under
-`docs/research/` before any condition is run. Human κ and independent item authors are not
-exit criteria (owner, 2026-10-01). The harness stays.
+### Phase 6 — Study, scoped release, and the discovery hypothesis
 
-### Phase 6 — Study, scoped release, and the discovery hypothesis (target: v0.57+)
+**Goal.** Compare methods under declared assumptions, expose model qualifications and make independently useful API contracts available.
 
-**Goal.** Run the comparison, publish the data, and state the discovery result modestly.
-The scoring study was dropped by the owner on 2026-10-01. The harness stays. The remaining
-engineering item is the public-API move.
+- The [study](docs/research/atlas-study-results.md) compares the atlas to local language models. Report the exact baseline and scoring conditions. Restrict performance claims to the comparison actually run.
+- [Link prediction](docs/research/atlas-link-prediction.md) holds out known bridges. Treat hubs and gaps as hypotheses about the representation.
+- The [atlas export](data/atlas/atlas.json) carries stable identifiers. Use `upt map`, `upt regime`, `upt path` and `upt atlas <id>` to inspect the records.
+- The [namespace decision](docs/decisions/atlas-tier1-namespace.md) requires stable contracts, independent tests and closure under type references for API-quality promotion. Benchmark-dependent claims require separate evidence.
 
-**Deliverables.**
-
-- Seven conditions: text retrieval; symbol matching; contextual equation embeddings; typed
-  structural search; LLM alone; LLM with a CAS tool; LLM with the atlas. A hosted frontier LLM
-  is NOT in scope: the owner declined the spend. Local models stand in as the LLM baselines, and
-  every result states that they are weaker baselines than a frontier model. LLM and
-  embedding conditions run out of process and log their versions. Ablation: types only; plus
-  assumptions; plus dimensions and conventions; plus regimes.
-- The discovery hypothesis, tested once and stated once: held-out known bridges are recovered
-  by link prediction over the typed graph at a rate above the typed-search baseline. Hubs,
-  sparse regions, and missing links are hypotheses about the representation until
-  independently tested. Product A stays frozen throughout.
-- Versioned open export: `data/atlas/atlas.json` with JSON Schema, stable identifiers, and an
-  RDF-compatible (JSON-LD) projection; QUDT / SI Digital Framework identifiers for quantity
-  kinds where they resolve; PROV-O-shaped provenance.
-- Explorer = `upt map` + `upt regime` + `upt path` + a per-bridge `upt atlas <id>` report with
-  every qualification visible. No in-package web UI.
-- Experimental API review. A symbol whose value depends on a benchmark claim is promoted to
-  `src/index.ts` only if the study justifies that claim. A symbol selected on API-quality grounds
-  alone (a stable contract, independent tests, no coupling to repository data, closure under type
-  references) does not wait on the study. `package.json` stays `0.x`. The decision that applied
-  this reading is `docs/decisions/atlas-tier1-namespace.md`.
-- Governance: named maintainers per model family; a written policy for contested entries;
-  contribution by small reviewable PRs.
-
-**Exit criteria.** The scoring study (S6.1/S6.2 on the frozen set) was dropped by the owner
-on 2026-10-01. The harness stays. Results already written under `docs/research/` stay the
-record of the run that happened. The remaining engineering item is the public-API move
-(S6.7), tracked in [`ACTIVE.md`](ACTIVE.md). Reviewer time is not an exit criterion.
-
----
+**Acceptance criteria.** The exported [public namespace](src/atlas/public.ts) must remain usable without research fixtures. Report a negative study outcome even when the API contract passes. The [study protocol](docs/research/atlas-benchmark-preregistration.md) records how its criteria were applied.
 
 ## 5. What this roadmap does not commit to
 
@@ -424,16 +320,14 @@ record of the run that happened. The remaining engineering item is the public-AP
   nothing. "No credible candidate found" is a successful outcome (discovery plan §0.1 #20).
 - **Any composite claim the composition table does not define.** In particular limit followed
   by quantization is never the identity (Groenewold–Van Hove).
-- **Python, SymPy, a proof assistant, or a database in the repo.** All backends stay out of
-  process; witnesses are TypeScript.
-- **An interactive explorer in this package.** Parked in `Future-Production-Hardening.md`.
-- **A `1.0.0`.** The atlas surface stays experimental. `package.json` stays `0.x` until the owner says otherwise.
+- **A proof assistant in the runtime package.** Lean checks run in CI.
+- **An in-package interactive explorer.** The [workbench design](docs/planning/Workbench-Stack-Proposal.md) separates presentation from calculation.
+
 - **Replacing `BridgeEquationStatus`, `EdgeConfidence`, `EpistemicStatus`, `VettedCandidate`,
   or `AdjudicationVerdict`.** Overlay only.
 - **A staffing or delivery date.**
-- **A 50–100-family corpus.** The proposal's Phase 1 target. UPT's corpus is the 109-entry
-  L-layer plus the families each phase adds (oscillators, diffusion, waves). Breadth is
-  those families, not a target set by a curation-cost measurement.
+- **A fixed family count.** Each family needs meaningful witnesses and failure cases.
+
 - **Not carried, by choice:** OpenMath / Content MathML syntax trees (UPT's `ExprNode` is the
   syntax tree) and Wikidata symbol identifiers; assisted-authoring hours-saved measurement;
   Lean4PHYS / LeanPhysBench positioning; the Bronstein-cube caveat that its corners are
@@ -446,50 +340,33 @@ record of the run that happened. The remaining engineering item is the public-AP
 |---|---|
 | Two overlays for one edge (discovery plan §3 and the atlas record) | Phase 1 design note reconciles them into one type before code; Adam vets the reconciliation. |
 | Fabricated relation types or assumptions during migration | `undefined` / `not-yet-audited` is the default; Eve samples migrated records against sources. |
-| Composition-table change breaks the 41-edge graph tests | Edges without a `relation` compose as today; the table only fires when both operands carry one. |
+| Composition-table change breaks existing graph tests | Edges without a `relation` retain their original behavior; the table only fires when both operands carry one. |
 | Formal-reference theatre (a `formalRef` to the wrong statement) | Fidelity field is required; `unreviewed` never contributes a `formally-proved` tag. |
 | Benchmark built by the schema authors | The human study was dropped (owner, 2026-10-01). The harness remains. Model-rater agreement, where already reported, is model agreement. |
 | Curation cost swamps the project | Per-bridge person-hours are not an exit criterion (owner, 2026-10-01). |
 | Graph statistics misread as physics | Every hub/gap figure reports its filters and coverage and is labelled a hypothesis about the representation. |
-| This document drifts like the old `CLAUDE.md` release section did | It records direction and exit criteria only. Counts, versions, and shipped state live in `CHANGELOG.md`, `todo.md`, and `ACTIVE.md`; when a phase ships, this file gets a one-line status pointer, not a narrative. |
+| Documentation drifts | Use the generated verification summary, cite the underlying evidence and track follow-up work separately. |
 
 ## 7. Phase status
 
-**UPT is DONE (owner, 2026-09-24; pre-registration Amendment 12).** DONE means that every criterion below is MEASURED and REPORTED: MET, NOT MET, amended or deferred. It does not mean that every criterion is met. Study criteria 2 and 3 are NOT MET, and they are the findings of the run that happened. On 2026-10-01 the owner dropped the two study gates (the human-dependent studies); those gates are not open criteria, and the harness stays. That decision did not remove review of changes: the standing review rule is in [`ACTIVE.md`](ACTIVE.md).
+The completed engineering work is archived below. A check mark records the deliverable. [Amendment 12 (2026-09-24)](docs/research/atlas-benchmark-preregistration.md#8-amendments) records the owner’s acceptance of the reported results, including unmet criteria. Research outcomes and retired study gates stay with their sources.
 
-| Phase | Status | Pointer |
-|---|---|---|
-| 0 — Oscillator pilot | closed | Code shipped 2026-09-20. The owner removed independent physicist review and per-bridge curation cost as exit criteria on 2026-10-01. [`ACTIVE.md`](ACTIVE.md) |
-| 1 — Relation contracts overlay | overlay shipped; "zero fabricated assumptions" MET (Mothership's ruling, after a mechanical quote check) | Every quoted span in the 15 `// source:` comments matches its source exactly (`bun run atlas:quote-check`: 43 MATCH, 44 negative controls held). Disclosed by name: BE-11 checked on search-snippet access, not full text; C6 (Josephson 1962, paywalled) unverifiable; two equation numbers not confirmed by machine, von Klitzing eq. 4 (publisher bot wall) and Shapiro's printed label (1) (not machine-readable), both deferred by the owner on 2026-09-24 (they were for the owner to check in a browser). [`docs/research/phase-1-citation-check.md`](docs/research/phase-1-citation-check.md) |
-| 2 — Regimes and error-carrying paths | shipped | Uniformity gate on `boundPath` (reason `uniformity-unanalysed`). The table was not widened. [`NOTES.md`](NOTES.md) |
-| 3 — Hyperedges, models, poster index | shipped | `8 → 12` is one approximation (`d-8-to-12`) and its direction is unresolved. [`NOTES.md`](NOTES.md) |
-| 4 — Verification workflow, checked bridges | closed | 20 bridges / 6 types. <!-- readme-status:phase4 -->Atlas reviewed `formalRef` is 10, kind `bridge`, which meets the ≥5 gate. Catalog kind `bridge` is 119. Catalog references that stay a reduction, a limit, or a derivation-step are 19 and do not light `formally-proved`. Catalog cross-check `formalRef`s are 2. Catalog property `formalRef`s are 4. Only kind `bridge` lights `formally-proved`. The catalog path passes that reference, except an unadjudicated row stays `proposed`. <!-- /readme-status:phase4 --> Per-bridge curation cost is not an exit criterion (owner, 2026-10-01). The pin and the ids are [`NOTES.md`](NOTES.md). |
-| 5 — Invalid-bridge benchmark | closed; harness kept | The human study was dropped by the owner on 2026-10-01. Human κ and independent item authors are not exit criteria. The harness is unchanged. [`ACTIVE.md`](ACTIVE.md) |
-| 6 — Study and scoped release | closed except the public-API move | S6.1/S6.2 scoring was dropped by the owner on 2026-10-01. The harness stays. The run that already happened is in [`NOTES.md`](NOTES.md) and [`docs/research/atlas-study-results.md`](docs/research/atlas-study-results.md). S6.7 is an open task in [`ACTIVE.md`](ACTIVE.md). |
+- [x] **Oscillator pilot** · [model family and witnesses](src/atlas/oscillators/)
+- [x] **Relation overlay** · [contracts](src/relations/) and [citation review](docs/research/phase-1-citation-check.md)
+- [x] **Regimes and error transport** · [path bounds](src/atlas/path-bound.ts)
+- [x] **Models and poster index** · [poster controls](tests/atlas/poster.test.ts). [Blueprint Appendix A](docs/planning/Atlas-Phase-3-Design.md#poster-source-and-fidelity) specifies the identities and direction 8 → 12. The [pilot controls](docs/planning/Atlas-Phase-0-Design.md) distinguish the fourteen source checks from the local integration control.
+- [x] **Verification workflow** · [manifest](formal/lean/manifest.json) and [verified pilot](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/903)
+- [x] **Invalid-bridge harness** · [protocol](docs/research/atlas-benchmark-preregistration.md). The [owner decision of 2026-10-01](ACTIVE.md#closed-sprints) retired the human study gates.
+- [x] **Study reporting and public API (S6.7)** · [measured results](docs/research/atlas-study-results.md), [namespace decision](docs/decisions/atlas-tier1-namespace.md) and [root export](src/index.ts)
 
-> **This table is updated at the END of every sprint, and the risk register above is why.** Its own
-> last row names the failure — *"this document drifts like the old `CLAUDE.md` release section
-> did"* — and prescribes the fix: a one-line status pointer when a phase ships, never a narrative.
-> The mitigation was written and then not applied, so all seven rows read "not started" while
-> Phases 0–2 had shipped and Phase 3 was under way. A stale status table is worse than no status
-> table: it answers the question "what is left?" confidently and wrongly, and it is the one
-> document a reader consults before deciding whether to proceed or ask.
+### Generated coverage
 
-## 8. Later work
+<!-- readme-status:phase4 -->Atlas reviewed `formalRef` is 10, kind `bridge`, which meets the ≥5 gate. Catalog kind `bridge` is 119. Catalog references that stay a reduction, a limit, or a derivation-step are 19 and do not light `formally-proved`. Catalog cross-check `formalRef`s are 2. Catalog property `formalRef`s are 4. Only kind `bridge` lights `formally-proved`. The catalog path passes that reference, except an unadjudicated row stays `proposed`. <!-- /readme-status:phase4 -->
 
-**Hybrid retrieval** (owner, 2026-09-24; pre-registration Amendment 12). An embedding model finds the candidate canonical relations for a claim, and the atlas verifies them. Each part is used where the study measured it strong. qwen3-embedding:4b retrieved the correct relation for 49/50 claims, and the atlas's typed search for 12/50 (criterion 3, Amendment 11). The atlas made 1 wrong accept, and the local LLMs made 9 to 13 (criterion 4, Amendment 4). The study's scores are in §7 and `NOTES.md`. ~~No design exists yet.~~ Design: [`docs/design/tier-11-hybrid-retrieval.md`](docs/design/tier-11-hybrid-retrieval.md). The live path embeds in process with ONNX Runtime (pre-registration Amendments 14 and 15; plan [`docs/archive/plans/ONNX_EMBEDDING_PLAN.md`](docs/archive/plans/ONNX_EMBEDDING_PLAN.md)). What landed is in `CHANGELOG.md`.
+## 8. Related work
 
-**Probe-searchable frontier gaps** (persona finding C1). Design: `docs/design/tier-8-probe-searchable-gaps.md`. What landed is in `CHANGELOG.md`.
+- [x] [Hybrid retrieval](src/atlas/benchmark/) ranks candidates separately from verification.
+- [x] [Probe-searchable gaps](docs/design/tier-8-probe-searchable-gaps.md) and [cross-family paths](docs/design/tier-10-cross-family-path.md) have distinct eligibility rules.
+- [x] [Dependency-ordered verification](docs/planning/Unproven-Bridges-Lean-Feasibility.md) separates proved components from physical assumptions.
 
-**Cross-family `upt path`** (persona finding C3). Design: [`docs/design/tier-10-cross-family-path.md`](docs/design/tier-10-cross-family-path.md). ~~A route is searched inside one family.~~ The cross-family rule is that design note. What landed is in `CHANGELOG.md` and `NOTES.md`.
-
-**Lean-proved bridges.** Design: [`docs/design/roadmap-lean-proven-bridges.md`](docs/design/roadmap-lean-proven-bridges.md). Which statements are in reach is [`docs/research/phase-4-formalref-scoping.md`](docs/research/phase-4-formalref-scoping.md). Owner, 2026-10-01: a cross-check and a property may be a catalog `formalRef`. The kind is the PhysJS manifest entry's `kind`, which PhysJS writes from the Lean file's kind line. The counts are the phase 4 cell. Nested statements stay nested. What is still missing is [`docs/planning/Bridge-Gap-Inference.md`](docs/planning/Bridge-Gap-Inference.md).
-
-Subagent-driven execution plan for all seven phases:
-[`docs/planning/Atlas-Roadmap-Implementation-Plan.md`](docs/planning/Atlas-Roadmap-Implementation-Plan.md).
-
-Related programs already recorded elsewhere and not restated here: the Product B
-expression/residual search (`Scientific-Bridge-Discovery-v1.md`, phases 0A–12, Product B
-shipped experimentally in v0.44.2, 2026-08-25), the v0.7 proposal set (`docs/planning/UPT v0.70 -
-Proposals.md`, P1–P3/P5/P8 shipped, P4 and P7 pending peers, P6: Phase B's compose operator shipped as `composeEdges`; whether phases C–D are met is recorded in `NOTES.md`, the owner's ruling of 2026-10-09), and the
-parking lot in `Future-Production-Hardening.md`.
+The [owner ruling of 2026-10-09](NOTES.md) gives the criteria for composition phases B–D. Consult the [archived implementation plan](docs/archive/planning/Atlas-Roadmap-Implementation-Plan.md) for the design rationale and the [tracking index](ACTIVE.md#tracked-follow-ups) for unresolved items.

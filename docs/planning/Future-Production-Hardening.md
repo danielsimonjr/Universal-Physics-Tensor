@@ -2,19 +2,19 @@
 
 ## Purpose
 
-This document captures architecture and infrastructure work that is **out of scope for the current formalization phase** but may become relevant if UPT later grows beyond its present form (a single-developer TypeScript library at v0.1.0) into a multi-user research platform. Content here was extracted from earlier versions of `Development-Plan.md`, `Implementation-Plan.md`, and `System-Requirements.md` during the 2026-05-01 planning-doc reconciliation.
+Consider these architecture options when a workload calls for a multi-user research platform or an interactive client. Formalizing an equation does not require deployment infrastructure.
 
 Each section notes its origin so the original framing can be recovered if a section becomes active work. Nothing here is a commitment; this is a parking lot.
 
 ---
 
-## Visualization Layer (Separate Future Repo)
+## Visualization Layer
 
 > **Origin:** Phase 2 of `Development-Plan.md` (Months 7-12) and `FR-UI1-P0` / `FR-UI2-P1` / `FR-UI3-P2` of `System-Requirements.md`, prior to 2026-05-01.
 
-**Scope decision:** A Three.js-class visualization layer is needed for the framework long-term, but it will live in a **separate future repo**, not in `universal-physics-tensor`. UPT itself is the mathematical core only.
+**Scope decision.** Isolate rendering from the mathematical kernel. See the [workbench proposal](Workbench-Stack-Proposal.md) for package boundaries and the single source of computed values.
 
-Deferred work that would belong to that future viz repo:
+Candidate views and controls include the following.
 
 - 6D tensor visualization (interactive 3D slices and projections of the rank-6 tensor `Π` using Three.js or Babylon.js)
 - Real-time rendering of tensor field evolution
@@ -31,7 +31,7 @@ When that work begins, the integration contract with UPT should be a stable JSON
 
 > **Origin:** Phase 2 (Months 10-12) of `Development-Plan.md` and `FR-T5-P2` of `System-Requirements.md`, prior to 2026-05-01.
 
-**Honest caveat:** Genuine equation discovery is beyond the current state of the art. The original plan promised "AI-powered discovery", "genetic algorithm equation evolution", and "open-ended search strategies" — these conflict with the framework's own caveat that unification is an unsolved scientific problem. They are preserved here as long-term aspirations, not commitments.
+Treat equation search as hypothesis generation. Require independent evidence, a comparison with simpler explanations and an explicit account of the search space before drawing physical conclusions.
 
 Deferred capabilities:
 
@@ -67,7 +67,7 @@ Deferred:
 
 > **Origin:** Phase 3 (Months 16-18) and §5 of `Implementation-Plan.md`, prior to 2026-05-01.
 
-UPT currently runs as a single TypeScript process on one developer's machine. Deferred:
+For workloads that exceed a single process, evaluate these options against a reproducible baseline.
 
 - Docker multi-stage builds (`Dockerfile.dev`, `Dockerfile.prod`, `Dockerfile.worker`)
 - `docker-compose.yml` with API, worker pool, PostgreSQL, Redis, web services
@@ -141,7 +141,7 @@ Deferred:
 
 > **Origin:** §2.1 of `Implementation-Plan.md`, prior to 2026-05-01.
 
-Currently the bridge catalog is in-memory (TypeScript `Map`). Deferred:
+For a catalog that cannot fit in memory, evaluate the following options.
 
 - PostgreSQL 15+ for catalog persistence
 - Redis 7+ caching layer
@@ -155,7 +155,7 @@ Currently the bridge catalog is in-memory (TypeScript `Map`). Deferred:
 
 > **Origin:** Phase 1 (Months 1-3) of `Development-Plan.md` and §6.3 of `Implementation-Plan.md`, prior to 2026-05-01.
 
-The current GitHub Actions CI runs typecheck / build / test. Deferred:
+Evaluate additional gates against the cost of a failed deployment.
 
 - Performance benchmark gates (within 10% of baseline)
 - Physics-validation gates as a CI category
@@ -210,7 +210,7 @@ These were drafted as if UPT were already a multi-user service. They are deferre
 
 > **Origin:** §1.3 of `System-Requirements.md` and `FR-P5-P2` of the same, prior to 2026-05-01.
 
-"Live integration with laboratory equipment and data acquisition" is preserved here as a long-term aspiration, decoupled from current formalization work.
+"Live integration with laboratory equipment and data acquisition" is preserved here as a long-term aspiration, decoupled from core formalization work.
 
 ---
 
@@ -220,4 +220,4 @@ If any section here becomes active work, the corresponding section should:
 
 1. Move back to the appropriate planning doc with concrete acceptance criteria.
 2. Reference the spec part(s) in `docs/specification/Part-I.md` through `Part-VI.md` it implements.
-3. Drop the "deferred" framing and adopt the bridge-equation-status-driven prioritization used in the current plans.
+3. Drop the "deferred" framing and adopt the bridge-equation-status-driven prioritization in the [development plan](../archive/planning/Development-Plan.md).

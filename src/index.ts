@@ -7,9 +7,9 @@
  */
 
 export { UniversalTensor } from './core/tensor.js';
-// v0.5.1 — canonical flat CODATA 2022 / SI-defined constants (PC-1).
-// Single source of truth across numerical, dimensional, and bridge layers.
-// See src/core/constants.ts and docs/planning/v0.5.1-Implementation-Plan.md.
+// CODATA 2022 and SI constants
+// The numerical, dimensional and bridge layers share src/core/constants.ts.
+// See docs/archive/planning/v0.5.1-Implementation-Plan.md for the source conventions.
 export {
   C_SI,
   G_SI,
@@ -44,10 +44,8 @@ export type {
 } from './core/types.js';
 export { PhysicalConstants } from './core/types.js';
 
-// v0.7 Proposal 3 — Typed `Cell` discriminated union (storage-layer
-// surface). `PhysicalLaw` / `BridgeEquation` / `EmergentPhenomenon`
-// above remain the legacy surface (consumers haven't migrated yet);
-// the new `Cell` union is the preferred forward-looking shape.
+// Typed tensor cells
+// Use the `Cell` discriminant to distinguish laws, bridges and emergent phenomena.
 export type {
   Cell,
   CellBase,
@@ -58,9 +56,8 @@ export type {
 } from './core/cell.js';
 export { compose } from './core/tensor.js';
 
-// v0.7 Proposal 2 — Sparse semantic catalog (flux rules + adapter).
-// Per Decision #9, only the consumer-facing types are re-exported;
-// FluxRule / FluxRuleKind / FluxRuleResult stay @internal.
+// Sparse semantic catalog
+// Map catalog entries to cells and inspect rule violations before storing them.
 export type {
   FluxDiagnostic,
   FluxReport,
@@ -78,9 +75,9 @@ export {
   CatalogIngestionError,
 } from './bridges/catalog-adapter.js';
 
-// v0.7 Proposal 1 — Intelligent Index layer (UniversalIndex + Axes
-// + LabeledTensor wrapper). Per Decision #10, 10 public symbols.
-// MergedLabels<L,R> and canonicalLabelOrder stay @internal.
+// Intelligent Index layer
+// `UniversalIndex` identifies an axis. Share indices from `Axes` across
+// `LabeledTensor` instances to specify which axes to contract.
 export type {
   AxisName,
   UniversalIndex,
@@ -102,10 +99,9 @@ export {
   AxisSplitError,
 } from './core/labeled-tensor.js';
 
-// v0.8 Proposal 5 — RegimeType extension system: the mechanism, with the 18
-// v0.6-shipped values pre-registered. No further built-in regime is added
-// (owner ruling of 2026-10-09, NOTES.md); a new regime is registered through
-// this mechanism by its caller.
+// Regime registration
+// Built-in regimes register at import time. Callers can register additional regimes
+// through the same mechanism. See the 2026-10-09 decision in NOTES.md.
 export type {
   RegimeProvenance,
   RegimeValueBase,
@@ -131,15 +127,14 @@ import './core/regime-rule-install.js';
 // Phase 2 side-effect: pre-registers the 18 built-in regimes.
 import './core/regimes-builtins.js';
 
-// v0.9 Proposal 8 — Bridge Parameter Differentiation (P8 Decision #1: lives
-// in src/diff/, doesn't touch src/bridges/). `bridgeGradientNumerical` is
-// central finite differences over a spec, engine-free. Engine AD of a spec
-// is unreachable by construction (`evaluate` returns a number, which carries
-// no tape); the exact AD path is `bridgeGradientAST` over the symbolic RHS.
+// Finite differences for bridge parameters
+// `bridgeGradientNumerical` evaluates a scalar formula at perturbed inputs.
+// For a differentiable expression tree, use `bridgeGradientAST`.
 export type { BridgeDiffSpec, BridgeNumericalGradientResult } from './diff/bridge-gradient.js';
 export { bridgeGradientNumerical } from './diff/bridge-gradient.js';
-// Exact bridge gradients over the symbolic RHS AST, through MathTS
-// compileScalarGradient (faithful encodings only).
+// Gradients of symbolic bridge expressions
+// MathTS `compileScalarGradient` differentiates the encoded right-hand side.
+// Check that the expression represents the input dependence you need.
 export type { ASTGradientResult } from './diff/bridge-ast-gradient.js';
 export {
   bridgeGradientAST,
@@ -155,11 +150,10 @@ export {
   DIFFERENTIABLE_RELATIONS,
 } from './diff/bridge-specs.js';
 
-// The catalog rows of `data/bridge-catalog.json`, in id order.
-// `BridgeEquationEntry` is a different shape from the runtime `BridgeEquation`
-// interface above: the entry is the catalog's record of an equation (status,
-// known issues, references, dependencies), while `BridgeEquation` describes a
-// runtime bridge between two tensor regimes.
+// Bridge catalog entries
+// `BridgeEquationEntry` holds a catalog record with its status, known issues,
+// references and dependencies. `BridgeEquation` describes a runtime bridge
+// between two tensor regimes.
 export { BRIDGE_EQUATIONS } from './bridges/index.js';
 /** Request a caller-table confrontation. The catalog status does not change. */
 export {
@@ -224,45 +218,35 @@ export type { ContractAlternate, EvaluationWant, InputContract, InputSlot } from
 /** Build an input contract; throws when one spelling or alternate would bind two slots. */
 export { inputContract } from './bridges/input-contract.js';
 
-// v0.4.0 connection layer — Christoffel formula builder and covariant derivative
-// AST node type. `christoffel` is public because bridge modules and downstream
-// callers compose Γ trees directly; `CovariantDerivativeNode` is the structural
-// type for the new ∇_μ AST kind.
+// Christoffel symbols and covariant derivatives
+// Use `christoffel` to compose connection terms and `CovariantDerivativeNode`
+// to represent a covariant derivative in an expression tree.
 export { christoffel } from './dimensional/connection.js';
 // CovariantDerivativeNode is re-exported from validator.ts (which holds the union);
 // importing from there avoids creating a separate source-of-truth.
 export type { CovariantDerivativeNode } from './dimensional/validator.js';
 
-// v0.5.0 curvature layer — Ricci tensor helper (Task 7). `ricci(R)` wraps a
-// RiemannTensorNode and produces the contracted R_μν = R^λ_{λμν} as a
-// composite ExprNode (own validator + lowering arms).
+// Ricci tensor
+// `ricci(R)` contracts the Riemann tensor to form R_μν = R^λ_{μλν}.
 export { ricci } from './dimensional/curvature.js';
 export type { RicciTensorNode } from './dimensional/validator.js';
 
-// v0.5.0 curvature layer — Einstein tensor helper (Task 8). `einstein(R, g,
-// gInverse)` wraps a RiemannTensorNode + metric pair and produces the
-// composite G_μν = R_μν − ½ R g_μν as an ExprNode (own validator +
-// lowering arms — no AST rewrite). The matter-coupled field-equation node
-// `G_μν = κ T_μν` exists (`EinsteinFieldEquationNode`, validated in
-// dimensional/validator.ts); its numerical lowering is still deferred: the
-// lowering layer refuses a deferred node kind with `NumericalBackendError`
-// and names the evaluator to use instead (numerical/lowering.ts).
+// Einstein tensor
+// `einstein(R, g, gInverse)` builds the composite G_μν = R_μν − ½ R g_μν.
+// For a matter source, validate the field equation and evaluate the residual
+// with `evaluateEinsteinEquationResidual`.
 export { einstein } from './dimensional/curvature.js';
 export type { EinsteinTensorNode } from './dimensional/validator.js';
 
-// v0.5.0 curvature layer — Bianchi residual helper (Task 9). `bianchiResidual(R)`
-// returns {residual, evaluate, evaluateMax} for the cyclic second-Bianchi-identity
-// check ∇_{[λ} R_{μν]ρσ} = 0. The evaluator lives in numerical so curvature.ts
-// does not import it. Closes Phase 1 — Foundations.
+// Second Bianchi identity
+// `bianchiResidual(R)` returns the residual and evaluation functions for
+// the cyclic identity ∇_{[λ} R_{μν]ρσ} = 0.
 export { bianchiResidual } from './numerical/bianchi-residual.js';
 export type { BianchiResidualNode } from './dimensional/validator.js';
 
-// v0.6.0 Phase 1 — Killing-vector machinery (Task 1.3).
-// `verifyKillingEquation` checks the Killing equation ∇_μ ξ_ν + ∇_ν ξ_μ = 0
-// numerically at a point using a hybrid impl (exact Christoffels + analytic
-// metric derivatives). `evaluateConservedCharge` evaluates Q = ξ^μ p_μ along
-// a geodesic. `ChristoffelAccess` is the layout-agnostic Christoffel accessor
-// type that insulates consumers from the Phase 2 BR-2 flat-layout migration.
+// Killing vectors and conserved charges
+// Use `verifyKillingEquation` to check ∇_μ ξ_ν + ∇_ν ξ_μ = 0 at a point.
+// Use `evaluateConservedCharge` to evaluate Q = ξ^μ p_μ along a geodesic.
 export {
   verifyKillingEquation,
   checkKillingEquation,
@@ -274,17 +258,16 @@ export type {
   ChristoffelAccess,
 } from './numerical/killing.js';
 
-// v0.4.0 geodesic integrator (RK4 solver — headline feature of v0.4.0)
+// Fixed-step RK4 geodesic integration
 export {
   integrateGeodesic,
   type GeodesicIntegratorInputs,
   type GeodesicIntegratorResult,
 } from './numerical/geodesic-integrator.js';
 
-// v0.14 G-9 increment 2 — geometrized-units boundary adapters. Convert a scalar
-// between SI and geometrized (G = c = 1) units, driven by its `Dimension`
-// exponent vector (factor G^M·c^(T−2M)). For consumers running the GR pipeline
-// in geometrized units; the default-pipeline migration is a later increment.
+// Geometrized units
+// Convert a scalar between SI and geometrized units (G = c = 1). The
+// dimension exponents determine the conversion factor G^M·c^(T−2M).
 export {
   toGeometrized,
   fromGeometrized,
@@ -292,11 +275,8 @@ export {
   NonGeometrizableDimensionError,
 } from './numerical/geometrized.js';
 
-// v0.7.1 M-1 — Surface restoration: five v0.7 dimensional primitives were
-// @public-tagged during the BE-X re-encoding sprint but absent from this
-// manifest. Re-exported here per Phase 1 Task 1.2 (Decision #2 guard).
-// Mirrors the v0.6.0 EinsteinFieldEquationNode / KretschmannScalarNode /
-// RicciTensorNode pattern — predicate-node types + validators are @public.
+// Dimensional primitives and equation validators
+// Validate tensor traces, Friedmann equations and renormalization-group expressions.
 export type {
   TracableTensorNode,
   TensorTraceNode,
@@ -334,10 +314,8 @@ export type {
 } from './dimensional/klein-gordon-equation.js';
 export { validateKleinGordonEquation } from './dimensional/klein-gordon-equation.js';
 
-// Dimensional analyzer (Tier 4) — SI dimension propagation through bridge
-// equations expressed as ExprNode trees. See src/dimensional/README.md.
-// Every symbol re-exported in this block is `@public` — the consumer-facing
-// dimensional/metric surface (stabilised in v0.3.0).
+// Dimensional analysis of expression trees
+// Propagate SI dimensions through bridge equations. See src/dimensional/README.md.
 export type { Dimension } from './dimensional/types.js';
 /** The one unit reader: parse a unit, convert a value exactly, and the typed errors it throws. */
 export {
@@ -381,7 +359,7 @@ export type { ExprNode, TranscendentalFn, ValidationResult, Violation } from './
 export { validate, validateEquation, validateInverseMetricPair } from './dimensional/validator.js';
 export { inferDimensionForBridge } from './dimensional/bridge-check.js';
 
-// v0.6.0 Phase 2 Task 2.4 — Einstein-equation numerical evaluator.
+// Numerical Einstein-equation residual
 // `evaluateEinsteinEquationResidual` computes the scale-normalized max residual
 // |G_μν + Λ g_μν − κ T_μν| / |g_μν| at a coordinate point. Accepts metric
 // closures + stress-energy closure; returns a dimensionless relative residual.
@@ -396,7 +374,7 @@ export type {
   Vec4,
 } from './numerical/einstein-equation.js';
 
-// v0.6.0 Phase 2 Task 2.3 — EinsteinFieldEquationNode predicate AST + validator.
+// Einstein field equation and structural validation
 // Represents G_μν + Λ g_μν = (8πG/c⁴) T_μν as a structurally-validated AST node.
 // Validator checks: free-index agreement, per-component dim equality [L⁻²],
 // and symmetry agreement (Decision #3 + #11).
@@ -406,7 +384,7 @@ export type {
   EinsteinFieldEquationValidationResult,
 } from './dimensional/einstein-equation.js';
 
-// v0.6.0 Phase 3 Task 3.5 — KretschmannScalarNode AST + validator.
+// Kretschmann scalar expression and validation
 // K = R_{ρσμν} R^{ρσμν} is the canonical curvature invariant; scalar (rank-0),
 // dim [L⁻⁴]. Diverges at genuine singularities; finite at coordinate ones.
 export type {
@@ -415,16 +393,14 @@ export type {
 } from './dimensional/curvature-invariants.js';
 export { validateKretschmannScalar } from './dimensional/curvature-invariants.js';
 
-// v0.6.0 Phase 3 Task 3.6 — Kretschmann scalar numerical contraction.
-// O(4⁸) = 65536 multiplications per call — diagnostic/sample-point use only.
+// Kretschmann scalar contraction
+// Raise the indices successively before contracting with the lowered Riemann tensor.
 export { computeKretschmann } from './numerical/kretschmann.js';
 
-// Numerical-contraction backend (v0.3.5+). See docs/planning/v0.3.5-Design.md
-// and docs/planning/v0.4.0-Implementation-Plan.md (v0.4.0 additions below).
-// Every symbol below is `@public` — the consumer-facing (TensorJS) surface.
-// `MathTSEngine` is intentionally NOT re-exported here. It is reachable only
-// via the `universal-physics-tensor/numerical/mathts-engine` subpath. The
-// MathTS packages are required dependencies.
+// Numerical-contraction backend
+// Import `MathTSEngine` from `universal-physics-tensor/numerical/mathts-engine`.
+// The MathTS packages are required dependencies. See docs/archive/planning/v0.3.5-Design.md
+// and docs/archive/planning/v0.4.0-Implementation-Plan.md for the numerical contract.
 /** Numerical evaluation, the covariant eikonal integrator, the GL4 geodesic integrator, and the perihelion finder. */
 export {
   evaluateNumerical,
@@ -469,9 +445,9 @@ export type {
 } from './numerical/index.js';
 
 // ---------------------------------------------------------------------------
-// v0.8.0 — Composition graph (graph-lite Quantity/BridgeEdge/composeEdges
-// beside the catalog; see docs/planning/v0.8.0-Design.md). The operator is
-// `composeEdges`, NOT `compose` — `compose` is the v0.7 Cell factory above.
+// Composition graph and edge composition
+// Use `composeEdges` to chain relations. Use `compose` to populate a tensor
+// from cells. See docs/archive/planning/v0.8.0-Design.md for the graph contract.
 // ---------------------------------------------------------------------------
 export {
   composeEdges,
@@ -500,7 +476,7 @@ export { validityDomain } from './composition/index.js';
 /** A failed validity condition and the inputs it read, as `DomainViolationError.violations` lists them. */
 export type { DomainInput, DomainViolation } from './composition/index.js';
 
-// v0.8.0 — Bridge-membership criterion + negative catalog (G-2 / P-4)
+// Bridge membership and the negative catalog
 export { adjudicateBridgeEntry, adjudicateCatalog } from './bridges/membership.js';
 export { REJECTED_BRIDGE_ADJUDICATIONS, REJECTED_BRIDGE_IDS } from './bridges/rejected.js';
 export type { BridgeVerdict, CatalogAdjudicationReport } from './bridges/membership.js';
@@ -510,7 +486,7 @@ export type { RejectedBridgeAdjudication } from './bridges/rejected.js';
 
 // v0.28+ — Mercury perihelion → BE-52 real-data confrontation (established bridge)
 
-// v0.10.0 — Phase-D enumeration + uncertainty propagation (T3/T4)
+// Enumerating compositions and propagating uncertainty
 export {
   enumerateCompositions,
   REGISTERED_COMPOSITION_IDS,
@@ -522,9 +498,9 @@ export type {
   UncertaintyResult,
 } from './composition/index.js';
 
-// Identifiability classifier (structural over/exactly/under-determined
-// over the composition graph — Consequence 1 of the bridge-inference
-// epistemics note)
+// Structural identifiability
+// Classify a quantity as underdetermined, exactly determined or overdetermined
+// from a set of known inputs in the composition graph.
 /** The forward closure, the per-target classifier, the sweep, and the log-space rank over the monomial edges. */
 export {
   classifyIdentifiability,
@@ -540,8 +516,8 @@ export type {
   RankIdentifiability,
 } from './composition/index.js';
 
-// Retrodiction harness (the framework's own falsification benchmark —
-// Consequence 2 of the bridge-inference epistemics note)
+// Retrodiction
+// Hide a known value and compare predictions obtained through the remaining routes.
 export { retrodict, retrodictNode } from './composition/index.js';
 /** The retrodiction harness's result, prediction, refusal, report and option types. */
 export type {
@@ -554,8 +530,8 @@ export type {
   RetrodictionOptions,
 } from './composition/index.js';
 
-// Unified "explain this quantity" entry point over the three inference
-// primitives (identifiability + retrodiction + Buckingham-π)
+// Explaining a quantity
+// Combine identifiability, retrodiction and Buckingham π analysis.
 export { explainQuantity } from './composition/index.js';
 export type {
   DerivationExplanation,
@@ -563,14 +539,15 @@ export type {
   QuantityExplanation,
 } from './composition/index.js';
 
-// v0.12 — symbolic bridge composition (the Observable contract). Composes
-// bridges' symbolic ExprNode forms (not just numeric closures), dimensionally
-// validated and numerically evaluable.
+// Symbolic bridge composition
+// Compose the symbolic `ExprNode` representations at a shared observable
+// to obtain a dimensionally validated expression for numerical evaluation.
 export { composeSymbolic, SymbolicCompositionError, SymbolicEvalError } from './composition/index.js';
 export type { Observable, ComposeSymbolicOptions } from './composition/index.js';
 
-// Physics-map visualization — render the bipartite, clustered hypergraph
-// (quantities = nodes, equations = junctions) as Mermaid / Graphviz-DOT source.
+// Physics maps in Mermaid and Graphviz DOT
+// Render quantities as nodes and equations as junctions. Group connected
+// equations into clusters.
 export { buildVizModel, edgeToJunction } from './composition/index.js';
 export type {
   VizStatus,
@@ -580,12 +557,13 @@ export type {
   VizModel,
   VizFilterStats,
 } from './composition/index.js';
-// SVG rendering via the optional @viz-js/viz peer (separate module so the
-// graph-viz model stays pure/synchronous/dependency-free).
+// SVG rendering
+// Render the graph with the optional `@viz-js/viz` peer. Constructing the
+// graph itself does not require the renderer.
 export { renderDotToSvg, SvgRendererUnavailableError } from './composition/index.js';
 
-// User-equation injection — parse a free-form "TARGET = EXPR" and place it into
-// the map as a connected 'user' junction (with a "did you mean?" hint).
+// Adding a user equation to a map
+// Parse `TARGET = EXPR` and connect the equation to the quantities it uses.
 export {
   parseUserEquation,
   suggestQuantities,
@@ -598,20 +576,20 @@ export {
 export { resolveQuantityName } from './composition/index.js';
 export type { UserEquation, EquationLanding, EquationAnalysis, EquationHint } from './composition/index.js';
 
-// Phase 1 — string → dimensional ExprNode parser + single-unknown dimensional
-// inference (the front-end to the physics AST).
+// Parsing expressions and inferring one unknown dimension
 export { parsePhysics } from './numerical/formula-registry.js';
 export { FormulaDimensionError } from './numerical/formula-dimension.js';
 export type { ParsedPhysics } from './numerical/formula-dimension.js';
 export { inferUnknownDimension, substituteSymbolDim } from './dimensional/dimension-inference.js';
-// Dimension-adjacency review surface (name-divergent but same-dimension quantities).
+// Reviewing quantities with matching dimensions
+// A shared dimension alone cannot establish that two names denote the same observable.
 export { dimensionAdjacency } from './composition/index.js';
 export type { DimensionAdjacency } from './composition/index.js';
 
 
-// Buckingham-π enumerator (the principled primitive for the exactly-
-// determined case — build target 1 of the bridge-inference epistemics
-// note; FORM only, never the dimensionless constant)
+// Buckingham π groups
+// Dimensional analysis constrains the form of a relation. Its dimensionless
+// prefactor requires independent information.
 export {
   buckinghamPi,
   dimensionallyDetermines,
@@ -625,7 +603,7 @@ export type {
   DimensionalDeterminationResult,
 } from './dimensional/buckingham.js';
 
-// v0.11 — namespacing gate (Option D: name-collision rule + dispositions)
+// Source-name collisions and alias dispositions
 export {
   CompositionAliasError,
   SOURCE_ALIAS_DISPOSITIONS,
@@ -635,7 +613,7 @@ export type {
   DispositionRequired,
 } from './composition/compose-surface.js';
 
-// v0.11 — Klein-Gordon dispersion evaluator (G-7 closure, plane-wave sector)
+// Klein–Gordon dispersion for plane waves
 export {
   evaluateKGDispersionResidual,
   verifyKleinGordonPlaneWave,
@@ -648,12 +626,13 @@ export type {
 
 // v0.11 — BE-23 Planckian-dissipation data confrontation (2nd real-data check)
 
-// The composition graph is the relation projection of the catalog.
+// Catalog graph
+// Each edge represents a relation drawn from the bridge catalog.
 export { CATALOG_GRAPH } from './composition/index.js';
 
-// The standard-physics counterpart: the canonical L-layer projected into the
-// composition-graph edge vocabulary, so the discovery/analysis funnel can run
-// on textbook physics ALONE (bridges excluded). See `composition/canonical-graph`.
+// Canonical graph
+// Use the canonical graph to run the analysis on textbook equations alone.
+// See `composition/canonical-graph` for the projection into edges.
 export {
   CANONICAL_GRAPH,
   canonicalToEdges,
@@ -684,7 +663,7 @@ export type {
   CanonicalForms,
   FieldEquationNode,
 } from './canonical/canonical-equation.js';
-// Sub-project B — bridge↔canonical linkage (validate vs standard physics).
+// Comparing bridge equations with canonical equations
 // `normalForm` is the structural hash up to dimensionless factors;
 // `classifyLinkage`/`scanLinkages` recover/contain bridges against canonicals
 // with the F4 circularity guard (`restates-canonical` vs genuine `recovers`).
@@ -692,10 +671,9 @@ export { normalForm, structurallyEqual } from './canonical/normal-form.js';
 export { classifyLinkage, scanLinkages } from './canonical/linkage.js';
 export type { LinkageResult, RecoveryOutcome } from './canonical/linkage.js';
 
-// Adjudication ledger — human verdicts on discovery-funnel identification
-// hypotheses (review memory the funnel must not re-surface as fresh).
-// Precedent: SOURCE_ALIAS_DISPOSITIONS/AliasDisposition above is the repo's
-// other reviewable judgment registry, and is index-exported the same way.
+// Adjudication of proposed quantity identifications
+// Match candidates against recorded human verdicts so a reviewed identification
+// can be recognized when it recurs.
 export {
   candidateId,
   ADJUDICATIONS,
@@ -706,10 +684,9 @@ export type { AnnotatedCandidate } from './composition/adjudication.js';
 /** The adjudication ledger's verdict and record types, exported from their owner, the catalog file's types. */
 export type { AdjudicationVerdict, CatalogAdjudication } from './bridges/catalog-types.js';
 
-// Consequence propagation — the machine pre-classifier for the human
-// adjudication ledger. Annotates discovery candidates with the
-// entailed/novel-consequence/inconclusive signal; never mutates the
-// catalog/graph, never re-orders or re-scores.
+// Consequence propagation
+// Annotate a candidate as entailed, novel in consequence or inconclusive.
+// The annotation leaves the catalog, graph and ranking unchanged.
 export { annotateConsequences, classifyProposal } from './composition/consequence.js';
 export type {
   ConsequenceAnnotatedCandidate,
@@ -717,24 +694,23 @@ export type {
   ConsequenceEvidence,
 } from './composition/consequence.js';
 
-// Epistemic-grounding ledger (PI-instrument Phase 1). A pure, derived view over
-// a candidate's falsifier results: which gates passed vs abstained, plus the
-// honest no-mechanism/no-data ceiling. Annotation-only; changes no verdict.
+// Epistemic grounding
+// Inspect which falsifiers ran, which abstained and which premises lack evidence.
+// The ledger annotates the candidate without changing its verdict.
 export { describeGrounding } from './composition/grounding.js';
 export type { CandidateGrounding } from './composition/grounding.js';
 
-// Discovery funnel — vet link-candidate identifications against the inference
-// suite (Direction 2). rankDiscoveries is the entry point; VettedCandidate is
-// the output type. Required to feed annotateAdjudications from the public API.
+// Evaluating candidate identifications
+// Use `rankDiscoveries` to obtain the `VettedCandidate` records that
+// `annotateAdjudications` accepts.
 export { rankDiscoveries } from './composition/discovery.js';
 export type { VettedCandidate } from './composition/discovery.js';
 /** Records and operating points for downstream discovery checks. */
 export type { CandidateSubstitution, SubstitutionScenario } from './composition/candidate-substitution.js';
 
-// v0.33.0 — `upt confront` real-data confrontation subsystem: typed
-// observations + a normalized ConfrontationOutcome (discriminated on `kind`)
-// wrap the per-bridge confrontation modules (be-23/36/37/48/52) behind one
-// registry, plus deciding-measurement elasticity for value-kind entries.
+// Comparing predictions and observations
+// A typed observation and its prediction yield a `ConfrontationOutcome`.
+// Check `kind` before reading a residual or interpreting a bound.
 export {
   residualInSigma,
   combineInQuadrature,
@@ -753,12 +729,13 @@ export type {
   SourceRefs,
 } from './bridges/observations/types.js';
 
-// BE-53 — one-loop coefficient, and a confrontation only when the caller supplies both inputs.
+// BE-53 one-loop coefficient
+// The confrontation requires both the measurement table and the running procedure.
 export { oneLoopCoefficientStatement } from './bridges/coefficient-statement.js';
 export type { OneLoopCoefficientStatement, OneLoopCoefficientSign } from './bridges/coefficient-statement.js';
 
-// The confrontation registry: every committed confrontation of
-// `data/bridge-catalog.json`, the single lookup surface for `upt confront`.
+// Confrontation registry
+// Look up the comparisons in `data/bridge-catalog.json` that supply `upt confront`.
 export {
   CONFRONTATIONS,
   listConfrontations,
@@ -770,8 +747,9 @@ export {
 } from './bridges/confrontations.js';
 export type { ConfrontationEntry, RigorTier } from './bridges/confrontations.js';
 
-// Deciding-measurement elasticity — which input a value-kind confrontation's
-// prediction depends on most strongly (central-difference log-sensitivity).
+// Sensitivity to measured inputs
+// Estimate log sensitivities by central differences to find which input most
+// strongly affects a predicted value.
 export { decidingMeasurement } from './bridges/sensitivity.js';
 export type { Elasticity } from './bridges/sensitivity.js';
 

@@ -149,7 +149,7 @@ export const POSTER_DERIVATIONS: readonly Derivation[] = [
     [
       'autonomous model (no explicit time dependence)',
       'it defines NEITHER heat NOR work',
-      'it gives NO global energy in curved spacetime',
+      'it does not guarantee a global energy in curved spacetime',
     ],
   ),
 
@@ -164,6 +164,7 @@ export const POSTER_DERIVATIONS: readonly Derivation[] = [
     'slow motion',
     'near-stationary',
     'negligible Λ',
+    '∇²Φ = 4πGρ and a = −∇Φ',
     'THEN restriction to a point source',
   ]),
 

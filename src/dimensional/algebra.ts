@@ -84,8 +84,7 @@ export const EXPONENT_TOL = 1e-9;
  * Unrolled over the 7 bases (no iterator / dynamic-key access) and
  * short-circuiting — `equals` is on the hot path (every `add`/`subtract`, and
  * `format`'s named-dimension scan calls it per entry). Stays distinct from
- * `linkage.ts`'s exact `dimEqual`: this one is tolerant by design (the v0.20
- * fractional-power round-off fix), so they are NOT the same predicate.
+ * `linkage.ts`'s exact `dimEqual` to tolerate round-off in fractional powers.
  */
 export function equals(a: Dimension, b: Dimension): boolean {
   return (

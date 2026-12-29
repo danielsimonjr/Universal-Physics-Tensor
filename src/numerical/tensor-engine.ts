@@ -1,6 +1,6 @@
 /**
- * The TensorEngine contract. `MathTSEngine` implements it. See docs/planning/
- * v0.3.5-Design.md §3, §5.
+ * The TensorEngine contract implemented by `MathTSEngine`.
+ * See docs/archive/planning/v0.3.5-Design.md §3, §5.
  *
  * `EngineTensor` is an opaque handle; consumers operate on it only through
  * a TensorEngine. The lowering pass (lowering.ts) builds an `EinsumSpec`

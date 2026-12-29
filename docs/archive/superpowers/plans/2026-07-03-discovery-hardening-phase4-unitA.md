@@ -1,8 +1,6 @@
-> Archived 2026-12-28: completed (evidence: CHANGELOG.md `## [0.34.0]` — 2026-07-03).
+# Archived plan — Discovery-Hardening Phase 4 Unit A — Consequence Propagation
 
-# Discovery-Hardening Phase 4 Unit A (v0.34.0) — Consequence Propagation: Implementation Plan
-
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+Check the implementation against `tests/composition/consequence.test.ts`.
 
 **Goal:** Annotate each promising discovery candidate with a machine consequence signal — `entailed` (its derived consequence re-derives a canonical equation), `novel-consequence` (a valid consequence with no canonical match), or `inconclusive` (no monomial consequence derivable) — as a pre-classifier for the human adjudication ledger.
 
@@ -12,7 +10,7 @@
 
 ## Global Constraints
 
-- **Design authority:** `docs/superpowers/specs/2026-07-03-discovery-hardening-phase4-design.md` (r5 FINAL). Unit A only; Unit B deferred; `consequence-invalid` CUT (Task-0: contradictory=0, fires on nothing).
+- **Design authority:** `docs/archive/superpowers/specs/2026-07-03-discovery-hardening-phase4-design.md` (r5 FINAL). Unit A only; Unit B deferred; `consequence-invalid` CUT (Task-0: contradictory=0, fires on nothing).
 - **Plan-time correction of the design:** the design said "computed in `vetInContext`"; that is CIRCULAR (`deriveProposedBridges` → `rankDiscoveries`). The correct integration is a **post-pass annotation** exactly like `annotateAdjudications` (`AnnotatedCandidate = VettedCandidate & {adjudication?}`, `src/composition/adjudication.ts:159/178`). Consequence signals are a SEPARATE annotation layer — `VettedCandidate` and `vetInContext` are NOT modified.
 - **Annotation-only / firewall:** never mutates `BRIDGE_EQUATIONS`/`CANONICAL_GRAPH`; the underlying `ProposedBridge.status` stays `'unadjudicated'`; nothing is written to `ADJUDICATIONS` (human-authored); the annotation never re-orders or re-scores — it only attaches a field.
 - **Calibration benchmark UNCHANGED:** `tests/composition/discovery-calibration.test.ts` asserts counts on `rankDiscoveries` output (`VettedCandidate`), which this plan does not modify → it must pass byte-identical. Any `discover --json` golden that serializes candidates gains the additive `consequence` field and is re-pinned (intended).
@@ -55,7 +53,7 @@
 - Consumes: `VettedCandidate` (discovery.js), `ProposedBridge`/`deriveProposedBridges` (proposed-bridges.js), `normalForm` (normal-form.js), `CANONICAL_EQUATIONS` (registry.js).
 - Produces: `type ConsequenceSignal = 'entailed' | 'novel-consequence' | 'inconclusive'`; `interface ConsequenceEvidence { readonly target: string; readonly governing: readonly string[]; readonly derivedNormalForm: string; readonly canonicalMatch: string | null; readonly sourceEquationIds: readonly [string, string] }`; `type ConsequenceAnnotatedCandidate = VettedCandidate & { readonly consequence?: { readonly signal: ConsequenceSignal; readonly evidence: readonly ConsequenceEvidence[] } }`; `function annotateConsequences(candidates: readonly VettedCandidate[]): readonly ConsequenceAnnotatedCandidate[]`.
 
-- [ ] **Step 1: Write the failing test** (positive control, negative control, live pin)
+- **Step 1: Write the failing test** (positive control, negative control, live pin)
 
 ```ts
 // tests/composition/consequence.test.ts
@@ -143,12 +141,12 @@ describe('classifyProposal — same-target AND same-governing match (the r1-bug 
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- **Step 2: Run test to verify it fails**
 
 Run: `npx vitest run tests/composition/consequence.test.ts`
 Expected: FAIL — `src/composition/consequence.js` does not exist.
 
-- [ ] **Step 3: Write minimal implementation**
+- **Step 3: Write minimal implementation**
 
 ```ts
 // src/composition/consequence.ts
@@ -275,12 +273,12 @@ export function annotateConsequences(
 
 **Verify at implementation:** `CanonicalEquation.id` is confirmed (`readonly id: string`, e.g. 'CE-newton-gravitation'). Read `proposed-bridges.ts:158-185` to confirm `ProposedBridge` exposes `scalarAst`, `target`, `governing`, `derivedFrom.identification.{a,b}`, and `derivedFrom.sourceEquationIds` exactly as used above. The `fakeProposal as never` cast in the unit test is only to satisfy the `Pick<ProposedBridge,...>` param from a literal — keep the literal's field names matching the Pick (`target`, `governing`, `scalarAst`, `derivedFrom.sourceEquationIds`); if tsc accepts the literal without the cast, drop the cast.
 
-- [ ] **Step 4: Run test to verify it passes**
+- **Step 4: Run test to verify it passes**
 
 Run: `npx vitest run tests/composition/consequence.test.ts`
 Expected: PASS (live pins 0/1 catalog, 0/3 canonical; positive+negative controls). Then `npx tsc --noEmit && npx tsc -p tsconfig.tests.json --noEmit`.
 
-- [ ] **Step 5: Commit**
+- **Step 5: Commit**
 
 ```bash
 git add src/composition/consequence.ts tests/composition/consequence.test.ts
@@ -298,13 +296,13 @@ git commit -m "feat(discovery): consequence-propagation annotation (entailed/nov
 **Interfaces:**
 - Consumes: `annotateConsequences`, `ConsequenceAnnotatedCandidate` (Task 1) via `ctx.api`.
 
-- [ ] **Step 1: cli-api re-export** — add to `src/cli-api.ts` (near the discovery re-exports):
+- **Step 1: cli-api re-export** — add to `src/cli-api.ts` (near the discovery re-exports):
 ```ts
 export { annotateConsequences } from './composition/consequence.js';
 export type { ConsequenceAnnotatedCandidate, ConsequenceSignal, ConsequenceEvidence } from './composition/consequence.js';
 ```
 
-- [ ] **Step 2: Write the failing test** (discover surfaces the signal in text + json)
+- **Step 2: Write the failing test** (discover surfaces the signal in text + json)
 
 ```ts
 // add to tests/cli/upt-discover-opts.test.ts (mirror the existing runCli harness in that file)
@@ -325,14 +323,14 @@ it('discover --json carries the consequence field additively', async () => {
 ```
 (Read the file's existing harness + how `--json` result is shaped before writing — mirror it exactly.)
 
-- [ ] **Step 3: Wire it in** — in `discover.ts`, after `annotateAdjudications` produces `annotated`, run `api.annotateConsequences` over the SAME ranked list (compose the two annotation layers — both are `VettedCandidate & {...}` intersections, so apply consequence to the adjudication-annotated array; confirm the field merges). Add a text trailer per promising candidate showing `consequence.signal` (when present), and include `consequence` in the `--json` result objects. Do NOT re-order. The `--derive` path is unaffected (consequence, like adjudication, is skipped there).
+- **Step 3: Wire it in** — in `discover.ts`, after `annotateAdjudications` produces `annotated`, run `api.annotateConsequences` over the SAME ranked list (compose the two annotation layers — both are `VettedCandidate & {...}` intersections, so apply consequence to the adjudication-annotated array; confirm the field merges). Add a text trailer per promising candidate showing `consequence.signal` (when present), and include `consequence` in the `--json` result objects. Do NOT re-order. The `--derive` path is unaffected (consequence, like adjudication, is skipped there).
 
-- [ ] **Step 4: Run + re-pin goldens**
+- **Step 4: Run + re-pin goldens**
 
 Run: `npm run build && npx vitest run tests/cli/upt-discover-opts.test.ts`
 Then re-capture the discover golden(s) that now show the consequence line (rebuild dist FIRST — the Phase-3 lesson), register any new golden in BOTH `tests/cli/golden-cases.mjs` and the in-process list, and run `npx vitest run tests/cli/upt-golden.test.ts tests/cli/inprocess-golden.test.ts`. Both tsc gates clean.
 
-- [ ] **Step 5: Commit**
+- **Step 5: Commit**
 ```bash
 git add src/cli/commands/discover.ts src/cli-api.ts tests/cli/upt-discover-opts.test.ts tests/cli/golden* tests/cli/inprocess-golden.test.ts
 git commit -m "feat(cli): discover surfaces the consequence signal (text + --json)"
@@ -345,20 +343,20 @@ git commit -m "feat(cli): discover surfaces the consequence signal (text + --jso
 **Files:**
 - Modify: `src/index.ts`, `CHANGELOG.md`, `README.md`, `cli/README.md`, `todo.md`, `docs/architecture/`
 
-- [ ] **Step 1: Public exports** — add to `src/index.ts` (following the adjudication exports): `annotateConsequences` (value) and `ConsequenceAnnotatedCandidate`, `ConsequenceSignal`, `ConsequenceEvidence` (types). Update any public-surface snapshot/invariant test (grep `public-surface`, `public-tag`) — the whole-suite invariant fails otherwise (the Phase-1/3 lesson).
+- **Step 1: Public exports** — add to `src/index.ts` (following the adjudication exports): `annotateConsequences` (value) and `ConsequenceAnnotatedCandidate`, `ConsequenceSignal`, `ConsequenceEvidence` (types). Update any public-surface snapshot/invariant test (grep `public-surface`, `public-tag`) — the whole-suite invariant fails otherwise (the Phase-1/3 lesson).
 
-- [ ] **Step 2: Verify the calibration benchmark is UNCHANGED**
+- **Step 2: Verify the calibration benchmark is UNCHANGED**
 
 Run: `npx vitest run tests/composition/discovery-calibration.test.ts`
 Expected: PASS byte-identical (this plan never touched `rankDiscoveries`/`VettedCandidate` — the whole point of the annotation-layer design). If it moved, STOP — something leaked into the core funnel.
 
-- [ ] **Step 3: Docs** — `CHANGELOG.md` `## [Unreleased]` `### Added`: consequence-propagation annotation (entailed/novel/inconclusive), the machine pre-classifier for the ledger, annotation-only, Task-0 yield (0 entailed / 4 novel), Unit B deferred. `README.md`: note the discover consequence signal; refresh the suite count after the gate. `cli/README.md`: the `discover` consequence column + `--json` field. `todo.md`: check off Unit A; keep Unit B queued.
+- **Step 3: Docs** — `CHANGELOG.md` `## [Unreleased]` `### Added`: consequence-propagation annotation (entailed/novel/inconclusive), the machine pre-classifier for the ledger, annotation-only, Task-0 yield (0 entailed / 4 novel), Unit B deferred. `README.md`: note the discover consequence signal; refresh the suite count after the gate. `cli/README.md`: the `discover` consequence column + `--json` field. `todo.md`: check off Unit A; keep Unit B queued.
 
-- [ ] **Step 4: Regenerate dep graph** — `npm run docs:deps`; commit the regenerated `docs/architecture/` (wrap task); confirm cycles still 0+0.
+- **Step 4: Regenerate dep graph** — `npm run docs:deps`; commit the regenerated `docs/architecture/` (wrap task); confirm cycles still 0+0.
 
-- [ ] **Step 5: Release-gate** — `npm test` (full suite; expect green incl. the unchanged calibration benchmark), then `npm run build && npm run smoke`. Record the passing count for README.
+- **Step 5: Release-gate** — `npm test` (full suite; expect green incl. the unchanged calibration benchmark), then `npm run build && npm run smoke`. Record the passing count for README.
 
-- [ ] **Step 6: Commit**
+- **Step 6: Commit**
 ```bash
 git add src/index.ts CHANGELOG.md README.md cli/README.md todo.md docs/architecture/
 git commit -m "docs(discovery): public exports, CLI/README, CHANGELOG; dep-graph restamp"

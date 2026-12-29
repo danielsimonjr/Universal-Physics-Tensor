@@ -52,6 +52,8 @@ import {
 } from '../../src/atlas/oscillators/bridges-limits.js';
 import { boundPath, findPath } from '../../src/atlas/path-bound.js';
 import type { AtlasBridge } from '../../src/atlas/types.js';
+import { composePendulumPeriod, pendulumPeriodPilot } from '../../src/atlas/translation-registry.js';
+import { contextUnion } from '../../src/atlas/statement.js';
 import { rk4 } from './_ode.js';
 import type { Derivative } from './_ode.js';
 
@@ -332,5 +334,52 @@ describe('transported norm — bridges whose exact maps would need a declaration
         }),
       ]),
     );
+  });
+});
+
+
+describe('conditional period composition', () => {
+  it('maps the horizon onto the circuit clock and retains both domains and counterexamples', () => {
+    const result = composePendulumPeriod();
+    if (result.kind !== 'bound') throw new Error(result.detail);
+    expect(result.route).toEqual(['ab-pendulum-linear', 'ab-spring-lc']);
+    expect(result.bound).toEqual({ K: 1, delta: pendulumPeriodErrorAt({ theta0: 0.5 }) });
+    expect(result.domain).toContain('θ0 ≤ 0.5 rad');
+    expect(result.domain).toContain('x0, q0 nonzero');
+    expect(result.counterexamples.map(c => c.witness)).toEqual(['W7b', 'W2b']);
+    expect(result.horizon.maximum).toBeCloseTo(16 * Math.PI / Math.sqrt(2), 12);
+    expect(composePendulumPeriod({ ...pendulumPeriodPilot(), circuitTime: result.horizon.maximum }).kind)
+      .toBe('no-claim');
+  });
+
+  it('keeps missing premises unknown and checks the shared model independently of wording', () => {
+    const pilot = pendulumPeriodPilot();
+    const blank = { assumptions: ['no damping'], excludes: [] };
+    expect(composePendulumPeriod({ ...pilot, contexts: [blank] }).kind).toBe('unresolved');
+    const damped = { ...blank, oscillatorPredicates: [{ model: 'model-spring', lossless: false }] };
+    expect(contextUnion([...pilot.contexts, damped]).kind).toBe('no-union');
+    expect(composePendulumPeriod({ ...pilot, contexts: [...pilot.contexts, damped] }).kind).toBe('no-claim');
+    expect(composePendulumPeriod({ ...pilot, contexts: [...pilot.contexts, { ...blank, excludes: ['lossless'] }] }).kind)
+      .toBe('no-claim');
+  });
+
+  it('does not infer the turning-point release from lossless and unforced dynamics', () => {
+    const pilot = pendulumPeriodPilot();
+    const contexts = [{
+      assumptions: [], excludes: [],
+      oscillatorPredicates: ['model-spring', 'model-lc', 'model-pendulum']
+        .map(model => ({ model, lossless: true, unforced: true })),
+    }];
+    expect(composePendulumPeriod({ ...pilot, contexts }).kind).toBe('unresolved');
+  });
+
+  it('refuses wrong dictionaries, directions, unsupported norms and invalid domains', () => {
+    const pilot = pendulumPeriodPilot();
+    for (const change of [
+      { transformation: 'k ↔ C' }, { inverse: '' }, { fromModel: 'model-lc' },
+      { k: 5 }, { m: 0 }, { ell: -1 }, { g: 2 }, { norm: 'absolute period error' }, { theta0: 0.501 }, { theta0: 0 }, { L: 0 }, { q0: 0 },
+    ]) {
+      expect(composePendulumPeriod({ ...pilot, ...change }).kind, JSON.stringify(change)).toBe('no-claim');
+    }
   });
 });

@@ -78,7 +78,7 @@ export type ConfrontationIndependence =
 export interface ConfrontationDataHandling {
   readonly preprocessing: ConfrontationPreprocessing;
   readonly independence: ConfrontationIndependence;
-  /** The numeric comparison uses a reference value to encode a qualitative or aggregate source statement. */
+  /** A qualitative, aggregate or model-dependent comparison against a reference, with no compatibility verdict. */
   readonly comparisonBasis?: 'encoded-reference';
 }
 

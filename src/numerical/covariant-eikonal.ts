@@ -29,7 +29,7 @@
  *
  * @see tests/numerical/covariant-eikonal-real.test.ts (Task 12 [U])
  * @see tests/dimensional/covariant-derivative-preview.test.ts (Task 17 [U]/Task 11 [U])
- * @see docs/planning/v0.5.0-Implementation-Plan.md Task 12
+ * @see docs/archive/planning/v0.5.0-Implementation-Plan.md Task 12
  * @module numerical/covariant-eikonal
  * @public
  */

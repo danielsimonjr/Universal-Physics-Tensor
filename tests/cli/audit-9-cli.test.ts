@@ -1,5 +1,5 @@
 /**
- * The 9.0.0 audit, §6 CLI (docs/audit/2026-10-09-codebase-audit-9.0.0.md).
+ * The 9.0.0 audit, §6 CLI (docs/archive/audit/2026-10-09-codebase-audit-9.0.0.md).
  *
  * Each block is one audit item. Every test here was run RED on the tree the
  * audit measured before its fix landed; the commit messages quote the red

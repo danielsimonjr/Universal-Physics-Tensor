@@ -38,6 +38,15 @@ interface Plan {
 }
 
 function linesOf(outcome: ConfrontationOutcome): { confirm: string[]; falsify: string[] } {
+  if (outcome.comparisonBasis === 'encoded-reference' && outcome.kind === 'table') {
+    return {
+      confirm: [
+        `${outcome.rows.length} model-dependent inferences compared with a fixed reference, no compatibility decision.`,
+        ...outcome.rows.map(r => `${r.label}: inferred ${r.observed} ± ${r.sigma}, reference ${r.predicted} ${outcome.units}`),
+      ],
+      falsify: ['Specify an independent prediction, correlations and a decision criterion before testing the model.'],
+    };
+  }
   if (outcome.comparisonBasis === 'encoded-reference') {
     return {
       confirm: ['The source records a qualitative or aggregate comparison.'],

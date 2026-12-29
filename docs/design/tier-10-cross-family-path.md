@@ -1,9 +1,6 @@
 # Tier 10 — cross-family `upt path`
 
 Design for composing a route whose models are not all filed in one atlas family.
-The release slot is recorded in `todo.md`. This note is the design. Implementation
-of any milestone below follows approval of this note. Approval and what has
-landed are recorded outside this file.
 
 The composition table is not widened here. A silent cell stays silent. Widening
 one is a reviewed act of its own (`docs/planning/Atlas-Phase-1-Design.md` §2.2,
@@ -391,7 +388,9 @@ models actually visited.
 7. **Table.** The composition table is not widened. `approximation` then
    `analytic-continuation` stays a silent cell.
 
-## 12. Milestones
+## 12. Archived milestones
+
+Check the bound contract in `src/atlas/path-bound.ts` and the CLI behavior in `tests/cli/path.test.ts`.
 
 Each milestone is one code change. Later milestones assume the earlier ones.
 None of them edits the composition table.

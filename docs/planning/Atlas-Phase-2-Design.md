@@ -1,8 +1,5 @@
 # Atlas Phase 2 — design note (Sprint 2: regimes and error-carrying paths)
 
-**Status:** draft for Adam vet A2. Authorized by the Sprint 2 promotion in
-[`ACTIVE.md`](../../ACTIVE.md).
-
 **Goal.** Make *"at my operating point, which models are valid, and where does each stop"* a
 query, and make path error a computed bound rather than prose.
 
@@ -184,7 +181,7 @@ must:
 
 - No change to `status`, `EdgeConfidence`, or any existing confrontation value.
 - This sprint adds no new export on `src/index.ts`. Phase 6's API review
-  ([`Atlas-API-Review.md`](Atlas-API-Review.md)) later promotes Tier 1 as the `atlas` namespace
+  ([`Atlas-API-Review.md`](../archive/planning/Atlas-API-Review.md)) later promotes Tier 1 as the `atlas` namespace
   from `src/atlas/public.ts`, re-exported from `src/index.ts`.
 - Row and edge counts stay 55 / 41.
 - No migration of any `ValidityDomain` to a `Regime`.

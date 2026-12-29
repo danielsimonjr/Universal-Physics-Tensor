@@ -1,8 +1,6 @@
 /**
- * v0.4.0 connection-layer helpers (composite-formula builders that produce
- * trees of v0.3.0 AST nodes). The substantive new operator (∇_μ) is a
- * dedicated ExprNode kind defined in connection-validators.ts; this module
- * holds the Christoffel formula builder (a composite, like raise/lower).
+ * Build Christoffel symbols from metric expression trees.
+ * The covariant derivative has its own node in connection-validators.ts.
  *
  * Per docs/specification/Part-IX-Connection-Layer.md (Task 18) and
  * v0.4.0-Design.md §5.
@@ -22,10 +20,8 @@ import { freshLabel } from './fresh-label.js';
 /**
  * Christoffel symbol Γ^λ_μν = (1/2) g^λρ (∂_μ g_ρν + ∂_ν g_ρμ − ∂_ρ g_μν).
  *
- * Builds a composite tree of v0.3.0 nodes. The negation is encoded as binary
- * subtraction at the outer level: (∂_μ g_ρν + ∂_ν g_ρμ) − ∂_ρ g_μν.
- * Unary minus is NOT supported in v0.4.0 (validator special-cases '-' as
- * binary-only).
+ * Builds a composite expression using binary subtraction at the outer level
+ * (∂_μ g_ρν + ∂_ν g_ρμ) − ∂_ρ g_μν.
  *
  * The fresh dummy label ρ is generated via the deterministic freshLabel scheme
  * (Part-VIII §VIII.5 TENSOR-RULE raise-lower-fresh-label-deterministic):

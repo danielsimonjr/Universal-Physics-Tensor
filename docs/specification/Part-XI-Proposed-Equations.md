@@ -53,13 +53,13 @@ speculative bridge BE-18 and so appear only under `--source=both`.
 |---|---|---|---|---|
 | PE-1 | `ν = k_B · ln2 · T / h` | [frequency] | `erasure-energy ≡ photon-energy` | CE-landauer, CE-planck-einstein |
 | PE-2 | `T = v · g / (k_B · ln2)` | [temperature] | `dark-fermion-mass ≡ erasure-energy` | BE-18, CE-landauer |
-| PE-3 | `m = h · ν / c²` | [mass] | `photon-energy ≡ rest-energy` | CE-planck-einstein, CE-mass-energy |
+| PE-3 | `m = h · ν / c²` | [mass] | `photon-energy ≡ rest-energy` (equal energies in a chosen frame) | CE-planck-einstein, CE-mass-energy |
 | PE-4 | `m = v · g / c²` | [mass] | `dark-fermion-mass ≡ rest-energy` | BE-18, CE-mass-energy |
 | ~~PE-5~~ | ~~`T = b · H / c`~~ | ~~[temperature]~~ | ~~`peak-wavelength ≡ hubble-distance`~~ | ~~CE-hubble-distance, CE-wien~~ (no longer derived; see PE-5 below) |
 
 > **Adjudicated 2026-06-21 — 0 promoted.** Independent Adam (gemini-2.5-pro) + Eve
 > (o3) review (Part-VI §XXVII-B): PE-1/PE-2/PE-5 are **dimensional coincidences**
-> (reject), PE-4 is **trivial/definitional** (reject), PE-3 (`m=hν/c²`, the
+> (reject), PE-4 is **trivial/definitional** (reject), PE-3 (`ν=mc²/h`, the
 > Compton/de-Broglie frequency) is **recognized physics already entailed by the
 > L-layer** — real but redundant, *not* a new bridge. No catalog change; the firewall
 > holds. The proposals remain a documented review surface, not physics. Full record:
@@ -115,25 +115,35 @@ speculative bridge BE-18 and so appear only under `--source=both`.
   no mechanism; the `dark-fermion-mass` source is itself a `speculative` bridge.
   Pending §XXVII-B review.
 
-### PE-3 — mass–frequency (photon ≡ rest energy)
+### PE-3 — matching photon energy to rest energy
 
 - **Derived relation:** `m = h · ν / c²`  →  `mass = \frac{h \cdot nu}{c^{2}}`
 - **Dimensional signature:** `[mass]`
 - **Solved for:** `mass`. Free input: `nu`. Invertible (`ν = m c² / h`).
-- **Derivation:** Planck–Einstein `E = h ν` (`CE-planck-einstein`) and mass–energy
-  `E = m c²` (`CE-mass-energy`) are identified through `photon-energy ≡ rest-energy`;
-  eliminating the shared energy gives the mass whose rest energy equals a photon's
-  quantum, `m = h ν / c²`. Unlike most proposals this is a *recognised* physics
-  identity — the pair-production / inverse-Compton threshold `h ν = m c²` — which is
-  why it surfaces cleanly; it is still listed as machine-derived and unadjudicated.
+- **Derivation:** In a chosen frame, match the photon energy `E = h ν`
+  (`CE-planck-einstein`) to the rest energy `E = m c²` of a massive particle
+  (`CE-mass-energy`). Solving gives `m = h ν / c²`. The mass belongs to the
+  particle. The photon has zero invariant mass in every frame.
 - **Bridged regimes:** quantum ↔ mechanics (relativistic).
-- **Numeric illustration (NOT a prediction):** `h ν = m_e c²` at `ν ≈ 1.24 × 10²⁰ Hz`
-  (a 511 keV γ-ray) — the electron pair-production threshold.
-- **References (honest):** machine-derived; source equations `CE-planck-einstein`
-  (Planck 1900; Einstein 1905) and `CE-mass-energy` (Einstein 1905).
-- **Known issue:** `phenomenological-ansatz` — surfaced as a dimensional identity;
-  the *physical* threshold reading is standard, but the surfacer asserts no mechanism.
-  Pending §XXVII-B review.
+- **Numeric illustration (NOT a prediction):** For an electron, the Compton
+  frequency `ν = m_e c² / h ≈ 1.24 × 10²⁰ Hz` gives a photon energy of about
+  511 keV, equal to one electron's rest energy.
+- **Pair production:** A lone photon in vacuum cannot produce a free electron
+  and positron while conserving four-momentum. The photon has zero invariant
+  mass and the pair has invariant mass at least `2m_e`. In nuclear pair production
+  (`γ + N → e⁻ + e⁺ + N`), an initially stationary nucleus of mass `M` takes
+  recoil. For an unchanged nucleus, the threshold satisfies
+  `M²c⁴ + 2Mc² Eγ = (M + 2m_e)²c⁴`. Thus `Eγ = 2m_e c² (1 + m_e/M)`,
+  slightly above the heavy-nucleus approximation of 1.022 MeV.
+  See [IAEA, *Nuclear Medicine Physics*, §1.6.8, pp. 44–45](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1617web-1294055.pdf#page=69).
+- **Inverse Compton scattering:** Energetic electrons can transfer energy to
+  [low-energy photons](https://imagine.gsfc.nasa.gov/science/toolbox/xray_generation_el.html)
+  even when the incident photon energy in the [electron rest frame](https://asd.gsfc.nasa.gov/Volker.Beckmann/school/download/Longair_Radiation3.pdf)
+  is far below `m_e c²`. There is no universal onset at 511 keV.
+- **Known issue:** The machine-generated `phenomenological-ansatz` matches
+  energies without supplying a conversion mechanism. The [recorded review](../research/proposed-equations-adjudication.md)
+  recognized the relation as a consequence of the two source equations and
+  declined to promote it.
 
 ### PE-4 — dark-fermion rest-mass (dark-fermion ≡ rest energy)
 

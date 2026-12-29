@@ -141,7 +141,7 @@ All are **unproven**. No measurement was opened for any of them.
 
 No src changes. Awaiting owner review before any fix/PhysJS agents. No release, tag, publish, merge, per-equation module, catalog edit, or specification write-up was made. Bare `e` is the elementary charge and Euler's number is `exp(x)` throughout.
 
-## 7. Addendum, re-measured 2026-11-01
+## 7. Replication measurement (2026-11-01)
 
 The §2 search list is corrected above. The commands in this section were run again on published `universal-physics-tensor@8.0.0`, not on a clone. `npm view universal-physics-tensor version` that day printed `11.0.0`. The `@8.0.0` tarball's own `package.json` is still `8.0.0`.
 

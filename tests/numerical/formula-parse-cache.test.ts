@@ -88,8 +88,18 @@ describe('formula parse cache', () => {
     expect(g.evaluate({ x: 9 })).toBe(3);
   });
 
+  it('reuses a single MathTS lookup for call and quantity occurrences across formulas', () => {
+    const { mod, parseCalls } = countingModule();
+    const parser = createMathtsFormulaParser(mod);
+    expect(parser.parse('gamma(5)').evaluate({})).toBe(24);
+    const quantity = parser.parse('gamma + gamma');
+    expect(quantity.variables).toEqual(['gamma']);
+    expect(quantity.evaluate({ gamma: 1.4 })).toBe(2.8);
+    expect(parseCalls.filter((expr) => expr === 'gamma')).toHaveLength(1);
+  });
+
   it('the cache stays bounded: re-parsing evicted entries recompiles instead of growing', () => {
-    const { mod, compileExprCalls } = countingModule();
+    const { mod, compileExprCalls, parseCalls } = countingModule();
     const parser = createMathtsFormulaParser(mod);
     const filler = (i: number) => `x${i}+1`;
     for (let i = 0; i < MAX_FORMULA_CACHE_ENTRIES + 100; i++) {
@@ -100,11 +110,17 @@ describe('formula parse cache', () => {
     // The oldest 100 were evicted: re-parsing them recompiles...
     for (let i = 0; i < 100; i++) parser.parse(filler(i));
     expect(compileExprCalls.length).toBe(MAX_FORMULA_CACHE_ENTRIES + 200);
+    // The symbol cache must also evict old names. A new expression using a
+    // recent name still reuses its classification.
+    expect(parseCalls.filter((expr) => expr === 'x0')).toHaveLength(2);
     // ...while the newest 100 are still cached (no recompile for them).
     for (let i = MAX_FORMULA_CACHE_ENTRIES; i < MAX_FORMULA_CACHE_ENTRIES + 100; i++) {
       parser.parse(filler(i));
     }
     expect(compileExprCalls.length).toBe(MAX_FORMULA_CACHE_ENTRIES + 200);
+    const recent = 'x' + MAX_FORMULA_CACHE_ENTRIES;
+    expect(parser.parse(recent + '+2').variables).toEqual([recent]);
+    expect(parseCalls.filter((expr) => expr === recent)).toHaveLength(1);
   });
 
   it('a parse-time error is never cached: every attempt re-parses, so no negative cache entry forms', () => {

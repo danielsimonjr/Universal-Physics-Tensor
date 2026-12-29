@@ -1,5 +1,5 @@
 /**
- * Per-kind validation for v0.4.0 connection-layer AST nodes.
+ * Per-kind validation for connection-layer AST nodes.
  *
  * Mirrors the pattern of `metric-validators.ts`: each validator is a pure
  * function returning a local `{dim, freeIndices, role?}` carrier that

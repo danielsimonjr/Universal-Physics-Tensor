@@ -143,7 +143,7 @@ export const COMPOSITION_TABLE: Readonly<
 
 /**
  * The relation a chain of two bridges asserts, or `'no-composite-claim'` when
- * this sprint declines to assert one. A table lookup — no rules, no inference.
+ * the composition table makes no assertion for that pair.
  *
  * @public
  */

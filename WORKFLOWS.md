@@ -64,7 +64,28 @@ count of the old file.
 - **Pre-execution verification gates**: before each TDD cycle, read the source and run the
   prerequisites.
 - **Review tier:** design, plan and physics-correctness checks go to the Adam+Eve adversarial pair.
-  The model mapping and invocation conventions live in `todo.md` §Conventions.
+  The model mapping and invocation conventions live in `docs/archive/todo.md` §Conventions.
+
+## Checking documentation changes
+
+CI examines the complete Git diff on pull requests and pushes to `master`. A nonempty
+diff confined to `docs/` invokes the [documentation fast track](.github/workflows/docs-only.yml).
+It checks local links and headings, archive integrity, specification references, executable
+examples, API declarations and research fixtures. `docs-fresh` still checks generated
+references. The required `test` and `quality` jobs report the result of the focused suite.
+
+Changes outside `docs/`, including either side of a rename, keep the full CI path. Empty
+diffs, missing bases, scheduled runs and manual runs of the main workflow also use that path.
+The documentation workflow can be run independently from Actions. The local pre-push check
+still exercises the full suite.
+
+## Checking the verification pilot
+
+1. Build with `bun run build`. Read `node bin/upt.mjs atlas --verification` and its `--json` output alongside the [pilot review](docs/planning/Unproven-Bridges-Lean-Feasibility.md). The queue respects prerequisites and blockers, then prefers mature results, wider downstream reuse and lower effort. For otherwise equal work, review the risk of an unsupported physical identification first (`identification`), then of extending a result beyond its hypotheses (`scope`), then a routine check of a known mapping (`replay`). This order allocates review attention. It carries no evidentiary weight. Ready means the result can be checked. The definition status compares the row and its ancestors with the last review. It cannot establish that the Lean build ran.
+2. Run `node bin/upt.mjs atlas IC-erasure-energy--photon-energy--nu --lean-target`. Check the SI dictionary and every hypothesis against the source laws. The test in `tests/atlas/proof-target.test.ts` compares the example with the one built inside `lean/Landauer.lean`. Keep the energy identification explicit. The proposal remains outside the manifest.
+3. After changes, have separate reviewers check the Lean statement, physical interpretation, controls and dependent claims. Revisit every stale row. Only after review, copy each reviewed row’s `version` from the JSON into `PILOT_REVIEW.versions` in `src/atlas/physjs-reviewed.ts`. Use `bun scripts/lean-index.ts --review-inputs` on the reviewed **commit** for `PILOT_REVIEW.inputs` and commit the pins. The input hash covers the full source tree conservatively except the pin file itself, plus the workflow, Lean sources, dependencies, catalog, proposal snapshot, review document and verifier. A source edit can require a new review even when the serialized queue is unchanged.
+4. With an authenticated GitHub CLI and a clean checkout, fetch the audited revision with `git fetch origin master`. Select a successful CI push, scheduled run or manual run on master. Run `bun scripts/lean-index.ts --verify-run=RUN_ID` with its numeric Actions id. The index check and the **Build and axiom audit** step of the matching attempt must pass. An earlier run is usable only if every Lean input is identical. If the step was skipped, use an executed matching run or dispatch CI on master.
+5. Cite the receipt’s review revision, audit URL and statements with their hypotheses. It covers those Lean declarations only. The physical review and open mechanisms are separate. These controls are development examples and give no benchmark score.
 
 ## Adding or changing a Lean `formalRef` (`lean4-physjs`)
 

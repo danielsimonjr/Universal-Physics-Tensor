@@ -1,90 +1,17 @@
-# Phase 4 formalRef scoping
+# Searching formal libraries for atlas bridge statements
 
-> **Status as of 2026-10-02.** This file keeps the counts, names, and pins it was written with. The live split is [`NOTES.md`](../../NOTES.md): ten atlas bridges and fourteen catalog ids (be-12, 16, 21, 27, 33, 37, 40, 43, 50, 54, 55, 59, 60, 63) are Lean kind `bridge` at PhysJS `2e09357f9674bc60b60b378155a1623c27dc7b04`. `formally-proved` means that kind only. BE-13's catalog name is Einstein trace reduction. The gap list is [`docs/planning/Bridge-Gap-Inference.md`](../planning/Bridge-Gap-Inference.md). §4.3's sentence that no Lean proof has been written in this fleet is that day's size-class estimate; the rank-1 atlas rows now have PhysJS theorems, and the search tables stay as the 2026-09-24 record.
+The 2026-09-24 search compared 20 textbook relations with the libraries and revisions in §3.
+It asked whether an existing theorem justified the **transformation** recorded by a bridge.
+One pendulum theorem qualified. The fixed-time central limit theorem and the converse of the
+wave-equation claim gave partial matches. The search found no other qualifying statements.
 
-A scoping report, not code. It answers five questions from Mothership (2026-09-24) about the Phase 4
-exit criterion "≥ 5 with a reviewed `formalRef`". The count is ~~1~~ ~~six~~ ~~ten~~ the split in
-`NOTES.md`. "The count is 1" is the 2026-09-24 measurement. Every statement below names its
-source. Measurements carry their commit and date.
+This is a result about the search sample. For proofs written for the atlas itself, consult the
+[Lean sources](../../lean/), [declaration manifest](../../formal/lean/manifest.json) and
+[review procedure](../../WORKFLOWS.md#checking-the-verification-pilot).
+The catalog also contains original proposals. The absence of a formal counterpart neither
+validates nor refutes a proposal.
 
-## Owner decision
-
-The owner DEFERRED this criterion on 2026-09-24 (pre-registration Amendment 10). It no longer blocks
-DONE. Mothership relayed both statements verbatim:
-
-- 15:02 CDT: "I feel that UPT is burning a lot of tokens for a long time on citations we can resolve
-  another time. We're not trying to turn this project in a paper right now. It's mainly an
-  exploration project."
-- 15:16 CDT: "UPT won't find many citations for the bridge equations. They are my own products, with
-  help from agents like you. While the formulas and equations are mathematically consistent, we need
-  to vet them against established physics. That is the point of the expiration project and the
-  honest disclaimer in the README." ("expiration" is the owner's typo for "exploration".)
-
-**The absence of external counterparts is the expected result, not a gap.** Two reasons apply, to
-two different sets:
-
-- **The catalog bridge equations (BE-11 to BE-65)** are the owner's own work. No external source is
-  expected for them. The project exists to vet them against established physics. The README says
-  so: "NOT peer-reviewed theoretical physics (yet)" (line 37), and its closing disclaimer (line 365).
-- **The 20 atlas bridges in this report** are textbook relations, and all 20 cite the literature.
-  Formal libraries hold almost no physics PDEs: Mathlib's own index lists the heat, wave and Laplace
-  equations as not formalized (§3). So no checked statement was expected for them either.
-
-The routes in §4.5 stay as a record. ~~None of them is scheduled.~~ The schedule is
-[`docs/design/roadmap-lean-proven-bridges.md`](../design/roadmap-lean-proven-bridges.md).
-See the correction below. The 2026-09-24 deferral is unchanged: this criterion does not block DONE.
-
-## Answer in brief
-
-1. **The one reviewed reference** is `ab-pendulum-linear` →
-   Physlib `ClassicalMechanics.SimplePendulum.linearizedEquationOfMotion_iff`, fidelity
-   `sanity-lemmas`.
-2. **"The proofs need PhysJS" does not conflict with the ROADMAP definition.** A `formalRef` points
-   at an external checked statement. No library searched holds such a statement for the other 19
-   bridges, so somebody must write the proofs. The ROADMAP puts proofs out of tree, and PhysJS is
-   the out-of-tree repository made for them. PhysJS does not block a Physlib reference. The absence
-   of a Physlib statement blocks it. ~~PhysJS itself is an empty, private scaffold, held by the owner's
-   standing no-build instruction.~~ At the 2026-09-24 read it was a private scaffold with no Lean
-   project. The no-build hold recorded in §2 is superseded for planning; see the correction below.
-   The privacy measurement is not superseded: this report still has not read the repository.
-3. **Per bridge:** no library searched holds a statement that meets the S4.6 standard for any of
-   the other 19 bridges. The search covered Physlib, Mathlib, Coq/Coquelicot, Isabelle, HOL Light,
-   HOL4 and Mizar. Two bridges have partial counterparts. Neither qualifies (§3).
-4. **Candidates:** 0 in existing libraries. 2 bridges with partial counterparts:
-   - `ab-walk-diffusion`: the fixed-time central limit theorem, in Mathlib, Isabelle and HOL Light;
-   - `ab-wave-dalembert`: the converse direction, in Physlib and in Coq.
-
-   5 bridges could get short PhysJS lemmas that certify `bound.delta` (§4). The inequality
-   itself uses Mathlib. The lake project still requires Physlib. See the correction below.
-5. **Fewer than 4 candidates exist in existing libraries.** The criterion cannot close from
-   existing libraries. It closes through the PhysJS proofs in route A, or an owner amendment.
-   ~~or an upstream contribution to Physlib.~~ An upstream patch is not a substitute (the
-   correction that follows).
-
-## Correction (2026-09-30)
-
-Daniel assigned the Lean 4 project and its CI to PhysJS, and made PhysLean a firm
-dependency beside Mathlib. Struck sentences above are the claims this replaces. The
-search tables below are unchanged.
-
-- The proofs are scheduled. Route A is milestone 1 of the roadmap. The deferral still
-  means the old exit does not block DONE.
-- The no-build hold in §2 reached this report only as a Mothership relay. It is
-  superseded for planning. This report does not claim PhysJS has since gained a Lean
-  project: the 2026-09-24 tree is still the last tree it read.
-- Route B is not a substitute for PhysJS. PhysJS requires Mathlib and the Physlib
-  package (the library Daniel calls PhysLean; `leanprover-community/physlib`), both as
-  direct requires. An upstream patch may still be offered. It does not replace that
-  project. The standing statement is `MEMORY.md`.
-- ~~Publishing PhysJS is still the open decision in §4.4. Route A's phrase "make PhysJS
-  public" is not decided by the schedule.~~ PhysJS is public. The GitHub API reports
-  `private: false`. The privacy row in §2 remains the 2026-09-24 reading.
-- §4.3 rank 1 is an inequality on the reals. "Mathlib only" describes that inequality.
-  The lake project requires Physlib anyway.
-- §4.4 said "4 rank-1 references." The rank-1 row is five bridges. Five new references
-  take the reviewed count from 1 to 6.
-
-## 1. The existing reviewed formalRef
+## 1. The reviewed pendulum reference
 
 | Field | Value |
 |---|---|
@@ -95,82 +22,32 @@ search tables below are unchanged.
 | `axioms` | `propext`, `Classical.choice`, `Quot.sound`, measured with `#print axioms` on a local build. A `sorry` control printed `sorryAx` |
 | `fidelity` | `sanity-lemmas` |
 
-**The fidelity method.** `tests/atlas/formal-sanity.test.ts` (7 tests) instantiates each quoted
+**The fidelity method.** `tests/atlas/formal-sanity.test.ts` instantiates each quoted
 Lean statement on a known pendulum (m = 0.3 kg, g = 9.81 m/s², ℓ = 1.2 m). It checks that the
 record asserts the same thing there: mass mℓ², spring constant mgℓ, so ω0² = g/ℓ.
 
 **The reference certifies the TRANSFORMATION, not `bound.delta`.** Physlib's period results concern
-`periodFormula`, and Physlib's own TODO has not yet tied `periodFormula` to the motion. The gate
+`periodFormula`, and the inspected Physlib revision did not tie `periodFormula` to the motion. The gate
 `bun run atlas:formal-gate` re-measures the axioms (`tools/formalref-axiom-gate/`,
 `formal/physlib/`).
 
-## 2. The reconciliation: what "the proofs need PhysJS" means
+## 2. How to interpret a formal reference
 
-### The two statements
+The library supplies a statement and its proof. A reviewer still has to compare its hypotheses,
+conclusion and scope to the physical claim. For instance, a bound on a dispersion relation and
+a proof that a plane wave solves a PDE answer separate questions. A review should identify
+which of those steps is being certified. See the [design rationale](../design/roadmap-lean-proven-bridges.md).
 
-- **ROADMAP deliverable (lines 385–387):** a `formalRef` points at an EXTERNAL checked statement
-  (`system`, `statement`, `version`, `axioms`, `fidelity`), with fidelity other than `unreviewed`.
-  The proof lives out of tree. The decision at line 138 adds "no proof assistant in-tree".
-- **ROADMAP §7 row (line 510):** "Reviewed `formalRef` is 1 of 5 (open; the proofs need PhysJS)".
-
-### Why they agree
-
-The definition says where a proof lives. The definition does not say who writes the proof. For the pendulum,
-Physlib already had the proof. For the other 19 bridges, no library has one (§3), so a reference
-needs a proof that somebody writes first. The definition sends that proof out of tree, and PhysJS
-is the out-of-tree repository made for it. "Needs PhysJS" is therefore short for "needs new proofs,
-and the agreed place for new proofs is PhysJS".
-
-**PhysJS does not block Lean 4 or Physlib references.** A Physlib reference needs no PhysJS. The
-blocker is that Physlib has no statement to point at.
-
-### What PhysJS is
-
-Read with `gh api` on 2026-09-24:
-
-| Fact | Value |
-|---|---|
-| Repository | `danielsimonjr/PhysJS`, **PRIVATE**, default branch `main` |
-| Created | 2026-09-22 20:12 UTC. Two commits (`59272356`, `84528167`, last 20:43 UTC) |
-| Content | `README.md`, `CHANGELOG.md`, `LICENSE` (MIT), `.gitignore`. No Lean project. No proofs |
-| Its README's target list | spring ↔ LC via ω²; the damped ζ² map; the Stokes–Einstein substitution; Klein–Gordon dispersion limits; d'Alembert in the missing direction |
-| Its README's own ceiling | "algebra-level lemmas and the ceiling is modest" |
-| Its CHANGELOG | "deliberately empty of content until the UPT session … adds them" |
-
-### Why it is held
-
-Mothership relayed the hold to this session on 2026-09-22, in two messages. At 21:40 UTC, a relay
-named "a standing no-build instruction from the owner". At 21:42 UTC, the next relay said that the
-instruction "is about PhysJS and ComputeJS", and: "STILL HELD: PhysJS, by the owner's standing
-instruction". **This session has not seen the owner's own words.** The hold reaches this report only
-through Mothership. The PhysJS CHANGELOG (last commit 20:43 UTC) is older than those relays and
-expects the UPT session to add the proofs. ~~The hold supersedes that.~~ That sentence is
-superseded for planning (correction at the top). The relay record stays.
-
-### Three facts that any PhysJS route must face
-
-1. **PhysJS is private. UPT is public and on npm** (0.45.2). A `formalRef.version` that points into
-   a private repository is a statement that no reader of the published record can check. Publishing PhysJS is
-   outward-facing, so the decision is the owner's.
-2. **The axiom gate checks only `system: 'lean4-physlib'`** (`tools/formalref-axiom-gate/gate.ts:117`).
-   A PhysJS or Mathlib reference is `system: 'other'`, and the gate skips it. Such a reference is
-   ungated until the gate learns a second checkout. The `FormalRef.system` union
-   (`src/atlas/types.ts`) has no PhysJS or Mathlib value.
-3. **Lean checks the proof, not the match.** The same fleet that wrote the
-   bridge would write the PhysJS proof. Lean proves that the Lean statement is true. Lean does not prove that the Lean
-   statement says what the bridge says. The fidelity review carries all of that load (§4.1).
-
-### A second route
-
-~~Contribute the missing statements upstream to Physlib. The reference is then
-`system: 'lean4-physlib'`, and the existing gate applies with no change.~~ An upstream
-patch may still be offered. It is not a substitute for the PhysJS project (correction
-at the top). A pull request to a third-party repository is outward-facing, so the
-decision is the owner's. Physlib's review time is unknown.
+The source for the search question is the owner decision of 2026-09-24
+([Amendment 10](atlas-benchmark-preregistration.md)). It deferred the five-reference criterion.
+The [original report and corrections](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/5948bc282eccc357a2576f8b346c8a3f997cd9b4/docs/research/phase-4-formalref-scoping.md)
+preserve the decision verbatim, the secondhand 2026-09-22 relay, the 2026-09-24 repository
+inspection and the 2026-09-30 correction to the PhysJS assumptions. The search results
+depend on library revisions, independent of where subsequent proofs are maintained.
 
 ## 3. Per-bridge search
 
-### Where I looked
+### Sources and method
 
 | Library | Version | Method |
 |---|---|---|
@@ -192,7 +69,7 @@ which means not formalized. `docs/1000.yaml` lists Donsker's theorem with no dec
 
 ### 3.1 The table
 
-"None" means that no statement exists in that library at the versions above. The Other column comes
+"None" means the search found no matching statement at the versions above. The Other column comes
 from §3.3.
 
 | Bridge | Claim | Physlib | Mathlib | Other | Result |
@@ -283,7 +160,7 @@ each is "related only".
 |---|---|---|
 | `two-formalizers` | "two people formalized it independently and agreed" | **No.** One maintainer, no independent human reviewers (owner, 2026-09-23). It becomes available only if an amendment lets model instances count, and then it must be reported as MODEL agreement, as Amendment 6 did for κ |
 | `back-translation` | "a reviewer who had not seen the source translated the formal statement back to prose and it matched" | **Only as a MODEL review.** An isolated instance that has not seen the atlas translates the Lean statement to prose, and a second isolated instance compares that prose with the bridge. `scripts/atlas-benchmark-models.mjs` already launches isolated instances. It must be disclosed as a model review (the Amendment 6 and 7 precedent) |
-| `sanity-lemmas` | "the statement was instantiated on known cases in `tests/atlas/formal-sanity.test.ts`" | **Yes, now.** The pendulum reference uses it |
+| `sanity-lemmas` | "the statement was instantiated on known cases in `tests/atlas/formal-sanity.test.ts`" | **Yes.** The pendulum reference uses it |
 
 ### 4.2 The two partial counterparts in existing libraries
 
@@ -316,17 +193,14 @@ the other direction: a d'Alembert-type formula solves the wave equation. The bri
 solution has d'Alembert form. The Coq file also leaves its source-term part `Admitted`. S4.6
 recorded NO, and nothing found since changes that.
 
-### 4.3 PhysJS candidates
+### 4.3 Candidate statements by scope
 
-The planning hold is lifted; see the correction at the top. The table is the one
-written when the hold was still recorded.
-
-These statements need new proofs. Each row names what the proof would certify, because a true
-lemma about the wrong claim adds nothing.
+These were the candidate shapes evaluated in the study. The size estimates describe the
+assumptions behind the comparison. For implemented statements, use the manifest linked above.
 
 | Rank | Bridge(s) | Lean statement shape | Certifies | Size |
 |---|---|---|---|---|
-| 1 | `ab-kg-schrodinger`, `ab-klein-gordon-wave`, `ab-stiff-string`, `ab-telegraph-diffusion`, `ab-telegraph-wave` | Each record's error function has a closed form, for example (√(1 + x²) − 1)/(√(1 + x²) + 1) for KG → Schrödinger. The lemma: the function is monotone on the regime, and its value at the edge equals `delta`. The inequality uses Mathlib (`Real.sqrt`). The lake project still requires Physlib | **`bound.delta` exactly**, at the level of the dispersion relation. This is more than the pendulum reference certifies. It does not derive the dispersion relation from the PDE | S, each |
+| 1 | `ab-kg-schrodinger`, `ab-klein-gordon-wave`, `ab-stiff-string`, `ab-telegraph-diffusion`, `ab-telegraph-wave` | Each record's error function has a closed form, for example (√(1 + x²) − 1)/(√(1 + x²) + 1) for KG → Schrödinger. The lemma: the function is monotone on the regime, and its value at the edge equals `delta`. The inequality uses Mathlib (`Real.sqrt`). The Lake project also requires Physlib | **`bound.delta` exactly**, at the level of the dispersion relation. This is more than the pendulum reference certifies. It does not derive the dispersion relation from the PDE | S, each |
 | 1a | the same five | Add: a plane wave solves the PDE if and only if ω(k) obeys the dispersion relation | the transformation, from the PDE | M, each |
 | 2 | `ab-kg-oscillator` | A spatially uniform solution of u_tt = c²u_xx − ω₀²u solves Physlib's `HarmonicOscillator.EquationOfMotion` with ω = ω₀ | the restriction, in Physlib's own terms | M |
 | 3 | `ab-spring-lc`, `ab-damped-rlc` | The time rescaling maps a solution of one oscillator to a solution of the other. Physlib's `(Damped)HarmonicOscillator` states both sides, with the LC circuit as an oscillator with m ↦ L, k ↦ 1/C | the dictionary. The circuit reading stays UPT's claim, because Physlib has no circuit | M |
@@ -340,56 +214,16 @@ and per-bridge person-hours are NOT MEASURED (Amendment 6). S is a real-number i
 about 80–250 lines. L is a PDE change of variables with integration, about 250–600 lines. Each
 range can be wrong by a factor of 3.
 
-### 4.4 Cost estimate for the best candidates
+### 4.4 Calibration of size estimates
 
-**Measured parts:**
+The toolchain install, clone, Mathlib cache and build of the probed modules took 9 min 11 s
+(2026-09-22, `physlib-build.log`). One axiom probe took 211 s against that checkout
+(2026-09-24). The original report links the estimates to these measurements. The rank-1
+group comprises five separate dispersion inequalities, each requiring its own fidelity check.
 
-- Toolchain install, clone, Mathlib cache and build of the probed modules: 9 min 11 s
-  (2026-09-22, `physlib-build.log`).
-- One axiom probe against the built checkout: 211 s (2026-09-24).
-- The existing sanity-lemma test: 100 lines. The axiom gate: 306 lines.
+### 4.5 Limits of the result
 
-**Estimated per candidate, for the rank-1 group (S):**
-
-| Step | Estimate |
-|---|---|
-| Lean lemma in PhysJS, with CI | 1–3 agent-hours |
-| Sanity-lemma test in `formal-sanity.test.ts`: instantiate on 2–3 known cases, plus a negative control that must FAIL | 0.5–1 agent-hour |
-| Model back-translation (optional, a second fidelity route): two isolated instances | under USD 1 of model cost. Basis: USD 0.15 per authored benchmark item (NOTES.md) |
-| `formalRef` record and review | 0.5 agent-hour |
-
-**One-time costs:**
-
-- Lake project scaffolding in PhysJS, pinned to Physlib `5ad56e24` or later: 1–2 agent-hours.
-- Gate extension so that a PhysJS reference is re-measured and not skipped: 2–4 agent-hours.
-  Otherwise every new reference is ungated.
-- An owner decision on PhysJS visibility, because no reader can check a private proof.
-
-~~Total for 4 rank-1 references: about 10–25 agent-hours plus the owner decisions.~~
-**Total for the five rank-1 bridges: about 10–25 agent-hours plus the owner decisions.**
-The row is five bridges, so five references take the reviewed count from 1 to 6. Four
-would meet a count of five only by adding the pendulum reference that already exists.
-This is an estimate. The first proof should be timed, so that the rest are costed from
-a measurement.
-
-### 4.5 A plain statement
-
-**Existing libraries hold 0 new qualifying candidates. Two bridges have partial counterparts.** The
-criterion "≥ 5 with a reviewed `formalRef`" cannot close from existing libraries. The criterion can
-close through one of these:
-
-- **A.** Write the rank-1 lemmas in PhysJS. The five dispersion bridges alone take the count
-  from 1 to 6. ~~Lift the PhysJS hold and make PhysJS public.~~ The hold is lifted for
-  planning (correction at the top). Making the repository public is still open (§4.4).
-- **B.** ~~Contribute upstream to Physlib. The same lemmas become `lean4-physlib` references under
-  the existing gate.~~ An upstream patch may still be offered. It is not a substitute for the
-  PhysJS project (correction at the top).
-- **C.** An owner amendment to the criterion. The numbers for it:
-  - 1 of 5 reviewed;
-  - 0 further counterparts in Physlib (`5ad56e24` and `1c81053a`), Mathlib (`bd6c1abe`) or the
-    other systems in §3.3;
-  - 2 partial counterparts.
-
-~~A, B and C are the owner's decisions: A and B are outward-facing, and C changes a pre-set criterion.~~
-Route A is scheduled (correction at the top). Publishing PhysJS, an upstream patch, and an
-amendment to the criterion stay owner decisions.
+Of the five references required by the study criterion, the library search supplied one.
+Counting the two partial matches as full transformations would still fall short and would
+overstate their scope. The other transformations require additional work or evidence beyond
+the sources searched here. This conclusion does not constrain subsequent formalizations.

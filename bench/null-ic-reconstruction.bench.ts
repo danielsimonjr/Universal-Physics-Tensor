@@ -21,7 +21,7 @@
  *
  * @see src/numerical/null-ic.ts  (reconstructNullPr — production code)
  * @see src/numerical/covariant-eikonal.ts (calling site pre-extraction)
- * @see docs/architecture/archive/pc-1.5-shapiro-residual-floor.md
+ * @see docs/archive/architecture/pc-1.5-shapiro-residual-floor.md
  */
 import { describe, test } from 'vitest';
 import { schwarzschildGInverseFn, schwarzschildRs } from '../tests/fixtures/schwarzschild.js';

@@ -1,6 +1,5 @@
 /**
- * Phase-D novel-candidate enumeration (v0.10.0 T3 — Part-IX §6's
- * "novel candidate generated for physicist review").
+ * Enumerate candidate compositions for review under Part IX §6.
  *
  * Enumerates every ordered pair of edges that `composeEdges` accepts
  * (junction by name or registered identification; exact dimension
@@ -43,7 +42,7 @@ export interface CompositionCandidate {
 /**
  * A pair that is junction- and dimension-compatible but whose composed
  * sources would collide on a quantity name without a recorded
- * disposition (v0.11 Option D) — the enumerator surfaces these for
+ * disposition. The enumerator surfaces these for
  * human judgment instead of silently aliasing them.
  *
  * @public
@@ -130,7 +129,7 @@ export interface EnumerationReport {
 }
 
 /**
- * The pre-registered composed ids (the CT-* set at v0.10.0). CT-1b's
+ * The registered composition ids (CT-*). CT-1b's
  * 3-edge chain appears pairwise as its two links.
  *
  * @public

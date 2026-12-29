@@ -1,5 +1,5 @@
 /**
- * Curvature composite-AST factory (v0.6.0 Phase 3, Task 3.9).
+ * Curvature composite-AST factory.
  *
  * PD-6 trigger fires: Weyl is the 5th curvature primitive (after
  * Riemann/Ricci/Einstein/Bianchi from v0.5.0). The 4-kind parallel
@@ -22,7 +22,7 @@ import type { Dimension } from './types.js';
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Discriminant union of all curvature-composite AST node kinds in UPT v0.6.0.
+ * Discriminants for curvature-composite AST nodes.
  *
  * Six curvature primitives:
  *   - `riemann-tensor`     — R^ρ_{σμν}   (rank-4, 1-up 3-down, [L⁻²])
@@ -119,10 +119,8 @@ export const CURVATURE_KIND_REGISTRY: Record<CurvatureKind, CurvatureKindSpec> =
 /**
  * Generic factory type for all curvature-composite AST nodes.
  *
- * **P-1 fix (v0.6.0 plan-vet):** Must be an intersection type, not an
- * interface with an unused type parameter. The intersection `{ kind: K } & S`
- * ensures TypeScript actually composes the kind-specific slot type `S` into
- * the resulting type, giving real discriminant + kind-specific type safety.
+ * The intersection `{ kind: K } & S` retains the discriminant and the
+ * fields specific to each node kind.
  *
  * Usage (type alias):
  * ```typescript

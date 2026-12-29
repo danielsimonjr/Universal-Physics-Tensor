@@ -7,8 +7,8 @@
  * canonical `ℏc³·ln2/(8πG·mass)` using `@danielsimonjr/mathts-functions`'
  * `simplify`, a required dependency.
  *
- * Pipeline (Adam+Eve-vetted — docs/planning/v0.12.0-Symbolic-Simplification-
- * Design.md): GENSYM every non-exponent leaf to a mathjs-safe identifier
+ * Pipeline (Adam+Eve-vetted — docs/archive/planning/v0.12.0-Symbolic-Simplification-Design.md):
+ * GENSYM every non-exponent leaf to a mathjs-safe identifier
  * (shared by name, so repeated leaves cancel), render FULLY-PARENTHESIZED
  * (EVE-A — no precedence ambiguity), `parse`+`simplify`, walk the result back
  * (un-gensym, INTEGER-exponent-strict — EVE/Adam HIGH-1). Three guards make a

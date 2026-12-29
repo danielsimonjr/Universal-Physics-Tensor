@@ -27,7 +27,7 @@
  *
  * The 2e-6 cross-check against the weak-field form is in covariant-derivative-preview.test.ts.
  *
- * @see docs/planning/v0.5.0-Implementation-Plan.md Task 12
+ * @see docs/archive/planning/v0.5.0-Implementation-Plan.md Task 12
  */
 import { describe, it, expect } from 'vitest';
 import { evaluateCovariantEikonalNumerical } from '../../src/numerical/index.js';

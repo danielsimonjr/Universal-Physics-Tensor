@@ -1,42 +1,39 @@
 # Part X — Connection, Curvature & Field-Equation Layers
 
-> **Scope:** the v0.4.0–v0.7 growth of UPT's `ExprNode` grammar beyond the
-> Part-VII (v0.2.0 tensor algebra) and Part-VIII (v0.3.0 metric) layers:
+> **Scope.** This part extends the `ExprNode` grammar beyond the
+> tensor algebra of Part VII and metric layer of Part VIII. It covers
 > the connection layer (`covariant-derivative`), the curvature node family
 > (Riemann through Kretschmann), the isometry layer (Killing vectors), the
-> Einstein-field-equation layer, and the v0.7 structural predicate families
+> Einstein-field-equation layer, and the structural predicate families
 > (RG flow, Friedmann variants, gauge-field time symmetry, tensor trace).
 >
-> **Character of this part (added 2026-06-10):** unlike Parts VII/VIII,
-> which were written alongside their implementations and are machine-checked
-> via `TENSOR-RULE` markers, Part-X is a **descriptive, code-first spec**
-> written after the layers shipped. The authoritative definitions are the
+> **Authority.** Parts VII and VIII use machine-checked `TENSOR-RULE`
+> markers. Part X describes the implementation. The authoritative definitions are the
 > TypeScript interfaces and validators cited per section; where this
 > document and the code disagree, the code + its test suite win. No
 > `TENSOR-RULE` markers are used here.
 
 ## §X.1 Grammar overview
 
-The live `ExprNode` union (`src/dimensional/validator.ts`) carries **21
-kinds**: the 4 scalar primitives (`symbol`, `op`, `integral`, `derivative`),
-the 2 Part-VII tensor-algebra kinds, the 3 Part-VIII metric kinds, and the
-12 kinds spec'd in §X.2–§X.5 below. A further family of **structural
+The `ExprNode` union (`src/dimensional/validator.ts`) includes scalar
+primitives, the tensor and metric kinds from Parts VII and VIII and the
+kinds described in §X.2–§X.5. A separate family of **structural
 predicate nodes** (§X.6) validates separately and is *not* part of the
 `ExprNode` union — those nodes assert equation-level well-formedness rather
 than producing a dimensioned value.
 
-| Layer | Release | Kinds | Spec'd in |
-|---|---|---|---|
-| Scalar core | v0.1.x | `symbol` `op` `integral` `derivative` | Part-I/III grammar notes |
-| Tensor algebra | v0.2.0 | `tensor-symbol` `tensor-product` | Part-VII |
-| Metric | v0.3.0 | `metric-tensor` `kronecker-delta` `tensor-partial-derivative` | Part-VIII |
-| Connection | v0.4.0 | `covariant-derivative` | §X.2 |
-| Curvature | v0.5.0–v0.6.0 | `riemann-tensor` `ricci-tensor` `einstein-tensor` `bianchi-residual` `weyl-tensor` `kretschmann-scalar` | §X.3 |
-| Isometry | v0.6.0 | `killing-vector` `conserved-charge` | §X.4 |
-| Field equation | v0.6.0–v0.7 | `stress-energy` `cosmological-constant` `einstein-equation` (+ non-union `klein-gordon-equation`) | §X.5 |
-| Structural predicates | v0.7 | `beta-function` `rg-coupling` `friedmann-equation` `gauge-field` `time-symmetry-predicate` `tensor-trace` `scalar-field` (none in `ExprNode`) | §X.6 |
+| Layer | Kinds | Spec'd in |
+|---|---|---|
+| Scalar core | `symbol` `op` `integral` `derivative` | Part-I/III grammar notes |
+| Tensor algebra | `tensor-symbol` `tensor-product` | Part-VII |
+| Metric | `metric-tensor` `kronecker-delta` `tensor-partial-derivative` | Part-VIII |
+| Connection | `covariant-derivative` | §X.2 |
+| Curvature | `riemann-tensor` `ricci-tensor` `einstein-tensor` `bianchi-residual` `weyl-tensor` `kretschmann-scalar` | §X.3 |
+| Isometry | `killing-vector` `conserved-charge` | §X.4 |
+| Field equation | `stress-energy` `cosmological-constant` `einstein-equation` (+ non-union `klein-gordon-equation`) | §X.5 |
+| Structural predicates | `beta-function` `rg-coupling` `friedmann-equation` `gauge-field` `time-symmetry-predicate` `tensor-trace` `scalar-field` (none in `ExprNode`) | §X.6 |
 
-## §X.2 Connection layer (v0.4.0)
+## §X.2 Connection layer
 
 **`covariant-derivative`** (`CovariantDerivativeNode`,
 `src/dimensional/connection-validators.ts`; validator
@@ -52,9 +49,9 @@ between `wrtIndex` and `of`'s free indices. Numerical lowering: full
 Christoffel machinery in `src/numerical/lowering.ts` /
 `derivative-lowering.ts` (Christoffel symbols via `src/dimensional/
 connection.ts`, finite-difference metric derivatives via `pderiv`,
-4th-order default since v0.6.0).
+4th-order default).
 
-## §X.3 Curvature layer (v0.5.0–v0.6.0)
+## §X.3 Curvature layer
 
 All six curvature kinds are built through the
 **`CurvatureCompositeNode<K, S>`** intersection-type factory
@@ -76,7 +73,7 @@ residual **[L⁻³]**, Kretschmann **[L⁻⁴]**.
   Eq. 3.91): the upper index contracts against the **second** lower slot
   (`lowerIndices[1]`); the surviving free indices are `lowerIndices[0]`
   and `lowerIndices[2]`. ⚠ This slot choice is the site of the historical
-  v0.5.0 "ricci-slot" bug (contracting `lowerIndices[0]` instead silently
+   "ricci-slot" bug (contracting `lowerIndices[0]` instead silently
   breaks de Sitter `R = 4Λ`); it is pinned by tests and must not be
   "simplified".
 - **`einstein-tensor`** (`EinsteinTensorNode`,
@@ -105,7 +102,7 @@ All six lower numerically via the finite-difference pipeline in
 (`christoffelAt` → `dGammaAt` → `buildRiemann`, then per-kind
 contractions; Weyl in `weyl-lowering.ts`).
 
-## §X.4 Isometry layer (v0.6.0)
+## §X.4 Isometry layer
 
 - **`killing-vector`** (`KillingVectorNode`,
   `src/dimensional/killing-validators.ts`, `validateKillingVector`).
@@ -118,11 +115,11 @@ contractions; Weyl in `weyl-lowering.ts`).
   `validateConservedCharge`). `Q = ξ^μ p_μ`: full contraction of the
   Killing vector with a rank-1 **lower** momentum sharing its index label.
   Scalar output, dim = product of the operand dims. Geodesic constancy of
-  Q is the v0.6.0 integrator-diagnostic (bit-exact conservation was the
+  Q is the integrator-diagnostic (bit-exact conservation was the
   PC-1.5 evidence that cleared the GL4 integrator as the Shapiro-residual
   suspect).
 
-## §X.5 Field-equation layer (v0.6.0–v0.7)
+## §X.5 Field-equation layer
 
 - **`stress-energy`** (`StressEnergyTensorNode`,
   `src/dimensional/stress-energy-validators.ts`). Rank-2 lower-lower
@@ -156,7 +153,7 @@ contractions; Weyl in `weyl-lowering.ts`).
   on `field-equation-helpers.ts` (index-agreement, dim-homogeneity, and
   symmetry-agreement helpers shared with the EFE validator).
 
-## §X.6 Structural predicate families (v0.7)
+## §X.6 Structural predicate families
 
 These nodes validate separately (each module exports its own
 `validate*`), are **not** `ExprNode` members, and exist to give bridges
@@ -222,7 +219,7 @@ applying `□φ` to a field on a coordinate grid remains future work.
    fixed component dimensions, not inferred ones.
 3. **Contraction-slot pins.** Ricci contracts `lowerIndices[1]`
    (Carroll Eq. 3.91); Kretschmann contracts all four index pairs. Both
-   are regression-pinned after the v0.5.0 plan-level slot bug.
+   are regression-pinned after the plan-level slot bug.
 4. **Symbolic couplings.** Equation-level nodes carry coupling *tags*
    (`'einstein'`, `'klein-gordon'`, `'friedmann'`) rather than inline
    numerics; physical constants enter only at lowering/evaluation time

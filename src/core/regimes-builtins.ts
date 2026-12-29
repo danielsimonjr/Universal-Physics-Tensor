@@ -1,5 +1,5 @@
 /**
- * Built-in regime registrations — Phase 2 of v0.8 Proposal 5.
+ * Built-in regime registrations.
  *
  * Pre-registers the v0.6-shipped closed-union values from
  * `src/core/types.ts` under the corresponding `AxisName`. This

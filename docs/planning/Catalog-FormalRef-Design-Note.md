@@ -259,21 +259,21 @@ and regenerates the JSON.
 | `docs/specification/Part-II.md` | The Bridge Equation 38 heading |
 | `src/bridges/equations/be-38-mond.ts` | The `@see` line that quotes `Entropic Gravity Correction Term` |
 | `tests/bridges/be-38-reformulation.test.ts` | The header comment and the `describe` title. The test does not assert `name` |
-| `docs/architecture/bridge-coverage-audit.md` | The row-38 display name `Entropic Gravity / MOND interpolation` |
+| `docs/archive/architecture/bridge-coverage-audit.md` | The row-38 display name `Entropic Gravity / MOND interpolation` |
 
 A history file keeps the name it recorded.
 
 | File | Why it stays |
 |---|---|
 | `CHANGELOG.md` | The reformulation note uses the old heading |
-| `docs/planning/Bridge-Remediation-Plan.md` | Dated remediation row for id 38 |
-| `docs/architecture/archive/v0.7-unknown-unknown-bridges-inventory.md` | Archived inventory row |
-| `docs/architecture/archive/bridge-audit/bridge-catalog-current.json` | Archived catalog snapshot |
-| `docs/architecture/archive/bridge-audit/categorization-batch-2.json` | Archived finding |
-| `docs/architecture/archive/bridge-audit/verdict-table.json` | Archived verdict |
-| `docs/architecture/archive/bridge-audit/prompts/be-38.txt` | Archived prompt |
-| `docs/architecture/archive/bridge-audit/responses/be-38-adam.txt` | Archived review |
-| `docs/architecture/archive/bridge-audit/responses/be-38-eve.txt` | Archived review |
+| `docs/archive/planning/Bridge-Remediation-Plan.md` | Dated remediation row for id 38 |
+| `docs/archive/architecture/v0.7-unknown-unknown-bridges-inventory.md` | Archived inventory row |
+| `docs/archive/architecture/bridge-audit/bridge-catalog-current.json` | Archived catalog snapshot |
+| `docs/archive/architecture/bridge-audit/categorization-batch-2.json` | Archived finding |
+| `docs/archive/architecture/bridge-audit/verdict-table.json` | Archived verdict |
+| `docs/archive/architecture/bridge-audit/prompts/be-38.txt` | Archived prompt |
+| `docs/archive/architecture/bridge-audit/responses/be-38-adam.txt` | Archived review |
+| `docs/archive/architecture/bridge-audit/responses/be-38-eve.txt` | Archived review |
 
 ### BE-38 deep-MOND limit, a prerequisite
 
@@ -302,17 +302,13 @@ evaluator and `tests/bridges/be-38-encoding.test.ts` follow the formula
 and the force `√(m · F_N · a_0)` (the test uses `m = 1`). They do not
 assert `√(2/z)`.
 
-The catalog sentence `F → √(F_N a_0)` drops `m`. It appears in the
+The original catalog sentence `F → √(F_N a_0)` drops `m`. The source assessment identified it in the
 known-issue text and the notes of id 38 in `src/bridges/index.ts`, and in
 `docs/specification/Part-II.md` at the status paragraph, the `μ(x)`
 sentence, and the historical-form paragraph. With `m = 1` the dropped
 factor is invisible. The theorem uses `√(m · F_N · a_0)`.
 
-The prose fix named above corrected those sentences before the Lean proof was
-attached. The limit reference is now attached. The fix does not change the formula, the evaluator, or the encoding
-test. History files that quote the old sentence stay, including
-`CHANGELOG.md`, `docs/planning/Bridge-Remediation-Plan.md`, and
-`docs/architecture/archive/bridge-audit/`. The prose fix does not clear
+Check the limit independently against the [manifest](../../formal/lean/manifest.json). Preserve the quoted original in the historical audit. Correcting prose alone cannot settle
 the SPARC confrontation.
 
 ## Open questions

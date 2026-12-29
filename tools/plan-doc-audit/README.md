@@ -2,11 +2,11 @@
 
 The release gate audits `ACTIVE.md`. Historical implementation plans are records, not mutable completion ledgers; pass explicit `planRoots` to the library API when auditing them for archaeology/cleanup.
 
-Static-analysis tool that walks every `docs/planning/**/*.md`, extracts code symbols mentioned in each `- [ ]` task line, and reports whether the symbol exists in `src/` as real shipped code (vs. a stub that throws `"Not implemented"`).
+The tool extracts code symbols from each `- [ ]` task line. It checks each symbol in `src/` for an implementation or a stub.
 
 The tool exists to prevent **plan-doc rot**: the situation where plan checkboxes silently drift out of sync with the actual codebase — tasks marked unchecked long after the code shipped, or marked done while the implementation is still a stub. This tool catches that drift mechanically.
 
-> Adapted from the `memoryjs` sister repo. The plan-doc location was retrofitted from `docs/superpowers/plans` + `docs/roadmap` to UPT's actual location, `docs/planning/`.
+Adapted from the `memoryjs` project.
 
 ## Why it reads function bodies
 
@@ -29,11 +29,11 @@ Only **backtick-quoted** code spans count as candidate symbols. PascalCase ident
 
 ```bash
 # Default: dry-run; reports what would be flipped without writing
-npm run audit:plans
+bun run audit:plans
 
-# Apply: rewrites plan files, flipping `- [ ]` to `- [x]` for tasks
+# Apply: updates ACTIVE.md, flipping `- [ ]` to `- [x]` for tasks
 # whose every named symbol is shipped (no stubs, no absent symbols).
-npm run audit:plans -- --apply
+bun run audit:plans --apply
 ```
 
 Direct invocation also works:
@@ -65,7 +65,7 @@ import {
 } from './tools/plan-doc-audit/audit.js';
 
 const { findings, flipsApplied } = runAudit({
-  planRoots: ['docs/planning'],  // optional; this is the default
+  planRoots: ['ACTIVE.md'],  // optional; this is the default
   srcRoot: 'src',
   apply: false,
   cwd: process.cwd(),  // optional; tests pass synthetic root

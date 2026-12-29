@@ -1,21 +1,14 @@
 # Part IX — Bridge Composition (Research-Track Specification)
 
-> **Status:** Phase A research spec per v0.7+ Proposal 6. This is
-> a SPECIFICATION document, not an implementation manifest. The
-> composition operator + cascade evaluator are deferred per
-> Adam-F2 reconciliation (existing bridge evaluators have ad-hoc
-> return shapes with no shared `Observable` contract; a translation
-> layer would force design choices that belong in Phase B / v0.9α).
->
-> **Phase A goal:** Define what "bridge composition" MEANS in UPT,
-> with enough precision that Phase B (v0.9α calibration) can test
-> against ≥3 known cross-scale derivations, and Phase C (v0.9β
-> stress tests) and Phase D (v1.0 hypothesis generation) inherit
-> a clear yes-or-no acceptance bar.
+> **Research scope.** Proposal 6 defines composition and its acceptance
+> criteria. Test it against at least three known cross-scale derivations
+> before stress testing or generating hypotheses. Per Adam-F2, a cascade
+> across evaluators with different return types needs an explicit
+> translation contract. Section 4 describes the alternatives.
 
 ## 1. The composition question
 
-UPT ships a 44-bridge catalog at v0.7. Each bridge declares
+Each bridge in the catalog declares
 `source: TensorIndices → target: TensorIndices` and carries a
 formula. A natural follow-up question: **can two bridges be
 composed to derive a third relation that the literature confirms?**
@@ -29,7 +22,7 @@ that recovers the standard "quantum→classical" reduction limit.
 ## 2. Operational definition of composition (Decision #1 locked)
 
 Per P6 Decision #1, "compose" has the following precise meaning
-in UPT v0.8+:
+in UPT.
 
 > Two bridges `B_A: regime₁ → regime₂` and `B_B: regime₂ → regime₃`
 > *compose* to `B_B ∘ B_A: regime₁ → regime₃` if, given a numerical
@@ -57,12 +50,11 @@ produces the numbers.
 Following Baez & Stay (2010), Coecke & Kissinger (2017), Fong &
 Spivak (2019):
 
-- **Objects.** A regime — an element of the v0.8 `RegimeType`
-  registry (`src/core/regime-registry.ts`). Examples
-  pre-registered at v0.8: `Axes.scale.quantum`, `Axes.scale.classical`,
-  `Axes.force.gravitational`, etc. (18 built-ins; downstream
-  packages register more.)
-- **Morphisms.** A bridge — an element of UPT's 44-bridge catalog,
+- **Objects.** A regime in the `RegimeType` registry
+  (`src/core/regime-registry.ts`). Built-in examples include
+  `Axes.scale.quantum`, `Axes.scale.classical` and `Axes.force.gravitational`.
+  Downstream packages can register more.
+- **Morphisms.** A bridge in the UPT catalog,
   oriented from `source: TensorIndices` to `target: TensorIndices`.
   The morphism is the *equation* + *physics* + *parameter
   specification* (not just a label).
@@ -85,21 +77,19 @@ Spivak (2019):
 
 ## 4. Cascade-evaluation contract
 
-Phase B's compose operator shipped: `composeEdges(first, second)` in
+The operator `composeEdges(first, second)` in
 `src/composition/compose.ts` chains two typed `BridgeEdge`s through a
 shared quantity, with a dimensional check at the junction. Whether
 phases C–D are met is recorded in `NOTES.md` (the owner's ruling of
-2026-10-09). The rest of this section is the Phase A contract as it was
-written, before that operator existed. Per Adam-F2, the precondition
-is a shared `Observable` contract on bridge outputs that does NOT
-yet exist at HEAD. The existing evaluators
+2026-10-09). Per Adam-F2, distinguish this edge contract from a general
+cascade across bridge evaluators. Individual evaluators
 (`evaluatePerihelionPrecession`, `evaluateGravitationalLensing`,
 etc.) return ad-hoc TS interfaces (e.g.,
 `PerihelionPrecessionResult` with 6 numeric fields). A composition
 operator requires either:
 
 - (a) An `Observable<RegimeT, ValueT>` interface that every
-  bridge evaluator returns (breaking change to v0.7+ evaluators);
+  bridge evaluator returns (breaking change to evaluator interfaces),
 - (b) A per-bridge-pair `BridgeAdapter` that translates
   `B_A`'s output struct → `B_B`'s input struct (one adapter per
   composable pair — combinatorial blowup); or
@@ -128,7 +118,7 @@ the v0.7-p6 Phase A Eve review.
 
 ## 6. Success / failure criteria (P6 Decision tag)
 
-The track succeeds if, at v1.0 close, at least one of:
+The track succeeds if it produces at least one of these outcomes.
 
 1. **Positive outcome.** ≥3 of C1-C5 reproduced (Phase B) — **MET
    2026-06-11: C1 (CT-3), C4 (CT-1), C5 (CT-2+CT-4), all
@@ -140,7 +130,7 @@ The track succeeds if, at v1.0 close, at least one of:
 2. **Negative outcome with diagnosis.** Framework fails on C1-C5
    in a way the design can NAME (e.g., "categorical composition
    cannot represent non-commuting order-of-limits"); failure
-   published as a research note in the v1.0 white paper. UPT
+   published as a research note in the white paper. UPT
    plausibly claims a methodological *clarification* — pinning
    down what does NOT compose and why.
 
@@ -148,10 +138,10 @@ The track fails only if Phases A-D end with **no clear yes-or-no**
 — a vague "more research needed" that doesn't advance the field.
 
 ## 7. Open questions (cross-referenced in
-`docs/planning/v0.7-Proposal-6-PhaseA-Open-Questions.md`)
+`docs/archive/planning/v0.7-Proposal-6-PhaseA-Open-Questions.md`)
 
 Phase B should not open until at least Q1-Q3 below are resolved
-(or explicitly deferred to v0.9α with documented justification):
+(or explicitly deferred to calibration with documented justification):
 
 - **Q1.** Which of (a) shared `Observable` contract vs (b)
   per-pair `BridgeAdapter` is the Phase B composition surface?
@@ -219,7 +209,7 @@ identified lengths are only ever *targets*, so the identification merges two
 independent derivations (Model-A dynamics vs Hertz-Millis statics) rather than
 forming a chain, and `composeSymbolic` does not apply — its confirmation is a
 physicist's dynamic-scaling judgment (checklist (a)), not a mechanical
-derivation. (A bounded `^`-grammar extension since landed — v0.13, symbolic
+derivation. (A bounded `^`-grammar extension allowing symbolic
 exponents on a dimensionless base — does let BE-33 carry its faithful
 `(T/T₀)^(−1/z)` form, but does not change the over-determination conclusion for
 CI-1.) Details: `docs/research/Orphan-Connector-Analysis.md`.

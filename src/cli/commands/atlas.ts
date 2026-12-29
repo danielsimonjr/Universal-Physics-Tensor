@@ -29,7 +29,7 @@
 import type { FlagSpec } from '../args.js';
 import { registerCommand, type Command, type CommandCtx } from '../command.js';
 import { commandHelp, JSON_FLAG } from '../flag-help.js';
-import { CliError, EXIT_CHECK_FAILED } from '../errors.js';
+import { CliError, UsageError, EXIT_CHECK_FAILED } from '../errors.js';
 import { emitJson } from '../output.js';
 import { atlasEvidenceText, buildAtlasEvidenceView, loadStoredResults, runResults, type WitnessResults } from './_atlas-map.js';
 import { publishedUrl } from '../published-url.js';
@@ -37,6 +37,16 @@ import { publishedUrl } from '../published-url.js';
 const WITNESS_RESULTS_URL = publishedUrl('data/atlas/witness-results.json');
 
 const FLAGS: FlagSpec[] = [
+  {
+    name: '--verification',
+    valueStyle: 'none',
+    description: 'Show the scoped proof queue, assumptions and physical blockers. JSON also includes both inventories.',
+  },
+  {
+    name: '--lean-target',
+    valueStyle: 'none',
+    description: 'Emit the conditional Lean example for IC-erasure-energy--photon-energy--nu by proposal id.',
+  },
   {
     name: '--run',
     valueStyle: 'none',
@@ -88,6 +98,8 @@ function formatUniformity(uniformity: readonly string[] | null): string {
 
 const HELP = `upt atlas [<bridge-id>] [--run] [--json]
        upt atlas --evidence [--stored | --run] [--json]
+       upt atlas --verification [--json]
+       upt atlas IC-erasure-energy--photon-energy--nu --lean-target
         One atlas bridge with every qualification visible: relation, premises
         and conclusion, transformation and inverse, side conditions, regime
         inequalities, bound with its horizon and uniformity, what it preserves and loses,
@@ -196,6 +208,46 @@ async function run(ctx: CommandCtx): Promise<number> {
   // One bridge at a time: the parser refused a second positional (`positionals: { max: 1 }`).
   const [id] = args.positionals;
 
+  if (args.flags.has('verification') || args.flags.has('lean-target')) {
+    const target = args.flags.has('lean-target');
+    if (['stored', 'run', 'evidence'].some(flag => args.flags.has(flag)) ||
+        (target ? !id || wantJson || args.flags.has('verification') : id !== undefined)) {
+      throw new UsageError('Use upt atlas --verification [--json] or upt atlas <proposal-id> --lean-target alone.');
+    }
+    const { verificationPilot, pilotLeanTarget } = await import('../../atlas/formal-ref-carriers.js');
+    if (target) {
+      try { ctx.write(pilotLeanTarget(id!)); }
+      catch (error) { throw new CliError(String(error)); }
+      return 0;
+    }
+    const result = verificationPilot();
+    if (wantJson) {
+      emitJson({
+        command: 'atlas', options: { verification: true },
+        epistemics: result.audit, result,
+      }, ctx.write);
+      return 0;
+    }
+    out(result.audit);
+    out(`Catalog: ${result.catalog.length} records. Proposals: ${result.proposals.items.length} unadjudicated.`);
+    out(`Snapshot: ${result.proposals.command} · ${result.proposals.digest}`);
+    for (const row of result.queue) {
+      out(`
+${row.id} [${row.state}, ${row.maturity}, ${row.effort}, review risk: ${row.risk}, definition ${row.review}] ${row.claim}`);
+      out('  Requires: ' + (row.requires.join(', ') || 'none'));
+      out('  Assumptions: ' + row.premises.join(' · '));
+      if (row.mathematics.length) out('  Lean: ' + row.mathematics.join(', '));
+      if (row.imports.length) out('  Imports: ' + row.imports.join(', '));
+      if (row.unlocks.length) out('  Unlocks: ' + row.unlocks.join(', '));
+      if (row.blocker) out('  Blocker: ' + row.blocker);
+      out('  Next: ' + row.next);
+    }
+    const c = result.composition;
+    out(c.kind === 'bound'
+      ? `Period example: ${c.norm}, K = ${c.transport.K}, 0 ≤ t_LC < ${c.horizon.maximum} s. Relative error ≤ ${c.bound.delta}`
+      : `Period example: ${c.kind} · ${c.detail}`);
+    return 0;
+  }
   const families = api.ATLAS_FAMILIES;
   const rows = families.flatMap((f) => f.bridges.map((b) => ({ family: f.family, bridge: b })));
   const models = new Map(families.flatMap((f) => f.models.map((m) => [m.id, m] as const)));

@@ -1,5 +1,5 @@
 /**
- * Kretschmann scalar AST node + validator (v0.6.0 Phase 3, Task 3.5).
+ * Kretschmann scalar AST node + validator.
  *
  * The Kretschmann scalar (also spelled "Kretschner") is the quadratic
  * curvature invariant:
