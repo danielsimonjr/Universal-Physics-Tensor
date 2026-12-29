@@ -24,6 +24,8 @@ Code review is a standing gate. ~~The owner's rule (2026-10-06): Tom deep-review
 
 ## Open tasks, easiest first
 
+- [x] Implement the scoped verification pilot for #903, check Lean declarations and physical assumptions independently, and exercise dependency tracking, composition, provenance and reporting.
+
 - [x] Prove the scoped PE-1 identity, exhibit a positive witness and a counterexample without the energy identification, and review the verification pilot (#903).
 
 - [x] Map the verification pilot to existing theorem and proposal identifiers and sequence the work for #903. The proof, review and certification work remains open on the issue.

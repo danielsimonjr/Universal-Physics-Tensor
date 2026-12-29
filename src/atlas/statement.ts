@@ -67,6 +67,13 @@ export type StatementId = string;
  * @internal
  */
 export interface Context {
+  /** Explicit model-scoped declarations. Silence about a predicate leaves it unknown. */
+  readonly oscillatorPredicates?: readonly {
+    readonly model: ModelId;
+    readonly lossless?: boolean;
+    readonly unforced?: boolean;
+    readonly releasedFromRest?: boolean;
+  }[];
   /** Canonical quantity types the claim ranges over — `['energy', 'time']`. */
   readonly quantityTypes?: readonly string[];
   /** `'Lorenz'`, `'Coulomb'` — a fixed gauge choice, when the claim depends on one. */
@@ -222,6 +229,21 @@ export function contextUnion(contexts: readonly Context[]): ContextUnionResult {
     }
   }
 
+  // Compare each physical predicate only within the model it describes.
+  const oscillatorPredicates = contexts.flatMap(c => c.oscillatorPredicates ?? []);
+  for (const model of new Set(oscillatorPredicates.map(p => p.model))) {
+    const facts = oscillatorPredicates.filter(p => p.model === model);
+    for (const key of ['lossless', 'unforced', 'releasedFromRest'] as const) {
+      if (facts.some(p => p[key] === true) && facts.some(p => p[key] === false)) {
+        return {
+          kind: 'no-union',
+          reason: 'contradictory-assumptions',
+          detail: `${model} has contradictory declarations for ${key}`,
+        };
+      }
+    }
+  }
+
   // ── Gate 3: a declared gauge or frame may not be contradicted ─────────────
   for (const key of ['gauge', 'frame'] as const) {
     const values = declaredChoices(contexts, key);
@@ -260,6 +282,7 @@ export function contextUnion(contexts: readonly Context[]): ContextUnionResult {
       ...(Object.keys(conventions).length > 0
         ? { conventions: conventions as Conventions }
         : {}),
+      ...(oscillatorPredicates.length ? { oscillatorPredicates } : {}),
       assumptions: [...stated.keys()],
       excludes: [...new Set(contexts.flatMap((c) => c.excludes))],
     },

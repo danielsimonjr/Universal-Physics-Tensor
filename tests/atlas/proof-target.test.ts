@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { deriveProposedBridges } from '../../src/composition/proposed-bridges.js';
 import { formalRefCarriers } from '../../src/atlas/formal-ref-carriers.js';
 import {
   emitProofTarget,
@@ -265,7 +266,12 @@ describe('emitProofTarget', () => {
   it('does not call the formal-reference builder and does not write a catalog or a manifest', () => {
     const body = codeWithoutComments(sourceText());
     expect(scanFileImports(sourceText()).sort()).toEqual(
-      ['../composition/chain-candidate.js', '../relations/types.js', './physjs-ref.js'].sort(),
+      [
+        '../canonical/registry.js',
+        '../composition/chain-candidate.js', '../composition/consequence.js', '../composition/proposed-bridges.js',
+        '../dimensional/algebra.js', '../dimensional/types.js',
+        '../relations/types.js', './physjs-ref.js',
+      ].sort(),
     );
     for (const word of [
       'physjsFormalRef(',
@@ -281,5 +287,48 @@ describe('emitProofTarget', () => {
     ]) {
       expect(body.includes(word), word).toBe(false);
     }
+  });
+});
+
+describe('conditional Landauer photon proof target', () => {
+  const proposals = deriveProposedBridges();
+  const pilot = proposals.find(p => p.id === 'IC-erasure-energy--photon-energy--nu')!;
+  const other = proposals.find(p => p.id === 'IC-photon-energy--rest-energy--mass')!;
+
+  it('emits an executable statement with both laws and the extra identification visible', () => {
+    const text = emitProofTarget(pilot);
+    // The module cannot import itself. Its final example must otherwise
+    // be byte-for-byte identical to the standalone source checked by users.
+    const module = readFileSync(resolve(root, 'lean/Landauer.lean'), 'utf8');
+    const marker = '-- Emitted example checked by the Lean build.\n';
+    expect(module.split(marker)).toHaveLength(2);
+    expect(text).toBe('import lean.Landauer\n\n' + module.split(marker)[1]);
+    expect(text).toContain('example (k h T ν E_min E_ph : ℝ)');
+    expect(text).toContain('(hk : 0 < k) (hh : 0 < h) (hT : 0 ≤ T)');
+    expect(text).toContain('(bound : E_min = k * T * Real.log 2)');
+    expect(text).toContain('(planck : E_ph = h * ν)');
+    expect(text).toContain('(identify : E_min = E_ph)');
+    expect(text).toContain('ν = k * T * Real.log 2 / h ∧ 0 ≤ ν');
+    expect(text).toContain('PhysJS.Landauer.photon_frequency');
+    expect(text).not.toMatch(/\bsorry\b|formalRef|leanProof/);
+    expect(pilot.status).toBe('unadjudicated');
+  });
+
+  it('refuses a different proposal or an altered source, observable, dimension or expression', () => {
+    expect(() => emitProofTarget(other)).toThrow(/unsupported proposal/);
+    const from = pilot.derivedFrom;
+    expect(() => emitProofTarget({ ...pilot, derivedFrom: {
+      ...from, sourceEquationIds: ['be-16', 'CE-planck-einstein'],
+    } })).toThrow(/source equations/);
+    expect(() => emitProofTarget({ ...pilot, derivedFrom: {
+      ...from, identification: { ...from.identification, a: 'rest-energy' },
+    } })).toThrow(/identification/);
+    expect(() => emitProofTarget({ ...pilot, target: other.target })).toThrow(/frequency/);
+    expect(() => emitProofTarget({ ...pilot, governing: [] })).toThrow(/temperature/);
+    expect(() => emitProofTarget({ ...pilot, scalarAst: other.scalarAst })).toThrow(/expression/);
+    const altered = structuredClone(pilot.scalarAst);
+    if (altered.kind !== 'op' || altered.args[1].kind !== 'symbol') throw Error('expected division by h');
+    altered.args[1].name = 'hbar';
+    expect(() => emitProofTarget({ ...pilot, scalarAst: altered })).toThrow(/expression/);
   });
 });

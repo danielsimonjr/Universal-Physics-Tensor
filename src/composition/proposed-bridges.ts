@@ -727,6 +727,11 @@ export function toProposedEntry(p: ProposedBridge): ProposedBridgeEntry {
   };
 }
 
+/** Reproduce the default `discover --derive --source=both` run for review. @internal */
+export function combinedProposals(): readonly ProposedBridge[] {
+  return deriveProposedBridges(rankDiscoveries([...CATALOG_GRAPH, ...CANONICAL_GRAPH]));
+}
+
 /** The result of the first {@link proposedBridges} call. The derivation runs when a caller first reads the result, not when the module loads. */
 let proposedBridgeCache: readonly ProposedBridgeEntry[] | undefined;
 

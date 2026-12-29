@@ -205,3 +205,25 @@ export const PHYSJS_REVIEWED_ROWS: Readonly<Record<string, string>> = {
   'CE-compton-wavelength': '560f07595012445d610bf09c800c57d81db418d68f291889ba42249bcc411126',
   'CE-thermal-de-broglie': 'c34c031f79c858f5c8320ca2d8203a32e0458660aee72c1d1e33a932879a200c',
 };
+
+/** Review fingerprints for the bounded verification queue. Never a formal reference. @internal */
+export const PILOT_REVIEW = {
+  inputs: '1e64ade467061abd380cbf066b0678ba02dfd173773580f467e0b7a0f00f90be',
+  versions: {
+    'time-map': '022ea69058650305a946b1c418a0135233fb5bdfa1d63bc1e1e63fc61974fa20',
+    'ab-spring-lc': '77361de4f74db82fb3df8410a0e226532bac45240f09fc645ec23c0488dae1ea',
+    'channel-property': '665e02fb0f904efd919d3799449226d2977c5c327cfa3593f88fc6e3f238aa88',
+    'nyquist-limit': '52a092c934c51e3b29d33299ea640137a06c13d125dd3bdc5ccbefed726e844e',
+    'sommerfeld-integral': '64d07ada8ba757ee677474c7e73b8eabf5aa99a1ab09ea4cc64acd1025b7a5a3',
+    'torsion-inversion': '2d35775406d0b477c9b1244f063201a2c6fe7452f41985865a631da1c931f252',
+    'ab-damped-rlc': '4ac266b8dbe80c8a88e313bbfd489a5848f4853d0b6513b7ab270ebabd93720b',
+    'ab-pendulum-linear': '227e6048d50d84b9998194f92d89ad7a37ce74318fcde36de611486b7e9294f7',
+    'IC-erasure-energy--photon-energy--nu': '83333552287269a81260830be8d2c651909c77e5006059ff87bb133d8bf86250',
+    'pendulum-lc': 'ae38e994e55d9e7fcc5d420d23677fb7cce0b0bef024c1731c776254c7208877',
+    'be-11': '71a0c9c3fd7a7802feaa6f90349b74586fcea3b7c52fa7b649c96d4e90fbd3e1',
+    'be-17': '6d8af2145932ca1ac4386de515a320ff35fb13856ea5b69085b2109acae1731d',
+    'be-58': 'd568d1418ce08a7ff060d5d09a9b29dbed4ab5e126edeef6a29786fdbc18192b',
+    'be-61': 'fc8aa8ef6807edf29cbd9dfa3c6a3e5832e7314012387c8da911492d82503376',
+    'single-photon-emission': 'd3567b9688cf92de24b4fdd101974683f98a525d36ab70fb3028e3c2414e2b1e',
+  },
+} as const;

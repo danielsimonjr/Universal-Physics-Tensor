@@ -34,6 +34,8 @@
  *   bun scripts/lean-index.ts           # write both index files
  *   bun scripts/lean-index.ts --check   # exit 1 when one is stale, the manifest's toolchain is not the build's, or a kind is not its file's
  */
+import { execFileSync } from 'node:child_process';
+import { sha256Hex } from '../src/core/hash.js';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -263,6 +265,115 @@ export function treeLeanFiles(repo: string = root): string[] {
     .sort();
 }
 
+
+interface Run {
+  id: number;
+  run_attempt: number;
+  head_sha: string;
+  head_branch: string;
+  path: string;
+  event: string;
+  conclusion: string;
+}
+
+interface Job {
+  id: number;
+  run_id: number;
+  run_attempt: number;
+  head_sha: string;
+  name: string;
+  conclusion: string;
+  steps: { name: string; conclusion: string }[];
+}
+
+/** Require a trusted push or scheduled run with the actual Lean action completed. */
+export function executedAudit(run: Run, jobs: readonly Job[], inputs: {
+  reviewed: string; current: string; built: string; local: string;
+}) {
+  if (!Object.values(inputs).every(hash => /^[0-9a-f]{64}$/.test(hash)) ||
+      inputs.current !== inputs.reviewed || inputs.built !== inputs.local) {
+    throw new Error('Stale proof or review inputs. Check dependencies and renew the affected review.');
+  }
+  const matches = jobs.filter(job => job.name === 'lake build and axiom audit');
+  const job = matches[0];
+  const steps = job?.steps.filter(step => step.name === 'Build and axiom audit');
+  if (run.path !== '.github/workflows/ci.yml' || run.head_branch !== 'master' ||
+      !['schedule', 'push', 'workflow_dispatch'].includes(run.event) ||
+      !/^[0-9a-f]{40}$/.test(run.head_sha) || run.conclusion !== 'success' ||
+      matches.length !== 1 || job.run_id !== run.id || job.run_attempt !== run.run_attempt ||
+      job.head_sha !== run.head_sha || job.conclusion !== 'success' ||
+      steps?.length !== 1 || steps[0].conclusion !== 'success') {
+    throw new Error('No successful executed Lean build and axiom audit for this revision and run attempt.');
+  }
+  return {
+    revision: run.head_sha, run: run.id, attempt: run.run_attempt, job: job.id,
+    step: steps[0].name, conclusion: steps[0].conclusion, inputs,
+    url: `https://github.com/danielsimonjr/Universal-Physics-Tensor/actions/runs/${run.id}/job/${job.id}`,
+  };
+}
+
+// The audit may predate the reporting code. Compare every Lake input, the
+// umbrella imports, manifest/index, workflow and catalog with the audited commit.
+const leanInputs = ['lean', 'lean.lean', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json',
+  'formal/lean', '.github/workflows/ci.yml', 'data/bridge-catalog.json'];
+const reviewInputs = [...leanInputs, 'src', 'package.json', 'bun.lock',
+  'scripts/lean-index.ts', 'tests/cli/golden/discover-derive.txt',
+  'docs/planning/Unproven-Bridges-Lean-Feasibility.md',
+  // The review pins themselves cannot be an input to their own digest.
+  ':(exclude)src/atlas/physjs-reviewed.ts'];
+
+function git(...args: string[]): string {
+  return execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+}
+
+function fingerprint(rev: string, paths: string[]): string {
+  const inventory = git('ls-tree', '-r', rev, '--', ...paths.filter(path => !path.startsWith(':')))
+    .split('\n').filter(line => !paths.some(p => p.startsWith(':(exclude)') && line.endsWith('\t' + p.slice(10))));
+  if (!inventory.some(line => line.endsWith('\tlean/Landauer.lean'))) throw new Error('Missing Lean source tree.');
+  return sha256Hex(inventory.join('\n'));
+}
+
+function github<T>(endpoint: string): T {
+  const path = 'repos/danielsimonjr/Universal-Physics-Tensor/actions/runs/' + endpoint;
+  return JSON.parse(execFileSync('gh', ['api', '--hostname', 'github.com', path], {
+    cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024,
+  })) as T;
+}
+
+async function verifyRun(id: string): Promise<void> {
+  if (!/^[1-9]\d*$/.test(id)) throw new Error('Expected a numeric GitHub Actions run id.');
+  const run = github<Run>(id);
+  if (String(run.id) !== id || !/^[0-9a-f]{40}$/.test(run.head_sha)) throw new Error('Unexpected GitHub run.');
+  const jobs = github<{jobs: Job[]}>(id + '/jobs?filter=latest&per_page=100').jobs;
+  const { PILOT_REVIEW } = await import('../src/atlas/physjs-reviewed.js');
+  if (git('status', '--porcelain', '--untracked-files=all', '--', ...leanInputs, 'src', 'scripts/lean-index.ts',
+    'bun.lock', 'package.json', 'tests/cli/golden/discover-derive.txt', 'docs/planning/Unproven-Bridges-Lean-Feasibility.md')) {
+    throw new Error('Uncommitted verification inputs. Review a clean checkout.');
+  }
+  const audit = executedAudit(run, jobs, {
+    current: fingerprint('HEAD', reviewInputs), reviewed: PILOT_REVIEW.inputs,
+    built: fingerprint(run.head_sha, leanInputs), local: fingerprint('HEAD', leanInputs),
+  });
+  const { verificationPilot } = await import('../src/atlas/formal-ref-carriers.js');
+  const pilot = verificationPilot();
+  if (pilot.queue.some(task => task.review !== 'unchanged') ||
+      pilot.queue.length !== Object.keys(PILOT_REVIEW.versions).length) throw new Error('Review required for changed targets.');
+  const statements = pilot.queue.filter(t => t.mathematics.length).map(t => {
+    const files = t.imports.map(mod => mod.replaceAll('.', '/') + '.lean');
+    const names = files.flatMap(path => declaredTheorems(readFileSync(resolve(root, path), 'utf8')));
+    for (const name of t.mathematics) {
+      if (!names.includes(name)) throw new Error('Missing checked declaration ' + name);
+    }
+    return { id: t.id, version: t.version, claim: t.claim, hypotheses: t.premises, declarations: t.mathematics, files };
+  });
+  if (!statements.length) throw new Error('No statements in verification pilot.');
+  console.log(JSON.stringify({
+    audit, reviewRevision: git('rev-parse', 'HEAD').trim(), pins: pilot.pins, statements,
+    scope: 'Lean declarations only. No certification of physical parents, empirical claims or proposal promotion.',
+    physicalReview: pilot.scope, open: pilot.queue.filter(t => t.state === 'blocked').map(t => [t.id, t.blocker]),
+  }, null, 2));
+}
+
 function main(argv: readonly string[]): number {
   const read = (path: string): string => readFileSync(resolve(root, path), 'utf8');
   const manifest = JSON.parse(read('formal/lean/manifest.json')) as Manifest;
@@ -284,4 +395,17 @@ function main(argv: readonly string[]): number {
 }
 
 const isDirect = process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isDirect) process.exitCode = main(process.argv.slice(2));
+if (isDirect) {
+  const args = process.argv.slice(2);
+  const run = args.find(a => a.startsWith('--verify-run'));
+  if (run || args.includes('--review-inputs')) {
+    process.exitCode = main(['--check']);
+    if (!process.exitCode) {
+      if (run) verifyRun(run.slice('--verify-run='.length)).catch(error => {
+        console.error(error.message);
+        process.exitCode = 1;
+      });
+      else console.log(fingerprint('HEAD', reviewInputs));
+    }
+  } else process.exitCode = main(args);
+}

@@ -14,6 +14,8 @@ from v0.1.0 onward.
 
 ### Added
 
+- `upt atlas --verification` lists the assumptions, proofs and unresolved physics for the pilot. The report traces changed dependencies and separates discoveries from the catalog. A checked proposal example and a restricted period transport exercise both paths. The Lean index can now verify a completed build and axiom audit against the reviewed sources.
+
 - The private FourJS workbench displays two axes of a numerical tensor and identifies each selected component. The offline example computes a sixth moment with MathTS and embeds its equation as SciEngJS MathML. The optional notation entry point renders equations and scientific or engineering quantities to SVG and MathML.
 
 ### Changed

@@ -113,3 +113,34 @@ describe('lean/ holds every theorem a record names', () => {
     ]);
   });
 });
+
+import { executedAudit } from '../../scripts/lean-index.js';
+
+describe('an executed Lean audit is required for the reviewed inputs', () => {
+  const run = {
+    id: 123, head_sha: 'a'.repeat(40), head_branch: 'master', event: 'push', run_attempt: 2,
+    path: '.github/workflows/ci.yml', conclusion: 'success',
+  };
+  const job = {
+    id: 456, run_id: 123, run_attempt: 2, head_sha: run.head_sha,
+    name: 'lake build and axiom audit', conclusion: 'success',
+    steps: [{ name: 'Build and axiom audit', conclusion: 'success' }],
+  };
+  const pins = { reviewed: 'c'.repeat(64), current: 'c'.repeat(64), built: 'd'.repeat(64), local: 'd'.repeat(64) };
+  it('binds a completed build to the exact run attempt and source revision', () => {
+    expect(executedAudit(run, [job], pins)).toMatchObject({ revision: run.head_sha, job: 456, attempt: 2 });
+  });
+  it('rejects skipped steps, empty jobs, stale workflow results and changed inputs', () => {
+    for (const jobs of [[], [job, job], [{ ...job, steps: [] }], [{ ...job, conclusion: 'failure' }],
+      [{ ...job, steps: [{ ...job.steps[0], conclusion: 'skipped' }] }],
+      [{ ...job, head_sha: 'b'.repeat(40) }], [{ ...job, run_attempt: 1 }], [{ ...job, run_id: 99 }]]) {
+      expect(() => executedAudit(run, jobs, pins)).toThrow();
+    }
+    for (const change of [{ path: 'fork.yml' }, { conclusion: 'failure' }, { event: 'pull_request' }]) {
+      expect(() => executedAudit({ ...run, ...change }, [job], pins)).toThrow();
+    }
+    for (const change of [{ local: 'e'.repeat(64) }, { current: 'f'.repeat(64) }, { current: '', reviewed: '' }]) {
+      expect(() => executedAudit(run, [job], { ...pins, ...change })).toThrow();
+    }
+  });
+});

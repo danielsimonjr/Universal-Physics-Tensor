@@ -3,6 +3,8 @@ upt — Universal Physics Tensor bridge-inference CLI
 Usage:
   upt atlas [<bridge-id>] [--run] [--json]
        upt atlas --evidence [--stored | --run] [--json]
+       upt atlas --verification [--json]
+       upt atlas IC-erasure-energy--photon-energy--nu --lean-target
         One atlas bridge with every qualification visible: relation, premises
         and conclusion, transformation and inverse, side conditions, regime
         inequalities, bound with its horizon and uniformity, what it preserves and loses,
@@ -39,6 +41,10 @@ Usage:
               upt atlas ab-walk-diffusion --run
               upt atlas --evidence --run
 Flags:
+  --verification
+        Show the scoped proof queue, assumptions and physical blockers. JSON also includes both inventories.
+  --lean-target
+        Emit the conditional Lean example for IC-erasure-energy--photon-energy--nu by proposal id.
   --run
         Execute the in-process registered witnesses. Exit 3 if one is refuted.
   --evidence

@@ -513,6 +513,7 @@ Every flag a registered command parses, written by `bun scripts/cli-reference.ts
 | `--h2` | `probe` | Second hypothesis for design, an expression-tree JSON file in the form --h1 takes. |
 | `--holdout-tol` | `probe` | Relative holdout RMSE cap. |
 | `--json` | `atlas`, `audit`, `axes`, `candidates`, `canonical`, `confront`, `connectors`, `coverage`, `derive`, `discover`, `eval`, `evaluate`, `explain`, `frontier`, `ground`, `map`, `metric`, `path`, `predict`, `priority`, `probe`, `recover`, `regime`, `retrieve`, `search`, `symbolic`, `testplan` | Write a JSON envelope to stdout instead of the text report. |
+| `--lean-target` | `atlas` | Emit the conditional Lean example for IC-erasure-energy--photon-energy--nu by proposal id. |
 | `--max-orders` | `discover`, `ground`, `map` | discover: Magnitude-clash threshold. A larger value keeps more pairs promising. ground: Magnitude-clash threshold. A larger value keeps more pairs promising. map: Magnitude-clash threshold for the --proposed overlay. |
 | `--max-routes` | `map` | Cap on --all-routes. The maximum accepted is 1000. |
 | `--natural` | `eval`, `map` | eval: Set ħ = c = 1 (and h = 2π) when reading values. map: Set ħ = c = 1 when a dimension difference is a power of those constants. |
@@ -543,6 +544,7 @@ Every flag a registered command parses, written by `bun scripts/cli-reference.ts
 | `--tolerance` | `path` | Judge adequacy against EPS in the bound's norm, or name:EPS through a declared translation. Exit 3 when inadequate. |
 | `--vars` | `canonical` | Also print each entry's target and governing variable names. |
 | `--verbose` | `map` | With --equation, also print the linkage map. |
+| `--verification` | `atlas` | Show the scoped proof queue, assumptions and physical blockers. JSON also includes both inventories. |
 | `--worker` | `probe` | Optional NDJSON worker, spawned as node PATH. The path must be a .js, .mjs, or .cjs file. |
 <!-- /cli-reference:flags -->
 
