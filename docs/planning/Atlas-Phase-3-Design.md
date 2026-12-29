@@ -1,6 +1,6 @@
 # Atlas Phase 3 — design note (Sprint 3: hyperedges, models, and the poster index)
 
-Authoritative over `Atlas-Roadmap-Implementation-Plan.md` where the two disagree.
+Authoritative over the [archived roadmap plan](../archive/planning/Atlas-Roadmap-Implementation-Plan.md) where the two disagree.
 
 ---
 
@@ -126,26 +126,29 @@ in prose and with their qualifying assumptions:
 - **several per-entry qualifications** — entry 11 fails naively when fields carry momentum, entry 13
   needs `σ > 0`, entries 3 and 14 are `Association` only
 
-**Recorded form of the line between entries 8 and 12.** The tree records ONE approximation, id
-`d-8-to-12`, with side conditions weak field, slow motion, near-stationary, negligible Λ, and
-"THEN restriction to a point source", because the intermediate weak-field statement is neither a
-poster entry nor one of the five named hidden nodes, and inventing it is forbidden. The arrow's direction is UNRESOLVED: Blueprint v2 Appendix
-A is not in the repo, so this note does not pick a direction and does not claim the roadmap's
-direction was verified.
+### Poster source and fidelity
 
-**What is NOT in the repo is the sixteen entries' number → name mapping.** Blueprint v2's Appendix A
-is cited by `ROADMAP.md:12-24` and not vendored, and no file here maps number to name. Much of that
-mapping is nevertheless recoverable from the edge lines above, which reference entries by number in
-identifying context.
+Daniel Simon Jr., *Physics Equation Atlas: Blueprint v2* (20 September 2026),
+Appendix A, pp. 13–15, supplies the numbering, qualifications and directions.
+The source copy is titled *Physics Equation Atlas II.pdf*. Its SHA-256 is
+`5970b73e7d9597b7fb11c08c55a19559e621f37cdaadec719e5d3ca1b88283ee`.
+Compare [the statement records](../../src/atlas/poster/statements.ts) and
+[their controls](../../tests/atlas/poster.test.ts) separately from any physical proof.
 
-**Transcribe or derive each entry from a stated source; never invent one to fill a gap.** An
-invented entry would be plausible and uncheckable, which is the failure §0 exists to prevent. Where
-an entry cannot be identified from the edge lines, record it as unidentified rather than guessing.
+| Page | Entry | Reading and boundary |
+|---|---|---|
+| 13 | 1, 2 | Finite internal energy change with work by the system, and microcanonical counting with multiplicity Ω. |
+| 13, 14 | 3, 14 | Euler’s identity and the circumference-to-diameter ratio for a Euclidean circle. Both are association-only. Sharing π supplies no derivation or specific target. |
+| 13 | 5 | Rest energy with invariant mass. A moving body’s total energy needs the Lorentz factor. |
+| 13 | 7 | The Maxwell–Faraday equation. The full Maxwell system and spacetime structure enter the route to 16. |
+| 14 | 15, 16 | A normalized basis expansion, with integrals for continuous spectra, and the Lorentz factor for a subluminal speed. Entry 16 alone gives no coordinate transformation. |
 
-`7 ↔ 16` is an ASSOCIATION for the historical link only — NOT a derivation edge. Otherwise the link
-between the full Maxwell set and spacetime structure is the hyperedge
-`{full Maxwell, spacetime structure} → 16`. `6 ↔ 13` carries self-adjoint and lower-bounded, with
-`V = 0` only for the Gaussian kernel.
+Page 14 specifies **8 → 12**. Weak fields, slow motion, near-stationarity and
+negligible Λ give the Poisson equation and acceleration law. Restrict that result
+to an isolated point source to obtain the inverse-square law. The entry itself
+also admits disjoint spherically symmetric bodies. The derivation records the
+intermediate equations in order without introducing another poster node. No
+inverse implication follows from 12.
 
 ## 6. `upt map --source=poster`
 
@@ -174,7 +177,7 @@ an empty or partial graph must say why in the same way.
 
 ## 7. Boundaries
 
-- Phase 6's API review promoted Tier 1 only, as the `atlas` namespace ([`Atlas-API-Review.md`](Atlas-API-Review.md)).
+- Phase 6's API review promoted Tier 1 only, as the `atlas` namespace ([`Atlas-API-Review.md`](../archive/planning/Atlas-API-Review.md)).
 - **NEVER THE BARREL.** `src/bridges/` and `src/composition/` must not import `src/atlas/index.ts`.
   The stricter rule stated elsewhere — "types only, from `src/atlas/types.ts`" — does not describe
   this tree: value imports exist at `bridges/index.ts:40`, `composition/compose.ts:46-47` and

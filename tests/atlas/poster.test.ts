@@ -27,7 +27,6 @@ import {
   posterEntry,
   posterId,
   SUPPORTING_STATEMENTS,
-  UNIDENTIFIED,
 } from '../../src/atlas/poster/statements.js';
 import type { PosterEntry } from '../../src/atlas/poster/statements.js';
 import {
@@ -63,26 +62,26 @@ describe('the sixteen entries', () => {
     }
   });
 
-  it('records entries 3 and 14 as UNIDENTIFIED rather than guessing them', () => {
-    // Blueprint v2 Appendix A is not in this repo and ROADMAP.md names these
-    // two only in "3, 14 → * association only". A plausible guess here would
-    // be uncheckable, which is the one failure mode that survives review.
-    for (const n of [3, 14]) {
-      const e = posterEntry(n);
-      expect(e.identification).toBe('unidentified');
-      expect(e.statement.sourceExpression).toBe(UNIDENTIFIED);
-      expect(e.note).toBeTruthy();
-    }
+  it.each([
+    [1, 'ΔU = Q − W', 'closed system'],
+    [2, 'S = k_B ln Ω', 'microcanonical ensemble'],
+    [3, 'e^(iπ) + 1 = 0', 'mathematical identity'],
+    [5, 'E₀ = mc²', 'invariant mass'],
+    [7, '∇ × E = −∂_t B', 'one member of the Maxwell system'],
+    [14, 'π = C/d', 'Euclidean circle of positive diameter'],
+    [15, '|ψ⟩ = Σᵢ cᵢ |φᵢ⟩', 'normalized state in a specified basis'],
+    [16, 'γ = (1 − v²/c²)^(−1/2)', '|v| < c'],
+  ] as const)('identifies entry %i and its domain from Blueprint v2, Appendix A', (n, expression, domain) => {
+    const e = posterEntry(n);
+    expect(e.identification).toBe('derived');
+    expect(e.statement.sourceExpression).toBe(expression);
+    expect(e.statement.context.assumptions).toContain(domain);
   });
 
-  it('marks 5 and 7 PARTIAL, each with the reason it is not pinned', () => {
-    for (const n of [5, 7]) {
-      const e = posterEntry(n);
-      expect(e.identification).toBe('partial');
-      expect(e.note).toBeTruthy();
-    }
-    // Entry 7 is ONE Maxwell equation; the full system is a hidden node.
-    expect(posterEntry(7).statement.sourceExpression).toContain(UNIDENTIFIED);
+  it('keeps the Maxwell–Faraday equation separate from the full system', () => {
+    const d = derivationOf('d-maxwell-spacetime-to-16');
+    expect(d.premises).toContain('statement-maxwell-system');
+    expect(d.premises).not.toContain(posterId(7));
     expect(POSTER_REGISTRY.has('statement-maxwell-system')).toBe(true);
   });
 
@@ -260,6 +259,12 @@ describe('the qualifications the lines state', () => {
 
   it('8 → 12 carries all four approximation conditions and then the restriction', () => {
     const d = derivationOf('d-8-to-12');
+    expect(d.premises).toEqual([posterId(8)]);
+    expect(d.conclusion).toBe(posterId(12));
+    expect(d.sideConditions.slice(-2)).toEqual([
+      '∇²Φ = 4πGρ and a = −∇Φ',
+      'THEN restriction to a point source',
+    ]);
     for (const s of ['weak field', 'slow motion', 'near-stationary', 'negligible Λ']) {
       expect(d.sideConditions).toContain(s);
     }
@@ -377,7 +382,7 @@ describe('buildPosterRegistry refuses a defective index', () => {
   });
 
   it('refuses an unpinned entry that states no note', () => {
-    const e: PosterEntry = { ...posterEntry(3), note: undefined };
+    const e: PosterEntry = { ...posterEntry(3), identification: 'unidentified', note: undefined };
     expect(registryFrom([e.statement], [e])).toThrow(/states no note/);
   });
 });

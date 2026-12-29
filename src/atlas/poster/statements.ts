@@ -2,38 +2,10 @@
  * Atlas Phase 3 — the poster's sixteen entries, its five hidden supporting
  * nodes, and the three conservation statements its edges conclude in.
  *
- * ## The one rule this module exists to obey
- *
- * **Blueprint v2's Appendix A is NOT in this repo.** `ROADMAP.md` Phase 3
- * states the fifteen typed edge lines and the five hidden nodes in full, and
- * it references the sixteen entries BY NUMBER in identifying context — but no
- * file here maps number → name. Design note
- * `docs/planning/Atlas-Phase-3-Design.md` §5 is explicit about what follows:
- * *"Transcribe or derive each entry from a stated source; never invent one to
- * fill a gap."*
- *
- * So every entry below carries an {@link Identification}, and it is a FIELD
- * rather than a comment because a comment cannot be tested. Three values:
- *
- * - `'derived'` — the edge lines pin it. `10 → 9` restriction with *"separate
- *   frame content in 9"*, `11 → momentum conservation … converse fails … fails
- *   naively when fields carry momentum`: those three lines are Newton's
- *   second, first and third laws and nothing else.
- * - `'partial'` — the lines pin a FAMILY but not the member. Entry 7 is a
- *   Maxwell equation (the line distinguishes it from *"the full Maxwell
- *   system"*, which is a hidden node — `never from 7 alone`), but which of the
- *   four it is, is not recoverable. Entry 5 is read here as `E = mc²`; see
- *   {@link POSTER_5_IDENTIFICATION_NOTE}.
- * - `'unidentified'` — entries 3 and 14, which `ROADMAP.md` names exactly
- *   once, in `3, 14 → * association only`. Nothing there identifies them. They
- *   are recorded as placeholders WITH THEIR NUMBERS and no physics, because a
- *   plausible guess would be uncheckable, and an honest gap beats it.
- *
- * **The edges do not depend on any of this.** Every record in
- * `./derivations.ts` and `./associations.ts` references entries by NUMBER, so
- * a mis-identified NAME cannot corrupt an edge type. That separation is
- * deliberate: the numbers come from a stated source, the names are an
- * inference over it, and only one of them is load-bearing.
+ * Identities and domains follow Daniel Simon Jr., Physics Equation Atlas:
+ * Blueprint v2 (20 September 2026), Appendix A, pp. 13–14. The poster tests
+ * check the mapping independently of the edges, which use entry numbers.
+ * Identification describes provenance, not the strength of physical evidence.
  *
  * ## `ast?` is absent everywhere here, on purpose
  *
@@ -54,7 +26,7 @@ import type { Context, Statement, StatementId } from '../statement.js';
 import type { ModelId } from '../model.js';
 
 /**
- * How firmly an entry's IDENTITY is pinned by a source in this repo.
+ * How firmly an entry's IDENTITY is grounded in the cited source.
  *
  * @internal
  */
@@ -70,38 +42,12 @@ export type Identification = 'derived' | 'partial' | 'unidentified';
  * exactly like a model someone recorded.
  *
  * One shared sentinel instead, which says what is true: no model is recorded.
- * `tests/atlas/poster-statements.test.ts` pins that no poster statement claims
+ * `tests/atlas/poster.test.ts` pins that no poster statement claims
  * an oscillator model id.
  *
  * @internal
  */
 export const POSTER_MODEL_UNRECORDED: ModelId = 'model-poster-unrecorded';
-
-/** What `3, 14 → *` puts in `sourceExpression`. Never a guess. @internal */
-export const UNIDENTIFIED = 'UNIDENTIFIED';
-
-/**
- * Why entry 5 is `'partial'` and not `'derived'`.
- *
- * Two edge lines constrain it and they pull in different directions.
- * `16 → 5, 10` is an approximation in `v/c` *"needing `E = γmc²`, `p = γmv`,
- * `F = dp/dt`"*, which reads as `E = mc²` reached from `E = γmc²`.
- * `5, 16 → 8 constrain but do not determine` is, in the usual telling, the
- * Newtonian-limit-plus-special-relativity constraint on the field equations,
- * which would make 5 Newton's law of universal gravitation.
- *
- * It cannot be both, and `8 → 12` — approximation then *"restriction to a
- * point source"* — already lands on universal gravitation at 12. Two entries
- * cannot be the same law, so 5 is read as `E = mc²` here. The reading is
- * RECORDED rather than asserted: the entry stays `'partial'`, and no edge
- * depends on it, because every edge references 5 by number.
- *
- * @internal
- */
-const POSTER_5_IDENTIFICATION_NOTE =
-  "entry 5 is read as E = mc² because 8 → 12 already lands on universal gravitation at 12, " +
-  "so the alternative reading of '5, 16 → 8' (the Newtonian limit) would duplicate entry 12; " +
-  'no edge in this module depends on the reading — all fifteen reference entries by number';
 
 /**
  * One of the sixteen, with its number and how firmly its identity is pinned.
@@ -164,9 +110,9 @@ export const POSTER_ENTRIES: readonly PosterEntry[] = [
   entry(
     1,
     'poster-1',
-    'dU = δQ − δW',
+    'ΔU = Q − W',
     'First law of thermodynamics',
-    ctx(['closed system', 'heat and work are defined for the process'], {
+    ctx(['closed system', 'heat supplied to the system and work done by it'], {
       conventions: { heatWorkSign: 'Q-W' },
       quantityTypes: ['energy'],
     }),
@@ -174,21 +120,18 @@ export const POSTER_ENTRIES: readonly PosterEntry[] = [
   entry(
     2,
     'poster-2',
-    'S = k_B ln W',
+    'S = k_B ln Ω',
     'Boltzmann entropy',
-    ctx(['isolated system', 'accessible microstates are equiprobable'], {
+    ctx(['microcanonical ensemble', 'accessible microstates are equiprobable'], {
       quantityTypes: ['entropy'],
     }),
   ),
   entry(
     3,
     'poster-3',
-    UNIDENTIFIED,
-    'Poster entry 3 (unidentified)',
-    ctx(['unidentified: no source in this repo names this entry']),
-    'unidentified',
-    "ROADMAP.md Phase 3 names entry 3 exactly once, in '3, 14 → * association only', " +
-      'which identifies nothing about it; Blueprint v2 Appendix A is not in this repo',
+    'e^(iπ) + 1 = 0',
+    "Euler's identity",
+    ctx(['mathematical identity', 'complex exponential']),
   ),
   entry(
     4,
@@ -197,35 +140,29 @@ export const POSTER_ENTRIES: readonly PosterEntry[] = [
     'Heisenberg uncertainty relation',
     ctx([
       'canonical commutator [x, p] = iħ',
-      'the state lies in the domain of both operators',
+      'the commutator is defined on the state and both variances are finite',
     ]),
   ),
   entry(
     5,
     'poster-5',
-    'E = mc²',
-    'Mass–energy equivalence',
-    ctx(['rest frame of the body', 'isolated body'], { quantityTypes: ['energy', 'mass'] }),
-    'partial',
-    POSTER_5_IDENTIFICATION_NOTE,
+    'E₀ = mc²',
+    'Rest energy',
+    ctx(['invariant mass', 'rest frame of the body'], { quantityTypes: ['energy', 'mass'] }),
   ),
   entry(
     6,
     'poster-6',
     'iħ ∂_t ψ = Ĥ ψ',
     'Schrödinger equation',
-    ctx(['non-relativistic', 'self-adjoint Hamiltonian', 'fixed Hilbert space']),
+    ctx(['non-relativistic', 'self-adjoint Hamiltonian', 'fixed Hilbert space', 'specified operator domain']),
   ),
   entry(
     7,
     'poster-7',
-    `${UNIDENTIFIED} (one equation of the Maxwell set)`,
-    'A Maxwell equation (which one is unidentified)',
-    ctx(['macroscopic electromagnetic fields', 'the stated unit system']),
-    'partial',
-    "the '7 ↔ 16' line says the derivation route runs from 'the full Maxwell system' and " +
-      "'never from 7 alone', so entry 7 is ONE equation of the set; which of the four is not " +
-      'recoverable from any source in this repo. The full system is statement-maxwell-system.',
+    '∇ × E = −∂_t B',
+    'Maxwell–Faraday equation',
+    ctx(['one member of the Maxwell system', 'differentiable fields in SI units']),
   ),
   entry(
     8,
@@ -234,6 +171,7 @@ export const POSTER_ENTRIES: readonly PosterEntry[] = [
     'Einstein field equations',
     ctx([
       'pseudo-Riemannian spacetime',
+      'specified metric, matter model and boundary data',
       'the stress-energy tensor is covariantly conserved',
     ], { conventions: { metricSignature: '-+++' } }),
   ),
@@ -269,7 +207,7 @@ export const POSTER_ENTRIES: readonly PosterEntry[] = [
     'poster-12',
     'F = G m₁ m₂ / r²',
     'Newtonian universal gravitation',
-    ctx(['weak field', 'slow motion', 'point masses']),
+    ctx(['weak field', 'slow motion', 'point masses or non-overlapping spherically symmetric bodies']),
   ),
   entry(
     13,
@@ -281,28 +219,23 @@ export const POSTER_ENTRIES: readonly PosterEntry[] = [
   entry(
     14,
     'poster-14',
-    UNIDENTIFIED,
-    'Poster entry 14 (unidentified)',
-    ctx(['unidentified: no source in this repo names this entry']),
-    'unidentified',
-    "ROADMAP.md Phase 3 names entry 14 exactly once, in '3, 14 → * association only', " +
-      'which identifies nothing about it; Blueprint v2 Appendix A is not in this repo',
+    'π = C/d',
+    'Circumference-to-diameter ratio',
+    ctx(['Euclidean circle of positive diameter']),
   ),
   entry(
     15,
     'poster-15',
-    'ψ = c₁ψ₁ + c₂ψ₂ is a state whenever ψ₁, ψ₂ are',
-    'Superposition principle',
-    ctx(['linear evolution equation', 'Hilbert-space kinematics']),
+    '|ψ⟩ = Σᵢ cᵢ |φᵢ⟩',
+    'Superposition in a discrete basis',
+    ctx(['normalized state in a specified basis', 'continuous spectra require integrals']),
   ),
   entry(
     16,
     'poster-16',
-    "t' = γ(t − vx/c²), x' = γ(x − vt)",
-    'Lorentz transformation (special relativity)',
-    ctx(['inertial frames', 'the speed of light is frame-independent', 'flat spacetime'], {
-      conventions: { metricSignature: '-+++' },
-    }),
+    'γ = (1 − v²/c²)^(−1/2)',
+    'Lorentz factor',
+    ctx(['|v| < c', 'inertial frames', 'invariant speed of light']),
   ),
 ];
 
