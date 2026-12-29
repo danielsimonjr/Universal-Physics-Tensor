@@ -101,7 +101,12 @@ describe('documentation integrity', () => {
   });
 
   it('matches the archived CLI audit manifest byte counts and SHA-256 digests', () => {
-    const { files } = JSON.parse(readFileSync(join(audit, 'audit-manifest.json'), 'utf8'));
+    // These are the original artifacts. Verify the inventory itself before trusting its entries.
+    const manifest = readFileSync(join(audit, 'audit-manifest.json'));
+    expect(fingerprint(manifest).sha256).toBe('047224c42e4e41d696691cbb9b775bb8ff47122a82e8a715df5b3d961a7fdc9a');
+    const bundle = readFileSync(join(audit, 'Universal_Physics_Tensor_CLI_Audit_Bundle.zip'));
+    expect(fingerprint(bundle).sha256).toBe('5f1571f1637def131bc5aaabf7ceaf4c5c78dd1f0650b4de72d266a2fc7f38dd');
+    const { files } = JSON.parse(manifest.toString('utf8'));
     expect(Object.keys(files)).toContain('upt-cli-session.jsonl');
     for (const [name, expected] of Object.entries(files)) {
       expect(basename(name)).toBe(name);

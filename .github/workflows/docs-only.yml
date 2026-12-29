@@ -16,6 +16,8 @@ jobs:
         with:
           bun-version: '1.4.2'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -36,4 +38,8 @@ jobs:
             tests/api/api-reference-symbols.test.ts tests/atlas/benchmark-preregistration.test.ts \
             tests/dimensional/part-viii-spec-vs-impl.test.ts tests/dimensional/tensor-spec-vs-impl.test.ts \
             tests/bridges/wkb-tunneling-rate.test.ts tests/tools/citation-quote-check.test.ts \
-            tests/tools/criterion3-*.test.ts
+            tests/bridges/spec-vs-index.test.ts tests/bridges/tensor-index.test.ts \
+            tests/bridges/catalog-filing-ledger.test.ts tests/tools/file-inventory-zones.test.ts \
+            tests/dimensional/metric-semver.test.ts tests/dimensional/quantity-default-unit.test.ts \
+            tests/atlas/link-prediction.test.ts tests/atlas/hybrid-retrieval.test.ts \
+            tests/internal/no-raw-nul.test.ts tests/tools/criterion3-*.test.ts

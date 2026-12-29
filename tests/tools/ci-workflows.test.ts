@@ -270,7 +270,12 @@ describe('the docs-only fast track', () => {
     expect(runs(ci.jobs.lean!).join(' ')).toContain('"$LEAN_TOUCHED" != "false"');
     expect(runs(ci.jobs['long-tests']!).join(' ')).toContain('outputs.numerical }}" != "false"');
     const quick = read('docs-only.yml');
-    expect(runs(quick.jobs.check!).join(' ')).toContain('tests/tools/docs-integrity.test.ts');
+    const focused = runs(quick.jobs.check!).join(' ');
+    for (const check of [
+      'tools/docs-integrity', 'tools/file-inventory-zones', 'dimensional/metric-semver', 'dimensional/quantity-default-unit',
+      'bridges/spec-vs-index', 'bridges/tensor-index', 'bridges/catalog-filing-ledger',
+      'atlas/link-prediction', 'atlas/hybrid-retrieval', 'internal/no-raw-nul',
+    ]) expect(focused).toContain('tests/' + check + '.test.ts');
   });
 
   it.skipIf(process.platform === 'win32')('classifies the complete Git diff, including deleted paths and both sides of moves', () => {
