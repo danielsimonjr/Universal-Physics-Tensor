@@ -188,4 +188,52 @@ theorem wrong_dictionary_deficit (E δ : ℝ) (T : Temperature) (hT : 0 < T.val)
     simpa [mul_assoc, mul_left_comm, mul_comm] using hscaled
   exact wrong_dictionary_unequal E δ T hTne hδ hS
 
+/-- PE-1, conditional on matching the quasi-static isothermal one-bit bound
+to one photon energy. SI scalars, ordinary frequency in Hz. This equality of
+energies is an extra hypothesis. No emission process is inferred. -/
+theorem photon_frequency (k h T ν E_min E_ph : ℝ)
+    (hk : 0 < k) (hh : 0 < h) (hT : 0 ≤ T)
+    (bound : E_min = k * T * Real.log 2) (planck : E_ph = h * ν)
+    (identify : E_min = E_ph) :
+    ν = k * T * Real.log 2 / h ∧ 0 ≤ ν := by
+  have hν : ν = k * T * Real.log 2 / h := by
+    rw [eq_div_iff hh.ne', mul_comm ν, ← planck, ← identify, bound]
+  refine ⟨hν, ?_⟩
+  rw [hν]
+  exact div_nonneg (mul_nonneg (mul_nonneg hk.le hT)
+    (Real.log_pos (by norm_num : (1 : ℝ) < 2)).le) hh.le
+
+/-- Positive temperatures admit a positive solution of both scalar laws
+with equal energies. This witnesses compatibility of equations only. -/
+theorem photon_frequency_witness (k h T : ℝ) (hk : 0 < k) (hh : 0 < h) (hT : 0 < T) :
+    ∃ ν : ℝ, 0 < ν ∧ k * T * Real.log 2 = h * ν := by
+  refine ⟨k * T * Real.log 2 / h, div_pos (mul_pos (mul_pos hk hT)
+    (Real.log_pos (by norm_num : (1 : ℝ) < 2))) hh, ?_⟩
+  rw [mul_comm h, div_mul_cancel₀ _ hh.ne']
+
+/-- Control with the same positive parameters. A photon one hertz higher
+obeys Planck's law but misses the bound, so the two laws alone cannot
+force either the identification or the frequency conclusion. -/
+theorem wrong_photon_identification (k h T : ℝ) (hk : 0 < k) (hh : 0 < h) (hT : 0 < T) :
+    ∃ ν : ℝ, 0 < ν ∧ k * T * Real.log 2 ≠ h * ν ∧ ν ≠ k * T * Real.log 2 / h := by
+  obtain ⟨ν, hν, heq⟩ := photon_frequency_witness k h T hk hh hT
+  have hmiss : k * T * Real.log 2 ≠ h * (ν + 1) := by
+    rw [heq, mul_add, mul_one]
+    linarith
+  refine ⟨ν + 1, add_pos hν one_pos, hmiss, ?_⟩
+  intro hfreq
+  apply hmiss
+  rw [hfreq, mul_comm h, div_mul_cancel₀ _ hh.ne']
+
 end PhysJS.Landauer
+
+-- Emitted example checked by the Lean build.
+-- PE-1 v1, conditional scalar identity only. No emission claim.
+-- SI: k in J/K, h in J s, T in K, ν in Hz. Both energies in J.
+-- E_min is the isothermal quasi-static one-bit bound.
+example (k h T ν E_min E_ph : ℝ)
+    (hk : 0 < k) (hh : 0 < h) (hT : 0 ≤ T)
+    (bound : E_min = k * T * Real.log 2) (planck : E_ph = h * ν)
+    (identify : E_min = E_ph) :
+    ν = k * T * Real.log 2 / h ∧ 0 ≤ ν := by
+  exact PhysJS.Landauer.photon_frequency k h T ν E_min E_ph hk hh hT bound planck identify

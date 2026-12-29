@@ -24,6 +24,8 @@ Code review is a standing gate. ~~The owner's rule (2026-10-06): Tom deep-review
 
 ## Open tasks, easiest first
 
+- [x] Prove the scoped PE-1 identity, exhibit a positive witness and a counterexample without the energy identification, and review the verification pilot (#903).
+
 - [x] Map the verification pilot to existing theorem and proposal identifiers and sequence the work for #903. The proof, review and certification work remains open on the issue.
 - [x] Correct the interpretation of the PE-3 energy match in Part XI and verify the reaction thresholds against the cited sources (#904).
 - [x] Code-docs gate: put the exported constants of `src/` in the scope of `repo-tools docs check src`, so that the pre-push hook fails on an exported constant with no doc comment. Document the constants the checker reports, and raise every repo-tools pin to 2.11.0.
