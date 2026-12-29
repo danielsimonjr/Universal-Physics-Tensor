@@ -284,7 +284,7 @@ describe('the docs-only fast track', () => {
     const git = (...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
     const commit = () => {
       git('add', '-A');
-      git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '-qm', 'fixture');
+      git('-c', 'user.name=Test', '-c', 'user.email=fixture@localhost', 'commit', '-qm', 'fixture');
       return git('rev-parse', 'HEAD');
     };
     const classify = (base: string, event = 'pull_request') => {

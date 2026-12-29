@@ -36,7 +36,7 @@
     }
   },
   "scripts": {
-    "prepare": "git config core.hooksPath .githooks || exit 0",
+    "prepare": "git config --local --get --fixed-value core.hooksPath \"$(git rev-parse --path-format=absolute --git-common-dir)/repo-tools-hooks\" >/dev/null && git config --local --get --fixed-value repo-tools.privacyOriginalHooksPath .githooks >/dev/null || git config core.hooksPath .githooks || exit 0",
     "build": "tsc",
     "dev": "tsc --watch",
     "smoke": "node test-example.js",

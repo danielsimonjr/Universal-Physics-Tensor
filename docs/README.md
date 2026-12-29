@@ -52,6 +52,9 @@ For users of the CLI and the npm package:
 
 Use [planning notes](planning/) for design constraints and [the archive](archive/README.md) for completed implementation plans, earlier proposals and audit evidence. The proposals dated 2026-05-04 in the [development plan](archive/planning/Development-Plan.md), [implementation plan](archive/planning/Implementation-Plan.md) and [system requirements](archive/planning/System-Requirements.md) describe the original formalization proposal. Use the [workflows](../WORKFLOWS.md) for repository procedures.
 
+The [integration design](archive/planning/v6.0.0-Design.md) records the decisions behind the 6.0.0 API changes.
+See the [tools guide](../tools/README.md) for the checks and research scripts.
+
 ## Checking a documentation change
 
 When every changed file is under `docs/`, CI runs the [documentation fast track](../.github/workflows/docs-only.yml).
