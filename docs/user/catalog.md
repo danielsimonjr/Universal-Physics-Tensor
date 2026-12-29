@@ -121,6 +121,24 @@ witnesses, counterexamples, the formal reference and the review status — every
 section prints, and `upt atlas ab-pendulum-linear --run` also executes the
 in-process registered witnesses.)
 
+### Comparing predictions in a shared regime
+
+Run `upt regime oscillators --at theta0=0.2 --compare=pendulum-period --periods=1 --tolerance=0.003`.
+The comparison uses the ideal pendulum and the linear spring released from rest.
+Use a bare angle in radians and take `k/m = g/ℓ`, so both clocks use the same
+linear period `T0 = 2π√(ℓ/g)`. The map is `x = ℓθ`. Supply elapsed time in units
+of T0, with `0 ≤ t/T0 < 4/θ₀²` and `0 < θ₀ ≤ 0.5`.
+
+The predicted periods at 0.2 rad are approximately 1.002506 T0 and 1 T0.
+The relative difference uses the linear period as denominator. The requested
+tolerance of 0.003 yields agreement. Changing it to 0.002 yields disagreement
+inside the same interval and within the bridge’s wider error budget. The
+comparison says nothing about agreement in phase or position.
+
+Use `--json` to read `result.comparison`. The comparison records missing inputs,
+invalid points and expired horizons separately. The existing overlap report and
+exit status describe regime membership independently of this optional comparison.
+
 ### Finding records
 
 `upt search pendulum` finds the pendulum records by the words in them, and
