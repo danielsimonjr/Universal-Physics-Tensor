@@ -44,7 +44,7 @@ workbench shows the answer as an interactive view, not as terminal text.
 | SciengJS | Exact, static output | Strong | Equations, diagrams and plots for the atlas and the bridges. |
 | fourJS | Interactive scenes | Good, in the workbench only | Fields, trajectories and geometry. It does not belong in the kernel. |
 | OpenUI | The conversational surface | Good, in the workbench only | The model selects components and arranges them. It does not compute. |
-| MemoryJS | Memory of the workbench | Good as memory, weak as a data store | It records what a person explored. It is not the source of UPT data. |
+| MemoryJS | Graph analysis and optional workbench memory | Derive a fresh graph from UPT records | In-memory traversal and ranking use the records supplied to a query. A workbench may separately keep exploration history. |
 
 ## Design rules
 
@@ -55,7 +55,7 @@ workbench shows the answer as an interactive view, not as terminal text.
 3. **One command registry, two faces.** A command is defined one time, with its types. The command
    line reads that definition. The tools that the model can call read the same definition. A command
    that is not in the registry cannot be called.
-4. **The workbench is a separate package.** React, the model client, OpenUI, fourJS and MemoryJS are
+4. **The workbench is a separate package.** React, the model client, OpenUI and fourJS are
    dependencies of the workbench package only. Keep graphical dependencies out of numerical entry points.
 5. **UPT data stays in versioned files.** The files in `data/` are the source of truth. A MemoryJS
    graph over the catalog is a derived index. A command builds the index again from the files.

@@ -1,6 +1,6 @@
 # Unproven catalog bridges: Lean feasibility
 
-Use this feasibility analysis to distinguish a mathematical component from its physical parent. Read each target alongside its assumptions, negative control, missing primitive and source reference. The [manifest](../../formal/lean/manifest.json) and [Lean files](../../lean/) determine exact coverage. [Run the verification procedure](../../WORKFLOWS.md#checking-the-verification-pilot) to check the declaration, dependency pins and executed audit.
+Use this feasibility analysis to distinguish a mathematical component from its physical parent. Read each target alongside its assumptions, counterexamples, source references and limits of applicability. The [manifest](../../formal/lean/manifest.json) and [Lean files](../../lean/) determine exact coverage. [Run the verification procedure](../../WORKFLOWS.md#checking-the-verification-pilot) to check the declaration, dependency pins and executed audit.
 
 For example, the BE-42 dictionary equates two temperature expressions under a specified acceleration. Dimensional reasoning leaves C in T = C ℏ c³ / (G M k_B) free. A physical derivation requires surface gravity and the KMS condition. Assuming both factors simply repeats the dictionary. See PhysJS #53 (`docs/feasibility/be-42.md`) and the [gap analysis](Bridge-Gap-Inference.md).
 
@@ -16,12 +16,12 @@ and the [gap analysis](Bridge-Gap-Inference.md). Read each declaration below in 
 `PhysJS` namespace. The older PhysJS links and baseline below are historical. This is a
 scope review only. Leave unrecorded model ids, conventions and assumptions unknown.
 
-| Catalog key | Mathematical target to reuse | Separate physical obligation |
+| Catalog key | Mathematical target to reuse | Physical scope and controls |
 |---|---|---|
-| `be-58` | [JohnsonNyquist.tendsto_classical](../../lean/JohnsonNyquist.lean), limit of the defined one-sided spectrum as ω → 0⁺, for real R, ℏ, k_B, T with k_B T > 0 and ℏ ≠ 0. The limit is 4 k_B T R. | Derive the equilibrium fluctuation–dissipation parent and justify the spectral convention. Distinguish the ω argument from density per Hz and check the conversion before interpreting the result. |
-| `be-61` | [Sommerfeld.integral_eq](../../lean/Sommerfeld.lean), coefficient integral π²/3 over the entire real line. The positive half gives π²/6. | Derive the transport model linking that integral to the Lorenz number. |
-| `be-11` | [Lindblad.preserve](../../lean/Lindblad.lean), the derivative under a single finite matrix generator has zero trace and is Hermitian for Hermitian H and ρ. | Justify Born–Markov coarse-graining and the catalog rate law. |
-| `be-17` | [EinsteinCartan.inversion](../../lean/EinsteinCartan.lean), S·S = T·T/κ² given κ ≠ 0 and Tᵢ = κ Sᵢ for every component. | Derive the field relation and its normalization. Dimensional homogeneity leaves C in T = C κ S free. |
+| `be-58` | [JohnsonNyquist.tendsto_classical](../../lean/JohnsonNyquist.lean), limit of the defined one-sided spectrum as ω → 0⁺, for real R, ℏ, k_B, T with k_B T > 0 and ℏ ≠ 0. The limit is 4 k_B T R. | [Ordered voltage noise](#be-58--voltage-noise-in-equilibrium) from a Gibbs transition and a causal response. A DC limit needs a continuum assumption. |
+| `be-61` | [Sommerfeld.integral_eq](../../lean/Sommerfeld.lean), coefficient integral π²/3 over the entire real line. The positive half gives π²/6. | [Open-circuit transport](#be-61--the-electronic-open-circuit-lorenz-number) for a regular elastic electronic channel. |
+| `be-11` | [Lindblad.preserve](../../lean/Lindblad.lean), the derivative under a single finite matrix generator has zero trace and is Hermitian for Hermitian H and ρ. | [Repeated collisions](#be-11--a-microscopic-source-of-a-quadratic-dephasing-rate) with a reset bath and a specified coupling scale. |
+| `be-17` | [EinsteinCartan.inversion](../../lean/EinsteinCartan.lean), S·S = T·T/κ² given κ ≠ 0 and Tᵢ = κ Sᵢ for every component. | [Connection variation](#be-17--the-trace-in-the-torsion-equation) fixes the coefficient for a trace-adjusted spin source. |
 
 **Independent physical checks for the catalog targets**
 
@@ -47,8 +47,8 @@ scope review only. Leave unrecorded model ids, conventions and assumptions unkno
   derivation must specify the bath, coupling, time scales and secular approximation
   or its alternative. The generator properties alone establish neither a λ² rate
   nor measurement collapse.
-- **`be-17`.** The Lean dot product sums squares of real components. A Lorentzian
-  contraction would require a metric. [Trautman, equations 24–25](https://arxiv.org/pdf/gr-qc/0606062)
+- **`be-17`.** The `inversion` lemma uses a sum of real squares. The `weighted_inversion`
+  lemma allows Lorentzian signs. [Trautman, equations 24–25](https://arxiv.org/pdf/gr-qc/0606062)
   includes spin traces in the solution for torsion. In those conventions, taking
   only s¹₁₂ = 1 and s¹₂₁ = −1 gives Q¹₁₂ = 4π where bare proportionality predicts
   8π. Specify a trace-free spin source or absorb the traces into a defined source
@@ -81,26 +81,31 @@ The relative period bound gives no uniform trajectory bound.
 **Proposal only.** Select `IC-erasure-energy--photon-energy--nu` from the committed
 [`upt discover --derive --source=both` snapshot](../../tests/cli/golden/discover-derive.txt).
 Use [CE-landauer](../../src/canonical/entries/thermo-nuclear-cosmo.ts) at the isothermal,
-quasi-static one-bit bound and [CE-planck-einstein](../../src/canonical/entries/atomic.ts).
+quasi-static one-bit bound and [CE-planck-einstein](../../src/canonical/entries/atomic.ts)
+for [Einstein’s photon energy (1905)](https://doi.org/10.1002/andp.19053220607).
 For real T ≥ 0 in kelvin and positive k_B and h in SI, **if** those energies coincide,
 ν = k_B T ln(2)/h in Hz. A common physical system realizing the identification is
 unspecified. Neither the sample value nor the alternate route via `be-16` establishes
 photon emission. Retain the novelty and literature review gate before promotion.
 
-[Landauer’s bound](https://doi.org/10.1147/rd.53.0183) concerns average heat
-delivered to the bath for resetting an unbiased bit initially independent of it.
-Equality is an ideal reversible limit. [Reeb and Wolf](https://arxiv.org/pdf/1306.4352)
-derive finite-reservoir corrections. [Bérut et al.](https://doi.org/10.1038/nature10872)
-measure dissipation in a colloidal memory without requiring a single radiative mode.
-At 300 K the bound is 2.870978885 × 10⁻²¹ J. Assigning all of that energy to
-[one photon](https://doi.org/10.1002/andp.19053220607) yields 4.332853139 THz.
-Two photons at half that frequency give the same total energy. Energy conservation
-alone cannot select a channel. T = 0 gives ν = 0 algebraically and supplies no
-positive-frequency photon witness.
+**Counterexample to necessary emission.**
+[Landauer (1961)](https://doi.org/10.1147/rd.53.0183) bounds the mean heat
+for an unbiased bit. [Reeb and Wolf (2014)](https://arxiv.org/pdf/1306.4352) give
+finite-reservoir corrections. In the quasistatic compression model of
+[Sagawa (2014), Fig. 2a](https://arxiv.org/pdf/1311.1886#page=13), an ideal
+contact bath can take the entire heat without coupling to radiation.
+[Landauer.lean](../../lean/Landauer.lean) integrates that pressure law and
+proves a separate count counterexample. At a matched frequency, a mean of
+one photon can arise from equal probabilities of zero and two. T = 0 gives
+no positive-frequency witness. The [radiation study](../research/erasure-radiation.md)
+for [#932](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/932)
+specifies what an event-level measurement would need.
+[Bérut et al. (2012)](https://doi.org/10.1038/nature10872) measured heat
+in a colloidal memory.
 
 ### Verification workflow and controls
 
-The [implementation of the pilot](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/908) follows the [conditional proof and scientific review](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/907). Inspect the tasks with `upt atlas --verification --json`. The reviewed claim, prerequisite versions and dependency pins determine when a new review is required.
+Inspect the [pilot tasks](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/908) and [conditional proof](https://github.com/danielsimonjr/Universal-Physics-Tensor/pull/907) with `upt atlas --verification --json`. The reviewed claim, prerequisite versions and dependency pins determine when a new review is required.
 
 | Step | Dependency and acceptance check |
 |---|---|
@@ -110,159 +115,89 @@ The [implementation of the pilot](https://github.com/danielsimonjr/Universal-Phy
 | Compose | Carry [relative period error with K = 1](../../src/atlas/oscillators/norm-transport.ts), the amplitude restriction and the [mapped time horizon](../../src/atlas/oscillators/bridges-limits.ts). Refuse unsupported norms and incompatible regimes. |
 | Verify and review | Check the exact declaration and its dependencies against a completed Lake build and axiom audit. Retain the physical review separately. |
 
-See [the four physical parent questions](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/915) and [separate formalization projects](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/916) for the scientific work outside the pilot. An assumption of equal energies still gives no emission mechanism. The [PE-1 adjudication](../research/proposed-equations-adjudication.md) explains the rejection.
+The [PE-1 adjudication](../research/proposed-equations-adjudication.md)
+records the decision on promotion. The [separate formalization projects](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/916)
+have their own scope and controls.
 
 ## Physical assumptions behind the component proofs
 
-These [parent questions](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/915)
-have different starting laws. Read the declarations below alongside the
-[component inventory](#p0-claim-inventory) and the [formal manifest](../../formal/lean/manifest.json).
-Use `upt atlas --verification --json` to see which physical premises remain separate
-from each component. The [model controls](../../tests/formal/model-controls.test.ts)
-check consequences of these assumptions independently of the Lean implementation.
-None of the controls establishes that a particular experiment realizes the model.
+For the [four parent questions](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/915),
+start with the [component inventory](#p0-claim-inventory). The results below
+derive model consequences from specified physical inputs. The
+[formal manifest](../../formal/lean/manifest.json) determines the precise
+catalog reference. The [model controls](../../tests/formal/model-controls.test.ts)
+and the studies linked below check the physical interpretation. The reviews
+use independent AI agents. Neither a formal proof nor a numerical control
+establishes that an experiment realizes the model.
 
 ### BE-58 · voltage noise in equilibrium
 
-Take a passive, linear Ohmic port with positive resistance R at T > 0.
-For a stationary voltage use the ordered spectrum
-`S(ω) = ∫ exp(iωt) ⟨V(t)V(0)⟩ dt`. Its variance measure is
-`S(ω) dω/(2π)`. At positive ω let `a = S(ω)` and `b = S(−ω)`.
-In this sign convention the port emits into a detector at rate proportional to b.
-Two inputs determine b.
+The [ordered-noise calculation](../research/equilibrium-and-transport.md#be-58-and-the-sign-of-the-frequency)
+for [#930](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/930)
+starts with a common Gibbs state and the causal response to a weak current.
+[JohnsonNyquist.lean](../../lean/JohnsonNyquist.lean) derives detailed balance
+from the level gaps, computes the retarded commutator transform and tests
+its regulated lines against continuous probes. The line area in dω/(2π)
+fixes the impedance normalization in `impedance_limit`. The resulting
+`gibbs_emission` concerns the one-sided emitted mass. The opposite frequency
+describes absorption. A finite set of lines cannot establish a flat
+continuum resistance. The classical density requires the additional DC
+hypothesis in `ohmic_limit`.
 
-1. In the energy basis, the pair of transitions between levels separated by ℏω
-   has the same squared voltage matrix element in both directions. The ratio of
-   Gibbs weights is `exp(ℏω/(k_B T))`. Hence `a = exp(ℏω/(k_B T)) b`
-   by detailed balance.
-2. A weak current drive couples to flux Φ, with `V = dΦ/dt`.
-   The retarded response gives `Re Z(ω) = ω Im χ_ΦΦ(ω)` and
-   `S_ΦΦ(ω) − S_ΦΦ(−ω) = 2ℏ Im χ_ΦΦ(ω)`.
-   Multiplying the latter by ω² yields `a − b = 2ℏω R`.
-   See [Callen and Welton (1951)](https://doi.org/10.1103/PhysRev.83.34) and
-   [Clerk et al. (2010), D36–D41](https://arxiv.org/pdf/0810.4729).
-
-[JohnsonNyquist.emission_of_balance](../../lean/JohnsonNyquist.lean)
-solves these simultaneous spectral constraints. The one-sided thermal spectrum
-per Hz at `ω = 2πf` is
-`2b = 4Rℏω/(exp(ℏω/(k_B T)) − 1)`. The full one-sided symmetrized spectrum
-is `a+b`, higher by `2Rℏω`. A density per radian per second requires dividing
-the per-Hz value by 2π. `passive_pair` provides a positive witness and
-distinguishes the full spectrum. `equilibrium_classical` invokes
-`tendsto_classical` and `wrong_dictionary_plus_one`. The Gibbs sum in the
-model controls checks the occupation independently of the closed form.
-
-**Remaining primitive.** Derive the ordered spectral measures and the
-commutator identity from a thermal state and a causal impedance in a common
-operator model. The algebra above takes these two spectral laws as hypotheses.
-It does not extend a flat resistance to infinite bandwidth.
+See [Callen and Welton (1951)](https://doi.org/10.1103/PhysRev.83.34),
+[Kubo (1957)](https://doi.org/10.1143/JPSJ.12.570) and
+[Clerk et al. (2010), D36–D41](https://arxiv.org/pdf/0810.4729).
 
 ### BE-61 · the electronic open-circuit Lorenz number
 
-Use the elastic, degenerate, zero-field model of
-[Sommerfeld (1928)](https://doi.org/10.1007/BF01391052) in the transport
-moment convention of [Mahan and Sofo (1996)](https://doi.org/10.1073/pnas.93.15.7436).
-Along one principal axis let `Σ(E)` include the density of states, squared
-velocity and transport lifetime. The same channel must carry charge and heat.
-Take `x = (E−μ)/(k_B T)`, `w(x) = exp(x)/(1+exp(x))²`, and
-`mₙ(T) = ∫ xⁿ w(x) Σ(μ + k_B T x) dx` over the real line, extending
-Σ by zero outside its band. Assume μ is in the band interior, Σ continuous
-there with `Σ(μ) = A > 0`, and a common integrable majorant for the three
-integrands. A bounded Σ suffices since `w(x) ≤ exp(−|x|)`. These assumptions
-exclude singular scattering at μ and a moving band edge on the thermal scale.
+The [elastic transport study](../research/equilibrium-and-transport.md#be-61-and-the-open-circuit-constraint)
+for [#931](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/931)
+uses a steady linearized relaxation-time model with a common electronic
+transport distribution. The distribution is bounded, measurable and
+nonnegative, continuous and positive at the fixed chemical potential.
+[Sommerfeld.lean](../../lean/Sommerfeld.lean) derives the two currents
+from the same perturbed occupation. Dominated convergence supplies all
+three moment limits in `moment_limit`. After imposing zero charge current,
+`elastic_lorenz_limit` yields π²(k_B/e)²/3. At a sharp band edge the
+first moment can survive. The compensating field then changes the ratio
+even when the short-circuit calculation gives the textbook coefficient.
 
-The zeroth weight integrates to one by the primitive `1/(1+exp(−x))`.
-The first weighted moment vanishes by oddness. Dominated convergence
-then gives the reduced limits `A, 0, A ∫ x² w(x) dx`.
-In [KelvinRelation](../../lean/KelvinRelation.lean) use signed charge e,
-`L₁₁ = e² m₀ T`, `L₁₂ = L₂₁ = e k_B m₁ T²` and `L₂₂ = k_B² m₂ T³`.
-For a unit temperature gradient set the charge current to zero.
-[Sommerfeld.open_circuit](../../lean/Sommerfeld.lean) uses
-`open_circuit_seebeck` to eliminate the compensating field. The electronic
-conductivity is minus the resulting heat current and `σ = e² m₀`. Thus
-
-```text
-κₑ/(σT) = (k_B/e)² [m₂/m₀ − (m₁/m₀)²] → (π²/3)(k_B/e)².
-```
-
-`degenerate_limit` takes the three moment limits as input and uses
-`integral_eq` for the coefficient. A flat channel realizes the limits.
-Two equally weighted transport energies at x = 0 and 2 yield `(1,1,2)`,
-so setting the field to zero would double the ratio (`moment_controls`).
-The numerical control integrates a smooth asymmetric channel. A phonon
-contribution to κ is outside the calculation.
-
-**Remaining primitive.** Formalize the linearized elastic Boltzmann response
-that gives this common transport distribution, then discharge the three
-moment hypotheses by the domination argument. The density-of-states
-identities in [FermiSea](../../lean/FermiSea.lean) alone fix no lifetime.
+See [Sommerfeld (1928)](https://doi.org/10.1007/BF01391052),
+[Mahan and Sofo (1996)](https://doi.org/10.1073/pnas.93.15.7436) and
+[Madsen et al. (2018), Eqs. 8–12](https://arxiv.org/pdf/1712.07946#page=2).
 
 ### BE-11 · a microscopic source of a quadratic dephasing rate
 
-Use the repeated-interaction limit of
+The [collision model](../research/bath-and-torsion.md#be-11--what-sets-the-dephasing-rate)
+for [#928](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/928)
+uses fresh, uncorrelated two-level ancillas in the setting of
 [Attal and Pautrat (2006), §IV.5](https://arxiv.org/pdf/math-ph/0311002).
-Work in the interaction picture with a two-level system, a fresh uncorrelated
-ancilla in `|0⟩` every step and a unitary kick U. Take `U = diag(1,−1)` for
-dephasing. A general unitary kick need not dephase in this basis.
-Let `u = √Δt`, `g = g₀ λ/λ₀` with λ₀ nonzero, and
-`θ = 2 atan(g u/2)`. The scaling is part of the microscopic model. A bounded
-interaction acting for Δt would give an angle of order Δt and zero limiting
-jump rate in this construction.
-
-The joint block matrix `[[a I, −b U†], [b U, a I]]` with `a = cos θ`,
-`b = sin θ` is unitary by block multiplication. Discard the ancilla after
-each collision. Its orthogonal outcomes give
-`ρ′ = a²ρ + b²UρU†`. This is a convex mixture of unitary channels, so
-positivity also holds with an untouched spectator system. A reset makes
-successive steps independent. Using the same ancilla again would retain
-correlations and invalidate this update.
-
-In [Lindblad](../../lean/Lindblad.lean), `branch_weights` normalizes the rational
-rotation amplitudes. For expectations x and y in ρ and UρU†,
-`collision_difference` and `collision_limit` give
-`(⟨O⟩′−⟨O⟩)/Δt → g²(y−x)`. By `kick_generator` this is the action of the
-one-channel dissipator with zero Hamiltonian. `coupling_rate` gives
-`γ = γ₀(λ/λ₀)²` with `γ₀ = g₀²`. The off-diagonal element decays at **2γ**
-for this normalization of U. Here γ is the GKSL jump coefficient of
-`be-11-master`. The spatial-separation ratio in `be-11-zurek` describes a
-different model. Use λ₀ > 0 when calling the catalog.
-For an initial plus state, the minus population has initial slope γ. A negative rate would make it negative despite the
-trace and Hermiticity checks. `population_control` and the rotation replay
-test both signs.
-
-**Remaining primitive.** Connect the joint unitary and partial trace to
-the expectation update in Lean, prove complete positivity and establish
-convergence of the iterated channel on bounded times. Scalar checks alone
-prove none of these properties. The one-step generator limit assumes the two
-orthogonal branches. A continuous reservoir would additionally require a
-bath correlation function, separation of correlation and relaxation times,
-and a justified secular or other positive coarse-graining. The collision
-model implies neither a universal rate law nor a measurement outcome.
+[Lindblad.lean](../../lean/Lindblad.lean) derives the reduced map from a
+joint unitary and a partial trace. The two Kraus terms preserve positivity
+on any finite spectator extension. For the phase kick, `bounded_time_dephasing`
+bounds the iterated coherence error uniformly on a fixed time horizon.
+The coherence decay rate is twice the jump coefficient. The catalog
+quadratic law uses a linearly scaled coupling amplitude and an interaction
+angle of order √Δt. An identity kick leaves every state unchanged. A
+continuous reservoir needs a separate justification of bath correlations
+and time scales. The spatial ratio in `be-11-zurek` belongs to another model.
 
 ### BE-17 · the trace in the torsion equation
 
-Adopt [Trautman (2006), equations 24–25](https://arxiv.org/pdf/gr-qc/0606062)
-with signature (+,−,−,−), metric-compatible connection, full torsion Q
-and antisymmetry in the last two indices. Use the sign and source
-normalization of equation 24. Restore `κ = 8πG/c⁴` from
-[Einstein.kappa](../../lean/Einstein.lean). With `x⁰ = ct`, measure Q in
-inverse metres and spin current s in J/m² (c times angular momentum per
-volume in the time component). A convention using half the torsion
-requires a corresponding rescaling. Antisymmetry is a physical condition.
-The algebraic elimination works even without it.
-
-Write `tr(Q)ᵢ = Σₐ Qᵃᵢₐ` and `D(v)ᵃᵢⱼ = δᵃᵢ vⱼ − δᵃⱼ vᵢ`.
-The algebraic field equation reads `Q + D(tr Q) = κ s`. In four dimensions
-`tr(D(v)) = −3v`, so contraction gives `tr Q = −κ tr s/2`.
-Substitution gives `Q = κ S` for **S = s + D(tr s)/2**. This is the
-source to use in the catalog inversion. The bare current suffices if
-its trace vanishes.
-
-[EinsteinCartan.solve_cartan](../../lean/EinsteinCartan.lean) derives this
-relation. `weighted_inversion` applies it to weighted components. In an
-orthonormal frame take all triples with weight `ηₐₐ ηᵢᵢ ηⱼⱼ` to recover a
-Lorentzian contraction. Unit weights reproduce the sum of squares used by
-`inversion`. The contraction can have either sign.
+The [connection variation](../research/bath-and-torsion.md#be-17--which-spin-is-proportional-to-torsion)
+for [#929](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/929)
+uses the curvature decomposition and sign convention of
+[Trautman (2006), Eqs. 9–12, 17 and 24–25](https://arxiv.org/pdf/gr-qc/0606062).
+At fixed metric in signature (+,−,−,−), vary a compatible connection
+with the boundary divergence removed. The normalization of the matter
+spin derivative and localization of the variation are inputs.
+[EinsteinCartan.lean](../../lean/EinsteinCartan.lean) computes the first
+variation of the curvature product and derives the algebraic equation
+by stationarity. For full torsion Q and bare spin current s, define
+tr(s)ᵢ = Σₐ sᵃᵢₐ and D(v)ᵃᵢⱼ = δᵃᵢ vⱼ − δᵃⱼ vᵢ. In four dimensions
+`torsion_from_action` gives Q = κ S for S = s + D(tr s)/2,
+with κ = 8πG/c⁴. The bare source suffices when its trace vanishes.
+A metric evolution equation and a Newtonian limit are outside the variation.
 
 **Catalog dictionary.** In [the quantity registry](../../data/quantities.json),
 `torsion-contraction-scalar` has units s²/m⁴, while the geometric contraction
@@ -272,15 +207,6 @@ Q·Q has units 1/m². To use this convention pass `(Q·Q)/c²`, with
 In particular the catalog tensors correspond to Q/c and S/c in this
 dictionary. Restrict the catalog input to nonnegative contraction.
 Substituting the raw geometric value or discarding a minus sign is invalid.
-
-At κ = 1, `Q = D(v)` and `s = −2D(v)` for constant v = 1
-obey the field equation but violate bare proportionality (`trace_control`).
-The model test checks the separate single-component example in the pilot.
-
-**Remaining primitive.** Derive the algebraic Cartan equation by varying
-the metric-compatible connection with the chosen matter spin convention.
-No variational principle, metric evolution or Newtonian limit follows from
-the contraction.
 
 ## Four feasibility findings for independent derivations
 
@@ -546,7 +472,7 @@ k_B c³ A / (4 G ℏ) = k_B A / (4 ℓ_P²)
 
 **Negative control.** `κ` in the numerator. That is the inversion run backwards.
 
-**Left out.** The Einstein–Cartan field equation, and any Newtonian limit. `ACTIVE.md` already records that the repository has no derivation of that limit.
+**Scope.** The scalar inversion assumes the field relation. The [connection variation](#be-17--the-trace-in-the-torsion-equation) derives that relation under the stated action and spin convention. Neither result includes a Newtonian limit.
 
 ### BE-18 — dark-sector Yukawa product
 

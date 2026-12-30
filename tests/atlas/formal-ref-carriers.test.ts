@@ -106,6 +106,16 @@ describe('the verification pilot', () => {
     expect(next.find(r => r.id === 'other')!.review).toBe('unchanged');
   });
 
+  it('counts a shared downstream claim once and follows prerequisites only forward', () => {
+    const ordered = orderObligations([
+      { id: 'joint', requires: ['left', 'right'] },
+      { id: 'left', requires: ['base'] }, { id: 'right', requires: ['base'] },
+      { id: 'base', requires: [] }, { id: 'isolated', requires: [] },
+    ]);
+    const targets = Object.fromEntries(ordered.map(row => [row.id, row.unlocks]));
+    expect(targets).toEqual({ base: ['joint', 'left', 'right'], left: ['joint'], right: ['joint'], joint: [], isolated: [] });
+  });
+
   it('breaks equal-work ties by review risk without changing the claim or clearing a blocker', () => {
     const tasks = [
       { id: 'a', requires: [], risk: 'replay' },
@@ -149,7 +159,11 @@ describe('the verification pilot', () => {
     expect(v.queue.every(task => task.review === 'unchanged')).toBe(true);
     expect(v.proposals.items.every(p => p.status === 'unadjudicated')).toBe(true);
     expect(v.queue.find(q => q.id === 'be-58')!.requires).toContain('nyquist-limit');
-    expect(v.queue.find(q => q.id === 'be-61')!.blockedBy).toContain('be-61');
+    const transport = v.queue.find(q => q.id === 'be-61')!;
+    expect(transport.blockedBy).toEqual([]);
+    expect(transport.requires).toEqual(['sommerfeld-integral']);
+    expect(transport.mathematics).toContain('PhysJS.Sommerfeld.elastic_lorenz_limit');
+    expect(transport.finding).toMatchObject({ issue: 931, outcome: 'conditional' });
     expect(v.queue.find(q => q.id === 'time-map')!.unlocks).toContain('ab-damped-rlc');
     expect(v.composition.kind).toBe('bound');
   });

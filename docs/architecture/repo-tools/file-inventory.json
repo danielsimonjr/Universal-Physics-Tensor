@@ -1,11 +1,11 @@
 {
-  "totalFiles": 1308,
+  "totalFiles": 1312,
   "byDisposition": {
-    "reachable": 374,
+    "reachable": 375,
     "build-entry": 6,
     "test-only": 21,
     "orphan": 4,
-    "test": 836,
+    "test": 839,
     "tool": 47,
     "config": 1,
     "bench": 17,
@@ -13,15 +13,15 @@
   },
   "byArea": {
     "benchmarks": 17,
-    "src": 405,
+    "src": 406,
     "docs": 1,
     "examples": 1,
     "tools": 47,
-    "tests": 836,
+    "tests": 839,
     "config": 1
   },
   "byPackage": {
-    "(root)": 1305,
+    "(root)": 1309,
     "upt-workbench": 3
   },
   "files": [
@@ -261,7 +261,7 @@
       "package": "(root)",
       "area": "tools",
       "disposition": "tool",
-      "loc": 411
+      "loc": 426
     },
     {
       "file": "scripts/m6-readings-agreement.ts",
@@ -541,7 +541,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 274
+      "loc": 325
     },
     {
       "file": "src/atlas/index.ts",
@@ -555,7 +555,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 412
+      "loc": 416
     },
     {
       "file": "src/atlas/model.ts",
@@ -674,7 +674,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 789
+      "loc": 780
     },
     {
       "file": "src/atlas/physjs-entries.generated.ts",
@@ -1297,7 +1297,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 644
+      "loc": 649
     },
     {
       "file": "src/cli/commands/audit.ts",
@@ -1717,14 +1717,14 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 814
+      "loc": 811
     },
     {
       "file": "src/composition/bridge-prediction.ts",
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 263
+      "loc": 255
     },
     {
       "file": "src/composition/buckingham-filter.ts",
@@ -1941,7 +1941,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 216
+      "loc": 206
     },
     {
       "file": "src/composition/graph-viz-svg.ts",
@@ -2221,7 +2221,7 @@
       "package": "(root)",
       "area": "src",
       "disposition": "reachable",
-      "loc": 101
+      "loc": 102
     },
     {
       "file": "src/composition/quantity.ts",
@@ -2355,6 +2355,13 @@
       "area": "src",
       "disposition": "reachable",
       "loc": 42
+    },
+    {
+      "file": "src/core/memory-graph.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 62
     },
     {
       "file": "src/core/models-file.ts",
@@ -3544,7 +3551,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 156
+      "loc": 170
     },
     {
       "file": "tests/atlas/formal-sanity.test.ts",
@@ -3698,7 +3705,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 678
+      "loc": 697
     },
     {
       "file": "tests/atlas/pendulum-exact.test.ts",
@@ -4615,7 +4622,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 224
+      "loc": 229
     },
     {
       "file": "tests/cli/atlas-evidence.test.ts",
@@ -6050,7 +6057,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 164
+      "loc": 217
     },
     {
       "file": "tests/composition/graph-viz-filters.test.ts",
@@ -7705,11 +7712,32 @@
       "loc": 506
     },
     {
+      "file": "tests/formal/bath-and-torsion.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 127
+    },
+    {
+      "file": "tests/formal/equilibrium-and-transport.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 123
+    },
+    {
+      "file": "tests/formal/erasure-radiation.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 76
+    },
+    {
       "file": "tests/formal/lean-theorems.test.ts",
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 146
+      "loc": 167
     },
     {
       "file": "tests/formal/model-controls.test.ts",
@@ -8857,7 +8885,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 87
+      "loc": 88
     },
     {
       "file": "tests/tools/package-metadata.test.ts",

@@ -3,6 +3,11 @@ Copyright (c) 2026 Daniel Simon Jr.
 Released under MIT license as described in the file LICENSE.
 -/
 
+import lean.AcDrude
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.MeasureTheory.Group.Integral
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic.FieldSimp
@@ -20,8 +25,9 @@ a new bridge id:
 
 As `ω → 0⁺`, with `k_B T > 0` and `ℏ ≠ 0`, this tends to `4 k_B T R`. The
 same expression with `+ 1` in the denominator tends to `0`, so it is not that
-limit when `4 k_B T R ≠ 0`. This does not derive the fluctuation–dissipation
-theorem.
+limit when `4 k_B T R ≠ 0`. The transition model below derives the fluctuation
+and response weights of a Gibbs line. A continuum with finite DC resistance
+is a separate physical assumption.
 -/
 
 namespace PhysJS.JohnsonNyquist
@@ -186,5 +192,202 @@ theorem equilibrium_classical (R ℏ kB T : ℝ) (a b : ℝ → ℝ)
   have hw : 0 < ω := Set.mem_Ioi.mp hω
   exact (emission_of_balance R ℏ kB T ω (a ω) (b ω) hkT hh hw
     (balance ω hw) (response ω hw)).1.symm
+
+
+/-! ## Ordered thermal lines and causal response
+
+Group the transitions of a Hermitian flux operator by positive gap ℏω.
+The two orders have the same matrix-element modulus q and opposite
+phases. Each coefficient below is a line *mass* with Fourier inversion
+measure dν/(2π). Z is the common partition function of the whole system.
+-/
+
+open MeasureTheory
+
+/-- Initial-state Gibbs weights in the energy-basis expansion of the correlator. -/
+noncomputable def fluxMass {ι : Type*} (s : Finset ι) (E q : ι → ℝ) (Z θ : ℝ) : ℝ :=
+  ∑ i ∈ s, exp (-E i / θ) / Z * q i ^ 2
+
+/-- At the paired frequencies the Boltzmann factor follows from the energy gap,
+even for multiple transitions with the same frequency. -/
+theorem gibbs_balance {ι : Type*} (s : Finset ι) (lo hi q : ι → ℝ) (Z θ ℏ ω : ℝ)
+    (gap : ∀ i ∈ s, hi i = lo i + ℏ * ω) :
+    fluxMass s lo q Z θ = exp (ℏ * ω / θ) * fluxMass s hi q Z θ := by
+  unfold fluxMass
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i hi' => ?_
+  have h : -lo i / θ = ℏ * ω / θ + -hi i / θ := by rw [gap i hi']; ring
+  rw [h, exp_add]
+  ring
+
+/-- The imaginary part of the ordered two-point function of a pair.
+The coefficients X and Y multiply exp(−iωt) and exp(iωt), respectively. -/
+noncomputable def orderedIm (X Y ω t : ℝ) : ℝ :=
+  X * sin (-(ω * t)) + Y * sin (ω * t)
+
+/-- The real retarded kernel for a perturbation −I(t)Φ, evaluated at t ≥ 0.
+The two orders enter through i times the commutator. -/
+noncomputable def retarded (X Y ℏ ω t : ℝ) : ℝ :=
+  -(orderedIm X Y ω t - orderedIm X Y ω (-t)) / ℏ
+
+/-- Lorentzian centered at c, with positive adiabatic regulator η. -/
+noncomputable def line (η c ν : ℝ) : ℝ := η / (η ^ 2 + (ν - c) ^ 2)
+
+/-- Sine transform of the causal commutator. First remove the time cutoff
+at fixed positive regulator. The negative-frequency line enters with a minus. -/
+theorem causal_transform (X Y ℏ ω η ν : ℝ) (hη : 0 < η) :
+    Tendsto (fun B => ∫ t in (0 : ℝ)..B,
+      exp (-η * t) * sin (ν * t) * retarded X Y ℏ ω t) atTop
+      (𝓝 ((X - Y) / ℏ * (line η ω ν - line η (-ω) ν))) := by
+  have h : Tendsto (fun B => (X - Y) / ℏ * (
+      (∫ t in (0 : ℝ)..B, exp (-η * t) * cos ((ν - ω) * t)) -
+      (∫ t in (0 : ℝ)..B, exp (-η * t) * cos ((ν + ω) * t)))) atTop
+      (𝓝 ((X - Y) / ℏ * (line η ω ν - line η (-ω) ν))) := by
+    simp only [line, sub_neg_eq_add]
+    exact ((AcDrude.cosine_transform η (ν - ω) hη).sub
+      (AcDrude.cosine_transform η (ν + ω) hη)).const_mul ((X - Y) / ℏ)
+  refine h.congr' ?_
+  filter_upwards with B
+  have hc (a : ℝ) : Continuous (fun t : ℝ => exp (-η * t) * cos (a * t)) :=
+    (continuous_exp.comp (continuous_const.mul continuous_id)).mul
+      (continuous_cos.comp (continuous_const.mul continuous_id))
+  rw [← intervalIntegral.integral_sub ((hc (ν - ω)).intervalIntegrable 0 B)
+    ((hc (ν + ω)).intervalIntegrable 0 B), ← intervalIntegral.integral_const_mul]
+  apply intervalIntegral.integral_congr
+  intro t _
+  simp only [retarded, orderedIm, mul_neg, neg_neg, sin_neg,
+    sub_mul, add_mul, cos_sub, cos_add]
+  ring
+
+/-- Zoom an integrable kernel into a continuity point of a bounded profile.
+The width scale k can be chosen for a line shape or for a Fermi window. -/
+theorem profile_limit (g F : ℝ → ℝ) (c k M : ℝ) (hg : Integrable g)
+    (hm : Measurable F) (hc : ContinuousAt F c) (hb : ∀ x, ‖F x‖ ≤ M) :
+    Tendsto (fun t : ℝ => ∫ x : ℝ, F (c + k * t * x) * g x)
+      (𝓝[>] 0) (𝓝 (F c * ∫ x : ℝ, g x)) := by
+  rw [← integral_const_mul]
+  apply tendsto_integral_filter_of_dominated_convergence (fun x => M * ‖g x‖)
+  · refine Eventually.of_forall fun t => ?_
+    have h : Continuous (fun x : ℝ => c + k * t * x) :=
+      continuous_const.add (continuous_const.mul continuous_id)
+    exact (hm.comp h.measurable).aestronglyMeasurable.mul hg.aestronglyMeasurable
+  · refine Eventually.of_forall fun t => Eventually.of_forall fun x => ?_
+    rw [norm_mul]
+    exact mul_le_mul_of_nonneg_right (hb _) (norm_nonneg _)
+  · exact hg.norm.const_mul M
+  · refine Eventually.of_forall fun x => ?_
+    have h : Continuous (fun t : ℝ => c + k * t * x) :=
+      continuous_const.add ((continuous_const.mul continuous_id).mul continuous_const)
+    have h₀ : Tendsto (fun t : ℝ => c + k * t * x) (𝓝[>] 0) (𝓝 c) := by
+      have hn : Tendsto (fun t : ℝ => c + k * t * x) (𝓝 0) (𝓝 c) := by
+        simpa using h.tendsto 0
+      exact hn.mono_left nhdsWithin_le_nhds
+    exact (hc.tendsto.comp h₀).mul_const (g x)
+
+/-- Test the regulated line against any bounded continuous function.
+In dν/(2π) each Lorentzian gives *half* a point mass. -/
+theorem line_area (F : ℝ → ℝ) (c M : ℝ) (hc : Continuous F) (hb : ∀ x, ‖F x‖ ≤ M) :
+    Tendsto (fun η => (∫ ν : ℝ, F ν * line η c ν) / (2 * π))
+      (𝓝[>] 0) (𝓝 (F c / 2)) := by
+  have h := profile_limit (fun x : ℝ => (1 + x ^ 2)⁻¹) F c 1 M
+    integrable_inv_one_add_sq hc.measurable hc.continuousAt hb
+  simp only [one_mul, integral_univ_inv_one_add_sq] at h
+  have hπ : F c * π / (2 * π) = F c / 2 := by field_simp [pi_pos.ne']
+  have ht := h.div_const (2 * π)
+  rw [hπ] at ht
+  refine ht.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with η hη'
+  have hη : 0 < η := Set.mem_Ioi.mp hη'
+  have hs := Measure.integral_comp_mul_left (fun t => F (c + t) * line η c (c + t)) η
+  rw [abs_of_pos (inv_pos.mpr hη), smul_eq_mul,
+    integral_add_left_eq_self (fun t => F t * line η c t) c] at hs
+  have hx : (fun x : ℝ => F (c + η * x) * (1 + x ^ 2)⁻¹) =
+      fun x => η * (F (c + η * x) * line η c (c + η * x)) := by
+    funext x
+    simp only [line, add_sub_cancel_left]
+    field_simp [hη.ne']
+  change (∫ x : ℝ, F (c + η * x) * (1 + x ^ 2)⁻¹) / (2 * π) = _
+  rw [hx, integral_const_mul, hs, mul_inv_cancel_left₀ hη.ne']
+
+/-- Multiply Im χ by frequency to get Re Z. This is the positive line's
+mass, using the half weight proved in line_area. -/
+noncomputable def resistanceMass (X Y ℏ ω : ℝ) : ℝ :=
+  ω * ((X - Y) / ℏ) / 2
+
+/-- In the weak limit Re Z has equal mass at both frequencies. Test with
+F for which νF(ν) is bounded, in particular any continuous compactly
+supported probe. The response is paired line by line as in causal_transform. -/
+theorem impedance_limit (X Y ℏ ω M : ℝ) (F : ℝ → ℝ) (hc : Continuous F)
+    (hb : ∀ ν, ‖ν * F ν‖ ≤ M) :
+    Tendsto (fun η : ℝ => (X - Y) / ℏ * (
+      (∫ ν : ℝ, ν * F ν * line η ω ν) / (2 * π) -
+      (∫ ν : ℝ, ν * F ν * line η (-ω) ν) / (2 * π)))
+      (𝓝[>] 0) (𝓝 (resistanceMass X Y ℏ ω * (F ω + F (-ω)))) := by
+  have h (c : ℝ) := line_area (fun ν => ν * F ν) c M (continuous_id.mul hc) hb
+  rw [show resistanceMass X Y ℏ ω * (F ω + F (-ω)) =
+    (X - Y) / ℏ * (ω * F ω / 2 - -ω * F (-ω) / 2) by unfold resistanceMass; ring]
+  exact ((h ω).sub (h (-ω))).const_mul ((X - Y) / ℏ)
+
+/-- V = dΦ/dt multiplies each flux mass by ω². With both fluctuation
+and response computed from the same Gibbs sum, no spectral identity
+is needed as an input. The result is a line area, not a DC resistance. -/
+theorem gibbs_emission {ι : Type*} (s : Finset ι) (lo hi q : ι → ℝ) (Z ℏ kB T ω : ℝ)
+    (hkT : 0 < kB * T) (hh : 0 < ℏ) (hw : 0 < ω)
+    (gap : ∀ i ∈ s, hi i = lo i + ℏ * ω) :
+    let X := fluxMass s lo q Z (kB * T)
+    let Y := fluxMass s hi q Z (kB * T)
+    2 * (ω ^ 2 * Y) = quantum (resistanceMass X Y ℏ ω) ℏ kB T ω := by
+  let X := fluxMass s lo q Z (kB * T)
+  let Y := fluxMass s hi q Z (kB * T)
+  have h : X = exp (ℏ * ω / (kB * T)) * Y :=
+    gibbs_balance s lo hi q Z (kB * T) ℏ ω gap
+  refine (emission_of_balance (resistanceMass X Y ℏ ω) ℏ kB T ω
+    (ω ^ 2 * X) (ω ^ 2 * Y) hkT hh hw ?_ ?_).1
+  · rw [h]
+    ring
+  · unfold resistanceMass
+    field_simp [hh.ne']
+
+/-- A continuum with an Ohmic DC limit can have frequency-dependent
+resistance. A finite set of isolated lines does not justify this assumption. -/
+theorem ohmic_limit (R : ℝ → ℝ) (R₀ ℏ kB T : ℝ) (hkT : 0 < kB * T)
+    (hh : 0 < ℏ) (hR : Tendsto R (𝓝[>] 0) (𝓝 R₀)) :
+    Tendsto (fun ω => quantum (R ω) ℏ kB T ω) (𝓝[>] 0) (𝓝 (4 * kB * T * R₀)) := by
+  have h := hR.mul (tendsto_classical 1 ℏ kB T hkT hh.ne')
+  rw [show R₀ * (4 * kB * T * 1) = 4 * kB * T * R₀ by ring] at h
+  refine h.congr' ?_
+  filter_upwards with ω
+  unfold quantum
+  ring
+
+/-- A thermally occupied, coupled transition has positive emission. Swapping
+the two orders reverses the sign of the dissipation and using the whole
+symmetrized line overcounts the emitted noise. -/
+theorem order_control {ι : Type*} (s : Finset ι) (lo hi q : ι → ℝ) (Z θ ℏ ω : ℝ)
+    (hZ : 0 < Z) (hθ : 0 < θ) (hh : 0 < ℏ) (hw : 0 < ω)
+    (gap : ∀ i ∈ s, hi i = lo i + ℏ * ω) (coupled : ∃ i ∈ s, q i ≠ 0) :
+    let X := fluxMass s lo q Z θ
+    let Y := fluxMass s hi q Z θ
+    0 < Y ∧ 0 < resistanceMass X Y ℏ ω ∧ resistanceMass Y X ℏ ω < 0 ∧
+      2 * (ω ^ 2 * Y) < ω ^ 2 * (X + Y) := by
+  let X := fluxMass s lo q Z θ
+  let Y := fluxMass s hi q Z θ
+  have hy : 0 < Y := by
+    obtain ⟨j, hj, hq⟩ := coupled
+    exact Finset.sum_pos' (fun i _ => mul_nonneg (div_pos (exp_pos _) hZ).le (sq_nonneg _))
+      ⟨j, hj, mul_pos (div_pos (exp_pos _) hZ) (sq_pos_of_ne_zero hq)⟩
+  have hgt : 1 < exp (ℏ * ω / θ) := by
+    rw [← exp_zero, exp_lt_exp]
+    exact div_pos (mul_pos hh hw) hθ
+  have hxy : Y < X := by
+    have h : X = exp (ℏ * ω / θ) * Y := gibbs_balance s lo hi q Z θ ℏ ω gap
+    rw [h]
+    exact lt_mul_of_one_lt_left hy hgt
+  refine ⟨hy, ?_, ?_, ?_⟩
+  · exact div_pos (mul_pos hw (div_pos (sub_pos.mpr hxy) hh)) two_pos
+  · exact div_neg_of_neg_of_pos
+      (mul_neg_of_pos_of_neg hw (div_neg_of_neg_of_pos (sub_neg.mpr hxy) hh)) two_pos
+  · rw [← mul_assoc, mul_comm (2 : ℝ), mul_assoc]
+    exact mul_lt_mul_of_pos_left (by linarith only [hxy]) (sq_pos_of_pos hw)
 
 end PhysJS.JohnsonNyquist

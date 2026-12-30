@@ -27,7 +27,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { boundPath, familyChangeBlocksHorizon, findAtlasPath, findPath, horizonOnRoute } from '../../src/atlas/path-bound.js';
+import { boundPath, familyChangeBlocksHorizon, findAtlasPath, findPath, horizonOnRoute, shortestChain } from '../../src/atlas/path-bound.js';
 import { ATLAS_FAMILIES } from '../../src/atlas/families.js';
 import { composeBoundPath, IDENTITY_BOUND } from '../../src/atlas/error-algebra.js';
 import { composeRelation } from '../../src/atlas/composition-table.js';
@@ -97,6 +97,25 @@ function bridgeOf(
 }
 
 describe('findPath', () => {
+  it('breaks shortest-route ties in bridge order, including parallel arcs and exact inverses', () => {
+    const arc = (id: string, from: string, to: string): AtlasBridge => ({
+      ...bridgeOf(id, 'coarse-graining', undefined), premises: [from], conclusion: to,
+    });
+    const join = { ...arc('join', 's', 't'), premises: ['s', 'extra'] };
+    const inverse = { ...bridgeOf('inverse', 'exact-equivalence', undefined), premises: ['z'], conclusion: 's' };
+    const parallel = arc('parallel', 's', 'z');
+    const alternate = arc('alternate', 's', 'a');
+    const viaA = arc('via-a', 'a', 't');
+    const viaZ = arc('via-z', 'z', 't');
+    const bridges = [join, inverse, parallel, alternate, viaA, viaZ];
+    expect(shortestChain(bridges, 's', 't')).toEqual([inverse, viaZ]);
+    expect(shortestChain([parallel, inverse, viaZ], 's', 't')).toEqual([parallel, viaZ]);
+    expect(shortestChain([alternate, inverse, viaA, viaZ], 's', 't')).toEqual([alternate, viaA]);
+    expect(shortestChain(bridges, 't', 's')).toBeNull();
+    const direct = arc('direct', 's', 't');
+    expect(shortestChain([...bridges, direct], 's', 't')).toEqual([direct]);
+  });
+
   it('routes pendulum → lc through the spring, traversing the exact edge forwards', () => {
     const path = findPath('oscillators', 'model-pendulum', 'model-lc');
     expect(path?.map((b) => b.id)).toEqual(['ab-pendulum-linear', 'ab-spring-lc']);

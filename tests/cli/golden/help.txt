@@ -42,7 +42,7 @@ Usage:
               upt atlas --evidence --run
 Flags:
   --verification
-        Show the scoped proof queue, assumptions and physical blockers. JSON also includes both inventories.
+        Show the scoped proof queue, assumptions, findings and blockers. JSON also includes both inventories.
   --lean-target
         Emit the conditional Lean example for IC-erasure-energy--photon-energy--nu by proposal id.
   --run

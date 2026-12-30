@@ -4,8 +4,8 @@
  * - `repository`, `bugs` and `homepage` must name the repository as the remote and every
  *   in-repo citation spell it (`Universal-Physics-Tensor`); the npm NAME stays lower-case.
  * - `directories.doc` named `docs`, which the tarball does not ship (`files` lists it nowhere).
- * - `engines.node` is the floor of the SHIPPED library: 22.12, the floor every
- *   `@danielsimonjr/mathts-*` dependency declares (`tests/tools/package-deps.test.ts` compares
+ * - `engines.node` is the floor of the SHIPPED library: 22.16, the floor
+ *   `@danielsimonjr/memoryjs` declares (`tests/tools/package-deps.test.ts` compares
  *   the two). The suite's own floor is `tests/node-floor.test.ts` and CONTRIBUTING.md. The check
  *   here is that `src/` and `bin/` use nothing above the declared floor, so the declared floor
  *   is honest.
@@ -57,15 +57,15 @@ describe('package.json directories', () => {
 });
 
 describe('engines.node is the floor of what ships', () => {
-  // Features above Node 22.12. If one of these appears under src/ or bin/, the floor must rise
+  // Features above Node 22.16. If one of these appears under src/ or bin/, the floor must rise
   // with it.
   const ABOVE_FLOOR: readonly [RegExp, string][] = [
     [/\bError\.isError\b|\bRegExp\.escape\b|\bFloat16Array\b|\bMath\.sumPrecise\b/, 'Node 24'],
     [/\bUint8Array\.fromBase64\b|\.toBase64\(|\bUint8Array\.fromHex\b|\.toHex\(/, 'Node 25'],
   ];
 
-  it('declares >=22.12 and src/ and bin/ use nothing that needs more', () => {
-    expect(pkg.engines.node).toBe('>=22.12.0');
+  it('declares >=22.16 and src/ and bin/ use nothing that needs more', () => {
+    expect(pkg.engines.node).toBe('>=22.16.0');
     const offenders: string[] = [];
     for (const file of [...walk(resolve(root, 'src')), ...walk(resolve(root, 'bin'))]) {
       const text = readFileSync(file, 'utf8');

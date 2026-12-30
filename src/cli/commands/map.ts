@@ -445,7 +445,7 @@ async function structureSections(
   flags: ParsedArgs['flags'],
 ): Promise<StructureSections> {
   return {
-    ...(flags.has('communities') ? { communities: api.communitiesOf(graph) } : {}),
+    ...(flags.has('communities') ? { communities: await api.communitiesOf(graph) } : {}),
     ...(flags.has('cycles') ? { cycles: api.derivationCycles(graph) } : {}),
     ...(flags.has('rank-hubs') ? { hubs: await api.rankHubs(graph) } : {}),
   };

@@ -11,6 +11,7 @@
         "@danielsimonjr/mathts-functions": "0.94.2",
         "@danielsimonjr/mathts-matrix": "0.16.3",
         "@danielsimonjr/mathts-tensor": "0.6.1",
+        "@danielsimonjr/memoryjs": "6.2.0",
         "yaml": "2.9.1",
       },
       "devDependencies": {
@@ -139,6 +140,8 @@
     "@danielsimonjr/mathts-units": ["@danielsimonjr/mathts-units@0.10.1", "", { "dependencies": { "@danielsimonjr/mathts-core": "^0.33.2" } }, "sha512-zE7v18Z170MiI8R6SbFM7H8BhciNnYgdbco3wT+Tbo6TGxDsV80n66PXPdTgEoK6CZZGVFPvRg+XgugcAEe5VQ=="],
 
     "@danielsimonjr/mathts-workerpool": ["@danielsimonjr/mathts-workerpool@0.2.7", "", { "dependencies": { "workerpool": "npm:@danielsimonjr/workerpool@10.2.2" } }, "sha512-n/TiXbaEMmE69pat1T/5QhU/YkTmlglZygOsNlfSzihSyhqI/KV/I60xO7GaLSqfOWOAqF+eY4zQWgug56cnjw=="],
+
+    "@danielsimonjr/memoryjs": ["@danielsimonjr/memoryjs@6.2.0", "", { "peerDependencies": { "@huggingface/transformers": "^4.3.1", "pg": ">=8.0.0", "yaml": ">=2.0.0" }, "optionalPeers": ["@huggingface/transformers", "pg", "yaml"], "bin": { "memory": "dist/cli/index.js", "memoryjs": "dist/cli/index.js" } }, "sha512-Fec67idPxNBl293h5VXHmqhR3bq9LgfwA0Ln+KKy5MKJctUuyXTt97ElKVe86DQZNvUMuUk4O7ifnzCANdUc7A=="],
 
     "@danielsimonjr/physjs": ["@danielsimonjr/physjs@0.5.0", "", { "dependencies": { "@danielsimonjr/mathts-functions": "^0.69.0", "@danielsimonjr/physjs-core": "^0.5.0" } }, "sha512-RZb2pXwfWSAuk0WLyoMpuZpZHYysEjAu5iy5xwNJt7LiUmdhql7X8ueCnPaQdiswsc5kijK8mIPO6gzxAyeVAg=="],
 

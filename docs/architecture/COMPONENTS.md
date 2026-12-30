@@ -1009,7 +1009,7 @@ Run `repo-tools check . --docs=docs/architecture` to verify the claims.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1308 | `dependency-graph.json` `statistics.totalSourceFiles` |
+| totalSourceFiles | 1312 | `dependency-graph.json` `statistics.totalSourceFiles` |
 | runtimeCircularDeps | 0 | `dependency-graph.json` `statistics.runtimeCircularDeps` |
 | typeOnlyCircularDeps | 0 | `dependency-graph.json` `statistics.typeOnlyCircularDeps` |
 

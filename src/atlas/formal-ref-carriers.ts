@@ -11,6 +11,7 @@
  */
 
 import { catalogEntries, catalogEdgeKey } from '../bridges/catalog-load.js';
+import { memoryGraph } from '../core/memory-graph.js';
 import { sha256Hex } from '../core/hash.js';
 import { describeDerivedClaim } from '../composition/consequence.js';
 import { combinedProposals } from '../composition/proposed-bridges.js';
@@ -83,17 +84,19 @@ export function orderObligations<T extends Obligation>(
       for (const reason of blockers.get(dep)!) blocked.add(reason);
     }
     blockers.set(id, blocked);
-    downstream.set(id, new Set());
     // Changing the order of review does not change the statement or its prerequisites.
     const { risk: _risk, ...definition } = node;
     versions.set(id, sha256Hex(JSON.stringify([definition, node.requires.map(dep => versions.get(dep))])));
   };
   for (const id of nodes.keys()) visit(id, []);
-  for (const id of [...versions.keys()].reverse()) {
-    for (const dep of nodes.get(id)!.requires) {
-      downstream.get(dep)!.add(id);
-      for (const target of downstream.get(id)!) downstream.get(dep)!.add(target);
-    }
+  // A shared prerequisite can reach the same task along several routes.
+  // Count each dependent once, never the starting obligation itself.
+  const graph = memoryGraph([...nodes.keys()], tasks.flatMap(task =>
+    task.requires.map(from => ({ from, to: task.id, relationType: 'prerequisite' }))));
+  for (const id of nodes.keys()) {
+    const reachable = new Set(graph.bfs(id, { direction: 'outgoing' }).nodes);
+    reachable.delete(id);
+    downstream.set(id, reachable);
   }
 
   // Choose only among dependency-ready rows. Prefer reusable checked work,
@@ -133,6 +136,13 @@ interface PilotTask extends Obligation {
   readonly mathematics: readonly string[];
   readonly next: string;
   readonly source?: unknown;
+  /** Scoped scientific interpretation, separate from declaration availability or catalog evidence. */
+  readonly finding?: {
+    readonly issue: number;
+    readonly outcome: 'conditional' | 'refuted';
+    readonly review: string;
+    readonly limitation: string;
+  };
   readonly maturity: NonNullable<Obligation['maturity']>;
   readonly effort: NonNullable<Obligation['effort']>;
   readonly risk: NonNullable<Obligation['risk']>;
@@ -212,26 +222,60 @@ export function verificationPilot(previouslyReviewed: Readonly<Record<string, st
   // Resolve the reviewed statements through the manifest. Catalog numbers
   // label the resulting tasks but never select a physical interpretation.
   const components = [
-    ['PhysJS.JohnsonNyquist.tendsto_classical', 'nyquist-limit',
-      'Real R, ℏ, k_B, T with k_B T > 0 and ℏ ≠ 0. The wrong-sign control also requires R ≠ 0.',
-      'R, ℏ, k_B, T positive. One-sided thermal voltage PSD per Hz, ω = 2πf.',
-      'Derive the equilibrium fluctuation–dissipation spectrum and justify its measure.',
-      'PhysJS.JohnsonNyquist.tendsto_exp_sub_one_div', 'PhysJS.JohnsonNyquist.tendsto_div_exp_sub_one',
-      'PhysJS.JohnsonNyquist.wrong_dictionary_plus_one'],
-    ['PhysJS.Sommerfeld.integral_eq', 'sommerfeld-integral',
-      'Dimensionless integral over the whole real line, no transport hypothesis.',
-      'Real dimensionless x on the full line. Electronic open-circuit heat conduction.',
-      'Derive the degenerate elastic transport model linking the integral to the Lorenz ratio.'],
-    ['PhysJS.Lindblad.preserve', 'channel-property',
-      'Finite matrices and real γ, ℏ. Trace zero. Hermitian derivative for Hermitian H and ρ.',
-      'Finite matrices, Hermitian H and ρ, ℏ > 0. Physical channel rates must be nonnegative.',
-      'Derive bath coarse-graining and the rate law. Trace preservation alone leaves positivity open.'],
-    ['PhysJS.EinsteinCartan.inversion', 'torsion-inversion',
-      'Real components and κ ≠ 0. Assume Tᵢ = κ Sᵢ. Sum of squares in the stated components.',
-      'Real components, Euclidean sum of squares, κ ≠ 0. Assume Tᵢ = κ Sᵢ.',
-      'Derive the field relation with trace convention. Dimensions leave C in T = CκS free.'],
+    {
+      name: 'PhysJS.JohnsonNyquist.tendsto_classical', part: 'nyquist-limit',
+      hypothesis: 'Real R, ℏ, k_B, T with k_B T > 0 and ℏ ≠ 0. The wrong-sign control also requires R ≠ 0.',
+      lemmas: ['PhysJS.JohnsonNyquist.tendsto_exp_sub_one_div', 'PhysJS.JohnsonNyquist.tendsto_div_exp_sub_one',
+        'PhysJS.JohnsonNyquist.wrong_dictionary_plus_one'],
+      issue: 930, review: 'docs/research/equilibrium-and-transport.md',
+      claim: 'Gibbs transitions give thermal emission weights. An Ohmic continuum gives the one-sided 4k_BTR₀ limit per Hz.',
+      premises: ['Gibbs pairs with common matrix elements, Z, ℏ, k_B, T, ω > 0', 'Causal Kubo response to −IΦ, V = dΦ/dt',
+        'Inverse Fourier measure dω/(2π), ω = 2πf', 'For the DC limit, a continuum with R(ω) → R₀ as ω ↓ 0'],
+      results: ['gibbs_balance', 'causal_transform', 'profile_limit', 'line_area', 'impedance_limit',
+        'gibbs_emission', 'ohmic_limit', 'order_control'],
+      limitation: 'Discrete lines alone do not establish a continuum or its DC resistance.',
+      next: 'Check frequency order, detector response and the density per Hz before applying the limit.',
+    },
+    {
+      name: 'PhysJS.Sommerfeld.integral_eq', part: 'sommerfeld-integral',
+      hypothesis: 'Dimensionless integral over the whole real line, no transport hypothesis.',
+      issue: 931, review: 'docs/research/equilibrium-and-transport.md',
+      claim: 'The electronic open-circuit Lorenz ratio tends to π²(k_B/e)²/3 as T ↓ 0.',
+      premises: ['Linearized elastic transport, fixed μ, k_B > 0, e ≠ 0', 'One bounded measurable nonnegative channel continuous and positive at μ',
+        'Zero charge current for heat conduction'],
+      results: ['occupation_derivative', 'relaxation_flux', 'window_unit', 'skew_zero', 'elastic_currents',
+        'moment_limit', 'elastic_lorenz_limit', 'threshold_control'],
+      limitation: 'A sharp threshold at μ can lower the ratio. Phonon heat and inelastic transport are outside the model.',
+      next: 'Check channel regularity and retain the compensating electric field.',
+    },
+    {
+      name: 'PhysJS.Lindblad.preserve', part: 'channel-property',
+      hypothesis: 'Finite matrices and real γ, ℏ. Trace zero. Hermitian derivative for Hermitian H and ρ.',
+      issue: 928, review: 'docs/research/bath-and-torsion.md',
+      claim: 'As Δt ↓ 0, fresh collisions give jump rate γ = g² and opposite-phase coherence decays at 2γ.',
+      premises: ['Finite system, unitary kick, fresh independent two-level ancillas in the first basis state, zero system Hamiltonian',
+        'Δt = u², u > 0, rotation angle 2 arctan(gu/2)', 'For phase decay use a sign kick, bounded time and 2g²Δt ≤ 1'],
+      results: ['rotation_isometry', 'discard_branches', 'reduced_map', 'reduced_trace', 'spectator_action',
+        'spectator_positivity', 'repeated_phase', 'collision_generator', 'bounded_time_dephasing', 'identity_control', 'coupling_rate'],
+      limitation: 'A general reservoir needs a separate reduction. Quadratic scaling in a control requires linear coupling.',
+      next: 'Check the interaction clock, independence of successive ancillas and the selected phase sectors.',
+    },
+    {
+      name: 'PhysJS.EinsteinCartan.inversion', part: 'torsion-inversion',
+      hypothesis: 'Real components and κ ≠ 0. Assume Tᵢ = κ Sᵢ. Sum of squares in the stated components.',
+      issue: 929, review: 'docs/research/bath-and-torsion.md',
+      claim: 'Connection stationarity gives Q = κ(s + D(tr s)/2) with full torsion and trace-adjusted spin.',
+      premises: ['Four-dimensional (+−−−) orthonormal frame, fixed metric and metric-compatible connection',
+        'R/(2κ), κ ≠ 0, localized variations with vanishing boundary term', 'Matter spin normalized by the paired skew variation'],
+      results: ['trace_of_torsion', 'curvature_bulk', 'bulk_expansion', 'angular_skew', 'angular_response',
+        'curvature_variation', 'connection_stationarity', 'torsion_from_action', 'weighted_inversion', 'trace_control'],
+      limitation: 'This connection equation leaves metric evolution and the Newtonian limit separate.',
+      next: 'Check the trace convention and divide both torsion and adjusted spin by c for the catalog units.',
+    },
   ] as const;
-  for (const [name, part, hypothesis, premise, blocker, ...lemmas] of components) {
+  for (const model of components) {
+    const { name, part, hypothesis, issue, review, limitation } = model;
+    const lemmas = 'lemmas' in model ? model.lemmas : [];
     const matches = catalog.filter(row => row.formal?.statement.theorem === name);
     const source = matches[0];
     if (matches.length !== 1 || !source?.formal) throw new Error('Expected one catalog reference for ' + name);
@@ -243,9 +287,10 @@ export function verificationPilot(previouslyReviewed: Readonly<Record<string, st
       source: { pins, source }, next: 'Check only the stated ' + statement.kind + ' against its exact hypotheses.',
     });
     add({
-      id: source.id, risk: 'identification', requires: [part], claim: source.equation ?? source.name, mathematics: [], imports: [],
-      premises: [premise], blocker, next: blocker,
-    }, 'open');
+      id: source.id, risk: 'identification', requires: [part], claim: model.claim, imports,
+      mathematics: model.results.map(result => name.slice(0, name.lastIndexOf('.') + 1) + result),
+      premises: model.premises, finding: { issue, outcome: 'conditional', review, limitation }, next: model.next,
+    }, 'conditional');
   }
   add({
     id: candidate.id, risk: 'identification', requires: [], claim: candidate.formulaLatex,
@@ -260,11 +305,17 @@ export function verificationPilot(previouslyReviewed: Readonly<Record<string, st
     next: 'Check the conditional identity. PE-1 was rejected as a coincidence. T = 0 is only an algebraic endpoint.',
   }, 'conditional');
   add({
-    id: 'single-photon-emission', risk: 'identification', requires: [candidate.id], claim: 'Physical identification of the two energies',
-    mathematics: [], imports: [], premises: ['A common physical system and positive temperature'],
-    blocker: 'No single-photon mechanism. The energy may be distributed over multiple modes.',
-    next: 'Require a model, a measurement, literature review and explicit adjudication before promotion.',
-  }, 'open');
+    id: 'single-photon-emission', risk: 'identification', requires: [candidate.id],
+    claim: 'Reset heat alone requires emission of exactly one photon.',
+    imports: ['lean.Landauer'],
+    mathematics: ['PhysJS.Landauer.compression_heat', 'PhysJS.Landauer.contact_excludes_emission',
+      'PhysJS.Landauer.single_mode_count', 'PhysJS.Landauer.photon_count_counterexample', 'PhysJS.Landauer.count_second_moment'],
+    premises: ['One unbiased bit, h, k_B, T > 0', 'Ideal isothermal compression in contact with a thermostat',
+      'For the radiation counterexamples use excitation energies Nhν with positive ordinary frequency ν'],
+    finding: { issue: 932, outcome: 'refuted', review: 'docs/research/erasure-radiation.md',
+      limitation: 'Device-specific emission needs a separate model and measurements.' },
+    next: 'Compare contact heat, two photons at half frequency and a vacuum/pair mixture. The frequency identity remains conditional.',
+  });
   return {
     pins, catalog, proposals: { command: 'upt discover --derive --source=both', digest: sha256Hex(JSON.stringify(items)), items },
     queue: orderObligations(tasks, previouslyReviewed), composition,

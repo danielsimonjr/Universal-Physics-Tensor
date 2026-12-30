@@ -39,6 +39,8 @@ import { formulaShape } from './formula-shape.js';
 import { BRIDGE_EQUATIONS } from '../bridges/index.js';
 import { enumerateCompositions } from './enumerate.js';
 import { DATA_CONFRONTED_IDS } from '../bridges/confrontation-coverage.js';
+import type { Relation } from '@danielsimonjr/memoryjs/types';
+import { memoryGraph } from '../core/memory-graph.js';
 import { clusterBySharedKeys, quantityCanonicalizer } from './quantity-clusters.js';
 import { scopedRelationPairs } from './scoped-relations.js';
 
@@ -378,34 +380,28 @@ export function attemptDerivation(e: BridgeEdge): DerivationResult {
  * established edge; Infinity = structurally isolated from it. Read by
  * `bridgePriority` only; it was exported with no caller outside this file.
  */
-function anchoringDistance(
-  edges: readonly BridgeEdge[],
-  e: BridgeEdge,
-): number {
-  const adj = new Map<string, Set<string>>();
-  const link = (a: string, b: string) => {
-    mapGetOrInsert(adj, a, () => new Set<string>()).add(b);
-  };
+function anchoringDistances(edges: readonly BridgeEdge[]): Map<string, number> {
+  // Give a synthetic source one hop to every established quantity. Prefixing
+  // all raw names keeps even the empty name distinct from the source.
+  const source = '';
+  const names = new Set([source]);
   const core = new Set<string>();
+  const relations: Relation[] = [];
   for (const edge of edges) {
-    const q = [...edge.sources.map((s) => s.name), edge.target.name];
-    for (const a of q) for (const b of q) if (a !== b) link(a, b);
-    if (edge.confidence === 'established') for (const n of q) core.add(n);
-  }
-  const distOf = new Map<string, number>();
-  const queue = [...core];
-  for (const c of core) distOf.set(c, 0);
-  while (queue.length) {
-    const x = queue.shift()!;
-    for (const y of adj.get(x) ?? []) {
-      if (!distOf.has(y)) {
-        distOf.set(y, distOf.get(x)! + 1);
-        queue.push(y);
+    const members = [...new Set([...edge.sources, edge.target].map(q => 'q:' + q.name))];
+    for (const [i, from] of members.entries()) {
+      names.add(from);
+      if (edge.confidence === 'established') core.add(from);
+      for (let j = i + 1; j < members.length; j++) {
+        relations.push({ from, to: members[j], relationType: edge.id });
       }
     }
   }
-  const qs = [...e.sources.map((s) => s.name), e.target.name];
-  return Math.min(...qs.map((n) => (distOf.has(n) ? distOf.get(n)! : Infinity)));
+  for (const to of core) relations.push({ from: source, to, relationType: 'anchor' });
+  const { depths } = memoryGraph([...names], relations).bfs(source, { direction: 'both' });
+  const distances = new Map<string, number>();
+  for (const [name, hops] of depths) if (name !== source) distances.set(name.slice(2), hops - 1);
+  return distances;
 }
 
 /** How grounded the equation is, as a structural signal. */
@@ -455,12 +451,13 @@ export function bridgePriority(
   const statusOf = new Map<number, string>(
     BRIDGE_EQUATIONS.map((b) => [b.id, b.status]),
   );
+  const distances = anchoringDistances(edges);
   const entries: BridgePriorityEntry[] = [];
   for (const e of edges) {
     if (e.confidence === 'established') continue; // already in the core
     const g = grounding(e);
     const complexity = dimensionalFreedom(e);
-    const anchoring = anchoringDistance(edges, e);
+    const anchoring = Math.min(...[...e.sources, e.target].map(q => distances.get(q.name) ?? Infinity));
     const anchored = Number.isFinite(anchoring);
     const tier: Tier =
       anchored && (g === 'grounded' || complexity <= 1)
@@ -496,7 +493,7 @@ export function bridgePriority(
 
 // The quantity-name canonicalizer (`QUANTITY_IDENTIFICATIONS`) and the component partition are
 // `quantity-clusters.ts`, the one owner shared with the visual map and the discovery funnel.
-// NOTE: `anchoringDistance` deliberately does NOT canonicalize — it links on raw names (its
+// NOTE: `anchoringDistances` deliberately does NOT canonicalize — it links on raw names (its
 // distance-0/∞ contract is pinned).
 
 /** An edge's distinct (canonical) quantity names — sources ∪ target. */

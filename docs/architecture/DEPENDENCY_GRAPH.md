@@ -46,7 +46,7 @@ The codebase is organized into the following modules:
 - **cli**: 61 files
 - **root**: 1 file
 - **composition**: 86 files
-- **core**: 19 files
+- **core**: 20 files
 - **diff**: 3 files
 - **dimensional**: 46 files
 - **entry**: 1 file
@@ -584,6 +584,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../bridges/catalog-load.js` | `catalogEntries, catalogEdgeKey` | Import |
+| `../core/memory-graph.js` | `memoryGraph` | Import |
 | `../core/hash.js` | `sha256Hex` | Import |
 | `../composition/consequence.js` | `describeDerivedClaim` | Import |
 | `../composition/proposed-bridges.js` | `combinedProposals` | Import |
@@ -728,11 +729,13 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
+| `@danielsimonjr/memoryjs/types` | `Relation` |
 | `@danielsimonjr/mathts-functions` | `bootstrapCI, inv, permutationTest` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../core/memory-graph.js` | `neighbourSets` | Import |
 | `./family.js` | `AtlasFamily` | Import (type-only) |
 | `./model.js` | `AtlasModel` | Import (type-only) |
 | `./types.js` | `AtlasBridge` | Import (type-only) |
@@ -1001,6 +1004,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../core/memory-graph.js` | `memoryGraph` | Import |
 | `./error-algebra.js` | `composeBoundPath, IDENTITY_BOUND` | Import |
 | `./error-algebra.js` | `BoundPair` | Import (type-only) |
 | `./composition-table.js` | `composeRelation, NO_COMPOSITE_CLAIM` | Import |
@@ -1015,8 +1019,8 @@ The codebase is organized into the following modules:
 - Functions:
 
   ```text
-  findPath, findAtlasPath, allAtlasBridges, enumerateAtlasRoutes, enumerateRoutes, boundPath,
-  routeEntryModels, familyChangeBlocksHorizon, horizonOnRoute
+  findPath, findAtlasPath, allAtlasBridges, enumerateAtlasRoutes, enumerateRoutes, shortestChain,
+  boundPath, routeEntryModels, familyChangeBlocksHorizon, horizonOnRoute
   ```
 
 - Re-exports: `IDENTITY_BOUND`
@@ -3802,6 +3806,11 @@ The codebase is organized into the following modules:
 
 ### `src/composition/bridge-analysis.ts` - Bridge-analysis — structural triage signals over the composition graph.
 
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@danielsimonjr/memoryjs/types` | `Relation` |
+
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
@@ -3820,6 +3829,7 @@ The codebase is organized into the following modules:
 | `../bridges/index.js` | `BRIDGE_EQUATIONS` | Import |
 | `./enumerate.js` | `enumerateCompositions` | Import |
 | `../bridges/confrontation-coverage.js` | `DATA_CONFRONTED_IDS` | Import |
+| `../core/memory-graph.js` | `memoryGraph` | Import |
 | `./quantity-clusters.js` | `clusterBySharedKeys, quantityCanonicalizer` | Import |
 | `./scoped-relations.js` | `scopedRelationPairs` | Import |
 
@@ -3831,9 +3841,15 @@ The codebase is organized into the following modules:
 
 ### `src/composition/bridge-prediction.ts` - Bridge prediction — make the namesake `UniversalTensor` operational
 
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@danielsimonjr/memoryjs/types` | `Relation` |
+
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../core/memory-graph.js` | `neighbourSets` | Import |
 | `../core/tensor.js` | `UniversalTensor` | Import |
 | `../core/types.js` | `PhysicalScale, Force, TensorIndices` | Import (type-only) |
 | `./edge.js` | `BridgeEdge` | Import (type-only) |
@@ -4460,16 +4476,18 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/composition/graph-structure.ts` - Map structure from graph algorithms, over the QUANTITY graph of a composition graph.
+### `src/composition/graph-structure.ts` - MemoryJS projections for the equation map. Each equation contributes one link for
 
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `@danielsimonjr/mathts-functions` | `betweennessCentrality, connectedComponents, louvainCommunities, stronglyConnectedComponents` |
+| `@danielsimonjr/memoryjs/types` | `Relation` |
+| `@danielsimonjr/mathts-functions` | `louvainCommunities` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../core/memory-graph.js` | `memoryGraph` | Import |
 | `./edge.js` | `BridgeEdge` | Import (type-only) |
 | `./quantity-clusters.js` | `quantityCanonicalizer` | Import |
 
@@ -5393,11 +5411,12 @@ The codebase is organized into the following modules:
 **External Dependencies:**
 | Package | Import |
 |---------|--------|
-| `@danielsimonjr/mathts-functions` | `connectedComponents` |
+| `@danielsimonjr/memoryjs/types` | `Relation` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `../core/memory-graph.js` | `memoryGraph` | Import |
 | `./compose.js` | `QUANTITY_IDENTIFICATIONS` | Import |
 
 **Exports:**
@@ -5697,6 +5716,20 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `numberFrom`, `numberMatrixFrom`
+
+---
+
+### `src/core/memory-graph.ts` - Read-only MemoryJS graph over one UPT projection. The caller supplies the node order,
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `@danielsimonjr/memoryjs/core` | `GraphTraversal` |
+| `@danielsimonjr/memoryjs/utils` | `NameIndex, RelationIndex` |
+| `@danielsimonjr/memoryjs/types` | `IGraphStorage, Relation` |
+
+**Exports:**
+- Functions: `memoryGraph`, `neighbourSets`
 
 ---
 
@@ -7944,7 +7977,7 @@ graph TD
         N39[cell]
         N40[compare]
         N41[constants]
-        N42[...14 more]
+        N42[...15 more]
     end
 
     subgraph Diff
@@ -8026,14 +8059,14 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total TypeScript Files | 400 |
+| Total TypeScript Files | 401 |
 | Total Modules | 14 |
-| Total Lines of Code | 93609 |
-| Total Exports | 2925 |
+| Total Lines of Code | 93703 |
+| Total Exports | 2928 |
 | Total Re-exports | 1427 |
 | Total Classes | 87 |
 | Total Interfaces | 535 |
-| Total Functions | 993 |
+| Total Functions | 996 |
 | Total Type Guards | 17 |
 | Total Enums | 0 |
 | Type-only Imports | 547 |

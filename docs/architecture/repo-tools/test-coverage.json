@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "totalSourceFiles": 405,
-    "totalTestFiles": 787,
+    "totalSourceFiles": 406,
+    "totalTestFiles": 790,
     "testedCount": 387,
-    "untestedCount": 18,
-    "coveragePercent": "95.6",
+    "untestedCount": 19,
+    "coveragePercent": "95.3",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 405,
+      "activeFiles": 406,
       "testedActive": 387,
-      "activeUntested": 18,
+      "activeUntested": 19,
       "excludedTotal": 0,
-      "percent": "95.6",
+      "percent": "95.3",
       "breakdown": {
-        "active_untested": 18
+        "active_untested": 19
       }
     }
   },
@@ -31,6 +31,7 @@
     "src/cli/models-help.ts",
     "src/cli/top-level-help.ts",
     "src/composition/discovery-defaults.ts",
+    "src/core/memory-graph.ts",
     "src/dimensional/constant-rows.ts",
     "src/numerical/input-validation.ts",
     "test-example.js",
@@ -915,6 +916,7 @@
       "tests/atlas/physjs-generated-table.test.ts",
       "tests/atlas/physjs-manifest.test.ts",
       "tests/atlas/proof-target.test.ts",
+      "tests/formal/lean-theorems.test.ts",
       "tests/tools/formalref-axiom-gate.test.ts"
     ],
     "src/atlas/index.ts": [
@@ -2075,6 +2077,7 @@
       "tests/dimensional/units.test.ts",
       "tests/examples/tutorials.test.ts",
       "tests/fixtures/confrontation-golden.test.ts",
+      "tests/formal/equilibrium-and-transport.test.ts",
       "tests/formal/model-controls.test.ts",
       "tests/numerical/gum-monte-carlo.test.ts",
       "tests/tensor.test.ts"
@@ -3456,6 +3459,7 @@
       "tests/diff/bridge-gradient.test.ts",
       "tests/examples/tutorials.test.ts",
       "tests/fixtures/confrontation-golden.test.ts",
+      "tests/formal/erasure-radiation.test.ts",
       "tests/tensor.test.ts"
     ],
     "src/composition/algebraic-equivalence.ts": [
@@ -4606,6 +4610,8 @@
       "tests/dimensional/symbolic-exponent.test.ts",
       "tests/examples/tutorials.test.ts",
       "tests/fixtures/confrontation-golden.test.ts",
+      "tests/formal/bath-and-torsion.test.ts",
+      "tests/formal/erasure-radiation.test.ts",
       "tests/formal/model-controls.test.ts",
       "tests/review/round3-owner-decisions.test.ts",
       "tests/tensor.test.ts"
@@ -6553,6 +6559,8 @@
       "tests/fixtures/perfect-fluid.test.ts",
       "tests/fixtures/schwarzschild-riemann.test.ts",
       "tests/fixtures/schwarzschild.test.ts",
+      "tests/formal/equilibrium-and-transport.test.ts",
+      "tests/formal/erasure-radiation.test.ts",
       "tests/formal/model-controls.test.ts",
       "tests/numerical/binding-value.test.ts",
       "tests/numerical/conserved-charge-mercury.test.ts",
@@ -6766,6 +6774,7 @@
     "src/core/mathts-read.ts": [
       "tests/core/mathts-read.test.ts"
     ],
+    "src/core/memory-graph.ts": [],
     "src/core/models-file.ts": [
       "tests/atlas/hybrid-retrieval.test.ts",
       "tests/cli/atlas-evidence.test.ts",
@@ -20044,7 +20053,21 @@
     "tests/fixtures/schwarzschild.test.ts": [
       "src/core/constants.ts"
     ],
-    "tests/formal/lean-theorems.test.ts": [],
+    "tests/formal/bath-and-torsion.test.ts": [
+      "src/composition/evaluate-relation.ts"
+    ],
+    "tests/formal/equilibrium-and-transport.test.ts": [
+      "src/bridges/evaluators.ts",
+      "src/core/constants.ts"
+    ],
+    "tests/formal/erasure-radiation.test.ts": [
+      "src/composition/adjudication.ts",
+      "src/composition/evaluate-relation.ts",
+      "src/core/constants.ts"
+    ],
+    "tests/formal/lean-theorems.test.ts": [
+      "src/atlas/formal-ref-carriers.ts"
+    ],
     "tests/formal/model-controls.test.ts": [
       "src/bridges/evaluators.ts",
       "src/composition/evaluate-relation.ts",
@@ -21018,6 +21041,10 @@
     },
     {
       "file": "src/composition/discovery-defaults.ts",
+      "category": null
+    },
+    {
+      "file": "src/core/memory-graph.ts",
       "category": null
     },
     {

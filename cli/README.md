@@ -547,7 +547,7 @@ Every flag a registered command parses, written by `bun scripts/cli-reference.ts
 | `--tolerance` | `path`, `regime` | path: Judge adequacy against EPS in the bound's norm, or name:EPS through a declared translation. Exit 3 when inadequate. regime: Nonnegative relative prediction tolerance for --compare. |
 | `--vars` | `canonical` | Also print each entry's target and governing variable names. |
 | `--verbose` | `map` | With --equation, also print the linkage map. |
-| `--verification` | `atlas` | Show the scoped proof queue, assumptions and physical blockers. JSON also includes both inventories. |
+| `--verification` | `atlas` | Show the scoped proof queue, assumptions, findings and blockers. JSON also includes both inventories. |
 | `--worker` | `probe` | Optional NDJSON worker, spawned as node PATH. The path must be a .js, .mjs, or .cjs file. |
 <!-- /cli-reference:flags -->
 

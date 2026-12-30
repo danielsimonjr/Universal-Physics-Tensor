@@ -61,6 +61,7 @@
  * @module atlas/path-bound
  */
 
+import { memoryGraph } from '../core/memory-graph.js';
 import { composeBoundPath, IDENTITY_BOUND } from './error-algebra.js';
 import type { BoundPair } from './error-algebra.js';
 import { composeRelation, NO_COMPOSITE_CLAIM } from './composition-table.js';
@@ -286,44 +287,34 @@ export function enumerateRoutes(
   return { routes, exhausted: true, completeThrough: null, stoppedBy: null };
 }
 
-/** Breadth-first shortest chain over `bridges`; endpoints already validated. */
-function shortestChain(
+/** Shortest chain over an explicit bridge list, with no endpoint validation. @internal */
+export function shortestChain(
   bridges: readonly AtlasBridge[],
   from: string,
   to: string,
 ): readonly AtlasBridge[] | null {
   if (from === to) return [];
 
-  const outgoing = new Map<string, DirectedEdge[]>();
-  for (const edge of directedEdges(bridges)) {
-    const bucket = outgoing.get(edge.from);
-    if (bucket === undefined) outgoing.set(edge.from, [edge]);
-    else bucket.push(edge);
-  }
+  const edges = directedEdges(bridges);
+  const names = new Set([from, to]);
+  const relations = edges.map(edge => {
+    names.add(edge.from);
+    names.add(edge.to);
+    return { from: edge.from, to: edge.to, relationType: edge.bridge.id };
+  });
+  const graph = memoryGraph([...names], relations);
+  const { parents } = graph.bfs(from, { direction: 'outgoing' });
+  if (!parents.has(to)) return null;
 
-  const cameBy = new Map<string, DirectedEdge>();
-  const seen = new Set<string>([from]);
-  const queue: string[] = [from];
-
-  while (queue.length > 0) {
-    const node = queue.shift()!;
-    for (const edge of outgoing.get(node) ?? []) {
-      if (seen.has(edge.to)) continue;
-      seen.add(edge.to);
-      cameBy.set(edge.to, edge);
-      if (edge.to === to) {
-        const path: AtlasBridge[] = [];
-        for (let at = to; at !== from; ) {
-          const step = cameBy.get(at)!;
-          path.unshift(step.bridge);
-          at = step.from;
-        }
-        return path;
-      }
-      queue.push(edge.to);
-    }
+  // MemoryJS discovers parents in relation order. Recover the original bridge
+  // for each hop, keeping the first of any parallel edges in that direction.
+  const cameBy = new Map<string, AtlasBridge>();
+  for (const edge of edges) {
+    if (parents.get(edge.to) === edge.from && !cameBy.has(edge.to)) cameBy.set(edge.to, edge.bridge);
   }
-  return null;
+  const path: AtlasBridge[] = [];
+  for (let at = to; at !== from; at = parents.get(at)!) path.push(cameBy.get(at)!);
+  return path.reverse();
 }
 
 /** Why a path supports no bound. @internal */

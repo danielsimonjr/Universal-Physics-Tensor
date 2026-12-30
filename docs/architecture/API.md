@@ -1243,11 +1243,11 @@ Run `repo-tools check . --docs=docs/architecture` to verify the claims.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalExports | 4022 | `dependency-graph.json` `statistics.totalExports` |
+| totalExports | 4026 | `dependency-graph.json` `statistics.totalExports` |
 | unusedExportsCount | 194 | `dependency-graph.json` `statistics.unusedExportsCount` |
 
 The repository graph includes tests, tools and the workbench.
-The library generator `bun run docs:deps` writes [a separate graph](dependency-graph.json) for `src/` only (`totalExports` 2925).
+The library generator `bun run docs:deps` writes [a separate graph](dependency-graph.json) for `src/` only (`totalExports` 2928).
 Check each importer before interpreting a change. A namespace import can refer to several exports.
 
 Use `--api-surface` with entry `src/index.ts` to distinguish runtime exports from type-only exports and inspect each declaration’s stability tag. `tests/api/public-surface.test.ts` pins the runtime names.

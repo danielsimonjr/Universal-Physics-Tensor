@@ -2,9 +2,9 @@ metadata:
   name: universal-physics-tensor
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 1308
+  totalFiles: 1312
   totalModules: 7
-  totalExports: 4022
+  totalExports: 4026
 modules:
   benchmarks:
     bench/ad.bench.ts:
@@ -1220,6 +1220,10 @@ modules:
             - catalogEntries
             - catalogEdgeKey
           typeOnly: false
+        - file: src/core/memory-graph.ts
+          imports:
+            - memoryGraph
+          typeOnly: false
         - file: src/core/hash.ts
           imports:
             - sha256Hex
@@ -1895,8 +1899,13 @@ modules:
     src/atlas/link-prediction.ts:
       externalDependencies:
         - '@danielsimonjr/mathts-functions'
+        - '@danielsimonjr/memoryjs/types'
       nodeDependencies: []
       internalDependencies:
+        - file: src/core/memory-graph.ts
+          imports:
+            - neighbourSets
+          typeOnly: false
         - file: src/atlas/family.ts
           imports:
             - AtlasFamily
@@ -2350,6 +2359,10 @@ modules:
       externalDependencies: []
       nodeDependencies: []
       internalDependencies:
+        - file: src/core/memory-graph.ts
+          imports:
+            - memoryGraph
+          typeOnly: false
         - file: src/atlas/error-algebra.ts
           imports:
             - composeBoundPath
@@ -2393,6 +2406,7 @@ modules:
         - enumerateAtlasRoutes
         - RouteEnumeration
         - enumerateRoutes
+        - shortestChain
         - NoClaimReason
         - PathBoundClaim
         - AppliedTransport
@@ -8431,7 +8445,8 @@ modules:
         - AxisAuditOptions
         - auditAxisDiscrimination
     src/composition/bridge-analysis.ts:
-      externalDependencies: []
+      externalDependencies:
+        - '@danielsimonjr/memoryjs/types'
       nodeDependencies: []
       internalDependencies:
         - file: src/dimensional/symbolic-constants.ts
@@ -8499,6 +8514,10 @@ modules:
           imports:
             - DATA_CONFRONTED_IDS
           typeOnly: false
+        - file: src/core/memory-graph.ts
+          imports:
+            - memoryGraph
+          typeOnly: false
         - file: src/composition/quantity-clusters.ts
           imports:
             - clusterBySharedKeys
@@ -8518,9 +8537,14 @@ modules:
         - proposeLinkCandidates
         - proposeOrphanConnectors
     src/composition/bridge-prediction.ts:
-      externalDependencies: []
+      externalDependencies:
+        - '@danielsimonjr/memoryjs/types'
       nodeDependencies: []
       internalDependencies:
+        - file: src/core/memory-graph.ts
+          imports:
+            - neighbourSets
+          typeOnly: false
         - file: src/core/tensor.ts
           imports:
             - UniversalTensor
@@ -9868,8 +9892,13 @@ modules:
     src/composition/graph-structure.ts:
       externalDependencies:
         - '@danielsimonjr/mathts-functions'
+        - '@danielsimonjr/memoryjs/types'
       nodeDependencies: []
       internalDependencies:
+        - file: src/core/memory-graph.ts
+          imports:
+            - memoryGraph
+          typeOnly: false
         - file: src/composition/edge.ts
           imports:
             - BridgeEdge
@@ -12025,9 +12054,13 @@ modules:
         - quantityByName
     src/composition/quantity-clusters.ts:
       externalDependencies:
-        - '@danielsimonjr/mathts-functions'
+        - '@danielsimonjr/memoryjs/types'
       nodeDependencies: []
       internalDependencies:
+        - file: src/core/memory-graph.ts
+          imports:
+            - memoryGraph
+          typeOnly: false
         - file: src/composition/compose.ts
           imports:
             - QUANTITY_IDENTIFICATIONS
@@ -12521,6 +12554,16 @@ modules:
       exports:
         - numberFrom
         - numberMatrixFrom
+    src/core/memory-graph.ts:
+      externalDependencies:
+        - '@danielsimonjr/memoryjs/core'
+        - '@danielsimonjr/memoryjs/types'
+        - '@danielsimonjr/memoryjs/utils'
+      nodeDependencies: []
+      internalDependencies: []
+      exports:
+        - memoryGraph
+        - neighbourSets
     src/core/models-file.ts:
       externalDependencies: []
       nodeDependencies:
@@ -17560,11 +17603,11 @@ modules:
           imports:
             - sha256Hex
           typeOnly: false
-        - file: src/atlas/physjs-reviewed.ts
+        - file: src/atlas/formal-ref-carriers.ts
           imports:
             - '*'
           typeOnly: false
-        - file: src/atlas/formal-ref-carriers.ts
+        - file: src/atlas/physjs-reviewed.ts
           imports:
             - '*'
           typeOnly: false
@@ -17579,6 +17622,7 @@ modules:
         - indexFiles
         - treeLeanFiles
         - executedAudit
+        - pilotStatements
     scripts/m6-readings-agreement.ts:
       externalDependencies:
         - '@danielsimonjr/mathts-core'
@@ -20559,6 +20603,7 @@ modules:
             - findAtlasPath
             - findPath
             - horizonOnRoute
+            - shortestChain
           typeOnly: false
         - file: src/atlas/families.ts
           imports:
@@ -34046,6 +34091,50 @@ modules:
         - schwarzschildKillingT
         - schwarzschildKillingPhi
         - schwarzschildDgFn
+    tests/formal/bath-and-torsion.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/composition/evaluate-relation.ts
+          imports:
+            - evaluateRelation
+          typeOnly: false
+      exports: []
+    tests/formal/equilibrium-and-transport.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/bridges/evaluators.ts
+          imports:
+            - evaluateBridge
+          typeOnly: false
+        - file: src/core/constants.ts
+          imports:
+            - E_SI
+            - K_B_SI
+          typeOnly: false
+      exports: []
+    tests/formal/erasure-radiation.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/composition/adjudication.ts
+          imports:
+            - adjudicationFor
+          typeOnly: false
+        - file: src/composition/evaluate-relation.ts
+          imports:
+            - evaluateRelation
+          typeOnly: false
+        - file: src/core/constants.ts
+          imports:
+            - H_SI
+            - K_B_SI
+          typeOnly: false
+      exports: []
     tests/formal/lean-theorems.test.ts:
       externalDependencies:
         - vitest
@@ -34059,9 +34148,14 @@ modules:
             - declaredTheorems
             - kindLineProblems
           typeOnly: false
+        - file: src/atlas/formal-ref-carriers.ts
+          imports:
+            - verificationPilot
+          typeOnly: false
         - file: scripts/lean-index.ts
           imports:
             - executedAudit
+            - pilotStatements
           typeOnly: false
       exports: []
     tests/formal/model-controls.test.ts:
@@ -37561,13 +37655,13 @@ modules:
       internalDependencies: []
       exports: []
 statistics:
-  totalTypeScriptFiles: 1308
-  totalSourceFiles: 1308
+  totalTypeScriptFiles: 1312
+  totalSourceFiles: 1312
   totalModules: 7
-  totalLinesOfCode: 218749
-  totalExports: 4022
+  totalLinesOfCode: 219296
+  totalExports: 4026
   entryRoots: 7
-  reachableFiles: 380
+  reachableFiles: 381
   dormantFiles: 25
   orphanedFiles: 4
   testOnlyFiles: 21
@@ -37583,7 +37677,7 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 88
   totalInterfaces: 594
-  totalFunctions: 1247
+  totalFunctions: 1251
   totalTypeGuards: 22
   totalEnums: 0
   totalConstants: 441
@@ -37597,7 +37691,7 @@ reachability:
     - src/atlas/index.ts
     - src/visualization/notation.ts
     - tests/setup/scrub-git-env.ts
-  reachableCount: 380
+  reachableCount: 381
   dormantCount: 25
   orphaned:
     - bin/upt.mjs

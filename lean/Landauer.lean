@@ -3,7 +3,9 @@ Copyright (c) 2026 Daniel Simon Jr.
 Released under MIT license as described in the file LICENSE.
 -/
 
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Physlib.StatisticalMechanics.CanonicalEnsemble.TwoState
@@ -224,6 +226,117 @@ theorem wrong_photon_identification (k h T : ℝ) (hk : 0 < k) (hh : 0 < h) (hT 
   intro hfreq
   apply hmiss
   rw [hfreq, mul_comm h, div_mul_cancel₀ _ hh.ne']
+
+/-! ## PE-1 and photon counts
+
+Heat is positive into the bath. The compression model uses a classical
+one-particle gas at fixed temperature. V is the final half-volume.
+For the radiation models n counts outgoing quanta in a specified mode,
+with no incident quanta or zero-point term. The count examples distinguish
+energy constraints. They do not construct a radiative reset device.
+-/
+
+/-- Work **on** the gas, with limits reversed to absorb the pressure-work sign.
+At fixed temperature the mean internal-energy change of the ideal gas is zero. -/
+noncomputable def compressionHeat (k T V : ℝ) : ℝ :=
+  ∫ v in V..(2 * V), k * T / v
+
+/-- The two-box reset energy follows by integrating the equation of state.
+No frequency or quantum of action occurs in this calculation. -/
+theorem compression_heat (k T V : ℝ) (hV : 0 < V) :
+    compressionHeat k T V = k * T * Real.log 2 := by
+  have hratio : 2 * V / V = 2 := (div_eq_iff hV.ne').mpr rfl
+  rw [compressionHeat, intervalIntegral.integral_congr fun v _ =>
+      div_eq_mul_one_div (k * T) v, intervalIntegral.integral_const_mul,
+    integral_one_div_of_pos hV (mul_pos two_pos hV), hratio]
+
+/-- Outgoing excitation energy at one ordinary frequency, in joules. -/
+noncomputable def photonHeat (h ν : ℝ) (n : ℕ) : ℝ :=
+  (n : ℝ) * (h * ν)
+
+/-- If contact heat already accounts for the full mean, adding emission
+in an otherwise empty mode is consistent exactly for zero count on the
+support. p denotes nonnegative weights. The equivalence in fact holds
+without normalizing them. -/
+theorem contact_excludes_emission {ι : Type*} (s : Finset ι) (p : ι → ℝ) (n : ι → ℕ)
+    (k T V h ν : ℝ) (hV : 0 < V) (hh : 0 < h) (hν : 0 < ν)
+    (hp : ∀ i ∈ s, 0 ≤ p i) :
+    compressionHeat k T V + (∑ i ∈ s, p i * photonHeat h ν (n i)) =
+      k * T * Real.log 2 ↔ ∀ i ∈ s, 0 < p i → n i = 0 := by
+  have hpos : 0 < h * ν := mul_pos hh hν
+  have hnonneg : ∀ i ∈ s, 0 ≤ p i * photonHeat h ν (n i) := by
+    intro i hi
+    exact mul_nonneg (hp i hi) (mul_nonneg (Nat.cast_nonneg _) hpos.le)
+  rw [compression_heat k T V hV]
+  constructor
+  · intro htotal i hi hpi
+    have hsum : (∑ j ∈ s, p j * photonHeat h ν (n j)) = 0 :=
+      add_left_cancel (htotal.trans (add_zero _).symm)
+    have hz := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hsum
+    have hzero : photonHeat h ν (n i) = 0 := (mul_eq_zero.mp (hz i hi)).resolve_left hpi.ne'
+    unfold photonHeat at hzero
+    have hn : (n i : ℝ) = 0 := (mul_eq_zero.mp hzero).resolve_right hpos.ne'
+    exact_mod_cast hn
+  · intro hz
+    suffices (∑ i ∈ s, p i * photonHeat h ν (n i)) = 0 by rw [this, add_zero]
+    apply Finset.sum_eq_zero
+    intro i hi
+    rcases (hp i hi).eq_or_lt with hpi | hpi
+    · rw [← hpi, zero_mul]
+    · simp [hz i hi hpi, photonHeat]
+
+/-- The stronger event-level condition needed for one photon at a
+preselected matched frequency. The entire energy is in this mode. -/
+theorem single_mode_count (h ν Q : ℝ) (n : ℕ) (hh : 0 < h) (hν : 0 < ν)
+    (matchEnergy : h * ν = Q) : photonHeat h ν n = Q ↔ n = 1 := by
+  rw [← matchEnergy, photonHeat]
+  constructor
+  · intro hn
+    have heq : (n : ℝ) = 1 := mul_right_cancel₀ (mul_pos hh hν).ne'
+      (hn.trans (one_mul _).symm)
+    exact_mod_cast heq
+  · intro hn
+    simp [hn]
+
+/-- At every positive temperature a single photon, a pair at half the
+frequency and a 50:50 vacuum/pair mixture at the original frequency have
+the same mean energy. The first two even have the same energy per event.
+Neither branch of the mixture has the mean energy. -/
+theorem photon_count_counterexample (k h T : ℝ) (hk : 0 < k) (hh : 0 < h) (hT : 0 < T) :
+    ∃ ν : ℝ, 0 < ν ∧ 0 < ν / 2 ∧
+      photonHeat h ν 1 = k * T * Real.log 2 ∧
+      photonHeat h (ν / 2) 2 = k * T * Real.log 2 ∧
+      (photonHeat h ν 0 + photonHeat h ν 2) / 2 = k * T * Real.log 2 ∧
+      photonHeat h ν 0 ≠ k * T * Real.log 2 ∧ photonHeat h ν 2 ≠ k * T * Real.log 2 := by
+  obtain ⟨ν, hν, heq⟩ := photon_frequency_witness k h T hk hh hT
+  have hcount := fun n : ℕ => single_mode_count h ν _ n hh hν heq.symm
+  refine ⟨ν, hν, div_pos hν two_pos, (hcount 1).mpr rfl, ?_, ?_, ?_, ?_⟩
+  · rw [heq]
+    norm_num [photonHeat]
+    ring
+  · rw [heq]
+    norm_num [photonHeat]
+  · exact fun ha => (by decide : (0 : ℕ) ≠ 1) ((hcount 0).mp ha)
+  · exact fun hb => (by decide : (2 : ℕ) ≠ 1) ((hcount 2).mp hb)
+
+/-- A count diagnostic that does characterize single emission. For a
+finite distribution, the mean squared departure from one vanishes
+exactly when every positive-probability outcome has count one. -/
+theorem count_second_moment {ι : Type*} (s : Finset ι) (p : ι → ℝ) (n : ι → ℕ)
+    (hp : ∀ i ∈ s, 0 ≤ p i) :
+    (∑ i ∈ s, p i * ((n i : ℝ) - 1) ^ 2) = 0 ↔ ∀ i ∈ s, 0 < p i → n i = 1 := by
+  have hnonneg : ∀ i ∈ s, 0 ≤ p i * ((n i : ℝ) - 1) ^ 2 :=
+    fun i hi => mul_nonneg (hp i hi) (sq_nonneg _)
+  rw [Finset.sum_eq_zero_iff_of_nonneg hnonneg]
+  constructor
+  · intro hz i hi hpi
+    have hsq : ((n i : ℝ) - 1) ^ 2 = 0 := (mul_eq_zero.mp (hz i hi)).resolve_left hpi.ne'
+    have hn : (n i : ℝ) = 1 := sub_eq_zero.mp (sq_eq_zero_iff.mp hsq)
+    exact_mod_cast hn
+  · intro hz i hi
+    rcases (hp i hi).eq_or_lt with hpi | hpi
+    · rw [← hpi, zero_mul]
+    · simp [hz i hi hpi]
 
 end PhysJS.Landauer
 

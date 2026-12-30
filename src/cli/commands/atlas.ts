@@ -40,7 +40,7 @@ const FLAGS: FlagSpec[] = [
   {
     name: '--verification',
     valueStyle: 'none',
-    description: 'Show the scoped proof queue, assumptions and physical blockers. JSON also includes both inventories.',
+    description: 'Show the scoped proof queue, assumptions, findings and blockers. JSON also includes both inventories.',
   },
   {
     name: '--lean-target',
@@ -239,6 +239,11 @@ ${row.id} [${row.state}, ${row.maturity}, ${row.effort}, review risk: ${row.risk
       if (row.mathematics.length) out('  Lean: ' + row.mathematics.join(', '));
       if (row.imports.length) out('  Imports: ' + row.imports.join(', '));
       if (row.unlocks.length) out('  Unlocks: ' + row.unlocks.join(', '));
+      if (row.finding) {
+        const { issue, outcome, review, limitation } = row.finding;
+        out('  Finding: #' + issue + ' ' + outcome + ' · ' + review);
+        out('  Scope: ' + limitation);
+      }
       if (row.blocker) out('  Blocker: ' + row.blocker);
       out('  Next: ' + row.next);
     }

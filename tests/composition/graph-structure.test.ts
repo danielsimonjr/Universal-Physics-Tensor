@@ -44,8 +44,8 @@ const TWO_CLUSTERS: BridgeEdge[] = [
 ];
 
 describe('communitiesOf — layout communities (Louvain, heuristic), never physics', () => {
-  it('splits two dense clusters joined by one quantity into two communities', () => {
-    const report = communitiesOf(TWO_CLUSTERS);
+  it('splits two dense clusters joined by one quantity into two communities', async () => {
+    const report = await communitiesOf(TWO_CLUSTERS);
     expect(report.method).toBe('layout communities (Louvain, heuristic)');
     expect(report.componentSize).toBe(9);
     expect(report.communities).toHaveLength(2);
@@ -56,9 +56,9 @@ describe('communitiesOf — layout communities (Louvain, heuristic), never physi
     expect(side('a')).not.toBe(side('p'));
   });
 
-  it('is deterministic and sorted: largest community first, then by first quantity', () => {
-    const a = communitiesOf(TWO_CLUSTERS);
-    const b = communitiesOf(TWO_CLUSTERS);
+  it('is deterministic and sorted: largest community first, then by first quantity', async () => {
+    const a = await communitiesOf(TWO_CLUSTERS);
+    const b = await communitiesOf(TWO_CLUSTERS);
     expect(a).toEqual(b);
     for (let i = 1; i < a.communities.length; i++) {
       expect(a.communities[i].size).toBeLessThanOrEqual(a.communities[i - 1].size);
@@ -66,8 +66,8 @@ describe('communitiesOf — layout communities (Louvain, heuristic), never physi
     for (const c of a.communities) expect([...c.quantities]).toEqual([...c.quantities].sort());
   });
 
-  it('an empty graph has no component and no community', () => {
-    const report = communitiesOf([]);
+  it('an empty graph has no component and no community', async () => {
+    const report = await communitiesOf([]);
     expect(report.componentSize).toBe(0);
     expect(report.communities).toEqual([]);
   });
@@ -136,8 +136,8 @@ describe('the live graphs, pinned once', () => {
     expect(derivationCycles([...CATALOG_GRAPH, ...CANONICAL_GRAPH])).toEqual(imaging);
   });
 
-  it('layout communities of the catalog graph: a 51-quantity component in six communities', () => {
-    const report = communitiesOf(CATALOG_GRAPH);
+  it('layout communities of the catalog graph: a 51-quantity component in six communities', async () => {
+    const report = await communitiesOf(CATALOG_GRAPH);
     expect(quantityGraph(CATALOG_GRAPH).names).toHaveLength(531);
     expect(report.componentSize).toBe(51);
     expect(report.communities.map((c) => c.size)).toEqual([16, 13, 8, 6, 5, 3]);
@@ -146,11 +146,11 @@ describe('the live graphs, pinned once', () => {
     expect(report.communities[1].quantities).toContain('temperature');
   });
 
-  it('layout communities of the canonical and both graphs', () => {
-    const canonical = communitiesOf(CANONICAL_GRAPH);
+  it('layout communities of the canonical and both graphs', async () => {
+    const canonical = await communitiesOf(CANONICAL_GRAPH);
     expect(canonical.componentSize).toBe(134);
     expect(canonical.communities.map((c) => c.size)).toEqual([31, 22, 16, 15, 14, 12, 10, 8, 6]);
-    const both = communitiesOf([...CATALOG_GRAPH, ...CANONICAL_GRAPH]);
+    const both = await communitiesOf([...CATALOG_GRAPH, ...CANONICAL_GRAPH]);
     expect(both.componentSize).toBe(194);
     expect(both.communities.map((c) => c.size)).toEqual([44, 29, 27, 21, 19, 18, 11, 9, 7, 5, 4]);
   });
@@ -160,5 +160,58 @@ describe('the live graphs, pinned once', () => {
     expect(hubs.slice(0, 2).map((h) => h.quantity)).toEqual(['temperature', 'mass']);
     expect(hubs[0].degree).toBe(18);
     expect(hubs[1].degree).toBe(17);
+  });
+});
+
+describe('MemoryJS quantity projections', () => {
+  it('projects a wide equation into source arcs without expanding a co-occurrence clique for cycles', () => {
+    const sources = Array.from({ length: 64 }, (_, i) => 'source-' + i);
+    const wide = edge('wide', [...sources, sources[0], 'result'], 'result');
+    const reverse = edge('reverse', ['result'], sources[0]);
+    const arcs = quantityGraph([wide], 'directed');
+    expect(arcs.names).toEqual([...sources, 'result']);
+    expect(arcs.directed).toHaveLength(sources.length);
+    expect(arcs.undirected).toHaveLength(0);
+    expect(derivationCycles([wide, reverse])).toEqual([{
+      quantities: ['result', sources[0]], edges: ['wide', 'reverse'],
+    }]);
+    const links = quantityGraph([reverse], 'undirected');
+    expect(links.directed).toHaveLength(0);
+    expect(links.undirected).toHaveLength(1);
+  });
+
+  it('keeps a link per equation for layout and one unordered pair for paths', async () => {
+    const path = [edge('ab', ['A', 'A'], 'B'), edge('bc', ['B'], 'C')];
+    const repeated = [...path, edge('ba', ['B'], 'A'), edge('self', ['A'], 'A')];
+    const g = quantityGraph(repeated);
+    expect(g.undirected).toHaveLength(3);
+    expect(g.undirected.map(r => r.relationType)).toEqual(['ab', 'bc', 'ba']);
+    expect(await rankHubs(repeated)).toEqual(await rankHubs(path));
+    expect(derivationCycles(repeated)).toEqual([{ quantities: ['A', 'B'], edges: ['ab', 'ba'] }]);
+  });
+
+  it('uses distinct shortest paths and includes isolates in the normalizer', async () => {
+    const diamond = [
+      edge('ab', ['A'], 'B'), edge('ac', ['A'], 'C'),
+      edge('bd', ['B'], 'D'), edge('cd', ['C'], 'D'),
+      edge('repeat', ['B'], 'A'), edge('iso', [], 'Z'),
+    ];
+    const ranked = await rankHubs(diamond);
+    expect(ranked.map(x => x.quantity)).toEqual(['A', 'B', 'C', 'D', 'Z']);
+    for (const h of ranked.slice(0, 4)) {
+      expect(h.betweenness).toBeCloseTo(1 / 12, 12);
+      expect(h.degree).toBe(2);
+    }
+    expect(ranked[4]).toEqual({ quantity: 'Z', degree: 0, betweenness: 0 });
+    expect(await rankHubs([])).toEqual([]);
+    expect(await rankHubs([edge('only', ['A'], 'B')])).toEqual([
+      { quantity: 'A', degree: 1, betweenness: 0 }, { quantity: 'B', degree: 1, betweenness: 0 },
+    ]);
+  });
+
+  it('preserves exact labels and separates directed cycles joined by a one-way arc', () => {
+    const arrows = [edge('Aa', ['A'], 'a'), edge('aA', ['a'], 'A'),
+      edge('out', ['a'], 'X'), edge('xy', ['X'], 'Y'), edge('yx', ['Y'], 'X')];
+    expect(derivationCycles(arrows).map(c => c.edges)).toEqual([['Aa', 'aA'], ['xy', 'yx']]);
   });
 });

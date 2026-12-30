@@ -1,35 +1,16 @@
 /**
- * Map structure from graph algorithms, over the QUANTITY graph of a composition graph.
- *
- * The quantity graph has one node per canonical quantity name (`quantityCanonicalizer`). Two
- * quantities are linked, undirected, when they occur in one equation together (sources and
- * target), weighted by how many equations hold both. A directed arc runs from each source
- * quantity to its equation's target. Three readings of it, each stated for what it is:
- *
- *   - {@link communitiesOf} — LAYOUT communities of the largest component (MathTS
- *     `louvainCommunities`, a modularity heuristic). A community is where a drawing may place
- *     quantities near each other. It is never a physics claim: two quantities in one community
- *     share equations, which the map already showed; a community boundary is not a regime
- *     boundary and not a cluster of related physics.
- *   - {@link derivationCycles} — strongly connected components (MathTS
- *     `stronglyConnectedComponents`) of the directed source→target graph: the sets of quantities
- *     each of which can be derived from the others round a loop. That is where over-determination
- *     lives, and where `retrodict` has two routes to compare.
- *   - {@link rankHubs} — betweenness centrality (MathTS `betweennessCentrality`, normalised),
- *     ON DEMAND ONLY: Brandes' algorithm is O(n·m) per call over about five hundred quantity nodes,
- *     so the default `upt map` path does not call it. A hub by betweenness is a cut quantity of
- *     the drawing, not a central quantity of physics.
+ * MemoryJS projections for the equation map. Each equation contributes one link for
+ * every pair of distinct canonical quantities and one arc per source to its target.
+ * Layout retains repeated co-occurrences. Unweighted paths use distinct neighbours.
+ * A hub or community describes the drawing and carries no physical evidence.
  *
  * @module composition/graph-structure
  */
 
-import {
-  betweennessCentrality,
-  connectedComponents,
-  louvainCommunities,
-  stronglyConnectedComponents,
-} from '@danielsimonjr/mathts-functions';
+import type { Relation } from '@danielsimonjr/memoryjs/types';
+import { memoryGraph } from '../core/memory-graph.js';
 import type { BridgeEdge } from './edge.js';
+import { louvainCommunities } from '@danielsimonjr/mathts-functions';
 import { quantityCanonicalizer } from './quantity-clusters.js';
 
 /** The label every community report and printout carries, so a reader never takes a layout for physics. @internal */
@@ -37,52 +18,45 @@ export const COMMUNITY_METHOD = 'layout communities (Louvain, heuristic)' as con
 
 /** The quantity graph of a composition graph. @internal */
 export interface QuantityGraph {
-  /** Canonical quantity names, in first-seen order; the index of each is its node. */
+  /** Canonical names in first-seen order, including isolated targets. */
   readonly names: readonly string[];
-  /** Symmetric co-occurrence weights: `undirected[i][j]` is the number of equations holding both. */
-  readonly undirected: number[][];
-  /** Directed arcs: `directed[i][j]` is 1 when an equation derives `j` from a source set containing `i`. */
-  readonly directed: number[][];
+  /** One relation per equation and unordered pair. */
+  readonly undirected: Relation[];
+  /** Source to target arcs, without self references. */
+  readonly directed: Relation[];
 }
 
 /**
- * Build the quantity graph of `edges` (canonical names). An equation whose target is also one of
- * its sources contributes no self-arc and no self-link.
- *
+ * Project canonical source and target names into sparse MemoryJS relations.
+ * Omitted projections stay empty. In particular, a directed search takes
+ * one arc per source without constructing all pairs in a wide equation.
  * @internal
  */
-export function quantityGraph(edges: readonly BridgeEdge[]): QuantityGraph {
+export function quantityGraph(
+  edges: readonly BridgeEdge[],
+  projection: 'directed' | 'undirected' | 'both' = 'both',
+): QuantityGraph {
   const canon = quantityCanonicalizer();
-  const index = new Map<string, number>();
-  const names: string[] = [];
-  const nodeOf = (raw: string): number => {
-    const name = canon(raw);
-    let i = index.get(name);
-    if (i === undefined) {
-      i = names.length;
-      names.push(name);
-      index.set(name, i);
+  const names = new Set<string>();
+  const undirected: Relation[] = [];
+  const directed: Relation[] = [];
+  for (const edge of edges) {
+    const sources = new Set(edge.sources.map(s => canon(s.name)));
+    const target = canon(edge.target.name);
+    for (const from of sources) {
+      names.add(from);
+      if (projection !== 'undirected' && from !== target) directed.push({ from, to: target, relationType: edge.id });
     }
-    return i;
-  };
-  const members = edges.map((e) => ({
-    sources: [...new Set(e.sources.map((s) => nodeOf(s.name)))],
-    target: nodeOf(e.target.name),
-  }));
-  const n = names.length;
-  const undirected = Array.from({ length: n }, () => new Array<number>(n).fill(0));
-  const directed = Array.from({ length: n }, () => new Array<number>(n).fill(0));
-  for (const m of members) {
-    const all = [...new Set([...m.sources, m.target])];
-    for (let a = 0; a < all.length; a++) {
-      for (let b = a + 1; b < all.length; b++) {
-        undirected[all[a]][all[b]] += 1;
-        undirected[all[b]][all[a]] += 1;
+    names.add(target);
+    if (projection === 'directed') continue;
+    const members = [...sources.add(target)];
+    for (const [i, from] of members.entries()) {
+      for (let j = i + 1; j < members.length; j++) {
+        undirected.push({ from, to: members[j], relationType: edge.id });
       }
     }
-    for (const s of m.sources) if (s !== m.target) directed[s][m.target] = 1;
   }
-  return { names, undirected, directed };
+  return { names: [...names], undirected, directed };
 }
 
 /** One layout community: a set of quantities a drawing may place together. @internal */
@@ -102,37 +76,32 @@ export interface CommunityReport {
   readonly communities: readonly LayoutCommunity[];
 }
 
-/** 0/1 copy of a weighted adjacency. */
-function binary(weighted: readonly (readonly number[])[]): number[][] {
-  return weighted.map((row) => row.map((w) => (w > 0 ? 1 : 0)));
-}
-
-/** The connected components of the undirected quantity graph, largest first, each sorted by node index. */
-function undirectedComponents(g: QuantityGraph): number[][] {
-  if (g.names.length === 0) return [];
-  const comps = connectedComponents(binary(g.undirected)).map((c) => [...c].sort((a, b) => a - b));
-  comps.sort((a, b) => b.length - a.length || g.names[a[0]].localeCompare(g.names[b[0]]));
-  return comps;
-}
-
 /**
- * Layout communities (Louvain, heuristic) of the largest component's quantity graph, over the
- * co-occurrence weights. MathTS's Louvain is deterministic (no seed is taken, none is offered)
- * and not guaranteed optimal. Presented as layout, never as physics: see the module note.
+ * Select the largest component with MemoryJS. Its Louvain method has no weighted
+ * matrix input and collapses the catalog to one group in 6.2. Use the weighted
+ * MathTS layout kernel on this component alone, preserving first-seen order.
  *
  * @internal
  */
-export function communitiesOf(edges: readonly BridgeEdge[]): CommunityReport {
-  const g = quantityGraph(edges);
-  const comps = undirectedComponents(g);
-  if (comps.length === 0) return { method: COMMUNITY_METHOD, componentSize: 0, communities: [] };
-  const largest = comps[0];
-  const sub = largest.map((i) => largest.map((j) => g.undirected[i][j]));
-  const partition = louvainCommunities(sub);
-  const communities: LayoutCommunity[] = partition.map((group) => {
-    const quantities = group.map((k) => g.names[largest[k]]).sort();
-    return { quantities, size: quantities.length };
-  });
+export async function communitiesOf(edges: readonly BridgeEdge[]): Promise<CommunityReport> {
+  const { names, undirected } = quantityGraph(edges, 'undirected');
+  if (!names.length) return { method: COMMUNITY_METHOD, componentSize: 0, communities: [] };
+  const { components } = await memoryGraph(names, undirected).findConnectedComponents();
+  components.sort((a, b) => b.length - a.length || a[0].localeCompare(b[0]));
+  const inside = new Set(components[0]);
+  const largest = names.filter(name => inside.has(name));
+  const index = new Map(largest.map((name, i) => [name, i]));
+  const weights = largest.map(() => Array<number>(largest.length).fill(0));
+  for (const { from, to } of undirected) {
+    const i = index.get(from);
+    const j = index.get(to);
+    if (i === undefined || j === undefined) continue;
+    weights[i][j]++;
+    weights[j][i]++;
+  }
+  const communities = louvainCommunities(weights).map(group => ({
+    quantities: group.map(i => largest[i]).sort(), size: group.length,
+  }));
   communities.sort((a, b) => b.size - a.size || a.quantities[0].localeCompare(b.quantities[0]));
   return { method: COMMUNITY_METHOD, componentSize: largest.length, communities };
 }
@@ -146,33 +115,56 @@ export interface DerivationCycle {
 }
 
 /**
- * The derivation cycles of `edges`: strongly connected components of size two or more in the
- * directed source→target quantity graph (MathTS `stronglyConnectedComponents`). An equation
- * whose target is one of its own sources is not a cycle. Largest first, then by first quantity.
+ * Strong components of the directed graph. MemoryJS exposes weak components,
+ * so use its directional neighbour queries in the two passes of Kosaraju's
+ * algorithm. The explicit stack also handles long chains without recursion.
  *
  * @internal
  */
 export function derivationCycles(edges: readonly BridgeEdge[]): DerivationCycle[] {
-  const g = quantityGraph(edges);
-  if (g.names.length === 0) return [];
+  const { names, directed } = quantityGraph(edges, 'directed');
+  const graph = memoryGraph(names, directed);
+  const seen = new Set<string>();
+  const order: string[] = [];
+  for (const root of names) {
+    const stack = [{ name: root, finish: false }];
+    while (stack.length) {
+      const { name, finish } = stack.pop()!;
+      if (finish) { order.push(name); continue; }
+      if (seen.has(name)) continue;
+      seen.add(name);
+      stack.push({ name, finish: true });
+      for (const { neighbor } of graph.getNeighborsWithRelations(name, { direction: 'outgoing' })) {
+        if (!seen.has(neighbor)) stack.push({ name: neighbor, finish: false });
+      }
+    }
+  }
+  const component = new Map<string, string[]>();
+  const cycles: { quantities: string[]; edges: string[] }[] = [];
+  for (const root of order.reverse()) {
+    if (component.has(root)) continue;
+    const quantities: string[] = [];
+    const stack = [root];
+    while (stack.length) {
+      const name = stack.pop()!;
+      if (component.has(name)) continue;
+      component.set(name, quantities);
+      quantities.push(name);
+      for (const { neighbor } of graph.getNeighborsWithRelations(name, { direction: 'incoming' })) {
+        if (!component.has(neighbor)) stack.push(neighbor);
+      }
+    }
+    if (quantities.length > 1) cycles.push({ quantities: quantities.sort(), edges: [] });
+  }
+  const byGroup = new Map(cycles.map(c => [c.quantities, c.edges]));
   const canon = quantityCanonicalizer();
-  const index = new Map(g.names.map((name, i) => [name, i]));
-  const cycles: DerivationCycle[] = [];
-  for (const scc of stronglyConnectedComponents(g.directed)) {
-    if (scc.length < 2) continue;
-    const inside = new Set(scc);
-    const quantities = scc.map((i) => g.names[i]).sort();
-    const closing = edges
-      .filter((e) => {
-        const t = index.get(canon(e.target.name));
-        if (t === undefined || !inside.has(t)) return false;
-        return e.sources.some((s) => {
-          const si = index.get(canon(s.name));
-          return si !== undefined && si !== t && inside.has(si);
-        });
-      })
-      .map((e) => e.id);
-    cycles.push({ quantities, edges: closing });
+  for (const edge of edges) {
+    const target = canon(edge.target.name);
+    const group = component.get(target)!;
+    if (group.length > 1 && edge.sources.some(s => {
+      const from = canon(s.name);
+      return from !== target && component.get(from) === group;
+    })) byGroup.get(group)!.push(edge.id);
   }
   cycles.sort((a, b) => b.quantities.length - a.quantities.length || a.quantities[0].localeCompare(b.quantities[0]));
   return cycles;
@@ -188,29 +180,27 @@ export interface HubRank {
 }
 
 /**
- * Rank quantities by betweenness centrality (MathTS `betweennessCentrality`, Brandes, normalised
- * by `(n−1)(n−2)`), highest first, ties by name. ON DEMAND ONLY: not called by the default map
- * path. A graph of fewer than three quantities has no interior path, so every score is 0.
+ * Exact unweighted betweenness on demand. A repeated pair contributes one hop.
+ * MemoryJS 6.2 visits both orientations and multiplies by 2/((n−1)(n−2)).
+ * Divide its result by two for the fraction of ordered pairs used by UPT.
  *
  * @internal
  */
 export async function rankHubs(edges: readonly BridgeEdge[]): Promise<HubRank[]> {
-  const g = quantityGraph(edges);
-  const n = g.names.length;
-  const adjacency = binary(g.undirected);
-  const degree = adjacency.map((row) => row.reduce((acc, x) => acc + x, 0));
-  let scores: number[];
-  if (n < 3) {
-    scores = new Array<number>(n).fill(0);
-  } else {
-    const result = await betweennessCentrality(adjacency, { directed: false, normalized: true });
-    const centrality: unknown = result.centrality;
-    if (!(centrality instanceof Float64Array) || centrality.length !== n) {
-      throw new TypeError(`betweennessCentrality returned ${String(centrality)} for ${n} nodes`);
-    }
-    scores = Array.from(centrality);
+  const { names, undirected } = quantityGraph(edges, 'undirected');
+  const distinct = new Map<string, Relation>();
+  for (const link of undirected) {
+    const key = JSON.stringify([link.from, link.to].sort());
+    distinct.set(key, link);
   }
-  const ranks = g.names.map((quantity, i) => ({ quantity, betweenness: scores[i], degree: degree[i] }));
+  const graph = memoryGraph(names, [...distinct.values()]);
+  const { scores } = await graph.calculateBetweennessCentrality({ approximate: false });
+  const ranks = names.map(quantity => {
+    const score = scores.get(quantity);
+    if (score === undefined || !Number.isFinite(score)) throw new Error('Invalid MemoryJS centrality for ' + quantity);
+    const degree = graph.getNeighborsWithRelations(quantity, { direction: 'both' }).length;
+    return { quantity, betweenness: score / 2, degree };
+  });
   ranks.sort((a, b) => b.betweenness - a.betweenness || a.quantity.localeCompare(b.quantity));
   return ranks;
 }

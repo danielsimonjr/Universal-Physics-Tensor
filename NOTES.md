@@ -9,6 +9,11 @@ nothing validates prose and the next reader cannot tell.
 
 ---
 
+## As of 2026-12-30 (physical review, #928–932)
+
+- Separate AI reviewers checked the [models and counterexample](docs/planning/Unproven-Bridges-Lean-Feasibility.md#physical-assumptions-behind-the-component-proofs) against the Lean statements and original references. Independent checks covered a spectator entangled with the system, the skew variation of the curvature action, thermal line weights, the sharp-band limit and the distinction between average heat and event counts.
+- These are four conditional results and one refuted universal implication. The scope of each catalog reference and the PE-1 adjudication are unchanged. There is no external endorsement or new experimental evidence.
+
 ## As of 2026-12-29 (verification pilot, #903)
 
 - Separate AI reviewers checked the physical interpretations and formal statements against the [pilot sources and controls](docs/planning/Unproven-Bridges-Lean-Feasibility.md). This was an internal review. No external physicist endorsement or blind benchmark result is claimed.

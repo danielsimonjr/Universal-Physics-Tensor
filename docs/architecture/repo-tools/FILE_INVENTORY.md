@@ -8,22 +8,22 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 1308
+**Total files**: 1312
 
 ## Disposition counts
 
 | Disposition | Count | Meaning |
 | --- | --: | --- |
-| `reachable` | 374 | A `src`-area file that an entry root reaches. |
+| `reachable` | 375 | A `src`-area file that an entry root reaches. |
 | `build-entry` | 6 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 21 | A `src`-area file that only a test reaches. |
 | `orphan` | 4 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 836 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `test` | 839 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
 | `tool` | 47 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 1 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 2 | A file in `examples/` or `docs/`. |
 | `bench` | 17 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **1308** | |
+| **Total** | **1312** | |
 
 ## Per-area counts
 
@@ -33,15 +33,15 @@ This report lists each source file that the map census finds, with a disposition
 | `config` | 1 |
 | `docs` | 1 |
 | `examples` | 1 |
-| `src` | 405 |
-| `tests` | 836 |
+| `src` | 406 |
+| `tests` | 839 |
 | `tools` | 47 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 1305 |
+| `(root)` | 1309 |
 | `upt-workbench` | 3 |
 
 ## All files
@@ -81,7 +81,7 @@ This report lists each source file that the map census finds, with a disposition
 | `scripts/emit-witness-results.mjs` | (root) | tools | tool | 49 |
 | `scripts/generate-physjs-table.ts` | (root) | tools | tool | 183 |
 | `scripts/generate-site.mjs` | (root) | tools | tool | 51 |
-| `scripts/lean-index.ts` | (root) | tools | tool | 411 |
+| `scripts/lean-index.ts` | (root) | tools | tool | 426 |
 | `scripts/m6-readings-agreement.ts` | (root) | tools | tool | 339 |
 | `scripts/package-smoke.mjs` | (root) | tools | tool | 50 |
 | `scripts/public-tsdoc-gaps.ts` | (root) | tools | tool | 391 |
@@ -121,9 +121,9 @@ This report lists each source file that the map census finds, with a disposition
 | `src/atlas/export.ts` | (root) | src | reachable | 145 |
 | `src/atlas/families.ts` | (root) | src | reachable | 44 |
 | `src/atlas/family.ts` | (root) | src | reachable | 28 |
-| `src/atlas/formal-ref-carriers.ts` | (root) | src | reachable | 274 |
+| `src/atlas/formal-ref-carriers.ts` | (root) | src | reachable | 325 |
 | `src/atlas/index.ts` | (root) | src | build-entry | 239 |
-| `src/atlas/link-prediction.ts` | (root) | src | reachable | 412 |
+| `src/atlas/link-prediction.ts` | (root) | src | reachable | 416 |
 | `src/atlas/model.ts` | (root) | src | reachable | 74 |
 | `src/atlas/oscillators/bridges-coarse.ts` | (root) | src | reachable | 193 |
 | `src/atlas/oscillators/bridges-exact.ts` | (root) | src | reachable | 246 |
@@ -140,7 +140,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/atlas/oscillators/phase-translation.ts` | (root) | src | reachable | 200 |
 | `src/atlas/oscillators/position-translation.ts` | (root) | src | reachable | 440 |
 | `src/atlas/oscillators/rejections.ts` | (root) | src | reachable | 50 |
-| `src/atlas/path-bound.ts` | (root) | src | reachable | 789 |
+| `src/atlas/path-bound.ts` | (root) | src | reachable | 780 |
 | `src/atlas/physjs-entries.generated.ts` | (root) | src | reachable | 3301 |
 | `src/atlas/physjs-ref.ts` | (root) | src | reachable | 579 |
 | `src/atlas/physjs-reviewed.ts` | (root) | src | reachable | 229 |
@@ -229,7 +229,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/cli/commands/_atlas-map.ts` | (root) | src | reachable | 1423 |
 | `src/cli/commands/_atlas-route.ts` | (root) | src | reachable | 158 |
 | `src/cli/commands/_discovery-opts.ts` | (root) | src | reachable | 147 |
-| `src/cli/commands/atlas.ts` | (root) | src | reachable | 644 |
+| `src/cli/commands/atlas.ts` | (root) | src | reachable | 649 |
 | `src/cli/commands/audit.ts` | (root) | src | reachable | 155 |
 | `src/cli/commands/axes.ts` | (root) | src | reachable | 91 |
 | `src/cli/commands/candidates.ts` | (root) | src | reachable | 77 |
@@ -289,8 +289,8 @@ This report lists each source file that the map census finds, with a disposition
 | `src/composition/audit-coverage.ts` | (root) | src | reachable | 127 |
 | `src/composition/axes.ts` | (root) | src | reachable | 115 |
 | `src/composition/axis-audit.ts` | (root) | src | reachable | 177 |
-| `src/composition/bridge-analysis.ts` | (root) | src | reachable | 814 |
-| `src/composition/bridge-prediction.ts` | (root) | src | reachable | 263 |
+| `src/composition/bridge-analysis.ts` | (root) | src | reachable | 811 |
+| `src/composition/bridge-prediction.ts` | (root) | src | reachable | 255 |
 | `src/composition/buckingham-filter.ts` | (root) | src | test-only | 110 |
 | `src/composition/candidate-substitution.ts` | (root) | src | reachable | 219 |
 | `src/composition/canonical-compare.ts` | (root) | src | reachable | 947 |
@@ -321,7 +321,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/composition/expr-subst.ts` | (root) | src | reachable | 86 |
 | `src/composition/formula-shape.ts` | (root) | src | reachable | 183 |
 | `src/composition/frontier-account.ts` | (root) | src | reachable | 185 |
-| `src/composition/graph-structure.ts` | (root) | src | reachable | 216 |
+| `src/composition/graph-structure.ts` | (root) | src | reachable | 206 |
 | `src/composition/graph-viz-svg.ts` | (root) | src | reachable | 58 |
 | `src/composition/graph-viz.ts` | (root) | src | reachable | 596 |
 | `src/composition/grounding.ts` | (root) | src | reachable | 202 |
@@ -361,7 +361,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/composition/probe/types.ts` | (root) | src | reachable | 352 |
 | `src/composition/proposed-bridges.ts` | (root) | src | reachable | 750 |
 | `src/composition/quantities.ts` | (root) | src | reachable | 36 |
-| `src/composition/quantity-clusters.ts` | (root) | src | reachable | 101 |
+| `src/composition/quantity-clusters.ts` | (root) | src | reachable | 102 |
 | `src/composition/quantity.ts` | (root) | src | reachable | 127 |
 | `src/composition/rational-exponent.ts` | (root) | src | reachable | 132 |
 | `src/composition/representative-values.ts` | (root) | src | reachable | 163 |
@@ -381,6 +381,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/core/json-schema.ts` | (root) | src | reachable | 175 |
 | `src/core/labeled-tensor.ts` | (root) | src | reachable | 657 |
 | `src/core/mathts-read.ts` | (root) | src | reachable | 42 |
+| `src/core/memory-graph.ts` | (root) | src | reachable | 62 |
 | `src/core/models-file.ts` | (root) | src | reachable | 319 |
 | `src/core/regime-registry.ts` | (root) | src | reachable | 281 |
 | `src/core/regime-rule-install.ts` | (root) | src | reachable | 95 |
@@ -550,7 +551,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/atlas/export.test.ts` | (root) | tests | test | 90 |
 | `tests/atlas/exports-subpath.test.ts` | (root) | tests | test | 42 |
 | `tests/atlas/families.test.ts` | (root) | tests | test | 90 |
-| `tests/atlas/formal-ref-carriers.test.ts` | (root) | tests | test | 156 |
+| `tests/atlas/formal-ref-carriers.test.ts` | (root) | tests | test | 170 |
 | `tests/atlas/formal-sanity.test.ts` | (root) | tests | test | 369 |
 | `tests/atlas/formalref-kind.test.ts` | (root) | tests | test | 193 |
 | `tests/atlas/gr-spine-regime.test.ts` | (root) | tests | test | 273 |
@@ -572,7 +573,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/atlas/oscillators-exact.test.ts` | (root) | tests | test | 326 |
 | `tests/atlas/oscillators-limits.test.ts` | (root) | tests | test | 458 |
 | `tests/atlas/overlay-types.test.ts` | (root) | tests | test | 191 |
-| `tests/atlas/path-bound.test.ts` | (root) | tests | test | 678 |
+| `tests/atlas/path-bound.test.ts` | (root) | tests | test | 697 |
 | `tests/atlas/pendulum-exact.test.ts` | (root) | tests | test | 172 |
 | `tests/atlas/pendulum-phase-translation.test.ts` | (root) | tests | test | 173 |
 | `tests/atlas/pendulum-position-translation.test.ts` | (root) | tests | test | 232 |
@@ -703,7 +704,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/cli/applied-cases.test.ts` | (root) | tests | test | 102 |
 | `tests/cli/applied-physics-audit.test.ts` | (root) | tests | test | 241 |
 | `tests/cli/args.test.ts` | (root) | tests | test | 173 |
-| `tests/cli/atlas-command.test.ts` | (root) | tests | test | 224 |
+| `tests/cli/atlas-command.test.ts` | (root) | tests | test | 229 |
 | `tests/cli/atlas-evidence.test.ts` | (root) | tests | test | 152 |
 | `tests/cli/atlas-route-errors.test.ts` | (root) | tests | test | 44 |
 | `tests/cli/audit-9-cli-unverified.test.ts` | (root) | tests | test | 507 |
@@ -908,7 +909,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/composition/expr-simplify-unary-minus.test.ts` | (root) | tests | test | 25 |
 | `tests/composition/frontier-account.test.ts` | (root) | tests | test | 166 |
 | `tests/composition/gr-formula-compare.test.ts` | (root) | tests | test | 155 |
-| `tests/composition/graph-structure.test.ts` | (root) | tests | test | 164 |
+| `tests/composition/graph-structure.test.ts` | (root) | tests | test | 217 |
 | `tests/composition/graph-viz-filters.test.ts` | (root) | tests | test | 202 |
 | `tests/composition/graph-viz-svg.test.ts` | (root) | tests | test | 49 |
 | `tests/composition/graph-viz.test.ts` | (root) | tests | test | 263 |
@@ -1145,7 +1146,10 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/fixtures/schwarzschild-riemann.test.ts` | (root) | tests | test | 200 |
 | `tests/fixtures/schwarzschild.test.ts` | (root) | tests | test | 154 |
 | `tests/fixtures/schwarzschild.ts` | (root) | tests | test | 506 |
-| `tests/formal/lean-theorems.test.ts` | (root) | tests | test | 146 |
+| `tests/formal/bath-and-torsion.test.ts` | (root) | tests | test | 127 |
+| `tests/formal/equilibrium-and-transport.test.ts` | (root) | tests | test | 123 |
+| `tests/formal/erasure-radiation.test.ts` | (root) | tests | test | 76 |
+| `tests/formal/lean-theorems.test.ts` | (root) | tests | test | 167 |
 | `tests/formal/model-controls.test.ts` | (root) | tests | test | 190 |
 | `tests/helpers/census.ts` | (root) | tests | test | 20 |
 | `tests/helpers/cli-run.ts` | (root) | tests | test | 57 |
@@ -1309,7 +1313,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/tools/hook-git-env.test.ts` | (root) | tests | test | 114 |
 | `tests/tools/layer-order.test.ts` | (root) | tests | test | 322 |
 | `tests/tools/model-names.test.ts` | (root) | tests | test | 291 |
-| `tests/tools/package-deps.test.ts` | (root) | tests | test | 87 |
+| `tests/tools/package-deps.test.ts` | (root) | tests | test | 88 |
 | `tests/tools/package-metadata.test.ts` | (root) | tests | test | 84 |
 | `tests/tools/plan-doc-audit.test.ts` | (root) | tests | test | 91 |
 | `tests/tools/pre-push-executable.test.ts` | (root) | tests | test | 18 |
