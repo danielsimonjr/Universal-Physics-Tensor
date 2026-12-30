@@ -13,6 +13,7 @@ FAILED = [
 ]
 
 def attempt(rel: str, retry_no: int) -> dict:
+    """Run one file audit with the retry number in the prompt."""
     code = (REPO_ROOT / rel).read_text(encoding="utf-8", errors="replace")
     prompt = (f"Audit this v0.3.0 file: `{rel}`\n\n"
               f"```{'typescript' if rel.endswith('.ts') else 'markdown'}\n{code}\n```"

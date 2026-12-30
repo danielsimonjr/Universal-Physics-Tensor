@@ -22,6 +22,7 @@ import { resolve } from 'node:path';
 import Parser from 'tree-sitter';
 import grammars from 'tree-sitter-typescript';
 
+/** Record the summary and parameter mismatches for one exported symbol. */
 export interface SymbolDoc {
   readonly documented: boolean;
   readonly paramMismatches: readonly string[];
@@ -31,11 +32,13 @@ export interface SymbolDoc {
   readonly header: string;
 }
 
+/** Map exported names to documentation results and flag a parse failure. */
 export interface FileDocs {
   readonly unparsed: boolean;
   readonly symbols: ReadonlyMap<string, SymbolDoc>;
 }
 
+/** Locate and explain a documentation defect in a source file. */
 export interface Debt {
   readonly file: string;
   readonly name: string;

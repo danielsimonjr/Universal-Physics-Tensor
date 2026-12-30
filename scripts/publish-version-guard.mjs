@@ -14,7 +14,11 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-/** @param {string} tag @returns {string | null} */
+/**
+ * Remove the optional Git tag path and the required v prefix, or return null for an invalid tag.
+ * @param {string} tag
+ * @returns {string | null}
+ */
 export function versionFromTag(tag) {
   if (typeof tag !== 'string' || tag.length < 2) return null;
   const name = tag.startsWith('refs/tags/') ? tag.slice('refs/tags/'.length) : tag;
@@ -23,6 +27,7 @@ export function versionFromTag(tag) {
 }
 
 /**
+ * Compare the release tag with the package version and explain any mismatch.
  * @param {string} tag
  * @param {string} packageVersion
  * @returns {{ ok: boolean, message: string }}
