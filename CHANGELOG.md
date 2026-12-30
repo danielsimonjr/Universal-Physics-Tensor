@@ -10,6 +10,8 @@ from v0.1.0 onward.
 
 ### Fixed
 
+- Limit Vitest to two workers in CI. Keep fork pull requests and site deployment on GitHub-hosted runners.
+
 - Keep the managed privacy hooks when they already call `.githooks`. A dependency install during a push previously replaced that chain.
 
 ### Documentation
