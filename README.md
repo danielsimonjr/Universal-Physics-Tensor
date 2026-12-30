@@ -47,6 +47,8 @@ Think of this as:
 
 ```bash
 npm install universal-physics-tensor
+# or
+bun add universal-physics-tensor
 npx upt help
 ```
 
@@ -77,7 +79,7 @@ per axis, for example `[0, 'row', 2, 'column', 0, 1]`. The [explorer](https://gi
 shows rendering, picking and disposal. FourJS stays in the private workspace.
 
 For a Node application using this checkout, install the optional peer
-`npm install @danielsimonjr/sciengjs@1.5.0` to render trusted LaTeX or numeric values.
+`npm install @danielsimonjr/sciengjs@1.5.0` or `bun add @danielsimonjr/sciengjs@1.5.0` to render trusted LaTeX or numeric values.
 Plain LaTeX formatting works without the peer.
 
 ```typescript
@@ -232,6 +234,8 @@ explains how to check a Lean audit against those sources.
 
 ```bash
 npm install universal-physics-tensor
+# or
+bun add universal-physics-tensor
 ```
 
 Or install directly from GitHub:

@@ -25,7 +25,7 @@ jobs:
     # Keep this required status even when the focused workflow supplies the checks.
     needs: [paths-touched, docs-fast-track]
     if: always() && !cancelled()
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Require the documentation workflow to pass
         if: needs.paths-touched.outputs.docs_only == 'true'
@@ -77,7 +77,8 @@ jobs:
       # 95, branches 85). A separate `test:probe-coverage` step once ran the probe tests a second
       # time for the same number. The gate was once run only by hand, and branch coverage fell
       # below its threshold unnoticed; a gate CI does not run is a gauge, not a gate.
-      - run: bunx vitest run --coverage
+      # Shared runners can advertise more CPUs than one job can use.
+      - run: bunx vitest run --coverage --maxWorkers=2
         if: needs.paths-touched.outputs.docs_only != 'true'
         env:
           UPT_REQUIRE_PEERS: '1'
@@ -86,7 +87,7 @@ jobs:
     # Keep this required status even when the focused workflow supplies the checks.
     needs: [paths-touched, docs-fast-track]
     if: always() && !cancelled()
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Require the documentation workflow to pass
         if: needs.paths-touched.outputs.docs_only == 'true'
@@ -139,7 +140,7 @@ jobs:
         if: needs.paths-touched.outputs.docs_only != 'true'
 
   docs-fresh:
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -204,7 +205,7 @@ jobs:
   code-docs-ratchet:
     name: code-docs ratchet (non-required)
     if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -244,7 +245,7 @@ jobs:
   architecture-docs-claims:
     name: architecture-docs claims (non-required)
     if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     env:
       REPO_TOOLS_VERSION: '2.11.0'
     steps:
@@ -275,7 +276,7 @@ jobs:
   # base, on a push to master against the commit it replaced (true when that commit is unknown).
   paths-touched:
     if: github.event_name == 'pull_request' || github.event_name == 'push'
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     outputs:
       docs_only: ${{ steps.check.outputs.docs_only }}
       numerical: ${{ steps.check.outputs.numerical }}
@@ -344,7 +345,7 @@ jobs:
     # always present for branch protection to match against.
     if: always()
     needs: [paths-touched]
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     steps:
       - id: should
         name: Decide whether the accuracy suite is needed
@@ -391,7 +392,7 @@ jobs:
       # 50k steps each, and the conserved-charge drift test is its full 10 orbits at 10k steps
       # (2 orbits at 2k when the switch is off). GL4_LONG_ORBITS and GL4_LONG_STEPS override
       # both for a hand run; they are not set here, so the nightly runs the full scope by name.
-      - run: bunx vitest run
+      - run: bunx vitest run --maxWorkers=2
         if: steps.should.outputs.run == 'true'
         env:
           UPT_REQUIRE_PEERS: '1'
@@ -419,7 +420,7 @@ jobs:
     name: lake build and axiom audit
     if: always()
     needs: [paths-touched]
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 120
     steps:
       - id: should
