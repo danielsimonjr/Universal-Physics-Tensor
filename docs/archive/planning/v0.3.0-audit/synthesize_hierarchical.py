@@ -14,6 +14,7 @@ BUCKETS = {
 }
 
 def render(r: dict) -> str:
+    """Format a file audit as a Markdown section with findings or an error."""
     if "error" in r:
         return f"### {r['file']} (ERROR)"
     lines = [f"### {r['file']}", f"Summary: {r.get('summary', '')}"]

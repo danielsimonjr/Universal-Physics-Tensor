@@ -31,14 +31,17 @@ import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync, statSync, readdirSync } from 'node:fs';
 import { join, relative, sep, isAbsolute } from 'node:path';
 
+/** Classify the result of a symbol lookup in the source tree. */
 export type SymbolStatus = 'shipped' | 'stub' | 'absent';
 
+/** Describe a symbol and the result of the source lookup. */
 export interface SymbolCheck {
   symbol: string;
   status: SymbolStatus;
   evidence?: string;  // First match line for human review
 }
 
+/** Locate a task and explain the recommended action from its symbol checks. */
 export interface AuditFinding {
   file: string;       // Plan-doc path (relative)
   line: number;       // 1-indexed line number of the unchecked task
@@ -66,6 +69,7 @@ const STUB_MARKERS = [
   /\/\*\*?\s*@deprecated stub/,
 ];
 
+/** Extract candidate source identifiers from task text. */
 export function extractSymbols(taskText: string): string[] {
   const found = new Set<string>();
 
@@ -215,6 +219,7 @@ function isStubAtLocation(filePath: string, lineNo: number): boolean {
   return STUB_MARKERS.some((re) => re.test(window));
 }
 
+/** Check the open tasks in one plan against the source tree. */
 export function auditFile(
   planFile: string,
   srcRoot: string,
@@ -271,6 +276,7 @@ export function auditFile(
   return findings;
 }
 
+/** Mark recommended tasks as complete and count the changed files and checkboxes. */
 export function applyFlips(findings: AuditFinding[]): { filesUpdated: number; flipped: number } {
   // Group flip-recommended findings by file
   const flipsByFile = new Map<string, Set<number>>();
@@ -360,6 +366,7 @@ function collectMd(root: string): string[] {
 /** The audited completion ledger(s), relative to the repository root. */
 export const DEFAULT_PLAN_ROOTS: readonly string[] = ['ACTIVE.md'];
 
+/** Check the selected planning records and optionally apply the recommended checkbox changes. */
 export function runAudit(opts: {
   planRoots?: string[];
   srcRoot?: string;

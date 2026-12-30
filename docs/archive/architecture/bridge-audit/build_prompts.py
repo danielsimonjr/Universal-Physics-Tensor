@@ -64,12 +64,14 @@ OVERALL VERDICT: <SOUND|MINOR-ISSUES|SERIOUS-ISSUES|INVALID>
 
 
 def fmt_list(items, empty="(none)"):
+    """Format the entries as bullets or return the placeholder for an empty list."""
     if not items:
         return empty
     return "\n".join(f"  - {x}" for x in items)
 
 
 def fmt_known_issues(issues):
+    """Format known issues for the audit prompt and mark an empty issue list."""
     if not issues:
         return "(none flagged)"
     out = []
@@ -84,6 +86,7 @@ def fmt_known_issues(issues):
 
 
 def build():
+    """Prepare a review prompt for each catalog entry."""
     for e in CATALOG:
         prompt = TEMPLATE.format(
             id=e["id"],

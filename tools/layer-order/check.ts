@@ -40,24 +40,29 @@ const TIER: Readonly<Record<string, number>> = {
 const SCC_NODE_CAP = 30;
 const CYCLE_CAP = 64;
 
+/** List the upward imports and cycles that the layer gate permits. */
 export interface Allowlist {
   edges: string[];
   cycles: string[][];
 }
 
+/** Record upward imports, cycles and source files without a known layer. */
 export interface Found {
   edges: string[];
   cycles: string[][];
   unknown: string[];
 }
 
+/** Report whether the layer check passed and list each violation. */
 export interface JudgeResult {
   ok: boolean;
   errors: string[];
 }
 
+/** Identify a numeric layer, the root barrel or an unclassified path. */
 export type Tier = number | 'barrel' | 'unknown';
 
+/** Classify a repository path by its source directory or special entry point. */
 export function tierOf(file: string): Tier {
   const norm = file.split(sep).join('/');
   if (norm === 'src/index.ts') return 'barrel';
@@ -68,6 +73,7 @@ export function tierOf(file: string): Tier {
   return rank === undefined ? 'unknown' : rank;
 }
 
+/** Test whether an import connects a lower numbered layer to a higher one. */
 export function isUpward(from: string, to: string): boolean {
   const a = tierOf(from);
   const b = tierOf(to);
@@ -302,12 +308,14 @@ function walkSources(dir: string, out: string[]): void {
   }
 }
 
+/** Collect the layer findings and all resolved internal module edges. */
 export interface Scan {
   found: Found;
   /** Every resolved internal edge, not only the upward ones. */
   moduleEdges: Array<[string, string]>;
 }
 
+/** Walk the source tree and classify internal imports, cycles and unknown layers. */
 export function scanRepository(root: string): Scan {
   const src = join(root, 'src');
   const absFiles: string[] = [];
@@ -339,6 +347,7 @@ export function scanRepository(root: string): Scan {
   return { found: { edges, cycles, unknown }, moduleEdges };
 }
 
+/** Find directed cycles in the supplied module edges. */
 export function cyclesOf(pairs: Array<[string, string]>): string[][] {
   const adj = new Map<string, string[]>();
   const nodes = new Set<string>();
@@ -393,6 +402,7 @@ function enumerateSimpleCycles(
   }
 }
 
+/** Rotate a cycle to start with the smallest path and preserve the edge direction. */
 export function canonicalizeCycle(cycle: string[]): string[] {
   if (cycle.length === 0) return cycle;
   let min = 0;
@@ -402,6 +412,7 @@ export function canonicalizeCycle(cycle: string[]): string[] {
   return [...cycle.slice(min), ...cycle.slice(0, min)];
 }
 
+/** Create a stable comparison key for all rotations of a cycle. */
 export function cycleKey(cycle: string[]): string {
   const canon = canonicalizeCycle(cycle);
   return [...canon, canon[0]].join(' -> ');
@@ -445,6 +456,7 @@ function tarjan(nodes: string[], adj: Map<string, string[]>): string[][] {
   return sccs;
 }
 
+/** Check the findings against the allowlist and reject additions relative to the supplied base. */
 export function judge(found: Found, allowlist: Allowlist, base: Allowlist | null): JudgeResult {
   const errors: string[] = [];
   for (const file of [...found.unknown].sort()) errors.push(`unknown tier: ${file}`);
@@ -485,6 +497,7 @@ function cycleSet(cycles: string[][]): Set<string> {
   return new Set(cycles.map((cycle) => cycleKey(cycle)));
 }
 
+/** Validate the JSON lists of import edges and nonempty cycles. */
 export function parseAllowlist(text: string): Allowlist {
   const raw: unknown = JSON.parse(text);
   if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -505,6 +518,7 @@ export function parseAllowlist(text: string): Allowlist {
   return { edges: rec.edges, cycles: rec.cycles as string[][] };
 }
 
+/** Read and validate the layer exceptions from a file. */
 export function readAllowlist(file: string): Allowlist {
   return parseAllowlist(readFileSync(file, 'utf8'));
 }
@@ -514,6 +528,7 @@ export function allowlistAbsentOnBase(stderr: string): boolean {
   return /does not exist in 'origin\/master'|exists on disk, but not in 'origin\/master'/.test(stderr);
 }
 
+/** Read the exceptions from origin/master or return null if the base lacks the file. */
 export function readBaseAllowlist(root: string): Allowlist | null {
   const ref = git(root, ['rev-parse', '--verify', '--quiet', 'origin/master']);
   if (ref.code !== 0 || ref.stdout.trim() === '') {
@@ -545,6 +560,7 @@ function git(root: string, args: string[]): { code: number; stdout: string; stde
   }
 }
 
+/** Check the repository layers against the local and base allowlists. */
 export function gate(root: string): JudgeResult & { edgeCount: number; cycleCount: number } {
   const { found } = scanRepository(root);
   const allow = readAllowlist(join(root, 'tools/layer-order/allowlist.json'));

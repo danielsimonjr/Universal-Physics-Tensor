@@ -1004,7 +1004,8 @@ All six curvature node kinds are instantiations of `CurvatureCompositeNode<K,S>`
 
 ## Verification
 
-Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <repo> --docs=docs/architecture`
+Refresh the [repository graph](repo-tools/dependency-graph.json) with `bun run tools:deps`.
+Run `repo-tools check . --docs=docs/architecture` to verify the claims.
 
 | Claim | Value | Source |
 |---|---|---|

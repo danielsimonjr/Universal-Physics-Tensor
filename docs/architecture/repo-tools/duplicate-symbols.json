@@ -1,0 +1,522 @@
+{
+  "note": "`duplicates` groups the names OWN-exported by >=2 'src' files, by name only, with no classification. `runtime` and `types` hold depgraph's classified lists of the same kind of names (see classificationNote); only TRUE_DUPLICATE entries there are merge targets.",
+  "classificationNote": "This report groups names by OWN definition, not by call graph, then classifies each flagged name (see DupEntryTag): TRUE_DUPLICATE (the actionable merge targets), DISPATCH_VARIANT (>=2 mathTyped(...) registrations of the same public name \u2014 distinct dispatch surfaces, not copy-paste bodies), ALIAS_DELEGATION (a const-alias forward to an imported symbol, not an independent body \u2014 excluded once fewer than 2 real bodies remain), and ALLOWLISTED (matches duplicate-allowlist.json: for example hot-path is* guards, mirrors in another language, per-package VERSION strings). NOT detected: same-file typed-dispatch overload polymorphism for different argument shapes within one registration \u2014 a human still triages TRUE_DUPLICATE entries using the defining files + public flags before merging anything.",
+  "summary": {
+    "duplicateCount": 13,
+    "totalSymbols": 2184,
+    "runtimeDuplicates": 2,
+    "typeDuplicates": 11,
+    "runtimeByTag": {
+      "TRUE_DUPLICATE": 2,
+      "DISPATCH_VARIANT": 0,
+      "ALIAS_DELEGATION": 0,
+      "ALLOWLISTED": 0
+    },
+    "typeByTag": {
+      "TRUE_DUPLICATE": 11,
+      "DISPATCH_VARIANT": 0,
+      "ALIAS_DELEGATION": 0,
+      "ALLOWLISTED": 0
+    }
+  },
+  "duplicates": {
+    "ApproximationBound": [
+      "src/atlas/types.ts",
+      "src/relations/types.ts"
+    ],
+    "CompositionResult": [
+      "src/atlas/composition-table.ts",
+      "src/relations/composition-table.ts"
+    ],
+    "Counterexample": [
+      "src/atlas/types.ts",
+      "src/relations/types.ts"
+    ],
+    "EvidenceTag": [
+      "src/atlas/types.ts",
+      "src/relations/types.ts"
+    ],
+    "LimitCharacter": [
+      "src/atlas/types.ts",
+      "src/relations/types.ts"
+    ],
+    "NoCompositeClaim": [
+      "src/atlas/composition-table.ts",
+      "src/relations/composition-table.ts"
+    ],
+    "Regime": [
+      "src/atlas/types.ts",
+      "src/relations/types.ts"
+    ],
+    "RegimeCheck": [
+      "src/atlas/regime.ts",
+      "src/relations/regime.ts"
+    ],
+    "RegimeInequality": [
+      "src/atlas/types.ts",
+      "src/relations/types.ts"
+    ],
+    "RelationType": [
+      "src/atlas/types.ts",
+      "src/relations/types.ts"
+    ],
+    "Role": [
+      "src/core/models-file.ts",
+      "src/dimensional/ast-types.ts"
+    ],
+    "SCHEMA_VERSION": [
+      "src/composition/probe/types.ts",
+      "src/core/models-file.ts"
+    ],
+    "command": [
+      "src/cli/commands/atlas.ts",
+      "src/cli/commands/audit.ts",
+      "src/cli/commands/axes.ts",
+      "src/cli/commands/candidates.ts",
+      "src/cli/commands/canonical.ts",
+      "src/cli/commands/chain.ts",
+      "src/cli/commands/confront.ts",
+      "src/cli/commands/connectors.ts",
+      "src/cli/commands/coverage.ts",
+      "src/cli/commands/derive.ts",
+      "src/cli/commands/discover.ts",
+      "src/cli/commands/eval.ts",
+      "src/cli/commands/evaluate.ts",
+      "src/cli/commands/explain.ts",
+      "src/cli/commands/frontier.ts",
+      "src/cli/commands/ground.ts",
+      "src/cli/commands/map.ts",
+      "src/cli/commands/metric.ts",
+      "src/cli/commands/path.ts",
+      "src/cli/commands/predict.ts",
+      "src/cli/commands/priority.ts",
+      "src/cli/commands/probe.ts",
+      "src/cli/commands/recover.ts",
+      "src/cli/commands/regime.ts",
+      "src/cli/commands/retrieve.ts",
+      "src/cli/commands/search.ts",
+      "src/cli/commands/symbolic.ts",
+      "src/cli/commands/testplan.ts"
+    ]
+  },
+  "runtime": [
+    {
+      "name": "command",
+      "category": "constant",
+      "definers": [
+        {
+          "file": "src/cli/commands/atlas.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/audit.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/axes.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/candidates.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/canonical.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/chain.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/confront.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/connectors.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/coverage.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/derive.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/discover.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/eval.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/evaluate.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/explain.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/frontier.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/ground.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/map.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/metric.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/path.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/predict.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/priority.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/probe.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/recover.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/regime.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/retrieve.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/search.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/symbolic.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/cli/commands/testplan.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "internal-only",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "SCHEMA_VERSION",
+      "category": "constant",
+      "definers": [
+        {
+          "file": "src/composition/probe/types.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/core/models-file.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "internal-only",
+      "tag": "TRUE_DUPLICATE"
+    }
+  ],
+  "types": [
+    {
+      "name": "ApproximationBound",
+      "category": "interface+type",
+      "definers": [
+        {
+          "file": "src/atlas/types.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/relations/types.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "src/atlas/types.ts",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "CompositionResult",
+      "category": "type",
+      "definers": [
+        {
+          "file": "src/atlas/composition-table.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/relations/composition-table.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "src/atlas/composition-table.ts",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "Counterexample",
+      "category": "interface+type",
+      "definers": [
+        {
+          "file": "src/atlas/types.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/relations/types.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "src/atlas/types.ts",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "EvidenceTag",
+      "category": "type",
+      "definers": [
+        {
+          "file": "src/atlas/types.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/relations/types.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "src/atlas/types.ts",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "LimitCharacter",
+      "category": "type",
+      "definers": [
+        {
+          "file": "src/atlas/types.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/relations/types.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "src/atlas/types.ts",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "NoCompositeClaim",
+      "category": "type",
+      "definers": [
+        {
+          "file": "src/atlas/composition-table.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/relations/composition-table.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "src/atlas/composition-table.ts",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "Regime",
+      "category": "interface+type",
+      "definers": [
+        {
+          "file": "src/atlas/types.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/relations/types.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "src/atlas/types.ts",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "RegimeCheck",
+      "category": "interface+type",
+      "definers": [
+        {
+          "file": "src/atlas/regime.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/relations/regime.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "src/atlas/regime.ts",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "RegimeInequality",
+      "category": "interface+type",
+      "definers": [
+        {
+          "file": "src/atlas/types.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/relations/types.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "src/atlas/types.ts",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "RelationType",
+      "category": "type",
+      "definers": [
+        {
+          "file": "src/atlas/types.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/relations/types.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "src/atlas/types.ts",
+      "tag": "TRUE_DUPLICATE"
+    },
+    {
+      "name": "Role",
+      "category": "interface+type",
+      "definers": [
+        {
+          "file": "src/core/models-file.ts",
+          "package": "unknown",
+          "public": false,
+          "tag": "PLAIN"
+        },
+        {
+          "file": "src/dimensional/ast-types.ts",
+          "package": "unknown",
+          "public": true,
+          "tag": "PLAIN"
+        }
+      ],
+      "canonicalHint": "src/dimensional/ast-types.ts",
+      "tag": "TRUE_DUPLICATE"
+    }
+  ]
+}

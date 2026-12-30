@@ -26,12 +26,14 @@ import type { FormalRefKind } from '../src/relations/types.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
+/** Identify a catalog reference, its proof kind and the part of the equation it covers. */
 export interface RefRow {
   readonly id: number;
   readonly kind: FormalRefKind;
   readonly covers: string;
 }
 
+/** Collect the catalog, proof and dependency measurements for the status sections. */
 export interface StatusFacts {
   readonly catalog: number;
   readonly idMin: number;
@@ -184,6 +186,7 @@ function catalogCell(facts: StatusFacts): string {
   );
 }
 
+/** Summarize reviewed atlas bridges and counted catalog references separately. */
 export function formalCell(facts: StatusFacts): string {
   return (
     `**${facts.provedAtlas}** atlas bridges derive \`formally-proved\` from a reviewed \`lean4-physjs\` reference. ` +
@@ -196,6 +199,7 @@ export function formalCell(facts: StatusFacts): string {
   );
 }
 
+/** Render the development status table from registry and dependency measurements. */
 export function developmentTable(facts: StatusFacts): string {
   const cycles =
     facts.circular === 0
@@ -238,11 +242,13 @@ export function developmentTable(facts: StatusFacts): string {
   return `${header}\n${body}`;
 }
 
+/** Count the catalog membership categories by the bridge label tuple. */
 export function membershipSentence(facts: StatusFacts): string {
   const bridgeWord = facts.bridges === 1 ? 'bridge' : 'bridges';
   return `${facts.bridges} ${bridgeWord} · ${facts.notABridge} not-a-bridge · ${facts.unadjudicated} unadjudicated (by the catalog's \`bridges\` label tuple, not the endpoint-regime criterion)`;
 }
 
+/** Report the atlas and catalog results against the Phase 4 threshold. */
 export function phase4Sentence(facts: StatusFacts): string {
   return (
     `Atlas reviewed \`formalRef\` is ${facts.provedAtlas}, kind \`bridge\`, which meets the ≥5 gate. ` +

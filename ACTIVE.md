@@ -15,6 +15,8 @@ See the [completed engineering tasks](docs/archive/engineering.md) and the
 
 No unassigned implementation tasks.
 
+- [x] Preserve the reviewed citation checker when refreshing the reports.
+- [x] Complete the architecture reports and document both generation scopes.
 - [x] Build a project website with a searchable public API reference and a support link.
 
 ## Tracked follow-ups
