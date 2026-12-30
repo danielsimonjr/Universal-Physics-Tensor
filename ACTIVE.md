@@ -19,6 +19,8 @@ No unassigned implementation tasks.
 
 - [x] Refactor graph analysis to use MemoryJS and retain the catalog and CLI contracts.
 
+- [x] Preserve the reviewed citation checker when refreshing the reports.
+- [x] Complete the architecture reports and document both generation scopes.
 - [x] Build a project website with a searchable public API reference and a support link.
 
 ## Tracked follow-ups

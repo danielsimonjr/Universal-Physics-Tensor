@@ -59,7 +59,9 @@ The [research guide](research/README.md) links to evidence, source checks and ne
 
 ## Architecture (`architecture/`)
 
-[`architecture/OVERVIEW.md`](architecture/OVERVIEW.md) is the project overview, including the atlas layer. Module design, components, data flow, and the API are the siblings named at the bottom of that file.
+Start with the [overview](architecture/OVERVIEW.md) for the catalog and atlas.
+The [architecture directory](architecture/) includes the component, data flow and API guides.
+See [architecture reports](architecture/OVERVIEW.md#architecture-reports) to compare the library graph with the [repository analysis](architecture/repo-tools/).
 
 ## User guides (`user/`)
 

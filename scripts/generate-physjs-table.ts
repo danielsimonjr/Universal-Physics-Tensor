@@ -120,6 +120,7 @@ function emitEntry(entry: Entry, files: TheoremFiles): string {
   return lines.join('\n');
 }
 
+/** Build the Lean reference table from the manifest, theorem locations and package version. */
 export function renderPhysjsTable(manifest: Manifest, files: TheoremFiles, packageVersion: string): string {
   if (manifest.schema !== 'upt-lean-manifest/v1') {
     throw new Error(`manifest schema is '${manifest.schema}', expected 'upt-lean-manifest/v1'`);

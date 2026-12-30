@@ -126,6 +126,7 @@ def audit_file(rel_path: str) -> dict[str, Any]:
 
 
 def main() -> None:
+    """Audit the selected files in parallel and write the results to the audit directory."""
     out_dir = REPO_ROOT / "docs" / "planning" / "v0.3.0-audit"
     out_dir.mkdir(parents=True, exist_ok=True)
 

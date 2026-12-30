@@ -23,6 +23,9 @@ from v0.1.0 onward.
 
 ### Documentation
 
+- Add the [repository reports](docs/architecture/repo-tools/) alongside the library analysis. Use `bun run tools:deps:full` to refresh both scopes.
+- Document exported helpers in the audit scripts and development tools. Keep the [citation checker](tools/citation-quote-check/check.ts) identical to the source recorded in the [evidence](docs/research/phase-1-citation-quote-check.out.md).
+
 - Add a project website and a searchable API reference so readers can find the source for each public entry. Build both pages with `bun run docs:site` and deploy the checked artifact through GitHub Pages.
 
 - Archive the 6.0.0 integration design with its completed phases. Link the [tools guide](tools/README.md) to the scripts and their inputs.

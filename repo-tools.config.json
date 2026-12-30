@@ -1,5 +1,6 @@
 {
   "map": {
-    "out": ".repo-tools-map-out"
+    "out": ".repo-tools-map-out",
+    "regenerateCommand": "bun run tools:deps"
   }
 }

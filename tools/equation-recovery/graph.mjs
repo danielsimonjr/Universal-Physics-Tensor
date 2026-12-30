@@ -9,6 +9,7 @@ import { parseUnit } from '../../dist/dimensional/units.js';
 import { builtinFormulaDimensionChecker } from '../../dist/numerical/formula-dimension.js';
 import { parseFormula } from '../../dist/numerical/formula-mathts.js';
 
+/** Validate a graph fold and remove edges from the held-out family. */
 export function graphFold(raw, fields, opaque) {
   fields(raw, ['heldOut', 'quantities', 'edges', 'graphSha256'], 'graph fold');
   const heldOut = opaque(raw.heldOut, 'held-out family');
@@ -53,6 +54,7 @@ function compile(raw, quantities, checker) {
   };
 }
 
+/** Trace the target through the retained edges and score holdout predictions after the exploratory check passes. */
 export function graphPrediction(study, { heldOut, quantities: declared, retained, expectedHash }) {
   const bound = [...study.governing, study.target];
   const activeNames = new Set(bound.map(({ name }) => name));

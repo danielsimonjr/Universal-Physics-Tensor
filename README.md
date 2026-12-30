@@ -386,11 +386,10 @@ for how the documents evolved.
 
 ### Architecture
 
-Hand-written. Each document ends with a `## Verification` block. The block lists the counts that
-`repo-tools check . --docs=docs/architecture` compares with the code. The pre-push hook runs that
-check when `repo-tools` is installed. The non-required `architecture-docs claims` CI job runs it on every pull request
-and every push to `master`. The generated files in the same
-directory come from `bun run docs:deps`, and the `docs-fresh` CI job checks them.
+The [architecture directory](https://github.com/danielsimonjr/universal-physics-tensor/tree/master/docs/architecture/) contains the guides and the library reports.
+The [repository reports](https://github.com/danielsimonjr/universal-physics-tensor/tree/master/docs/architecture/repo-tools/) also include tests, tools and the workbench.
+Run `repo-tools check . --docs=docs/architecture` to check the guides against the source.
+The pre-push hook and the `architecture-docs claims` CI job run the same check.
 
 - **[Overview](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/architecture/OVERVIEW.md)** - What this is, what it does, how it is laid out
 - **[Architecture](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/architecture/ARCHITECTURE.md)** - Why it is built this way; principles and key decisions
@@ -404,8 +403,8 @@ directory come from `bun run docs:deps`, and the `docs-fresh` CI job checks them
 - **[Duplicate Symbols](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/architecture/duplicate-symbols.md)** - Names defined in more than one file
 - **[Physics Map](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/architecture/PHYSICS_MAP.md)** - The bridge catalog as a map
 
-Regenerate the three generated reports with `npm run docs:deps`; do not edit them by hand. The
-`docs-fresh` CI job fails if what is committed differs from a fresh generation.
+Run `bun run tools:deps:full` to regenerate both sets of reports. The `docs-fresh` job checks the library reports.
+See the [generation guide](https://github.com/danielsimonjr/universal-physics-tensor/blob/master/docs/architecture/OVERVIEW.md#architecture-reports) for the scope of each command.
 
 ### Code Documentation
 - **[Examples](https://github.com/danielsimonjr/universal-physics-tensor/tree/master/examples)** - Usage examples and code samples
