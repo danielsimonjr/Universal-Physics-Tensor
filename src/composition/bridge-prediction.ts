@@ -23,6 +23,8 @@
  * @module composition/bridge-prediction
  */
 
+import type { Relation } from '@danielsimonjr/memoryjs/types';
+import { neighbourSets } from '../core/memory-graph.js';
 import { UniversalTensor } from '../core/tensor.js';
 import type { PhysicalScale, Force, TensorIndices } from '../core/types.js';
 import type { BridgeEdge } from './edge.js';
@@ -183,9 +185,6 @@ interface RegimePredictionReport {
   readonly unexploredRegimes: readonly string[];
 }
 
-// U+0000 separates the two names: it does not occur in the catalog's quantity names.
-const pairKey = (a: string, b: string): string => (a < b ? `${a}\u0000${b}` : `${b}\u0000${a}`);
-
 /**
  * Predict missing bridges: rank the empty regime-pairs (occupied but not
  * directly linked) by shared bridge-neighbour count. See module docs for
@@ -195,14 +194,8 @@ export function predictMissingBridges(
   edges: readonly BridgeEdge[],
 ): RegimePredictionReport {
   const occupied = new Set<string>();
-  const neighbors = new Map<string, Set<string>>();
-  const linked = new Set<string>();
+  const relations: Relation[] = [];
   let placedEdges = 0;
-
-  const link = (a: string, b: string) => {
-    if (!neighbors.has(a)) neighbors.set(a, new Set());
-    neighbors.get(a)!.add(b);
-  };
 
   for (const e of edges) {
     const regimes = edgeRegimes(e).map(regimeKey);
@@ -212,22 +205,21 @@ export function predictMissingBridges(
     for (let i = 0; i < regimes.length; i++) {
       for (let j = i + 1; j < regimes.length; j++) {
         if (regimes[i] === regimes[j]) continue;
-        link(regimes[i], regimes[j]);
-        link(regimes[j], regimes[i]);
-        linked.add(pairKey(regimes[i], regimes[j]));
+        relations.push({ from: regimes[i], to: regimes[j], relationType: e.id });
       }
     }
   }
 
   const regimeList = [...occupied].sort();
+  const neighbors = neighbourSets(regimeList, relations);
   const predictions: BridgePrediction[] = [];
   for (let i = 0; i < regimeList.length; i++) {
     for (let j = i + 1; j < regimeList.length; j++) {
       const a = regimeList[i];
       const b = regimeList[j];
-      if (linked.has(pairKey(a, b))) continue; // already bridged
-      const na = neighbors.get(a) ?? new Set();
-      const nb = neighbors.get(b) ?? new Set();
+      const na = neighbors.get(a)!;
+      if (na.has(b)) continue; // already bridged
+      const nb = neighbors.get(b)!;
       const shared = [...na].filter((x) => nb.has(x) && x !== a && x !== b).sort();
       if (shared.length === 0) continue; // no structural basis
       predictions.push({
@@ -255,7 +247,7 @@ export function predictMissingBridges(
   return {
     predictions,
     occupiedRegimes: regimeList,
-    linkedPairCount: linked.size,
+    linkedPairCount: regimeList.reduce((n, name) => n + neighbors.get(name)!.size, 0) / 2,
     placedEdges,
     totalEdges: edges.length,
     unexploredRegimes: [...new Set(unexplored)].sort(),

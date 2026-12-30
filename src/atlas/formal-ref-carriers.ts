@@ -11,6 +11,7 @@
  */
 
 import { catalogEntries, catalogEdgeKey } from '../bridges/catalog-load.js';
+import { memoryGraph } from '../core/memory-graph.js';
 import { sha256Hex } from '../core/hash.js';
 import { describeDerivedClaim } from '../composition/consequence.js';
 import { combinedProposals } from '../composition/proposed-bridges.js';
@@ -83,17 +84,19 @@ export function orderObligations<T extends Obligation>(
       for (const reason of blockers.get(dep)!) blocked.add(reason);
     }
     blockers.set(id, blocked);
-    downstream.set(id, new Set());
     // Changing the order of review does not change the statement or its prerequisites.
     const { risk: _risk, ...definition } = node;
     versions.set(id, sha256Hex(JSON.stringify([definition, node.requires.map(dep => versions.get(dep))])));
   };
   for (const id of nodes.keys()) visit(id, []);
-  for (const id of [...versions.keys()].reverse()) {
-    for (const dep of nodes.get(id)!.requires) {
-      downstream.get(dep)!.add(id);
-      for (const target of downstream.get(id)!) downstream.get(dep)!.add(target);
-    }
+  // A shared prerequisite can reach the same task along several routes.
+  // Count each dependent once, never the starting obligation itself.
+  const graph = memoryGraph([...nodes.keys()], tasks.flatMap(task =>
+    task.requires.map(from => ({ from, to: task.id, relationType: 'prerequisite' }))));
+  for (const id of nodes.keys()) {
+    const reachable = new Set(graph.bfs(id, { direction: 'outgoing' }).nodes);
+    reachable.delete(id);
+    downstream.set(id, reachable);
   }
 
   // Choose only among dependency-ready rows. Prefer reusable checked work,

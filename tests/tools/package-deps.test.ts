@@ -1,6 +1,6 @@
 /**
- * MathTS is a required dependency. `@viz-js/viz` stays an optional peer. `yaml` is the one other runtime
- * dependency: the reader of `models.yaml` loads it, pinned to an exact version.
+ * MathTS, MemoryJS and the YAML parser are required at their exact versions.
+ * Rendering and embedding peers stay optional.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -10,13 +10,14 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf-8'));
 
-const MATHTS: Record<string, string> = {
+const LIBRARIES: Record<string, string> = {
   '@danielsimonjr/mathts-autograd': '0.7.4',
   '@danielsimonjr/mathts-core': '0.33.3',
   '@danielsimonjr/mathts-expression': '0.16.1',
   '@danielsimonjr/mathts-functions': '0.94.2',
   '@danielsimonjr/mathts-matrix': '0.16.3',
   '@danielsimonjr/mathts-tensor': '0.6.1',
+  '@danielsimonjr/memoryjs': '6.2.0',
 };
 
 /** The exact version of the YAML parser that the models file reader loads. */
@@ -29,9 +30,9 @@ function floorOf(range: string): [number, number] {
   return [Number(m[1]), Number(m[2] ?? 0)];
 }
 
-describe('engines.node is at least every MathTS dependency\'s floor', () => {
+describe('engines.node is at least every MathTS and MemoryJS dependency\'s floor', () => {
   // A library whose floor is below a dependency's installs on a Node the dependency refuses.
-  it.each(Object.keys(MATHTS))('%s', (name) => {
+  it.each(Object.keys(LIBRARIES))('%s', (name) => {
     const dep = JSON.parse(readFileSync(resolve(root, 'node_modules', name, 'package.json'), 'utf-8')) as {
       engines?: { node?: string };
     };
@@ -50,9 +51,9 @@ describe('engines.node is at least every MathTS dependency\'s floor', () => {
 });
 
 describe('package.json dependency blocks', () => {
-  it('requires the published MathTS packages and the pinned yaml parser, and has no optionalDependencies', () => {
+  it('requires the published MathTS and MemoryJS packages and the pinned yaml parser, and has no optionalDependencies', () => {
     expect(pkg.optionalDependencies ?? {}).toEqual({});
-    expect(pkg.dependencies).toEqual({ ...MATHTS, yaml: YAML_VERSION });
+    expect(pkg.dependencies).toEqual({ ...LIBRARIES, yaml: YAML_VERSION });
   });
 
   it('pins yaml to one exact version: no range', () => {
@@ -79,7 +80,7 @@ describe('package.json dependency blocks', () => {
     // The embedding library is not a devDependency: a CLI test asserts library-not-installed,
     // and CI installs no native onnxruntime addon.
     expect(pkg.devDependencies['@huggingface/transformers']).toBeUndefined();
-    for (const name of Object.keys(MATHTS)) {
+    for (const name of Object.keys(LIBRARIES)) {
       expect(pkg.peerDependencies[name], name).toBeUndefined();
       expect(pkg.devDependencies[name], name).toBeUndefined();
     }

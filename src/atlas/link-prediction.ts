@@ -39,6 +39,8 @@
  * @internal
  */
 
+import type { Relation } from '@danielsimonjr/memoryjs/types';
+import { neighbourSets } from '../core/memory-graph.js';
 import { bootstrapCI, inv, permutationTest } from '@danielsimonjr/mathts-functions';
 import type { AtlasFamily } from './family.js';
 import type { AtlasModel } from './model.js';
@@ -199,15 +201,17 @@ function holdOuts(families: readonly AtlasFamily[]): {
   const queries: HoldOut[] = [];
   let stillConnected = 0;
   for (const held of bridges) {
-    const adj = new Map<string, Set<string>>();
-    for (const id of models.keys()) adj.set(id, new Set());
+    const relations: Relation[] = [];
+    const endpoints = new Set(models.keys());
     for (const b of bridges) {
       if (b === held) continue;
-      for (const [u, v] of edgesOf(b)) {
-        adj.get(u)?.add(v);
-        adj.get(v)?.add(u);
+      for (const [from, to] of edgesOf(b)) {
+        endpoints.add(from);
+        endpoints.add(to);
+        relations.push({ from, to, relationType: b.id });
       }
     }
+    const adj = neighbourSets([...endpoints], relations);
     for (const [premise, conclusion] of edgesOf(held)) {
       const premiseModel = models.get(premise);
       if (premiseModel === undefined) continue;

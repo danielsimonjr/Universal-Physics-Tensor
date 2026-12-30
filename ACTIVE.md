@@ -15,6 +15,8 @@ See the [completed engineering tasks](docs/archive/engineering.md) and the
 
 No unassigned implementation tasks.
 
+- [x] Refactor graph analysis to use MemoryJS and retain the catalog and CLI contracts.
+
 - [x] Build a project website with a searchable public API reference and a support link.
 
 ## Tracked follow-ups

@@ -8,6 +8,10 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Graph analysis
+
+- Use MemoryJS for graph traversal, connected components, directed neighbour queries, exact hub scores and the graph behind link prediction. Keep the weighted layout calculation on the largest component. The catalog remains the source of truth. MemoryJS requires Node 22.16 or newer.
+
 ### Fixed
 
 - Keep the managed privacy hooks when they already call `.githooks`. A dependency install during a push previously replaced that chain.

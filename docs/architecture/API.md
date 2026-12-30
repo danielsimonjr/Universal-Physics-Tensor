@@ -1243,10 +1243,10 @@ Regenerate: `npx @danielsimonjr/repo-tools@2.11.0 map . --out=<dir>` · Check: `
 
 | Claim | Value | Source |
 |---|---|---|
-| totalExports | 4022 | `dependency-graph.json` `statistics.totalExports` |
+| totalExports | 4024 | `dependency-graph.json` `statistics.totalExports` |
 | unusedExportsCount | 194 | `dependency-graph.json` `statistics.unusedExportsCount` |
 
-Both counts cover the whole repository, which is the default scope of `repo-tools map`. Reproduce them with the pinned command above; `<dir>/dependency-graph.json` is that run's artifact, not a repository file. The project generator `bun run docs:deps` writes a different `docs/architecture/dependency-graph.json` from `src/` only (`totalExports` 2925). Static import analysis can count a namespace import as references to several exports. Inspect the importing module before interpreting a change in these counts.
+Both counts cover the whole repository, which is the default scope of `repo-tools map`. Reproduce them with the pinned command above; `<dir>/dependency-graph.json` is that run's artifact, not a repository file. The project generator `bun run docs:deps` writes a different `docs/architecture/dependency-graph.json` from `src/` only (`totalExports` 2927). Static import analysis can count a namespace import as references to several exports. Inspect the importing module before interpreting a change in these counts.
 
 Use `--api-surface` with entry `src/index.ts` to distinguish runtime exports from type-only exports and inspect each declaration’s stability tag. `tests/api/public-surface.test.ts` pins the runtime names.
 

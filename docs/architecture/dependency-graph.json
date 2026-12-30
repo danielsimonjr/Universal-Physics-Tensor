@@ -2,9 +2,9 @@
   "metadata": {
     "name": "universal-physics-tensor",
     "version": "18.3.0",
-    "totalFiles": 400,
+    "totalFiles": 401,
     "totalModules": 14,
-    "totalExports": 2925
+    "totalExports": 2928
   },
   "entryPoints": [
     {
@@ -1635,6 +1635,12 @@
             ]
           },
           {
+            "file": "../core/memory-graph.js",
+            "imports": [
+              "memoryGraph"
+            ]
+          },
+          {
             "file": "../core/hash.js",
             "imports": [
               "sha256Hex"
@@ -2751,6 +2757,12 @@
         "description": "Atlas Phase 6, S6.3 — link prediction over the typed model graph: ONE result,",
         "externalDependencies": [
           {
+            "package": "@danielsimonjr/memoryjs/types",
+            "imports": [
+              "Relation"
+            ]
+          },
+          {
             "package": "@danielsimonjr/mathts-functions",
             "imports": [
               "bootstrapCI",
@@ -2761,6 +2773,12 @@
         ],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../core/memory-graph.js",
+            "imports": [
+              "neighbourSets"
+            ]
+          },
           {
             "file": "./family.js",
             "imports": [
@@ -3575,6 +3593,12 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "../core/memory-graph.js",
+            "imports": [
+              "memoryGraph"
+            ]
+          },
+          {
             "file": "./error-algebra.js",
             "imports": [
               "composeBoundPath",
@@ -3639,6 +3663,7 @@
           "allAtlasBridges",
           "enumerateAtlasRoutes",
           "enumerateRoutes",
+          "shortestChain",
           "boundPath",
           "routeEntryModels",
           "familyChangeBlocksHorizon",
@@ -3659,6 +3684,7 @@
           "allAtlasBridges",
           "enumerateAtlasRoutes",
           "enumerateRoutes",
+          "shortestChain",
           "boundPath",
           "routeEntryModels",
           "familyChangeBlocksHorizon",
@@ -13850,7 +13876,14 @@
       },
       "src/composition/bridge-analysis.ts": {
         "description": "Bridge-analysis — structural triage signals over the composition graph.",
-        "externalDependencies": [],
+        "externalDependencies": [
+          {
+            "package": "@danielsimonjr/memoryjs/types",
+            "imports": [
+              "Relation"
+            ]
+          }
+        ],
         "nodeDependencies": [],
         "internalDependencies": [
           {
@@ -13952,6 +13985,12 @@
             ]
           },
           {
+            "file": "../core/memory-graph.js",
+            "imports": [
+              "memoryGraph"
+            ]
+          },
+          {
             "file": "./quantity-clusters.js",
             "imports": [
               "clusterBySharedKeys",
@@ -13989,9 +14028,22 @@
       },
       "src/composition/bridge-prediction.ts": {
         "description": "Bridge prediction — make the namesake `UniversalTensor` operational",
-        "externalDependencies": [],
+        "externalDependencies": [
+          {
+            "package": "@danielsimonjr/memoryjs/types",
+            "imports": [
+              "Relation"
+            ]
+          }
+        ],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../core/memory-graph.js",
+            "imports": [
+              "neighbourSets"
+            ]
+          },
           {
             "file": "../core/tensor.js",
             "imports": [
@@ -16262,20 +16314,29 @@
         ]
       },
       "src/composition/graph-structure.ts": {
-        "description": "Map structure from graph algorithms, over the QUANTITY graph of a composition graph.",
+        "description": "MemoryJS projections for the equation map. Each equation contributes one link for",
         "externalDependencies": [
+          {
+            "package": "@danielsimonjr/memoryjs/types",
+            "imports": [
+              "Relation"
+            ]
+          },
           {
             "package": "@danielsimonjr/mathts-functions",
             "imports": [
-              "betweennessCentrality",
-              "connectedComponents",
-              "louvainCommunities",
-              "stronglyConnectedComponents"
+              "louvainCommunities"
             ]
           }
         ],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../core/memory-graph.js",
+            "imports": [
+              "memoryGraph"
+            ]
+          },
           {
             "file": "./edge.js",
             "imports": [
@@ -19996,14 +20057,20 @@
         "description": "The one component owner: items that share a (canonical) quantity are one cluster.",
         "externalDependencies": [
           {
-            "package": "@danielsimonjr/mathts-functions",
+            "package": "@danielsimonjr/memoryjs/types",
             "imports": [
-              "connectedComponents"
+              "Relation"
             ]
           }
         ],
         "nodeDependencies": [],
         "internalDependencies": [
+          {
+            "file": "../core/memory-graph.js",
+            "imports": [
+              "memoryGraph"
+            ]
+          },
           {
             "file": "./compose.js",
             "imports": [
@@ -20911,6 +20978,41 @@
         "functions": [
           "numberFrom",
           "numberMatrixFrom"
+        ]
+      },
+      "src/core/memory-graph.ts": {
+        "description": "Read-only MemoryJS graph over one UPT projection. The caller supplies the node order,",
+        "externalDependencies": [
+          {
+            "package": "@danielsimonjr/memoryjs/core",
+            "imports": [
+              "GraphTraversal"
+            ]
+          },
+          {
+            "package": "@danielsimonjr/memoryjs/utils",
+            "imports": [
+              "NameIndex",
+              "RelationIndex"
+            ]
+          },
+          {
+            "package": "@danielsimonjr/memoryjs/types",
+            "imports": [
+              "IGraphStorage",
+              "Relation"
+            ]
+          }
+        ],
+        "nodeDependencies": [],
+        "internalDependencies": [],
+        "exports": [
+          "memoryGraph",
+          "neighbourSets"
+        ],
+        "functions": [
+          "memoryGraph",
+          "neighbourSets"
         ]
       },
       "src/core/models-file.ts": {
@@ -29442,6 +29544,7 @@
           "src/core/json-schema.ts",
           "src/core/labeled-tensor.ts",
           "src/core/mathts-read.ts",
+          "src/core/memory-graph.ts",
           "src/core/models-file.ts",
           "src/core/regime-registry.ts",
           "src/core/regime-rule-install.ts",
@@ -29587,13 +29690,13 @@
     ]
   },
   "statistics": {
-    "totalTypeScriptFiles": 400,
+    "totalTypeScriptFiles": 401,
     "totalModules": 14,
-    "totalLinesOfCode": 93609,
-    "totalExports": 2925,
+    "totalLinesOfCode": 93650,
+    "totalExports": 2928,
     "totalClasses": 87,
     "totalInterfaces": 535,
-    "totalFunctions": 993,
+    "totalFunctions": 996,
     "totalTypeGuards": 17,
     "totalEnums": 0,
     "totalConstants": 411,

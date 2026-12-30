@@ -14,19 +14,19 @@ Traced credit through a barrel says the module was LOADED, not that any assertio
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 400 |
+| Total Source Files | 401 |
 | Total Test Files | 787 |
 | Source files imported directly by a test | 354 |
 | Source files reached directly or through a barrel or side-effect import | 388 |
-| Source files no test reaches either way | 12 |
-| Direct coverage | 88.5% |
-| Traced coverage | 97.0% |
+| Source files no test reaches either way | 13 |
+| Direct coverage | 88.3% |
+| Traced coverage | 96.8% |
 
 ---
 
 ## Source Files No Test Reaches
 
-The following 12 source files are reached by no test file, directly or through a barrel or side-effect import:
+The following 13 source files are reached by no test file, directly or through a barrel or side-effect import:
 
 ### bridges/
 
@@ -49,6 +49,10 @@ The following 12 source files are reached by no test file, directly or through a
 ### composition/
 
 - `src/composition/discovery-defaults.ts`
+
+### core/
+
+- `src/core/memory-graph.ts`
 
 ### dimensional/
 

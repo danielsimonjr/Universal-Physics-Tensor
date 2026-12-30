@@ -106,6 +106,16 @@ describe('the verification pilot', () => {
     expect(next.find(r => r.id === 'other')!.review).toBe('unchanged');
   });
 
+  it('counts a shared downstream claim once and follows prerequisites only forward', () => {
+    const ordered = orderObligations([
+      { id: 'joint', requires: ['left', 'right'] },
+      { id: 'left', requires: ['base'] }, { id: 'right', requires: ['base'] },
+      { id: 'base', requires: [] }, { id: 'isolated', requires: [] },
+    ]);
+    const targets = Object.fromEntries(ordered.map(row => [row.id, row.unlocks]));
+    expect(targets).toEqual({ base: ['joint', 'left', 'right'], left: ['joint'], right: ['joint'], joint: [], isolated: [] });
+  });
+
   it('breaks equal-work ties by review risk without changing the claim or clearing a blocker', () => {
     const tasks = [
       { id: 'a', requires: [], risk: 'replay' },

@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "totalSourceFiles": 400,
+    "totalSourceFiles": 401,
     "totalTestFiles": 787,
     "testedCount": 388,
     "directlyTestedCount": 354,
-    "untestedCount": 12,
-    "coveragePercent": "97.0",
-    "directCoveragePercent": "88.5"
+    "untestedCount": 13,
+    "coveragePercent": "96.8",
+    "directCoveragePercent": "88.3"
   },
   "untestedFiles": [
     "src/bridges/validity.ts",
@@ -19,6 +19,7 @@
     "src/cli/metric-topics.ts",
     "src/cli/top-level-help.ts",
     "src/composition/discovery-defaults.ts",
+    "src/core/memory-graph.ts",
     "src/dimensional/constant-rows.ts",
     "src/numerical/input-validation.ts"
   ],
@@ -11314,6 +11315,7 @@
     "src/core/mathts-read.ts": [
       "tests/core/mathts-read.test.ts"
     ],
+    "src/core/memory-graph.ts": [],
     "src/core/models-file.ts": [
       "tests/atlas/catalog-proof-status.test.ts",
       "tests/atlas/gr-spine-regime.test.ts",
@@ -17251,6 +17253,7 @@
     "src/core/mathts-read.ts": [
       "tests/core/mathts-read.test.ts"
     ],
+    "src/core/memory-graph.ts": [],
     "src/core/models-file.ts": [
       "tests/atlas/hybrid-retrieval.test.ts",
       "tests/cli/retrieve.test.ts",
