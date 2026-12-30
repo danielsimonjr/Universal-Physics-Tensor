@@ -316,9 +316,13 @@ export function executedAudit(run: Run, jobs: readonly Job[], inputs: {
 // umbrella imports, manifest/index, workflow and catalog with the audited commit.
 const leanInputs = ['lean', 'lean.lean', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json',
   'formal/lean', '.github/workflows/ci.yml', 'data/bridge-catalog.json'];
-const reviewInputs = [...leanInputs, 'src', 'package.json', 'bun.lock',
+const reviewFiles = [...leanInputs, 'src', 'package.json', 'bun.lock',
   'scripts/lean-index.ts', 'tests/cli/golden/discover-derive.txt',
   'docs/planning/Unproven-Bridges-Lean-Feasibility.md',
+  'docs/research/bath-and-torsion.md', 'tests/formal/bath-and-torsion.test.ts',
+  'docs/research/equilibrium-and-transport.md', 'tests/formal/equilibrium-and-transport.test.ts',
+  'docs/research/erasure-radiation.md', 'tests/formal/erasure-radiation.test.ts'];
+const reviewInputs = [...reviewFiles,
   // The review pins themselves cannot be an input to their own digest.
   ':(exclude)src/atlas/physjs-reviewed.ts'];
 
@@ -340,14 +344,33 @@ function github<T>(endpoint: string): T {
   })) as T;
 }
 
+/** Match every reported proof to its source before citing a successful umbrella audit. */
+export function pilotStatements(
+  queue: ReturnType<typeof import('../src/atlas/formal-ref-carriers.js').verificationPilot>['queue'],
+  read: (path: string) => string,
+) {
+  for (const task of queue) {
+    if (task.finding && !task.mathematics.length) throw new Error('No declarations for finding ' + task.id);
+  }
+  const statements = queue.filter(t => t.mathematics.length).map(t => {
+    const files = t.imports.map(mod => mod.replaceAll('.', '/') + '.lean');
+    const names = files.flatMap(path => declaredTheorems(read(path)));
+    for (const name of t.mathematics) {
+      if (!names.includes(name)) throw new Error('Missing checked declaration ' + name);
+    }
+    return { id: t.id, version: t.version, claim: t.claim, hypotheses: t.premises, declarations: t.mathematics, files, finding: t.finding };
+  });
+  if (!statements.length) throw new Error('No statements in verification pilot.');
+  return statements;
+}
+
 async function verifyRun(id: string): Promise<void> {
   if (!/^[1-9]\d*$/.test(id)) throw new Error('Expected a numeric GitHub Actions run id.');
   const run = github<Run>(id);
   if (String(run.id) !== id || !/^[0-9a-f]{40}$/.test(run.head_sha)) throw new Error('Unexpected GitHub run.');
   const jobs = github<{jobs: Job[]}>(id + '/jobs?filter=latest&per_page=100').jobs;
   const { PILOT_REVIEW } = await import('../src/atlas/physjs-reviewed.js');
-  if (git('status', '--porcelain', '--untracked-files=all', '--', ...leanInputs, 'src', 'scripts/lean-index.ts',
-    'bun.lock', 'package.json', 'tests/cli/golden/discover-derive.txt', 'docs/planning/Unproven-Bridges-Lean-Feasibility.md')) {
+  if (git('status', '--porcelain', '--untracked-files=all', '--', ...reviewFiles)) {
     throw new Error('Uncommitted verification inputs. Review a clean checkout.');
   }
   const audit = executedAudit(run, jobs, {
@@ -358,15 +381,7 @@ async function verifyRun(id: string): Promise<void> {
   const pilot = verificationPilot();
   if (pilot.queue.some(task => task.review !== 'unchanged') ||
       pilot.queue.length !== Object.keys(PILOT_REVIEW.versions).length) throw new Error('Review required for changed targets.');
-  const statements = pilot.queue.filter(t => t.mathematics.length).map(t => {
-    const files = t.imports.map(mod => mod.replaceAll('.', '/') + '.lean');
-    const names = files.flatMap(path => declaredTheorems(readFileSync(resolve(root, path), 'utf8')));
-    for (const name of t.mathematics) {
-      if (!names.includes(name)) throw new Error('Missing checked declaration ' + name);
-    }
-    return { id: t.id, version: t.version, claim: t.claim, hypotheses: t.premises, declarations: t.mathematics, files };
-  });
-  if (!statements.length) throw new Error('No statements in verification pilot.');
+  const statements = pilotStatements(pilot.queue, path => readFileSync(resolve(root, path), 'utf8'));
   console.log(JSON.stringify({
     audit, reviewRevision: git('rev-parse', 'HEAD').trim(), pins: pilot.pins, statements,
     scope: 'Lean declarations only. No certification of physical parents, empirical claims or proposal promotion.',

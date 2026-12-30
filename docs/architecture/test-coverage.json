@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 401,
-    "totalTestFiles": 787,
+    "totalTestFiles": 790,
     "testedCount": 388,
     "directlyTestedCount": 354,
     "untestedCount": 13,
@@ -1379,6 +1379,7 @@
       "tests/composition/evaluation-result.test.ts",
       "tests/dimensional/derive-grammar.test.ts",
       "tests/dimensional/glued-product-allowlist.test.ts",
+      "tests/formal/lean-theorems.test.ts",
       "tests/tools/formalref-axiom-gate.test.ts"
     ],
     "src/atlas/index.ts": [
@@ -2649,6 +2650,7 @@
       "tests/dimensional/units.test.ts",
       "tests/examples/tutorials.test.ts",
       "tests/fixtures/confrontation-golden.test.ts",
+      "tests/formal/equilibrium-and-transport.test.ts",
       "tests/formal/model-controls.test.ts",
       "tests/numerical/gum-monte-carlo.test.ts",
       "tests/tensor.test.ts"
@@ -8005,6 +8007,7 @@
       "tests/diff/bridge-gradient.test.ts",
       "tests/examples/tutorials.test.ts",
       "tests/fixtures/confrontation-golden.test.ts",
+      "tests/formal/erasure-radiation.test.ts",
       "tests/tensor.test.ts"
     ],
     "src/composition/algebraic-equivalence.ts": [
@@ -9155,6 +9158,8 @@
       "tests/dimensional/symbolic-exponent.test.ts",
       "tests/examples/tutorials.test.ts",
       "tests/fixtures/confrontation-golden.test.ts",
+      "tests/formal/bath-and-torsion.test.ts",
+      "tests/formal/erasure-radiation.test.ts",
       "tests/formal/model-controls.test.ts",
       "tests/review/round3-owner-decisions.test.ts",
       "tests/tensor.test.ts"
@@ -11102,6 +11107,8 @@
       "tests/fixtures/perfect-fluid.test.ts",
       "tests/fixtures/schwarzschild-riemann.test.ts",
       "tests/fixtures/schwarzschild.test.ts",
+      "tests/formal/equilibrium-and-transport.test.ts",
+      "tests/formal/erasure-radiation.test.ts",
       "tests/formal/model-controls.test.ts",
       "tests/numerical/binding-value.test.ts",
       "tests/numerical/conserved-charge-mercury.test.ts",
@@ -15424,6 +15431,7 @@
       "tests/atlas/physjs-generated-table.test.ts",
       "tests/atlas/physjs-manifest.test.ts",
       "tests/atlas/proof-target.test.ts",
+      "tests/formal/lean-theorems.test.ts",
       "tests/tools/formalref-axiom-gate.test.ts"
     ],
     "src/atlas/index.ts": [
@@ -15845,6 +15853,7 @@
       "tests/dimensional/unit-closure.test.ts",
       "tests/dimensional/unit-wrapper-cycles.test.ts",
       "tests/dimensional/units.test.ts",
+      "tests/formal/equilibrium-and-transport.test.ts",
       "tests/formal/model-controls.test.ts",
       "tests/numerical/gum-monte-carlo.test.ts"
     ],
@@ -16474,7 +16483,8 @@
       "tests/composition/discovery-calibration.test.ts",
       "tests/composition/one-copy.test.ts",
       "tests/composition/orphan-connectors.test.ts",
-      "tests/composition/probe/modules.test.ts"
+      "tests/composition/probe/modules.test.ts",
+      "tests/formal/erasure-radiation.test.ts"
     ],
     "src/composition/algebraic-equivalence.ts": [
       "tests/composition/algebraic-equivalence.test.ts"
@@ -16749,6 +16759,8 @@
       "tests/composition/evaluate-boundary.test.ts",
       "tests/composition/evaluation-result.test.ts",
       "tests/composition/scalar-prefactor-consistency.test.ts",
+      "tests/formal/bath-and-torsion.test.ts",
+      "tests/formal/erasure-radiation.test.ts",
       "tests/formal/model-controls.test.ts",
       "tests/review/round3-owner-decisions.test.ts"
     ],
@@ -17184,6 +17196,8 @@
       "tests/fixtures/perfect-fluid.test.ts",
       "tests/fixtures/schwarzschild-riemann.test.ts",
       "tests/fixtures/schwarzschild.test.ts",
+      "tests/formal/equilibrium-and-transport.test.ts",
+      "tests/formal/erasure-radiation.test.ts",
       "tests/formal/model-controls.test.ts",
       "tests/numerical/binding-value.test.ts",
       "tests/numerical/conserved-charge-mercury.test.ts",
@@ -32604,7 +32618,21 @@
     "tests/fixtures/schwarzschild.test.ts": [
       "src/core/constants.ts"
     ],
-    "tests/formal/lean-theorems.test.ts": [],
+    "tests/formal/bath-and-torsion.test.ts": [
+      "src/composition/evaluate-relation.ts"
+    ],
+    "tests/formal/equilibrium-and-transport.test.ts": [
+      "src/bridges/evaluators.ts",
+      "src/core/constants.ts"
+    ],
+    "tests/formal/erasure-radiation.test.ts": [
+      "src/composition/adjudication.ts",
+      "src/composition/evaluate-relation.ts",
+      "src/core/constants.ts"
+    ],
+    "tests/formal/lean-theorems.test.ts": [
+      "src/atlas/formal-ref-carriers.ts"
+    ],
     "tests/formal/model-controls.test.ts": [
       "src/bridges/evaluators.ts",
       "src/composition/evaluate-relation.ts",

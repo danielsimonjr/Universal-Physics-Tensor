@@ -5,13 +5,15 @@ Use the study inputs and source dates to interpret each result. A report describ
 ## Which claims survive scrutiny?
 
 - [Instrument results, 2026-07-04](pi-instrument-results.md) distinguish falsification, numerical comparisons and hypotheses about missing links. The reviewed identifications yielded no genuine new link. The paper-specific limits matter when comparing measurement precision.
-- [Adjudication of proposed equations](proposed-equations-adjudication.md) and [connector assessments, including the 2026-07-04 sample](orphan-connector-adjudication.md) explain the decisions behind that negative result. In particular, equality of erasure and photon energies is an extra premise.
+- [Adjudication of proposed equations](proposed-equations-adjudication.md) and [connector assessments, including the 2026-07-04 sample](orphan-connector-adjudication.md) explain the decisions behind that negative result. The [erasure and radiation study](erasure-radiation.md) separates an event-level photon count from the mean energy of a reset and gives a contact-bath counterexample.
 - [Precision calibration](discovery-precision-calibration.md) tests threshold sensitivity. [Discovery results](v0.33.0-discovery-hardening-results.md) distinguish candidate generation from supporting evidence.
 - [Catalog judgments](Catalog-Judgments-Record.md) preserve disagreements and unanswered questions. [Bridge prioritization](Bridge-Priority-Scorecard.md) explains how to choose a testable claim.
 - [Dataset verification, 2026-07-02](phase3-dataset-verification.md) checks the observable, source and uncertainty behind a comparison. The [Bohr-width study](bohr-width-validation/README.md) separates transmission from a kinetic rate.
 
 ## What can the mathematics establish?
 
+- [Thermal voltage noise and electronic heat transport](equilibrium-and-transport.md) derive the emitted line weights for BE-58 and the open-circuit Lorenz ratio for BE-61. The controls test frequency order and a sharp band edge.
+- [Microscopic bath and connection action](bath-and-torsion.md) identifies the clock behind BE-11 and the spin convention behind BE-17. A retained ancilla and a source with nonzero trace test the restrictions.
 - [Dimensional audit](Bridge-Equation-Dimensional-Audit.md) and [derivation benchmark](Dimensional-Derivation-Benchmark.md) distinguish a determined monomial from an unknown coefficient or a dimensional decoy.
 - [Canonical expansion audit](canonical-expansion-candidate-audit.md) explains which textbook laws need sums or richer syntax. The [axis measurement, 2026-07-05](rank7-axis-measurement.md) tests whether classifications discriminate candidates.
 - [Formal-reference source search, 2026-09-24](phase-4-formalref-scoping.md) records what the inspected libraries supplied. The [verification pilot](../planning/Unproven-Bridges-Lean-Feasibility.md) relates precise statements to physical obligations.

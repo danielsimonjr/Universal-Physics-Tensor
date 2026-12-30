@@ -114,7 +114,8 @@ describe('lean/ holds every theorem a record names', () => {
   });
 });
 
-import { executedAudit } from '../../scripts/lean-index.js';
+import { verificationPilot } from '../../src/atlas/formal-ref-carriers.js';
+import { executedAudit, pilotStatements } from '../../scripts/lean-index.js';
 
 describe('an executed Lean audit is required for the reviewed inputs', () => {
   const run = {
@@ -141,6 +142,26 @@ describe('an executed Lean audit is required for the reviewed inputs', () => {
     }
     for (const change of [{ local: 'e'.repeat(64) }, { current: 'f'.repeat(64) }, { current: '', reviewed: '' }]) {
       expect(() => executedAudit(run, [job], { ...pins, ...change })).toThrow();
+    }
+  });
+});
+
+describe('physical interpretations in the verification report', () => {
+  it('binds each finding to a scoped model, real declarations and a separate review', () => {
+    const { queue } = verificationPilot();
+    const findings = queue.filter(task => task.finding);
+    const receipt = pilotStatements(queue, read);
+    expect(findings.map(task => task.finding!.issue).sort()).toEqual([928, 929, 930, 931, 932]);
+    for (const task of findings) {
+      const { review, limitation, outcome } = task.finding!;
+      expect(task.state).toBe('ready');
+      expect(task.premises.length).toBeGreaterThan(0);
+      expect(limitation).toBeTruthy();
+      expect(read(review)).toContain('/issues/' + task.finding!.issue);
+      expect(outcome).toBe(task.id === 'single-photon-emission' ? 'refuted' : 'conditional');
+      expect(receipt.find(row => row.id === task.id)?.finding).toEqual(task.finding);
+      expect(() => pilotStatements([{ ...task, mathematics: [] }], read)).toThrow(/No declarations/);
+      expect(() => pilotStatements([task], () => '')).toThrow(/Missing checked declaration/);
     }
   });
 });

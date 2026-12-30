@@ -8,6 +8,11 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### Physical verification
+
+- Derive the dephasing rate in a collision limit, the trace-adjusted torsion equation, thermal emission weights and the open-circuit Lorenz limit under explicit model assumptions. Include the assumptions, review and limits in the verification queue and audit receipt.
+- Refute the implication from reset heat to exactly one photon. The conditional frequency formula and the proposal adjudication are unchanged.
+
 ### Graph analysis
 
 - Use MemoryJS for graph traversal, connected components, directed neighbour queries, exact hub scores and the graph behind link prediction. Keep the weighted layout calculation on the largest component. The catalog remains the source of truth. MemoryJS requires Node 22.16 or newer.

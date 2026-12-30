@@ -87,8 +87,8 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1309 | `dependency-graph.json` `statistics.totalSourceFiles` |
-| totalExports | 4024 | `dependency-graph.json` `statistics.totalExports` |
+| totalSourceFiles | 1312 | `dependency-graph.json` `statistics.totalSourceFiles` |
+| totalExports | 4026 | `dependency-graph.json` `statistics.totalExports` |
 | runtimeCircularDeps | 0 | `dependency-graph.json` `statistics.runtimeCircularDeps` |
 | typeOnlyCircularDeps | 0 | `dependency-graph.json` `statistics.typeOnlyCircularDeps` |
 

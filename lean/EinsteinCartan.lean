@@ -212,7 +212,8 @@ lemma contracted_lift (v : Fin 4 → ℝ) (i : Fin 4) :
     contracted (liftTrace v) i = -3 * v i := by
   unfold contracted liftTrace
   rw [Finset.sum_sub_distrib]
-  simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] <;> ring
+  simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  ring
 
 /-- Solve the algebraic Cartan equation. The spin source in the scalar
 inversion must include the trace correction unless the trace vanishes. -/
@@ -269,5 +270,224 @@ theorem trace_control :
     rw [one_mul, hq] at he
     exact he.symm
   · norm_num [s, liftTrace]
+
+
+/-! ## Local connection variation in a fixed orthonormal frame
+
+Take the Levi-Civita connection as origin. The difference K has
+lowered output, derivative and input slots, in that order. At fixed
+metric the admissible variations are skew between output and input.
+The input action is the connection-dependent bulk of the scalar
+curvature after dropping the Levi-Civita divergence. The metric,
+boundary term and localization assumptions are given in the source
+review. No algebraic field equation is a premise of the variation.
+-/
+
+def metricSign (i : Fin 4) : ℝ := if i = 0 then 1 else -1
+
+def metricSkew (K : Components) : Prop := ∀ a i b, K a i b = -K b i a
+
+def torsion (K : Components) : Components :=
+  fun a i j => metricSign a * (K a i j - K a j i)
+
+noncomputable def connectionTrace (K : Components) (i : Fin 4) : ℝ :=
+  ∑ a, metricSign a * K a a i
+
+lemma trace_of_torsion (K : Components) (hk : metricSkew K) (i : Fin 4) :
+    contracted (torsion K) i = -connectionTrace K i := by
+  unfold contracted connectionTrace
+  rw [← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  have hzero : K a i a = 0 := by linarith only [hk a i a]
+  simp [torsion, hzero]
+
+abbrev Triple := Fin 4 × Fin 4 × Fin 4
+
+def slot (K : Components) (z : Triple) : ℝ := K z.1 z.2.1 z.2.2
+
+def cycleSlots (z : Triple) : Triple := (z.2.2, z.1, z.2.1)
+
+def signs (z : Triple) : ℝ := metricSign z.1 * metricSign z.2.1 * metricSign z.2.2
+
+noncomputable def tracePair (K L : Components) : ℝ :=
+  ∑ i, metricSign i * connectionTrace K i * connectionTrace L i
+
+noncomputable def cyclicPair (K L : Components) : ℝ :=
+  ∑ z : Triple, signs z * slot K z * slot L (cycleSlots z)
+
+/-- The K² part of the curvature scalar. The first minus sign uses metricity. -/
+noncomputable def bulk (K : Components) : ℝ := -(tracePair K K + cyclicPair K K)
+
+/-- The two KK terms of ηᵇᵇ Rᵃ_{b a b}, before simplifying by skew
+symmetry. The slots of K are lowered output, derivative, input. -/
+def curvatureProduct (K : Components) : ℝ :=
+  (∑ c, metricSign c * (∑ a, metricSign a * K a a c) * (∑ b, metricSign b * K c b b)) -
+    ∑ z : Triple, signs z * slot K z * slot K (cycleSlots z)
+
+theorem curvature_bulk (K : Components) (hk : metricSkew K) :
+    curvatureProduct K = bulk K := by
+  have htr (c : Fin 4) : (∑ b, metricSign b * K c b b) = -connectionTrace K c := by
+    unfold connectionTrace
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    rw [hk c b b, mul_neg]
+  unfold curvatureProduct bulk tracePair cyclicPair
+  simp only [htr, mul_neg, Finset.sum_neg_distrib]
+  unfold connectionTrace
+  ring
+
+noncomputable def linearTerm (K V : Components) : ℝ :=
+  -(tracePair K V + tracePair V K + cyclicPair K V + cyclicPair V K)
+
+def shifted (K V : Components) (t : ℝ) : Components :=
+  fun a i b => K a i b + t * V a i b
+
+theorem shifted_skew (K V : Components) (hk : metricSkew K) (hv : metricSkew V)
+    (t : ℝ) : metricSkew (shifted K V t) := by
+  intro a i b
+  unfold shifted
+  rw [hk a i b, hv a i b]
+  ring
+
+/-- Exact first and second order terms, for any real perturbation size. -/
+theorem bulk_expansion (K V : Components) (t : ℝ) :
+    bulk (shifted K V t) = bulk K + t * linearTerm K V + t ^ 2 * bulk V := by
+  have ht (i : Fin 4) : connectionTrace (shifted K V t) i =
+      connectionTrace K i + t * connectionTrace V i := by
+    unfold connectionTrace
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    unfold shifted
+    ring
+  have hp : tracePair (shifted K V t) (shifted K V t) = tracePair K K +
+      t * (tracePair K V + tracePair V K) + t ^ 2 * tracePair V V := by
+    unfold tracePair
+    simp only [← Finset.sum_add_distrib, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [ht]
+    ring
+  have hc : cyclicPair (shifted K V t) (shifted K V t) = cyclicPair K K +
+      t * (cyclicPair K V + cyclicPair V K) + t ^ 2 * cyclicPair V V := by
+    unfold cyclicPair
+    simp only [← Finset.sum_add_distrib, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun z _ => ?_
+    unfold slot shifted
+    ring
+  unfold bulk linearTerm
+  rw [hp, hc]
+  ring
+
+/-- Elementary slot before antisymmetrizing the connection variation. -/
+def elementary (p d q : Fin 4) : Components :=
+  fun a i b => if (a, i, b) = (p, d, q) then 1 else 0
+
+def angular (p d q : Fin 4) : Components :=
+  fun a i b => elementary p d q a i b - elementary q d p a i b
+
+theorem angular_skew (p d q : Fin 4) : metricSkew (angular p d q) := by
+  have h (a i b p' q' : Fin 4) : elementary p' d q' a i b = elementary q' d p' b i a := by
+    simp [elementary, and_comm, and_assoc]
+  intro a i b
+  unfold angular
+  rw [h a i b p q, h a i b q p, neg_sub]
+
+lemma angular_term (K : Components) (p d q : Fin 4) :
+    linearTerm K (angular p d q) =
+      linearTerm K (elementary p d q) - linearTerm K (elementary q d p) := by
+  have ht (i : Fin 4) : connectionTrace (angular p d q) i =
+      connectionTrace (elementary p d q) i - connectionTrace (elementary q d p) i := by
+    simp only [connectionTrace, angular, mul_sub, Finset.sum_sub_distrib]
+  simp only [linearTerm, tracePair, cyclicPair, ht, slot, angular, mul_sub, sub_mul,
+    Finset.sum_sub_distrib]
+  ring
+
+lemma elementary_term (K : Components) (p d q : Fin 4) :
+    linearTerm K (elementary p d q) =
+      -(2 * metricSign p * metricSign q * (if p = d then connectionTrace K q else 0) +
+        metricSign p * metricSign d * metricSign q * (K d q p + K q p d)) := by
+  have ht (i : Fin 4) : connectionTrace (elementary p d q) i =
+      if i = q then (if p = d then metricSign p else 0) else 0 := by
+    unfold connectionTrace
+    rw [Finset.sum_eq_single_of_mem p (Finset.mem_univ _)]
+    · by_cases h : p = d <;> by_cases hi : i = q <;> simp [elementary, h, hi]
+    · intro a _ ha
+      simp [elementary, ha]
+  have hp : tracePair K (elementary p d q) = metricSign q * connectionTrace K q *
+      (if p = d then metricSign p else 0) := by
+    unfold tracePair
+    rw [Finset.sum_eq_single_of_mem q (Finset.mem_univ _)]
+    · simp [ht]
+    · intro i _ hi
+      simp [ht, hi]
+  have hs : tracePair (elementary p d q) K = tracePair K (elementary p d q) := by
+    unfold tracePair
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have hc : cyclicPair (elementary p d q) K = signs (p,d,q) * K q p d := by
+    unfold cyclicPair
+    rw [Finset.sum_eq_single_of_mem (p,d,q) (Finset.mem_univ _)]
+    · simp [slot, elementary, cycleSlots]
+    · rintro ⟨a,i,b⟩ _ h
+      simp only [slot, elementary, ite_eq_right h, mul_zero, zero_mul]
+  have hc' : cyclicPair K (elementary p d q) = signs (d,q,p) * K d q p := by
+    unfold cyclicPair
+    rw [Finset.sum_eq_single_of_mem (d,q,p) (Finset.mem_univ _)]
+    · simp [slot, elementary, cycleSlots]
+    · rintro ⟨a,i,b⟩ _ h
+      have h' : (b,a,i) ≠ (p,d,q) := by
+        intro he
+        obtain ⟨rfl, rfl, rfl⟩ := Prod.mk.inj he |>.imp_right Prod.mk.inj
+        exact h rfl
+      change signs (a,i,b) * K a i b * (if (b,a,i) = (p,d,q) then 1 else 0) = 0
+      rw [ite_eq_right h', mul_zero]
+  unfold linearTerm
+  rw [hs, hp, hc, hc']
+  unfold signs
+  split_ifs <;> ring
+
+/-- Vary the independent metric-compatible component (p,d,q).
+The two skew slots produce a factor of two. -/
+theorem angular_response (K : Components) (hk : metricSkew K) (d p q : Fin 4) :
+    linearTerm K (angular p d q) =
+      2 * metricSign p * metricSign q *
+        (torsion K d p q + liftTrace (contracted (torsion K)) d p q) := by
+  rw [angular_term, elementary_term, elementary_term, hk q p d, hk p q d]
+  unfold liftTrace
+  rw [trace_of_torsion K hk, trace_of_torsion K hk]
+  unfold torsion
+  simp only [eq_comm]
+  split_ifs <;> ring
+
+/-- An exact symmetric difference of the raw curvature terms. -/
+theorem curvature_variation (K : Components) (hk : metricSkew K) (d p q : Fin 4) (t : ℝ) :
+    curvatureProduct (shifted K (angular p d q) t) -
+      curvatureProduct (shifted K (angular p d q) (-t)) =
+      2 * t * linearTerm K (angular p d q) := by
+  have hv := angular_skew p d q
+  rw [curvature_bulk _ (shifted_skew K _ hk hv t),
+    curvature_bulk _ (shifted_skew K _ hk hv (-t)), bulk_expansion, bulk_expansion]
+  ring
+
+/-- For the action R/(2κ) + L_m, write the matter derivative on
+each independent skew slot as −ηₚη_q sᵈₚq. Multiply by 2κ in the
+stationarity condition. Physical use assumes κ ≠ 0. -/
+theorem connection_stationarity (κ : ℝ) (K s : Components) (hk : metricSkew K)
+    (stationary : ∀ d p q, linearTerm K (angular p d q) -
+      2 * κ * metricSign p * metricSign q * s d p q = 0) :
+    ∀ d p q, torsion K d p q + liftTrace (contracted (torsion K)) d p q = κ * s d p q := by
+  intro d p q
+  have h := stationary d p q
+  rw [angular_response K hk] at h
+  have hη (i : Fin 4) : metricSign i ≠ 0 := by unfold metricSign; split <;> norm_num
+  apply mul_left_cancel₀ (show 2 * metricSign p * metricSign q ≠ 0 from
+    mul_ne_zero (mul_ne_zero two_ne_zero (hη p)) (hη q))
+  linarith only [h]
+
+/-- The coefficient on the trace-adjusted source follows from the
+action and the spin convention. It does not follow from dimensions. -/
+theorem torsion_from_action (κ : ℝ) (K s : Components) (hk : metricSkew K)
+    (stationary : ∀ d p q, linearTerm K (angular p d q) -
+      2 * κ * metricSign p * metricSign q * s d p q = 0) :
+    ∀ d p q, torsion K d p q = κ * spinSource s d p q :=
+  solve_cartan κ (torsion K) s (connection_stationarity κ K s hk stationary)
 
 end PhysJS.EinsteinCartan

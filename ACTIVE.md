@@ -15,6 +15,8 @@ See the [completed engineering tasks](docs/archive/engineering.md) and the
 
 No unassigned implementation tasks.
 
+- [x] Resolve the [collision model](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/928), [connection variation](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/929), [thermal voltage](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/930), [open-circuit transport](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/931) and [photon count](https://github.com/danielsimonjr/Universal-Physics-Tensor/issues/932) questions with scoped proofs, controls and independent review.
+
 - [x] Refactor graph analysis to use MemoryJS and retain the catalog and CLI contracts.
 
 - [x] Build a project website with a searchable public API reference and a support link.
