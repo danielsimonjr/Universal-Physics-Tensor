@@ -1,0 +1,53 @@
+{
+  "definition": "Wraps an engine tensor together with its TensorEngine and a record of UniversalIndex labels, one label per tensor axis, so contractions and transpositions can follow physics-axis identity.",
+  "details": [
+    "Construction throws LabeledTensorConstructionError unless the number of label keys equals the tensor rank.",
+    "`axisOrder[i]` is the label key of engine axis i. When `axisOrder` is omitted it defaults to the label keys in sorted order; an explicit order must be a permutation of the label keys, otherwise construction throws AxisOrderError.",
+    "`axisOf(key)` returns the engine-axis position of a label key and throws a UPTError if the key is not a label.",
+    "`transpose(newKeyOrder)` returns a new LabeledTensor whose axes follow the requested key order."
+  ],
+  "examples": [
+    {
+      "title": "Label a 2 x 3 tensor",
+      "description": "The default axis order is the sorted label keys, so `f` comes before `s`.",
+      "input": "import { LabeledTensor, makeIndex } from 'universal-physics-tensor';\nimport { MathTSEngine } from 'universal-physics-tensor/numerical/mathts-engine';\n\nconst engine = new MathTSEngine();\nconst data = engine.fromNested([[1, 2, 3], [4, 5, 6]], [2, 3]);\nconst lt = new LabeledTensor(data, engine, {\n  s: makeIndex('scale', 'quantum'),\n  f: makeIndex('force', 'gravitational'),\n});\nJSON.stringify([lt.tensor.shape, lt.axisOrder, lt.axisOf('f')]);",
+      "output": "[[2,3],[\"f\",\"s\"],0]",
+      "executed": true
+    },
+    {
+      "title": "Transpose by label key",
+      "input": "const tt = lt.transpose(['s', 'f']);\nJSON.stringify([tt.axisOrder, tt.tensor.shape, engine.toNested(tt.tensor)]);",
+      "output": "[[\"s\",\"f\"],[3,2],[[1,4],[2,5],[3,6]]]",
+      "executed": true
+    },
+    {
+      "title": "Reject a missing label",
+      "input": "new LabeledTensor(data, engine, { s: makeIndex('scale', 'quantum') });",
+      "output": "LabeledTensorConstructionError: LabeledTensor: labels record has 1 entries but tensor rank is 2. Every tensor axis must carry exactly one UniversalIndex label.",
+      "executed": true
+    }
+  ],
+  "seeAlso": [
+    {
+      "name": "makeIndex"
+    },
+    {
+      "name": "UniversalIndex"
+    },
+    {
+      "name": "LabeledTensor",
+      "member": "transpose"
+    },
+    {
+      "name": "LabeledTensor",
+      "member": "axisOf"
+    },
+    {
+      "name": "LabeledTensorConstructionError"
+    },
+    {
+      "name": "MathTSEngine",
+      "entry": "mathts-engine"
+    }
+  ]
+}

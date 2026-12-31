@@ -1,0 +1,51 @@
+{
+  "definition": "The rank-6 universal physics tensor, a sparse store of physical-law, bridge-equation and emergent-phenomenon entries indexed by regime coordinates such as scale, force and symmetry.",
+  "details": [
+    "The constructor accepts rank 3, 4, 5 or 6 and throws a RangeError for any other rank. `scales` and `forces` must be non-empty arrays, and every scale, force, symmetry and information measure must be a value named by the axis registry.",
+    "When `symmetries` or `informationMeasures` is omitted or empty, the tensor uses `['poincare', 'gauge']` and `['vonNeumann', 'shannon']`. `sparse` defaults to true.",
+    "`addLaw`, `addBridge`, `addEmergence` and `addCell` return true when the id is new and false when an entry with the same id was replaced.",
+    "`populatedCount()` counts distinct occupied coordinates, while `populatedCells()` returns the distinct stored cells."
+  ],
+  "examples": [
+    {
+      "title": "Store a law and read the statistics",
+      "input": "import { UniversalTensor } from 'universal-physics-tensor';\n\nconst tensor = new UniversalTensor({\n  rank: 3,\n  scales: ['quantum', 'classical'],\n  forces: ['electromagnetic', 'gravitational'],\n});\ntensor.addLaw({\n  id: 'schrodinger',\n  name: 'Schrodinger Equation',\n  equation: 'i hbar dpsi/dt = H psi',\n  scales: ['quantum'],\n  forces: ['electromagnetic'],\n  symmetries: ['poincare'],\n  confidence: 1.0,\n});\ntensor.getStats();",
+      "output": "{\"rank\":3,\"knownLaws\":1,\"bridgeEquations\":0,\"emergentPhenomena\":0,\"occupiedCells\":1,\"totalEntries\":1,\"sparse\":true}",
+      "executed": true
+    },
+    {
+      "title": "Query laws by scale",
+      "input": "tensor.queryLaws({ scale: 'quantum' }).map((law) => law.id);",
+      "output": "[\"schrodinger\"]",
+      "executed": true
+    },
+    {
+      "title": "Reject an unsupported rank",
+      "input": "new UniversalTensor({ rank: 2, scales: ['classical'], forces: ['gravitational'] });",
+      "output": "RangeError: TensorConfig.rank must be 3, 4, 5, or 6; got 2",
+      "executed": true
+    }
+  ],
+  "seeAlso": [
+    {
+      "name": "compose"
+    },
+    {
+      "name": "TensorConfig"
+    },
+    {
+      "name": "UniversalTensor",
+      "member": "addLaw"
+    },
+    {
+      "name": "UniversalTensor",
+      "member": "getStats"
+    },
+    {
+      "name": "LawCell"
+    },
+    {
+      "name": "BridgeEquation"
+    }
+  ]
+}

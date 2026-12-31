@@ -1,0 +1,43 @@
+{
+  "definition": "Builds a UniversalTensor from arrays of law, bridge and emergence cells, adding each cell to a new tensor created with the supplied TensorConfig.",
+  "details": [
+    "Creates `new UniversalTensor(config)` and calls `addCell` once for every entry of `laws`, then `bridges`, then `emergences`, in array order.",
+    "The config is required: the cell arrays alone do not determine the rank, scales and forces of the tensor.",
+    "Cells are stored by the same rules as `UniversalTensor.addCell`, so a later cell with an id that is already present replaces the earlier one."
+  ],
+  "examples": [
+    {
+      "title": "Compose a tensor from one law cell",
+      "input": "import { compose } from 'universal-physics-tensor';\nimport type { LawCell } from 'universal-physics-tensor';\n\nconst newton: LawCell = {\n  kind: 'law',\n  id: 'newton-second',\n  name: \"Newton's Second Law\",\n  equation: 'F = m a',\n  scales: ['classical'],\n  forces: ['gravitational'],\n  symmetries: ['poincare'],\n  confidence: 'established',\n};\nconst t = compose([newton], [], [], {\n  rank: 3,\n  scales: ['quantum', 'classical'],\n  forces: ['gravitational'],\n});\nt.getStats();",
+      "output": "{\"rank\":3,\"knownLaws\":1,\"bridgeEquations\":0,\"emergentPhenomena\":0,\"occupiedCells\":1,\"totalEntries\":1,\"sparse\":true}",
+      "executed": true
+    },
+    {
+      "title": "Inspect the stored cells",
+      "input": "t.populatedCells().map((c) => [c.kind, c.id]);",
+      "output": "[[\"law\",\"newton-second\"]]",
+      "executed": true
+    }
+  ],
+  "seeAlso": [
+    {
+      "name": "UniversalTensor"
+    },
+    {
+      "name": "UniversalTensor",
+      "member": "addCell"
+    },
+    {
+      "name": "LawCell"
+    },
+    {
+      "name": "BridgeCell"
+    },
+    {
+      "name": "EmergenceCell"
+    },
+    {
+      "name": "TensorConfig"
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+# Universal Physics Tensor Public API Index
+
+<!-- BEGIN GENERATED (api-docs-gen) -->
+
+Package: [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor) · 488 public exports.
+
+## Install
+
+```sh
+npm install universal-physics-tensor
+bun add universal-physics-tensor
+```
+
+This reference documents `universal-physics-tensor` 18.3.0 (from package.json).
+
+## numerical
+
+- [`MathTSEngine`](exports/mathts-engine/numerical/MathTSEngine.md) (class) — `TensorEngine` backed by `@danielsimonjr/mathts-tensor`'s rank-N Tensor. The MathTS packages are required dependencies.
+
+## visualization
+
+- [`formatQuantityLatex`](exports/notation/visualization/formatQuantityLatex.md) (function) — Write a finite quantity as LaTeX without math delimiters. Both signed zeros print as 0. Rounding takes place before exponent selection so a carry can move to the next power.
+- [`QuantityNotation`](exports/notation/visualization/QuantityNotation.md) (interface) — Decimal precision and exponent convention for a numeric label.
+- [`renderNotation`](exports/notation/visualization/renderNotation.md) (function) — Render a quantity or a tensor cell's LaTeX equation to standalone SVG (default) or presentation MathML. Numeric options apply only to quantities. SciEngJS runs in a Node worker and rejects invalid TeX. The returned string contains markup.
+
+## atlas
+
+- [`atlas`](exports/upt/atlas/atlas.md) (namespace) — *Unverified: no doc comment*
+
+## bridges
+
+- [`adjudicateBridgeEntry`](exports/upt/bridges/adjudicateBridgeEntry.md) (function) — Apply the membership criterion to one catalog entry (tuple proxy + rejected-registry overlay).
+- [`adjudicateCatalog`](exports/upt/bridges/adjudicateCatalog.md) (function) — Adjudicate every entry of a catalog under the membership criterion.
+- [`AdjudicationVerdict`](exports/upt/bridges/AdjudicationVerdict.md) (type) — A recorded human verdict on an identification hypothesis `a ≟ b`. - `genuine`  — real physics AND a new link (nothing recorded qualifies yet). - `entailed` — real physics already carried by the L-layer; not a new link. - `decoy`    — dimensional coincidence / no mechanism, including trivial and definitional identifications. - `deferred` — reviewed and consciously parked (not the same as absent, which means never reviewed).
+- [`BRIDGE_EQUATIONS`](exports/upt/bridges/BRIDGE_EQUATIONS.md) (const) — Catalog rows in id order.
+- [`BridgeEquationEntry`](exports/upt/bridges/BridgeEquationEntry.md) (interface) — One bridge equation as the catalog records it.
+- [`BridgeEquationStatus`](exports/upt/bridges/BridgeEquationStatus.md) (type) — Lifecycle status of a bridge equation in the catalog.
+- [`BridgeIssueFixable`](exports/upt/bridges/BridgeIssueFixable.md) (type) — Whether a catalogued defect can be repaired, and at what cost.
+- [`BridgeIssueSeverity`](exports/upt/bridges/BridgeIssueSeverity.md) (type) — How badly a catalogued defect undermines a bridge equation.
+- [`BridgeVerdict`](exports/upt/bridges/BridgeVerdict.md) (type) — Adjudication verdict for a catalog entry.
+- [`CallerTableHit`](exports/upt/bridges/CallerTableHit.md) (interface) — A comparison that uses a value outcome.
+- [`CallerTableRefusal`](exports/upt/bridges/CallerTableRefusal.md) (interface) — Refusal: the named inputs are missing, and no residual was computed.
+- [`CallerTableRequest`](exports/upt/bridges/CallerTableRequest.md) (interface) — What a caller may pass. Absent fields are missing inputs, not defaults.
+- [`CallerTableResult`](exports/upt/bridges/CallerTableResult.md) (type) — A caller-table confrontation either refuses or reports a value outcome.
+- [`CarrierSignError`](exports/upt/bridges/CarrierSignError.md) (class) — Thrown when a positive transport coefficient would come out negative because the carrier charge and the mobility have opposite signs.
+- [`CatalogAdjudication`](exports/upt/bridges/CatalogAdjudication.md) (interface) — One record of the adjudication ledger in `data/bridge-catalog.json`.
+- [`CatalogAdjudicationReport`](exports/upt/bridges/CatalogAdjudicationReport.md) (interface) — Whole-catalog adjudication report.
+- [`CatalogEntryStatus`](exports/upt/bridges/CatalogEntryStatus.md) (interface) — Per-entry summary of the catalog ingestion attempt.
+- [`CatalogEvaluatorOutput`](exports/upt/bridges/CatalogEvaluatorOutput.md) (interface) — A second number the same record returns beside its `value`. The expression reads evaluator parameter keys, the constants, and `value`. It is computed when every parameter key it reads was given; a parameter only an output reads is optional.
+- [`CatalogIngestionError`](exports/upt/bridges/CatalogIngestionError.md) (class) — Thrown by `ingestCatalog` when Rule 1 reports any errors. The caller can inspect `report` for per-entry diagnostics.
+- [`CatalogIngestionReport`](exports/upt/bridges/CatalogIngestionReport.md) (interface) — Aggregate report returned by `scanCatalog` / `ingestCatalog`. The diagnostics surface Rule 1 results; `unsubmitted` lists entries that the adapter filtered out before submission (typically `'unknown' → 'unknown'` bridges that would fail the legacy `addBridge` source !== target check).
+- [`catalogToCells`](exports/upt/bridges/catalogToCells.md) (function) — Pure mapper from `BridgeEquationEntry` to `BridgeCell`. Filters out entries whose `bridges: [from, to]` collapses to an identical source/target (typically `['unknown', 'unknown']`) — those would fail the legacy `addBridge` validation. The filtering decision is surfaced via the `unsubmitted` array in `CatalogIngestionReport`.
+- [`combineInQuadrature`](exports/upt/bridges/combineInQuadrature.md) (function) — Combined 1σ from named components (root-sum-square).
+- [`CONFRONTATION_RIGOR`](exports/upt/bridges/CONFRONTATION_RIGOR.md) (const) — Author-recorded rigor, projected from the catalog.
+- [`ConfrontationDataHandling`](exports/upt/bridges/ConfrontationDataHandling.md) (interface) — Data-handling fields every confrontation outcome carries.
+- [`ConfrontationEntry`](exports/upt/bridges/ConfrontationEntry.md) (interface) — One registered confrontation.
+- [`ConfrontationIndependence`](exports/upt/bridges/ConfrontationIndependence.md) (type) — Whether the prediction is independent of the measurement it is compared with. Separate from goodness of fit: a record can agree within 1σ and still share an input with its prediction. `no-fitted-parameter`: the prediction takes no parameter fitted to this measurement. `shares-input`: prediction and observation share `shared` (a constant, calibration, baseline, or the value itself). `not-recorded`: the record states neither.
+- [`ConfrontationOutcome`](exports/upt/bridges/ConfrontationOutcome.md) (type) — Normalized confrontation result — discriminated on `kind`. Each arm carries only the fields it can honestly populate.
+- [`ConfrontationPreprocessing`](exports/upt/bridges/ConfrontationPreprocessing.md) (type) — What was done to the source's number before it reached the comparison (averaging, selection, conversion, encoding of a stated agreement). `source` names what supports the statement. `not-recorded` means the record states nothing — it is not "no preprocessing".
+- [`confrontationRigor`](exports/upt/bridges/confrontationRigor.md) (function) — The rigor tier of a confronted catalog id (`loose` when none is recorded).
+- [`CONFRONTATIONS`](exports/upt/bridges/CONFRONTATIONS.md) (const) — Catalog id → confrontation. One per id: the loader refuses a second.
+- [`consistencyComparison`](exports/upt/bridges/consistencyComparison.md) (function) — The actual difference of a consistency outcome, computed from its own predicted and observed values, and the compatibility decision: against its agreement bound when it has one, or observed ≥ predicted when the prediction is a lower limit.
+- [`ConsistencyComparison`](exports/upt/bridges/ConsistencyComparison-interface-2.md) (interface) — A consistency outcome's actual difference, kept apart from its agreement bound.
+- [`ConstantInputError`](exports/upt/bridges/ConstantInputError.md) (class) — A binding names π, a registered physical constant or a formula overlay (`G`, `k_B`, `m_p`, …). A constant is never an input: the value would silently replace the constant in the formula. A relation's own declared source may carry such a name (a named default the caller overrides); any other key with that name is refused before the formula is evaluated.
+- [`ContractAlternate`](exports/upt/bridges/ContractAlternate.md) (interface) — A second key that converts into a slot's key by a factor.
+- [`decidingMeasurement`](exports/upt/bridges/decidingMeasurement.md) (function) — Elasticity ranking for a value-kind confrontation that stores a prediction point. `[]` when the record is not value-kind, has no point, or is absent.
+- [`DomainInput`](exports/upt/bridges/DomainInput.md) (interface) — One input a violated condition reads: the key the caller gave it under, the name the relation reads it by, and its value.
+- [`DomainViolation`](exports/upt/bridges/DomainViolation.md) (interface) — One violated condition of a validity domain. `condition` is the conjunct of the record's `holds` that failed, written with the caller's keys (`T_K >= 0`); `key` and `value` are the first input it reads, and `inputs` every input it reads. A condition that reads no input (a constant check) has `key` `''` and `value` `NaN`. A later range-per-kind change generates the same objects.
+- [`DomainViolationError`](exports/upt/bridges/DomainViolationError.md) (class) — Evaluation refused: the inputs fall outside the relation's validity domain. The error lists only the conditions that failed, each with the input keys it reads and their values; the message is rendered from them, so it cannot name a condition the check did not run.
+- [`DuplicateInputError`](exports/upt/bridges/DuplicateInputError.md) (class) — One input is given twice, under two of its spellings (its key, an alias, or an alternate).
+- [`Elasticity`](exports/upt/bridges/Elasticity.md) (interface) — One input's elasticity.
+- [`EvaluationWant`](exports/upt/bridges/EvaluationWant.md) (type) — What the caller wants back: the relation's value alone, or the value and every extra output.
+- [`EvaluatorParameter`](exports/upt/bridges/EvaluatorParameter.md) (interface) — One named input of an evaluator.
+- [`EvaluatorSpec`](exports/upt/bridges/EvaluatorSpec.md) (interface) — A callable bridge evaluator with its input contract.
+- [`GeometryRole`](exports/upt/bridges/GeometryRole.md) (type) — How a length input is read: radius, diameter, separation, impact parameter, or semi-major axis.
+- [`ingestCatalog`](exports/upt/bridges/ingestCatalog.md) (function) — Strict catalog ingestion: two-pass collect-then-commit per Decision #11. If Rule 1 reports any errors, throws `CatalogIngestionError(report)` and the tensor is untouched. Otherwise calls `tensor.addCell` for each filterable candidate.
+- [`ingestionReportToFluxReport`](exports/upt/bridges/ingestionReportToFluxReport.md) (function) — Bridge-level FluxReport summary, derived from a `CatalogIngestionReport`. Used by consumers that want the flux-rule report shape rather than the catalog-specific report.
+- [`inputContract`](exports/upt/bridges/inputContract.md) (function) — A contract for `id` with `slots`, checked once here: every spelling and alternate binds exactly one slot.
+- [`InputContract`](exports/upt/bridges/InputContract-interface-2.md) (interface) — The declared inputs of one id.
+- [`InputSlot`](exports/upt/bridges/InputSlot.md) (interface) — One declared input: the key the evaluation reads, and every spelling that binds it.
+- [`InputTypeError`](exports/upt/bridges/InputTypeError.md) (class) — A binding's value is not a number. A `TypeError`, as before it was typed.
+- [`KnownIssue`](exports/upt/bridges/KnownIssue.md) (interface) — One recorded defect.
+- [`listConfrontations`](exports/upt/bridges/listConfrontations.md) (function) — Every confrontation, in catalog order.
+- [`MeasuredCouplingRow`](exports/upt/bridges/MeasuredCouplingRow.md) (interface) — One row of a caller-supplied measured table.
+- [`MissingInputError`](exports/upt/bridges/MissingInputError.md) (class) — A required input is absent. It is not a physically bad value.
+- [`NonFiniteInputError`](exports/upt/bridges/NonFiniteInputError.md) (class) — A binding's value is a number that is not finite (`NaN`, `Infinity`, `-Infinity`). It is refused before the domain, so a validity predicate never sees it and a closed form never turns it into an unset result.
+- [`ObservationKind`](exports/upt/bridges/ObservationKind.md) (type) — How the observation constrains the prediction.
+- [`ObservationProvenance`](exports/upt/bridges/ObservationProvenance.md) (interface) — Provenance every observation record must carry.
+- [`OneLoopCoefficientSign`](exports/upt/bridges/OneLoopCoefficientSign.md) (type) — Sign of the one-loop coefficient.
+- [`oneLoopCoefficientStatement`](exports/upt/bridges/oneLoopCoefficientStatement.md) (function) — State the sign of b₀ for the catalog row whose statement is the one-loop coefficient. At unit coupling, β = −b₀ / (16π²).
+- [`OneLoopCoefficientStatement`](exports/upt/bridges/OneLoopCoefficientStatement-interface-2.md) (interface) — Whether b₀ is positive, zero, or negative for a stated color number and flavor number. Positive is asymptotic freedom in this one-loop truncation.
+- [`ParameterAlternate`](exports/upt/bridges/ParameterAlternate.md) (interface) — A second key that converts into the parameter's key.
+- [`REJECTED_BRIDGE_ADJUDICATIONS`](exports/upt/bridges/REJECTED_BRIDGE_ADJUDICATIONS.md) (const) — The negative catalog, in ledger order. The 2026-06-11 adjudication (`docs/archive/architecture/v0.8.0-catalog-adjudication.md`) reinstated BE-42. BE-44/46/50 remain contested.
+- [`REJECTED_BRIDGE_IDS`](exports/upt/bridges/REJECTED_BRIDGE_IDS.md) (const) — The rejected ids as a Set, for overlay lookups.
+- [`RejectedBridgeAdjudication`](exports/upt/bridges/RejectedBridgeAdjudication.md) (interface) — A NOT-A-BRIDGE adjudication record.
+- [`requestCallerTableConfrontation`](exports/upt/bridges/requestCallerTableConfrontation.md) (function) — Confront a caller-supplied table. Otherwise refuse. The refusal does not read or write the catalog. Several rows collapse to the row with the largest absolute residual in units of its uncertainty.
+- [`residualInSigma`](exports/upt/bridges/residualInSigma.md) (function) — |predicted − observed| in units of the observed 1σ.
+- [`rigorDistribution`](exports/upt/bridges/rigorDistribution.md) (function) — Count of confrontations by rigor tier.
+- [`RigorTier`](exports/upt/bridges/RigorTier.md) (type) — Rigor of a confrontation.
+- [`runConfrontation`](exports/upt/bridges/runConfrontation.md) (function) — Run one confrontation, or `undefined` when the id has none.
+- [`RunningProcedure`](exports/upt/bridges/RunningProcedure.md) (interface) — A caller-supplied running procedure.
+- [`RunningProcedureRecord`](exports/upt/bridges/RunningProcedureRecord.md) (interface) — What a running procedure must state before it can be compared.
+- [`scanCatalog`](exports/upt/bridges/scanCatalog.md) (function) — Best-effort catalog scan: builds candidates, runs Rule 1 per entry, returns a `CatalogIngestionReport`. Does NOT mutate any tensor and does NOT throw.
+- [`SigmaComponent`](exports/upt/bridges/SigmaComponent.md) (interface) — One named uncertainty component (e.g. statistical vs systematic).
+- [`SourceRef`](exports/upt/bridges/SourceRef.md) (type) — Where in this repository the support for a recorded statement is written: a path from the repository root, and either a verbatim `quote` that must occur in that file or a `symbol` the file must declare. A reference that resolves shows only that the cited text exists; it does not show that the statement it supports is true, nor that the text covers every clause.
+- [`SourceRefs`](exports/upt/bridges/SourceRefs.md) (type) — One or more references; a statement is never sourced by nothing.
+- [`UnknownInputError`](exports/upt/bridges/UnknownInputError.md) (class) — A binding names no declared input, alias or alternate of the id.
+
+## canonical
+
+- [`bridgesWithoutCanonicalPartner`](exports/upt/canonical/bridgesWithoutCanonicalPartner.md) (function) — Catalog bridges with NO canonical correspondence partner yet — the explicit, logged coverage gap (review finding F2). Sorted by numeric id. The count is pinned by a test so shrinking it (adding a partner) is a deliberate act.
+- [`CANONICAL_BY_ID`](exports/upt/canonical/CANONICAL_BY_ID.md) (const) — Id → entry.
+- [`CANONICAL_EQUATIONS`](exports/upt/canonical/CANONICAL_EQUATIONS.md) (const) — Every canonical equation in the registry. The L1 entries are grouped by physics domain, including relativity, electromagnetism and thermodynamics.
+- [`CANONICAL_TENSOR_CONFIG`](exports/upt/canonical/CANONICAL_TENSOR_CONFIG.md) (const) — A `TensorConfig` whose axes cover every regime the canonical registry uses, so `seedCanonicalLaws` never trips axis-membership validation. The scale, force and symmetry lists are the tensor's own unions (`PhysicalScale`, `Force`, `Symmetry`), written here because the canonical layer may not import the composition layer's axis registry (`layer:check`); `tests/composition/axes.test.ts` compares them to that registry so the two cannot drift apart. The information measures are the tensor's camelCase vocabulary (`InformationMeasure`).
+- [`canonicalByDomain`](exports/upt/canonical/canonicalByDomain.md) (function) — Every entry in `domain`.
+- [`canonicalById`](exports/upt/canonical/canonicalById.md) (function) — The entry with id `id`, or `undefined`.
+- [`CanonicalDomain`](exports/upt/canonical/CanonicalDomain.md) (type) — Physics domain — indexes the registry and (later) the discovery kind filter.
+- [`CanonicalEquation`](exports/upt/canonical/CanonicalEquation.md) (interface) — A canonical (textbook) physics equation.
+- [`CanonicalForms`](exports/upt/canonical/CanonicalForms.md) (interface) — Disambiguators for forms that share a dimensional signature (finding F3).
+- [`canonicalToLaw`](exports/upt/canonical/canonicalToLaw.md) (function) — Map a canonical entry onto the `PhysicalLaw` shape the L-layer consumes. Canonical laws are ground truth → `confidence: 1`. Regime axes map to the law's single-valued axis arrays (empty when the regime leaves an axis open).
+- [`classifyLinkage`](exports/upt/canonical/classifyLinkage.md) (function) — Compare one canonical entry against one bridge.
+- [`EpistemicStatus`](exports/upt/canonical/EpistemicStatus.md) (type) — The strongest claim an entry supports:   - `dimensional`          — only the dimensional signature (L0).   - `scalar-up-to-constant`— the algebraic form, leading constant aside (L1).   - `fully-quantitative`   — the complete relation incl. the constant.
+- [`FieldEquationNode`](exports/upt/canonical/FieldEquationNode.md) (type) — A field-equation predicate node (L2). Concrete node kinds live in the dimensional layer; widen this union as Maxwell/Klein–Gordon nodes land.
+- [`LinkageResult`](exports/upt/canonical/LinkageResult.md) (interface) — One bridge↔canonical comparison.
+- [`normalForm`](exports/upt/canonical/normalForm.md) (function) — The normalized structural form of `node`. Equal strings ⇒ same relation up to dimensionless multiplicative factors.
+- [`partneredBridgeIds`](exports/upt/canonical/partneredBridgeIds.md) (function) — Catalog bridge ids (string form) that at least one canonical entry names as a `partnerBridges` / `restatesBridge` correspondence.
+- [`RecoveryOutcome`](exports/upt/canonical/RecoveryOutcome.md) (interface) — Best-effort numerical-recovery outcome.
+- [`scanLinkages`](exports/upt/canonical/scanLinkages.md) (function) — Scan every canonical entry (with a scalar-AST) against every bridge RHS, and return the non-`unrelated` results — the physicist's linkage worklist.
+- [`seedCanonicalLaws`](exports/upt/canonical/seedCanonicalLaws.md) (function) — Seed every canonical equation into `t`'s L-layer. Returns the count added.
+- [`SourcedGroupPrefactor`](exports/upt/canonical/SourcedGroupPrefactor.md) (interface) — A sourced prefactor that is `coefficient · group^exponent` of a dimensionless group the record does not carry.
+- [`SourcedPrefactor`](exports/upt/canonical/SourcedPrefactor.md) (interface) — One sourced prefactor: the exact dimensionless factor and the verbatim text it is read from.
+- [`structurallyEqual`](exports/upt/canonical/structurallyEqual.md) (function) — Whether two scalar ASTs are the same relation up to dimensionless factors.
+
+## composition
+
+- [`adjudicationFor`](exports/upt/composition/adjudicationFor.md) (function) — Look up the verdict for an identification, order-insensitive.
+- [`ADJUDICATIONS`](exports/upt/composition/ADJUDICATIONS.md) (const) — The ledger: the `adjudications` block of `data/bridge-catalog.json`, read once. Append-only by convention; a record is corrected there, never silently removed. A record whose verdict is not one of the four, or whose id is not a slug pair, is a defect in the file and refuses to load.
+- [`AliasDisposition`](exports/upt/composition/AliasDisposition.md) (interface) — A recorded aliasing judgment for one duplicate source name in a composition. `'shared'` = one input deliberately feeds both slots (e.g. ST-2: one M is both the lens and the r_s source). `renameSecond` = split the collision: the SECOND operand's quantity is renamed, and the composed evaluator remaps the renamed input key back to the operand's internal name (vet A-4 — without the remap the rename is a no-op).
+- [`analyzeUserEquation`](exports/upt/composition/analyzeUserEquation.md) (function) — Parse + dimensionally analyze a user `TARGET = EXPR` against `catalogDims` (catalog quantity name → dimension). Throws {@link UserEquationError} on a structurally malformed equation; reports a dimensional malformation via `parseError`.
+- [`AnalyzeUserEquationOptions`](exports/upt/composition/AnalyzeUserEquationOptions.md) (interface) — Options for {@link analyzeUserEquation}.
+- [`annotateAdjudications`](exports/upt/composition/annotateAdjudications.md) (function) — Attach each candidate's recorded verdict, if any. A pure map: preserves order and length, and leaves candidates without a ledger entry untouched (no `adjudication` key added).
+- [`annotateConsequences`](exports/upt/composition/annotateConsequences.md) (function) — Annotate ranked candidates with their consequence signal. Order-preserving, 1:1 with the input; only candidates in a promising tier (`promising` or `promising-unchecked`) are classified (they are the only ones `deriveProposedBridges` processes). A promising candidate with no derived proposal is `inconclusive`. Generic over the input candidate type so it composes with other post-pass annotators (e.g. `annotateAdjudications`) without forgetting fields the caller already attached.
+- [`AnnotatedCandidate`](exports/upt/composition/AnnotatedCandidate.md) (type) — A `VettedCandidate` with its recorded verdict attached, when the ledger has one for `a ≟ b`. The identification funnel (`rankDiscoveries`) never sees this — annotation is a command-layer concern (the epistemic firewall).
+- [`BridgeEdge`](exports/upt/composition/BridgeEdge.md) (interface) — An edge in the composition graph.
+- [`buildVizModel`](exports/upt/composition/buildVizModel.md) (function) — Build the bipartite, clustered render model from a graph (+ optional overlay). Quantity names are canonicalized via `QUANTITY_IDENTIFICATIONS` so the clustering matches the authoritative {@link linkageMap }.
+- [`CandidateGrounding`](exports/upt/composition/CandidateGrounding.md) (interface) — The epistemic-grounding ledger for one discovery candidate.
+- [`candidateId`](exports/upt/composition/candidateId.md) (function) — Stable identity for an identification hypothesis: the two quantity names, sorted, joined with `~`. Deliberately excludes score/verdict/dimension so ids survive funnel-internal changes. NOT rename-proof: a quantity rename (alias disposition) must update `ADJUDICATIONS` in the SAME commit — the calibration benchmark's seed-resolution test enforces this.
+- [`CandidateSubstitution`](exports/upt/composition/CandidateSubstitution.md) (interface) — One directional substitution into a consuming relation.
+- [`CANONICAL_CONSTANTS`](exports/upt/composition/CANONICAL_CONSTANTS.md) (const) — The universal constants a canonical `governing` list may name, under every registered spelling, with SI value AND dimension: the canonical rows of the constant registry. A governing entry is BAKED into the evaluator iff its name AND dimension match an entry here; everything else is a physical variable (a graph node). The dimension guard is load-bearing: it stops a future same-named physical variable (e.g. orbital eccentricity `e`, dimensionless) from being silently replaced by a constant of the same name.
+- [`CANONICAL_GRAPH`](exports/upt/composition/CANONICAL_GRAPH.md) (const) — The standard-physics composition graph: every canonical equation as an `established` `law` edge. The bridge-free counterpart to `CATALOG_GRAPH`.
+- [`canonicalToEdges`](exports/upt/composition/canonicalToEdges.md) (function) — Project canonical equations into composition-graph edges (defaults to the full registry). See the module docstring for the modelling decisions.
+- [`CATALOG_GRAPH`](exports/upt/composition/CATALOG_GRAPH.md) (const) — Every catalog relation as a graph edge, in catalog order.
+- [`classifyAll`](exports/upt/composition/classifyAll.md) (function) — Classify every quantity that is some edge's target, against one known set. The natural feeder for a retrodiction harness (mask a node, ask whether the graph recovers it). Sorted by target name.
+- [`classifyIdentifiability`](exports/upt/composition/classifyIdentifiability.md) (function) — Classify the structural identifiability of `targetName` given `knownNames` over `edges`. See the module docs and docs/planning/Identifiability-Classifier-Design-Note.md.
+- [`classifyProposal`](exports/upt/composition/classifyProposal.md) (function) — Classify ONE derived proposal against the canonical registry. `entailed` iff some canonical equation with a `scalarAst` has the SAME target name AND SAME governing set AND a matching `normalForm`. Otherwise `novel-consequence`. There is NO contradiction signal — a differing normalForm for the same target is NOT a contradiction (design r2: E=mc² vs E=hf).
+- [`CoefficientUnsetError`](exports/upt/composition/CoefficientUnsetError.md) (class) — The edge's coefficient has no sourced number and its group is unbound.
+- [`composeEdges`](exports/upt/composition/composeEdges.md) (function) — Compose two edges into a new edge (sequential composition through a shared quantity). See module docs for the definedness conditions.
+- [`ComposeOptions`](exports/upt/composition/ComposeOptions.md) (interface) — Options for {@link composeEdges}.
+- [`composeSymbolic`](exports/upt/composition/composeSymbolic.md) (function) — Compose two bridges SYMBOLICALLY: substitute `first`'s `symbolic` form into the junction leaf of `second`'s, validate the composed AST's dimension, and return an {@link Observable}. Both operands must carry a `symbolic` form (else throws — fall back to `composeEdges` for numeric-only composition).
+- [`ComposeSymbolicOptions`](exports/upt/composition/ComposeSymbolicOptions.md) (interface) — Options for {@link composeSymbolic}.
+- [`CompositionAliasError`](exports/upt/composition/CompositionAliasError.md) (class) — The operands share a source name without a recorded disposition. Object identity alone cannot distinguish accidental aliasing from deliberate sharing (Adam vet A-1).
+- [`CompositionCandidate`](exports/upt/composition/CompositionCandidate.md) (interface) — One successful pairwise composition found by the enumerator.
+- [`CompositionDimensionError`](exports/upt/composition/CompositionDimensionError.md) (class) — Composition failed: junction dimensions are not exactly equal.
+- [`CompositionJunctionError`](exports/upt/composition/CompositionJunctionError.md) (class) — Composition failed: no junction quantity matched.
+- [`ConsequenceAnnotatedCandidate`](exports/upt/composition/ConsequenceAnnotatedCandidate.md) (type) — A vetted candidate, plus its optional consequence signal and evidence.
+- [`ConsequenceEvidence`](exports/upt/composition/ConsequenceEvidence.md) (interface) — The evidence behind one consequence signal: the derived claim and any canonical match.
+- [`ConsequenceSignal`](exports/upt/composition/ConsequenceSignal.md) (type) — The consequence signal of a promising candidate: entailed, novel-consequence or inconclusive.
+- [`consistencyRatio`](exports/upt/composition/consistencyRatio.md) (function) — Domain-checked quotient `a(inputs) / b(inputs)` of two edges sharing source quantities. Throws {@link DomainViolationError } if either edge's validity domain rejects the inputs.
+- [`ConstantDef`](exports/upt/composition/ConstantDef.md) (interface) — A universal constant a canonical `governing` list may name: SI value + dim. Named by the public `CANONICAL_CONSTANTS`.
+- [`DerivationExplanation`](exports/upt/composition/DerivationExplanation.md) (interface) — One structural derivation of the target, with the recovered value when ground-truth values were supplied.
+- [`describeGrounding`](exports/upt/composition/describeGrounding.md) (function) — Derive the grounding ledger from a candidate's existing falsifier results. `consequence` is the optional consequence-annotation signal (from `annotateConsequences`); omit it when the consequence layer did not run.
+- [`dimensionAdjacency`](exports/upt/composition/dimensionAdjacency.md) (function) — For every distinct quantity whose `name` is absent from `referenceDims` but whose `dim` matches ≥1 reference quantity (dimensionless excluded), list the same-dimension reference candidates. Sorted by quantity name; candidates sorted. A review surface — same dimension ≠ same quantity.
+- [`DimensionAdjacency`](exports/upt/composition/DimensionAdjacency-interface-2.md) (interface) — A name-divergent quantity and the reference quantities it dimension-matches.
+- [`DiscoveryOptions`](exports/upt/composition/DiscoveryOptions.md) (interface) — Options for the discovery loop.
+- [`DispositionRequired`](exports/upt/composition/DispositionRequired.md) (interface) — A pair that is junction- and dimension-compatible but whose composed sources would collide on a quantity name without a recorded disposition. The enumerator surfaces these for human judgment instead of silently aliasing them.
+- [`EdgeConfidence`](exports/upt/composition/EdgeConfidence.md) (type) — Confidence grade — mirrors the catalog's status taxonomy. Composition demotes via {@link minConfidence }; it never promotes.
+- [`edgeToJunction`](exports/upt/composition/edgeToJunction.md) (function) — Map a `BridgeEdge` to a `VizJunction` (raw quantity names).
+- [`enumerateCompositions`](exports/upt/composition/enumerateCompositions.md) (function) — Enumerate all valid ordered pairwise compositions over `edges`.
+- [`EnumerationOptions`](exports/upt/composition/EnumerationOptions.md) (type) — Options of {@link enumerateCompositions}: the compose options plus the registered and seed id sets.
+- [`EnumerationReport`](exports/upt/composition/EnumerationReport.md) (interface) — Enumeration report.
+- [`EquationAnalysis`](exports/upt/composition/EquationAnalysis.md) (interface) — Full analysis of a user equation against a catalog name→dimension map: the `user` junction (for the graph), the dimensional verdict (RHS dimension vs the target's catalog dimension), and "did you mean?" hints (dimension-based when a single unknown's dimension can be inferred, else name-similarity).
+- [`EquationHint`](exports/upt/composition/EquationHint.md) (interface) — A "did you mean?" suggestion for an unmatched symbol.
+- [`equationLanding`](exports/upt/composition/equationLanding.md) (function) — Describe where `userJunctionId` sits in `model`: its component, the junctions it connects to, and the quantities that link it to them.
+- [`EquationLanding`](exports/upt/composition/EquationLanding-interface-2.md) (interface) — Where the injected user junction landed, computed from a built `VizModel`.
+- [`evaluateEdge`](exports/upt/composition/evaluateEdge.md) (function) — Domain-checked evaluation: throws {@link DomainViolationError} when `inputs` violate `edge.domain`, otherwise returns `edge.evaluate`. An alias is copied onto its source name first. An unset coefficient throws {@link CoefficientUnsetError} instead of a monomial times 1.
+- [`evaluateRelation`](exports/upt/composition/evaluateRelation.md) (function) — Evaluate `id` at `bindings`.
+- [`Evaluation`](exports/upt/composition/Evaluation.md) (type) — A sourced number, or an unset coefficient.
+- [`ExplainOptions`](exports/upt/composition/ExplainOptions.md) (interface) — Options for {@link explainQuantity}.
+- [`explainQuantity`](exports/upt/composition/explainQuantity.md) (function) — Explain a quantity: synthesize the identifiability verdict, the recovered value + consistency (when values are supplied), and the dimensional sufficiency of the known set into one report.
+- [`ExtraOutput`](exports/upt/composition/ExtraOutput.md) (interface) — A further number an evaluator returns beside its value (be-52's `precession_arcsec_per_century`), with the unit and meaning its record states.
+- [`ForceAxis`](exports/upt/composition/ForceAxis.md) (type) — Fundamental interaction.
+- [`forwardClosure`](exports/upt/composition/forwardClosure.md) (function) — The monotone forward closure: the least set ⊇ `knownNames` closed under "all of an edge's sources determinable ⟹ its target determinable", with identifications expanding it as directed name-equivalences.
+- [`identifiabilityByRank`](exports/upt/composition/identifiabilityByRank.md) (function) — The log-space rank: which quantities the monomial edges determine from `knownNames`, whichever direction each law is read, how many independent consistency checks the system carries, and which laws were read in reverse. Identifications stay directed, as in {@link forwardClosure}: a name they reach joins the known rows, and the system is solved again until nothing new is determined. Non-monomial edges contribute nothing here; the forward closure is their instrument.
+- [`IdentifiabilityOptions`](exports/upt/composition/IdentifiabilityOptions.md) (interface) — Options for the classifier.
+- [`IdentifiabilityResult`](exports/upt/composition/IdentifiabilityResult.md) (interface) — The result of classifying one target against one known set.
+- [`IdentifiabilityVerdict`](exports/upt/composition/IdentifiabilityVerdict.md) (type) — The four-way structural-identifiability verdict.
+- [`InformationAxis`](exports/upt/composition/InformationAxis.md) (type) — Information measure.
+- [`minConfidence`](exports/upt/composition/minConfidence.md) (function) — Confidence demotion: the min of the two grades on the ordering established > speculative > highly-speculative.
+- [`Observable`](exports/upt/composition/Observable.md) (interface) — A composed quantity carrying its SYMBOLIC form and an executable evaluator — the shared return contract Part-IX §4 said was missing.
+- [`parseUserEquation`](exports/upt/composition/parseUserEquation.md) (function) — Parse a `TARGET = EXPR` equation into its target and source quantities. A malformed equation throws.
+- [`propagateUncertainty`](exports/upt/composition/propagateUncertainty.md) (function) — Propagate independent 1σ input uncertainties through an edge.
+- [`ProposedBridge`](exports/upt/composition/ProposedBridge.md) (interface) — A machine-DERIVED candidate bridge — the MATH ONLY. The algebraic consequence of an UNADJUDICATED identification; never a status claim. Structurally distinct from `BridgeEquationEntry` (omits every physics-judgment field) and carries the literal `status: 'unadjudicated'`, which is NOT a `BridgeEquationStatus`.
+- [`Quantity`](exports/upt/composition/Quantity.md) (interface) — A node in the composition graph: a physical quantity.
+- [`QUANTITY_IDENTIFICATIONS`](exports/upt/composition/QUANTITY_IDENTIFICATIONS.md) (const) — Registered quantity identifications. Each entry is a physics judgment intended for review — see CONTRIBUTING.md.
+- [`QuantityExplanation`](exports/upt/composition/QuantityExplanation.md) (interface) — The unified explanation of one quantity.
+- [`QuantityIdentification`](exports/upt/composition/QuantityIdentification.md) (interface) — A reviewable quantity-identification judgment: the assertion that the quantity named `from` (an edge's target) IS the quantity named `to` (another edge's source), with the physics rationale on record.
+- [`rankDiscoveries`](exports/upt/composition/rankDiscoveries.md) (function) — Run the full discovery funnel: propose cross-cluster candidates, vet each against the inference suite, and rank — `promising` first, then `promising-unchecked`, then the rest, and by score within a verdict. The output is the physicist's worklist (vetted, provenance-traced), not a list of discoveries.
+- [`RankIdentifiability`](exports/upt/composition/RankIdentifiability.md) (interface) — What the log-space rank says about one known set, over the monomial edges of the graph. See the module docs: this is the second instrument beside the forward closure, and its numbers are not the closure's.
+- [`RecoveryStep`](exports/upt/composition/RecoveryStep.md) (type) — One operation that supplied a recovered value, in dependency order.
+- [`RegimeAttributes`](exports/upt/composition/RegimeAttributes.md) (interface) — Sparse regime attributes — the classification axes demoted from container dimensions to node attributes. Values + the gated flags live in the `axes.ts` registry.
+- [`regimesDiffer`](exports/upt/composition/regimesDiffer.md) (function) — Graph membership criterion. Two attribute sets "differ" iff at least one registry axis is stated on BOTH sides with different values. Axes stated on only one side are inconclusive and do not count as a difference. The axes are the registry's (`AXES`), so an axis added there is read here.
+- [`REGISTERED_COMPOSITION_IDS`](exports/upt/composition/REGISTERED_COMPOSITION_IDS.md) (const) — The registered composition ids (CT-*). CT-1b's 3-edge chain appears pairwise as its two links.
+- [`renderDotToSvg`](exports/upt/composition/renderDotToSvg.md) (function) — Render Graphviz DOT source (e.g. {@link buildVizModel }'s `toDot()`) to an SVG document string. Lazy-loads the optional `@viz-js/viz` peer.
+- [`RepresentativeValue`](exports/upt/composition/RepresentativeValue.md) (interface) — A sourced order-of-magnitude value for one quantity.
+- [`retrodict`](exports/upt/composition/retrodict.md) (function) — Sweep the graph: retrodict every over-determined node (the classifier is the feeder), plus any node with a supplied reference value. Returns the per-node results and the headline `allConsistent` gate.
+- [`RetrodictionOptions`](exports/upt/composition/RetrodictionOptions.md) (interface) — Options for the harness.
+- [`RetrodictionOutcome`](exports/upt/composition/RetrodictionOutcome.md) (type) — Outcome of retrodicting one node.
+- [`RetrodictionPrediction`](exports/upt/composition/RetrodictionPrediction.md) (interface) — One derivation's recovered value for a masked node.
+- [`RetrodictionRefusal`](exports/upt/composition/RetrodictionRefusal.md) (interface) — One refused edge in a retrodiction, with the kind of refusal.
+- [`RetrodictionReport`](exports/upt/composition/RetrodictionReport.md) (interface) — Aggregate report across the swept nodes.
+- [`RetrodictionResult`](exports/upt/composition/RetrodictionResult.md) (interface) — The result of retrodicting one node.
+- [`retrodictNode`](exports/upt/composition/retrodictNode.md) (function) — Retrodict one node: mask it (source values from the target-removed graph), recover it via each incoming edge, and score the spread.
+- [`ScaleAxis`](exports/upt/composition/ScaleAxis.md) (type) — Length/energy scale regime.
+- [`ShortBinding`](exports/upt/composition/ShortBinding.md) (interface) — A one-letter user name bound to a catalog quantity (persona finding W6).
+- [`SOURCE_ALIAS_DISPOSITIONS`](exports/upt/composition/SOURCE_ALIAS_DISPOSITIONS.md) (const) — Registered alias dispositions, keyed by composed id (`first.id>>second.id`) — judgments live in reviewable registry data, mirroring {@link QUANTITY_IDENTIFICATIONS} (vet A-6.2).
+- [`StatisticsAxis`](exports/upt/composition/StatisticsAxis.md) (type) — Quantum statistics (the 7th axis — orthogonal to the other six).
+- [`SubstitutionScenario`](exports/upt/composition/SubstitutionScenario.md) (interface) — One coherent, sourced operating point for a relation. Values are in SI.
+- [`suggestByDimension`](exports/upt/composition/suggestByDimension.md) (function) — Catalog quantity names whose dimension equals `dim`, capped at `k` — the dimension-based "did you mean?" set once an unknown symbol's dimension has been inferred. With `near` (the unknown symbol) they are ranked by the same edit-distance ranking as {@link suggestQuantities}, so `lenght` lists `length` first (persona finding N2); without it they are sorted by name.
+- [`suggestQuantities`](exports/upt/composition/suggestQuantities.md) (function) — Up to `k` catalog names most similar to `name` — the "did you mean?" set for an unmatched user symbol. Ranked by edit distance first, then containment, then length (the shared ranking of `upt map` and `upt explain`).
+- [`SvgRendererUnavailableError`](exports/upt/composition/SvgRendererUnavailableError.md) (class) — Thrown by {@link renderDotToSvg} when the optional `@viz-js/viz` peer is not installed. The message names the install command and the no-install alternative.
+- [`SymbolicCompositionError`](exports/upt/composition/SymbolicCompositionError.md) (class) — Symbolic composition is undefined (no junction / missing `symbolic` / zero-occurrence substitution / dimensional mismatch).
+- [`SymbolicEvalError`](exports/upt/composition/SymbolicEvalError.md) (class) — A scalar `ExprNode` could not be evaluated (unsupported arm / unresolved leaf / non-finite result).
+- [`SymmetryAxis`](exports/upt/composition/SymmetryAxis.md) (type) — Symmetry class.
+- [`TopologyAxis`](exports/upt/composition/TopologyAxis.md) (type) — Topological classification (invariant type).
+- [`UncertaintyOptions`](exports/upt/composition/UncertaintyOptions.md) (interface) — Optional extras for {@link propagateUncertainty}.
+- [`UncertaintyResult`](exports/upt/composition/UncertaintyResult.md) (interface) — Result of a propagation.
+- [`UserEquation`](exports/upt/composition/UserEquation.md) (interface) — A parsed user equation: the target quantity and its source quantities, as written (underscores preserved; constants/numbers/functions removed).
+- [`UserEquationError`](exports/upt/composition/UserEquationError.md) (class) — Thrown when a user equation cannot be parsed into a target + sources.
+- [`validityDomain`](exports/upt/composition/validityDomain.md) (function) — The validity domain a condition states, in the catalog's condition grammar (`v > 0 and abs(x) < 1`; `true` for none). The predicate, the description and the violations are all read from that one text. `names` lists the hyphenated quantity names the condition reads beyond the registered ones; registered constants are bound. `declared` lists the constant names the condition may take as inputs (a relation's own sources).
+- [`ValidityDomain`](exports/upt/composition/ValidityDomain-interface-2.md) (interface) — Validity domain for a bridge. The predicate receives the same keyed inputs as `evaluate` and returns whether the edge's formula applies there (e.g. weak-field, positive mass, bound orbit).
+- [`VettedCandidate`](exports/upt/composition/VettedCandidate.md) (interface) — A candidate after vetting against the inference suite.
+- [`VizCluster`](exports/upt/composition/VizCluster.md) (interface) — One connected component of the bipartite graph.
+- [`VizFilterStats`](exports/upt/composition/VizFilterStats.md) (interface) — Why junctions were left out of a filtered map.
+- [`VizJunction`](exports/upt/composition/VizJunction.md) (interface) — A normalized equation junction: n source quantities → 1 target. The render model's unit of "equation", decoupled from both `BridgeEdge` and the internal `ProposedBridge` type (the CLI converts each into this shape).
+- [`VizModel`](exports/upt/composition/VizModel.md) (interface) — The render model: normalized junctions, their connected components, and the two serializers.
+- [`VizOptions`](exports/upt/composition/VizOptions.md) (interface) — Options for {@link buildVizModel}.
+- [`VizStatus`](exports/upt/composition/VizStatus.md) (type) — Epistemic status of a junction — drives node colour/shape. Bridges carry their catalog confidence; `law` is a diagonal/established-physics edge; `proposed` is a machine-derived, unadjudicated relation (rendered quarantined).
+
+## core
+
+- [`ALPHA`](exports/upt/core/ALPHA.md) (const) — Fine-structure constant α (dimensionless). CODATA 2022.
+- [`attachRegimesToCell`](exports/upt/core/attachRegimesToCell.md) (function) — Attach regime values to a cell by its `id`. Per P5 Adam-M1 resolution, regimes ride on a sibling registry rather than as a `BridgeCell.regimes?` field — this preserves the P3 surface contract (no new `BridgeCell` fields) and avoids the `cellToBridge` adapter round-trip.
+- [`Axes`](exports/upt/core/Axes.md) (const) — The canonical `Axes` registry. Same object across all import sites; entry references stable across all reads.
+- [`AxesRegistry`](exports/upt/core/AxesRegistry.md) (interface) — Outer registry shape. Frozen at module load; per-namespace sub-objects also frozen.
+- [`AxisConvenience`](exports/upt/core/AxisConvenience.md) (type) — The shape of the per-axis `define*` helpers: a {@link RegimeSpec} with the axis already fixed, returning the registered value.
+- [`AxisMergeError`](exports/upt/core/AxisMergeError.md) (class) — Thrown by `mergeAxes` when the request is malformed: fewer than two keys, an unknown key, keys that are not a contiguous run of engine-axis positions, or a merged key/id that collides with a surviving axis.
+- [`AxisMismatchError`](exports/upt/core/AxisMismatchError.md) (class) — Thrown by `contract` when two `UniversalIndex` values share an `id` but disagree on `axis`. Per Decision #7, this is a physics error caught at the wrapper level. Impossible if both operands use the `Axes` registry; defensive against off-registry `makeIndex` consumers.
+- [`AxisName`](exports/upt/core/AxisName.md) (type) — Axis names include the physics namespaces in `Axes` and two non-enumerable integer axes, `dimension` and `topology`.
+- [`AxisOrderError`](exports/upt/core/AxisOrderError.md) (class) — Thrown by the `LabeledTensor` constructor when an explicit `axisOrder` is not a valid permutation of the label keys (wrong length, a key that is not a label, or a duplicate). Distinct from `LabeledTensorConstructionError` (which means label-count ≠ tensor-rank) so a consumer never reads a rank-mismatch field on an order error.
+- [`AxisSplitError`](exports/upt/core/AxisSplitError.md) (class) — Thrown by `splitAxis` when the request is malformed: an unknown key, fewer than two parts, a non-positive/non-integer part size, a size product that does not match the original axis size, or a part key/id that collides.
+- [`B_WIEN_SI`](exports/upt/core/B_WIEN_SI.md) (const) — Wien displacement-law constant b = λ_max·T (m·K). CODATA 2022.
+- [`BCS_GAP_RATIO`](exports/upt/core/BCS_GAP_RATIO.md) (const) — Weak-coupling BCS gap ratio 2Δ(0)/(k_B T_c) = 2π e^{−γ}.
+- [`BridgeCell`](exports/upt/core/BridgeCell.md) (interface) — Cell variant representing a bridge equation between regimes. 1:1 field-shape correspondence with `BridgeEquation` from `src/core/types.ts:126`, except `confidence` is the string vocabulary and the discriminator `kind: 'bridge'` is added.
+- [`BridgeEquation`](exports/upt/core/BridgeEquation.md) (interface) — Bridge equation connecting different regimes
+- [`C_SI`](exports/upt/core/C_SI.md) (const) — Speed of light in vacuum (m/s). Exact SI definition since 1983.
+- [`Cell`](exports/upt/core/Cell.md) (type) — The disjoint union of all `Cell` variants. Consumers narrow via `switch (cell.kind)` with an exhaustive `_exhaustive: never` arm.
+- [`CellBase`](exports/upt/core/CellBase.md) (interface) — Fields common to every `Cell` variant. Each variant extends this with a `kind` discriminator and variant-specific fields. The `equation` field carries LaTeX-formatted mathematical content (matching the existing `PhysicalLaw.equation` / `BridgeEquation. equation` convention).
+- [`CellConfidence`](exports/upt/core/CellConfidence.md) (type) — Epistemic confidence vocabulary for `Cell` variants. Matches the `'established' | 'speculative' | 'highly-speculative'` portion of `BridgeEquationStatus` from `src/bridges/index.ts:42-46`, minus `'invalid'` — cells in the tensor are by definition active; invalid catalog entries should not be added.
+- [`compose`](exports/upt/core/compose.md) (function) — Builds a UniversalTensor from arrays of law, bridge and emergence cells, adding each cell to a new tensor created with the supplied TensorConfig.
+- [`defineDimension`](exports/upt/core/defineDimension.md) (function) — Register a regime on the `'dimension'` axis.
+- [`defineForce`](exports/upt/core/defineForce.md) (function) — Register a regime on the `'force'` axis.
+- [`defineInformation`](exports/upt/core/defineInformation.md) (function) — Register a regime on the `'information'` axis.
+- [`defineRegime`](exports/upt/core/defineRegime.md) (function) — Register a regime under its `(axis, tag)` coordinate. Idempotent for identical re-registrations; throws `RegimeCollisionError` for the same `(axis, tag)` with different content.
+- [`defineScale`](exports/upt/core/defineScale.md) (function) — Register a regime on the `'scale'` axis.
+- [`defineSymmetry`](exports/upt/core/defineSymmetry.md) (function) — Register a regime on the `'symmetry'` axis.
+- [`defineTopology`](exports/upt/core/defineTopology.md) (function) — Register a regime on the `'topology'` axis.
+- [`E_SI`](exports/upt/core/E_SI.md) (const) — Elementary charge (C). Exact SI definition since 2019.
+- [`EmergenceCell`](exports/upt/core/EmergenceCell.md) (interface) — Cell variant representing an emergent phenomenon. 1:1 field-shape correspondence with `EmergentPhenomenon` from `src/core/types.ts:155`, except `confidence` is the string vocabulary and the discriminator `kind: 'emergence'` is added. Note: the old interface uses `description` for the mathematical content; `EmergenceCell` carries it as both `equation` (inherited from `CellBase`, mandatory) and `description` (kept for prose-context fidelity, optional).
+- [`EmergentPhenomenon`](exports/upt/core/EmergentPhenomenon.md) (interface) — Emergent phenomenon from higher-order correlations
+- [`FluxDiagnostic`](exports/upt/core/FluxDiagnostic.md) (interface) — A single rule-evaluation outcome surfaced to consumers via `fluxDiagnostics()` or `FluxViolationError`. Severity follows the info/warning/error tiering pinned in the design.
+- [`FluxReport`](exports/upt/core/FluxReport.md) (interface) — Aggregated report returned by `runRules()` / consumer-facing `fluxDiagnostics()`. Per-tier counts are pre-computed for cheap consumer-side branching.
+- [`FluxRuleKind`](exports/upt/core/FluxRuleKind.md) (type) — Discriminated tag for the in-tree flux rules. Adding a new rule kind forces a compile-time update to every `switch` over this union via the `_exhaustive: never` discipline.
+- [`FluxViolationError`](exports/upt/core/FluxViolationError.md) (class) — Thrown when `UniversalTensor.addCell` rejects a cell before modifying storage. Coordinate checks reject a bridge with identical endpoints, a law with empty `scales × forces` or an emergence with fewer than two indices.
+- [`Force`](exports/upt/core/Force.md) (type) — Fundamental forces
+- [`ForceAxes`](exports/upt/core/ForceAxes.md) (type) — The force namespace of {@link AxesRegistry}: one index per `Force`.
+- [`G_SI`](exports/upt/core/G_SI.md) (const) — Newtonian gravitational constant (m³ kg⁻¹ s⁻²). CODATA 2022.
+- [`getCellRegimes`](exports/upt/core/getCellRegimes.md) (function) — Get the regimes attached to a cell by its `id`. Returns `undefined` if no regimes are attached.
+- [`GM_SUN_SI`](exports/upt/core/GM_SUN_SI.md) (const) — Nominal solar gravitational parameter (GM)☉ (m³ s⁻²), IAU 2015 Resolution B3.
+- [`H_SI`](exports/upt/core/H_SI.md) (const) — Planck constant (J·s). Exact SI definition since 2019.
+- [`H0_SI`](exports/upt/core/H0_SI.md) (const) — Hubble parameter H₀ (s⁻¹).
+- [`HBAR_SI`](exports/upt/core/HBAR_SI.md) (const) — Reduced Planck constant h/(2π) (J·s). Exact, from the 2019 SI definition of h. The CODATA display `1.054571817e-34` is that quotient truncated; it is smaller by a relative `6.127e-10`. The Planck units below are MathTS's CODATA 2022 values, not recomputed here from {@link HBAR_SI}.
+- [`IdentityConflictError`](exports/upt/core/IdentityConflictError.md) (class) — Thrown by `contract` when the same `UniversalIndexId` appears in more than one non-contracted (free) position across the two operands. Same physical axis showing up free on both sides is physically meaningful (joint distribution) but the einsum machinery has no canonical way to disambiguate.
+- [`IndexNameMismatchError`](exports/upt/core/IndexNameMismatchError.md) (class) — Thrown by `contract` when both operands carry the same index `name` and those occurrences do not all share one `UniversalIndexId`.
+- [`InformationAxes`](exports/upt/core/InformationAxes.md) (type) — The information namespace of {@link AxesRegistry}: one index per `InformationMeasure`.
+- [`InformationMeasure`](exports/upt/core/InformationMeasure.md) (type) — Information-theoretic measures used to classify catalog entries that touch the information ↔ geometry bridge axis.
+- [`JOSEPHSON_CONSTANT_SI`](exports/upt/core/JOSEPHSON_CONSTANT_SI.md) (const) — Josephson constant K_J = 2e/h (Hz/V).
+- [`K_B_SI`](exports/upt/core/K_B_SI.md) (const) — Boltzmann constant (J/K). Exact SI definition since 2019.
+- [`L_P_SI`](exports/upt/core/L_P_SI.md) (const) — Planck length √(ℏG/c³) (m). CODATA 2022.
+- [`LabeledTensor`](exports/upt/core/LabeledTensor.md) (class) — Wraps an engine tensor together with its TensorEngine and a record of UniversalIndex labels, one label per tensor axis, so contractions and transpositions can follow physics-axis identity.
+- [`LabeledTensorConstructionError`](exports/upt/core/LabeledTensorConstructionError.md) (class) — Thrown by the `LabeledTensor` constructor when the labels record doesn't agree with the underlying tensor's rank (`Object.keys(labels).length !== tensor.shape.length`).
+- [`LANE_EMDEN_OMEGA3`](exports/upt/core/LANE_EMDEN_OMEGA3.md) (const) — Lane-Emden n=3 dimensionless radius used by the white-dwarf mass.
+- [`LawCell`](exports/upt/core/LawCell.md) (interface) — Cell variant representing a known physical law. 1:1 field-shape correspondence with `PhysicalLaw` from `src/core/types.ts:88`, except `confidence` is the string vocabulary (not `number`) and the discriminator `kind: 'law'` is added.
+- [`listRegimesByAxis`](exports/upt/core/listRegimesByAxis.md) (function) — Enumerate all regimes registered under a given axis. Returns a snapshot array (safe to iterate without holding a registry reference).
+- [`lookupRegime`](exports/upt/core/lookupRegime.md) (function) — Look up a registered regime by `(axis, tag)`. Returns `undefined` if not registered.
+- [`LORENZ_NUMBER_SI`](exports/upt/core/LORENZ_NUMBER_SI.md) (const) — Lorenz number L = (π²/3) (k_B/e)² (W Ω K⁻²).
+- [`M_E_SI`](exports/upt/core/M_E_SI.md) (const) — Electron mass (kg), CODATA 2022. The thermal-wavelength example at the Hawking temperature uses this mass (Adam vet A-5).
+- [`M_P_SI`](exports/upt/core/M_P_SI.md) (const) — Planck mass √(ℏc/G) (kg). CODATA 2022.
+- [`M_PROTON_SI`](exports/upt/core/M_PROTON_SI.md) (const) — Proton mass (kg). CODATA 2022. Shared by the Eddington evaluator and `upt eval` (`m_p`, `m_proton`). Not the Planck mass `M_P_SI`.
+- [`M_SUN_KG`](exports/upt/core/M_SUN_KG.md) (const) — Solar mass in kilograms. The same value as {@link M_SUN_SI}.
+- [`M_SUN_SI`](exports/upt/core/M_SUN_SI.md) (const) — Solar mass (kg). IAU 2015 nominal value rounded to the repo-conventional literal (used by the BE-42 docstring, the bridge-gradient tests, and the calibration edges).
+- [`makeIndex`](exports/upt/core/makeIndex.md) (function) — Factory: construct a fresh `UniversalIndex<Axis>` with a freshly generated UUID. Each call returns a NEW identity — two consecutive `makeIndex('scale', 'quantum')` calls produce two distinct `UniversalIndex` values. `LabeledTensor.contract` throws `IndexNameMismatchError` and names both ids (Decision #3). It does not treat that pair as an outer product.
+- [`MakeIndexOptions`](exports/upt/core/MakeIndexOptions.md) (interface) — Options accepted by `makeIndex` beyond the required `axis` + `name` arguments. All optional per the §2.2 sketch.
+- [`PhysicalConstants`](exports/upt/core/PhysicalConstants.md) (const) — Physical constants used in computations: a projection of `core/constants.ts`, the one owner of the values.
+- [`PhysicalLaw`](exports/upt/core/PhysicalLaw.md) (interface) — Known physical law representation
+- [`PhysicalScale`](exports/upt/core/PhysicalScale.md) (type) — Physical scales represented in the tensor
+- [`provenanceFor`](exports/upt/core/provenanceFor.md) (function) — Get the provenance of a specific `(axis, tag)` regime. Helper for audit-tooling that needs to know who registered what.
+- [`RankPreservationError`](exports/upt/core/RankPreservationError.md) (class) — Thrown by `reshape` when the requested shape would change the tensor rank. Use `mergeAxes` to combine axes or `splitAxis` to divide an axis.
+- [`RegimeCollisionError`](exports/upt/core/RegimeCollisionError.md) (class) — Thrown when `defineRegime` receives a spec that contradicts an already-registered (axis, tag) pair. Carries both specs for diagnosis. Per P5 Decision #4 + Eve-L1 reconciliation (idempotent re-registration with the SAME spec is allowed; collisions throw).
+- [`RegimeProvenance`](exports/upt/core/RegimeProvenance.md) (interface) — Provenance for a registered regime. Tracks WHO registered the regime (the catalog source or downstream package name) and WHEN. Per P5 Decision #4.
+- [`RegimeSpec`](exports/upt/core/RegimeSpec.md) (interface) — Spec passed to `defineRegime` to register a new regime value under a given axis. The `provenance.registeredAt` field is filled by `defineRegime` (so callers don't have to thread the timestamp themselves).
+- [`RegimeValueBase`](exports/upt/core/RegimeValueBase.md) (interface) — The base shape every registered regime carries. Implementation detail: callers always interact via the per-axis convenience APIs (`defineScale`, `defineForce`, …) which narrow `axis` to a literal at the type level.
+- [`ScaleAxes`](exports/upt/core/ScaleAxes.md) (type) — The scale namespace of {@link AxesRegistry}: one index per `PhysicalScale`.
+- [`Symmetry`](exports/upt/core/Symmetry.md) (type) — Symmetry types.
+- [`SymmetryAxes`](exports/upt/core/SymmetryAxes.md) (type) — The symmetry namespace of {@link AxesRegistry}: one index per `Symmetry`.
+- [`T_P_SI`](exports/upt/core/T_P_SI.md) (const) — Planck time √(ℏG/c⁵) (s). CODATA 2022.
+- [`TensorConfig`](exports/upt/core/TensorConfig.md) (interface) — Tensor configuration for initialization
+- [`TensorIndices`](exports/upt/core/TensorIndices.md) (interface) — Tensor indices for addressing specific components
+- [`THOMSON_CROSS_SECTION_SI`](exports/upt/core/THOMSON_CROSS_SECTION_SI.md) (const) — Thomson cross section (m²).
+- [`UniversalIndex`](exports/upt/core/UniversalIndex.md) (interface) — A single physics-axis identity. `id` is the matching predicate for `LabeledTensor.contract` (Decision #3): two `UniversalIndex` values contract iff their `id`s are equal as branded UUIDs.
+- [`UniversalIndexId`](exports/upt/core/UniversalIndexId.md) (type) — Branded UUID type for `UniversalIndex.id`. Carries a nominal-type brand so that consumers can't accidentally pass a plain string where an index id is expected. Created via `makeIndex()`.
+- [`UniversalTensor`](exports/upt/core/UniversalTensor.md) (class) — The rank-6 universal physics tensor, a sparse store of physical-law, bridge-equation and emergent-phenomenon entries indexed by regime coordinates such as scale, force and symmetry.
+- [`VON_KLITZING_SI`](exports/upt/core/VON_KLITZING_SI.md) (const) — von Klitzing constant R_K = h/e² (ohm).
+
+## diff
+
+- [`astDifferentiableBridgeIds`](exports/upt/diff/astDifferentiableBridgeIds.md) (function) — The catalog bridge ids whose encoded RHS lies entirely in the differentiable scalar grammar. `bridgeGradientASTById` differentiates each of them exactly with respect to any variable that is not in an exponent; a variable in an exponent is refused (`checkExponents`). Bridges encoded with tensor, integral or curvature nodes (or whose physics is hidden behind a typed-stub symbol) are excluded from EXACT differentiation (a stub still differentiates w.r.t. the stub symbol, but not the physics inside it). Returned sorted ascending.
+- [`ASTGradientResult`](exports/upt/diff/ASTGradientResult.md) (interface) — Result of {@link bridgeGradientAST}: the bridge's scalar `value` at the supplied point and the exact `gradient` d(value)/d(varName).
+- [`BridgeDiffSpec`](exports/upt/diff/BridgeDiffSpec.md) (interface) — Specification of a differentiable bridge: which parameters can vary, in what order the gradient reports them, the fixed inputs, and the bridge's scalar evaluator.
+- [`bridgeGradientAST`](exports/upt/diff/bridgeGradientAST.md) (function) — Differentiate a scalar bridge RHS AST with respect to one symbol through MathTS `compileScalarGradient`. Every symbol other than `varName` is resolved to a constant (caller `bindings`, then {@link NAMED_CONSTANTS}, then numeric literal); the `bindings` must contain `varName` (its value sets the point of evaluation).
+- [`bridgeGradientASTById`](exports/upt/diff/bridgeGradientASTById.md) (function) — Convenience wrapper around {@link bridgeGradientAST} that looks the RHS AST up by catalog bridge id. `bridgeId` accepts a number, `'42'`, or `'BE-42'`.
+- [`bridgeGradientNumerical`](exports/upt/diff/bridgeGradientNumerical.md) (function) — Gradient of a bridge evaluator by **central finite differences** — the way to differentiate the catalog's plain-JS closed forms without rewriting them. Needs no engine and is synchronous.
+- [`BridgeNumericalGradientResult`](exports/upt/diff/BridgeNumericalGradientResult.md) (interface) — Result of {@link bridgeGradientNumerical}: the bridge's scalar `value` at the supplied point, plus the `gradient` of partial derivatives keyed by `paramName` (insertion follows `spec.paramNames` order).
+- [`DECOHERENCE_RATE_DIFF`](exports/upt/diff/DECOHERENCE_RATE_DIFF.md) (const) — Decoherence rate. Differentiable in the rate and the two couplings.
+- [`DecoherenceInput`](exports/upt/diff/DecoherenceInput.md) (interface) — Inputs of {@link DECOHERENCE_RATE_DIFF}: the rate and the two couplings.
+- [`DIFFERENTIABLE_RELATIONS`](exports/upt/diff/DIFFERENTIABLE_RELATIONS.md) (const) — Catalog relations this module differentiates.
+- [`HAWKING_TEMPERATURE_DIFF`](exports/upt/diff/HAWKING_TEMPERATURE_DIFF.md) (const) — Hawking temperature. Differentiable in mass.
+- [`HawkingInput`](exports/upt/diff/HawkingInput.md) (interface) — Inputs of {@link HAWKING_TEMPERATURE_DIFF}: the mass.
+- [`PERIHELION_ADVANCE_DIFF`](exports/upt/diff/PERIHELION_ADVANCE_DIFF.md) (const) — Perihelion advance in radians per orbit.
+- [`PerihelionInput`](exports/upt/diff/PerihelionInput.md) (interface) — Inputs of {@link PERIHELION_ADVANCE_DIFF}: mass, semi-major axis, eccentricity, optional period.
+- [`SHAPIRO_DELAY_DIFF`](exports/upt/diff/SHAPIRO_DELAY_DIFF.md) (const) — Shapiro delay. Differentiable in mass and the two radii.
+- [`ShapiroInput`](exports/upt/diff/ShapiroInput.md) (interface) — Inputs of {@link SHAPIRO_DELAY_DIFF}: the mass and the two radii.
+
+## dimensional
+
+- [`ACCELERATION`](exports/upt/dimensional/ACCELERATION.md) (const) — Acceleration, metre per second squared.
+- [`ACTION`](exports/upt/dimensional/ACTION.md) (const) — Action, joule second (the dimension of hbar).
+- [`add`](exports/upt/dimensional/add.md) (function) — Dimensional sum: requires equal dimensions, else throws `DimensionMismatchError`.
+- [`AffineTemperature`](exports/upt/dimensional/AffineTemperature.md) (type) — An affine temperature scale: a lone `degC` or `degF`.
+- [`AmbiguousUnitError`](exports/upt/dimensional/AmbiguousUnitError.md) (class) — A unit expression has more than one reading. The readings have different dimensions. The error keeps the readings in codepoint order. As a result, the message does not change when a producer lists the readings in a different order.
+- [`AREA`](exports/upt/dimensional/AREA.md) (const) — Area, square metre.
+- [`ArrowOfTime`](exports/upt/dimensional/ArrowOfTime.md) (type) — Arrow-of-time tag for an electromagnetic gauge potential.
+- [`BetaFunctionNode`](exports/upt/dimensional/BetaFunctionNode.md) (interface) — AST node for a single β-function in a multi-coupling RG flow.
+- [`BetaFunctionValidationResult`](exports/upt/dimensional/BetaFunctionValidationResult.md) (interface) — Result of validating a `BetaFunctionNode`.
+- [`BianchiResidualNode`](exports/upt/dimensional/BianchiResidualNode.md) (type) — AST node for the cyclic second-Bianchi-identity residual, built by `bianchiResidual`.
+- [`buckinghamPi`](exports/upt/dimensional/buckinghamPi.md) (function) — Enumerate the Buckingham-π groups of a dimensional variable set. Returns the rank, the count n − r, and a null-space basis of dimensionless groups. FORM only — no constants (see module docs).
+- [`BuckinghamResult`](exports/upt/dimensional/BuckinghamResult.md) (interface) — Result of {@link buckinghamPi}.
+- [`BuckinghamVerdict`](exports/upt/dimensional/BuckinghamVerdict.md) (type) — The dimensional closure of a variable set.
+- [`CHARGE`](exports/upt/dimensional/CHARGE.md) (const) — Electric charge, coulomb (ampere second).
+- [`christoffel`](exports/upt/dimensional/christoffel.md) (function) — Christoffel symbol Γ^λ_μν = (1/2) g^λρ (∂_μ g_ρν + ∂_ν g_ρμ − ∂_ρ g_μν).
+- [`ConservedChargeNode`](exports/upt/dimensional/ConservedChargeNode.md) (interface) — A conserved charge: a Killing vector contracted with a momentum.
+- [`ConvertedValue`](exports/upt/dimensional/ConvertedValue.md) (interface) — A value converted into a declared unit.
+- [`convertValue`](exports/upt/dimensional/convertValue.md) (function) — Convert `raw` (`<number>[unit]`) into `target` (a unit expression). A bare number is taken to be in `target` already. The dimensions must agree.
+- [`CosmologicalConstantNode`](exports/upt/dimensional/CosmologicalConstantNode.md) (interface) — The cosmological constant Λ, with its dimension and optional numeric value.
+- [`CovariantDerivativeNode`](exports/upt/dimensional/CovariantDerivativeNode.md) (interface) — AST node for the covariant derivative ∇_μ of a tensor expression.
+- [`CovariantIndex`](exports/upt/dimensional/CovariantIndex.md) (interface) — A strictly-lower tensor index.
+- [`CurvatureCompositeNode`](exports/upt/dimensional/CurvatureCompositeNode.md) (type) — Generic factory type for all curvature-composite AST nodes.
+- [`CurvatureKind`](exports/upt/dimensional/CurvatureKind.md) (type) — Discriminants for curvature-composite AST nodes.
+- [`Dimension`](exports/upt/dimensional/Dimension.md) (interface) — SI dimensional types.
+- [`DimensionalDeterminationResult`](exports/upt/dimensional/DimensionalDeterminationResult.md) (interface) — Result of {@link dimensionallyDetermines}.
+- [`dimensionallyDetermines`](exports/upt/dimensional/dimensionallyDetermines.md) (function) — Does the governing set fix the target UP TO A DIMENSIONLESS CONSTANT?
+- [`DimensionalVariable`](exports/upt/dimensional/DimensionalVariable.md) (interface) — A named physical quantity with a dimension — the enumerator's input. Structurally satisfied by a composition `Quantity`.
+- [`DIMENSIONLESS`](exports/upt/dimensional/DIMENSIONLESS.md) (const) — Every base exponent zero: the dimension of a pure number or a dimensionless group.
+- [`DimensionMismatchError`](exports/upt/dimensional/DimensionMismatchError.md) (class) — Thrown by add/sub and equation-level checks when dimensions disagree.
+- [`divide`](exports/upt/dimensional/divide.md) (function) — Quotient of two dimensions: exponents subtract per base.
+- [`DuplicateCoordinateWarning`](exports/upt/dimensional/DuplicateCoordinateWarning.md) (class) — Emitted (not thrown) via `process.emitWarning` when a covariant-derivative's `wrt` coordinate label collides with an existing free index of the operand and the env var `UPT_ALLOW_COORD_SHADOW=1` has opted in to downgraded handling. By default the collision throws `MetricSignatureError` (soundness over friendliness — silent wrong results are the worst failure mode).
+- [`einstein`](exports/upt/dimensional/einstein.md) (function) — Build the Einstein tensor G_μν = R_μν − ½ R g_μν as a composite ExprNode.
+- [`EinsteinFieldEquationNode`](exports/upt/dimensional/EinsteinFieldEquationNode.md) (interface) — AST node for the Einstein field equation G_μν + Λ g_μν = (8πG/c⁴) T_μν.
+- [`EinsteinFieldEquationValidationResult`](exports/upt/dimensional/EinsteinFieldEquationValidationResult.md) (interface) — Result of validating an EinsteinFieldEquationNode.
+- [`EinsteinTensorNode`](exports/upt/dimensional/EinsteinTensorNode.md) (type) — AST node for the Einstein tensor G_μν, built by `einstein`.
+- [`ENERGY`](exports/upt/dimensional/ENERGY.md) (const) — Energy, joule (kilogram square metre per second squared).
+- [`ENTROPY`](exports/upt/dimensional/ENTROPY.md) (const) — Entropy, joule per kelvin.
+- [`equals`](exports/upt/dimensional/equals.md) (function) — True iff two dimensions have equal exponents on every base, within `EXPONENT_TOL` so floating-point round-off in fractional exponents does not read as unequal.
+- [`ExprNode`](exports/upt/dimensional/ExprNode.md) (type) — Any node of a dimensional expression: scalar, calculus, tensor, curvature or field-equation.
+- [`FORCE`](exports/upt/dimensional/FORCE.md) (const) — Force, newton (kilogram metre per second squared).
+- [`format`](exports/upt/dimensional/format.md) (function) — Format a `Dimension` for human display.
+- [`FREQUENCY`](exports/upt/dimensional/FREQUENCY.md) (const) — Frequency, per second (hertz).
+- [`FriedmannEquationNode`](exports/upt/dimensional/FriedmannEquationNode.md) (interface) — AST node for the modified Friedmann equation
+- [`FriedmannEquationValidationResult`](exports/upt/dimensional/FriedmannEquationValidationResult.md) (interface) — Result of validating a `FriedmannEquationNode`. Mirrors `KleinGordonEquationValidationResult` shape.
+- [`FriedmannVariant`](exports/upt/dimensional/FriedmannVariant.md) (type) — Tag for the cosmological regime a `FriedmannEquationNode` represents. Each variant identifies a structural pattern of deviation from canonical FRW; consumers pattern-match on this discriminator to select regime-specific downstream logic.
+- [`GaugeFieldNode`](exports/upt/dimensional/GaugeFieldNode.md) (interface) — AST node for an electromagnetic gauge potential A_μ with an explicit arrow-of-time tag.
+- [`inferDimensionForBridge`](exports/upt/dimensional/inferDimensionForBridge.md) (function) — Infer the SI dimension of a bridge expression and cross-check it against the catalog record when that record declares one.
+- [`inferUnknownDimension`](exports/upt/dimensional/inferUnknownDimension.md) (function) — Infer the dimension of `unknown` in `expr` such that `expr` has dimension `targetDim`, or `null` when it is not uniquely determined.
+- [`KillingVectorNode`](exports/upt/dimensional/KillingVectorNode.md) (interface) — A Killing vector field, with its vector and the metric it preserves.
+- [`KleinGordonEquationNode`](exports/upt/dimensional/KleinGordonEquationNode.md) (interface) — AST node for `(□ + m²) φ = J`.
+- [`KleinGordonEquationValidationResult`](exports/upt/dimensional/KleinGordonEquationValidationResult.md) (interface) — Result of validating a `KleinGordonEquationNode`. Mirrors `EinsteinFieldEquationValidationResult` shape.
+- [`KretschmannScalarNode`](exports/upt/dimensional/KretschmannScalarNode.md) (type) — AST node for the Kretschmann scalar K = R_{ρσμν} R^{ρσμν}.
+- [`KretschmannScalarValidationResult`](exports/upt/dimensional/KretschmannScalarValidationResult.md) (interface) — Result of validating a KretschmannScalarNode.
+- [`KroneckerDeltaNode`](exports/upt/dimensional/KroneckerDeltaNode.md) (interface) — The Kronecker delta, with its tensor indices and dimension.
+- [`LENGTH`](exports/upt/dimensional/LENGTH.md) (const) — Length, metre (L to the first power, every other exponent zero).
+- [`MASS`](exports/upt/dimensional/MASS.md) (const) — Mass, kilogram.
+- [`MetricTensorNode`](exports/upt/dimensional/MetricTensorNode.md) (interface) — A metric tensor, with its name, indices, signature and dimension.
+- [`multiply`](exports/upt/dimensional/multiply.md) (function) — Product of two dimensions: exponents add per base.
+- [`ParsedUnit`](exports/upt/dimensional/ParsedUnit.md) (interface) — A unit, as a scale to SI base units and a dimension.
+- [`parseUnit`](exports/upt/dimensional/parseUnit.md) (function) — Parse a unit expression; the empty string is dimensionless.
+- [`PiGroup`](exports/upt/dimensional/PiGroup.md) (interface) — A dimensionless power-product of the input variables (integer exponents; the conventional form). No value — π-groups carry FORM, not magnitude.
+- [`power`](exports/upt/dimensional/power.md) (function) — Raise a dimension to a (possibly fractional) power: exponents scale by `n`.
+- [`POWER`](exports/upt/dimensional/POWER-const-2.md) (const) — Power, watt (joule per second).
+- [`RationalizationError`](exports/upt/dimensional/RationalizationError.md) (class) — Rationalization failed: a dimension exponent is not a small rational.
+- [`resolveQuantityName`](exports/upt/dimensional/resolveQuantityName.md) (function) — The catalog or parameter name `name` means.
+- [`rgCoupling`](exports/upt/dimensional/rgCoupling.md) (function) — Construct an `RGCouplingNode` with the dimensionless invariant pre-applied. Convenience helper — callers may also build the node literal directly.
+- [`RGCouplingNode`](exports/upt/dimensional/RGCouplingNode.md) (interface) — AST node for a single dimensionless RG coupling (e.g. `g`, `λ`).
+- [`ricci`](exports/upt/dimensional/ricci.md) (function) — Build the Ricci tensor R_μν = R^λ_{μλν} as a composite ExprNode.
+- [`RicciTensorNode`](exports/upt/dimensional/RicciTensorNode.md) (type) — AST node for the Ricci tensor R_μν, built by `ricci`.
+- [`RiemannTensorNode`](exports/upt/dimensional/RiemannTensorNode.md) (type) — The Riemann curvature tensor, with one upper and three lower indices.
+- [`Role`](exports/upt/dimensional/Role.md) (type) — The semantic class of a tensor symbol: coordinate, field or constant.
+- [`ScalarFieldNode`](exports/upt/dimensional/ScalarFieldNode.md) (interface) — Scalar field node — a typed wrapper around a rank-0 (scalar) AST value with explicit dimension + symmetry markers. Minimal so the Klein-Gordon predicate validator can check shape without recursing into the field's internal AST.
+- [`StressEnergyTensorNode`](exports/upt/dimensional/StressEnergyTensorNode.md) (interface) — The symmetric stress-energy tensor T, with its indices and component dimension.
+- [`substituteSymbolDim`](exports/upt/dimensional/substituteSymbolDim.md) (function) — Rebuild `node`, replacing the dimension of every `symbol` named `name` with `dim`. Walks the scalar arms (`symbol`/`op`/`transcendental`/`abs`); other arms are returned unchanged (they do not occur in parsed scalar expressions).
+- [`subtract`](exports/upt/dimensional/subtract.md) (function) — Dimensional difference: requires equal dimensions, else throws `DimensionMismatchError`.
+- [`TEMPERATURE`](exports/upt/dimensional/TEMPERATURE.md) (const) — Thermodynamic temperature, kelvin.
+- [`TemperatureReading`](exports/upt/dimensional/TemperatureReading.md) (type) — How a temperature value is read: as a point on the scale, or as a difference.
+- [`TensorIndex`](exports/upt/dimensional/TensorIndex.md) (interface) — One index of a tensor: its label and whether it is upper or lower.
+- [`TensorPartialDerivativeNode`](exports/upt/dimensional/TensorPartialDerivativeNode.md) (interface) — The partial derivative of an expression, taken on a covariant index.
+- [`TensorProductNode`](exports/upt/dimensional/TensorProductNode.md) (interface) — An Einstein-summation product of tensor and scalar operands.
+- [`TensorSymbolNode`](exports/upt/dimensional/TensorSymbolNode.md) (interface) — A named tensor, with its indices, dimension and optional role.
+- [`TensorTraceNode`](exports/upt/dimensional/TensorTraceNode.md) (interface) — AST node for the trace operation `T = g^μν T_μν`.
+- [`TensorTraceOptions`](exports/upt/dimensional/TensorTraceOptions.md) (interface) — Options for `validateTensorTrace`.
+- [`TensorTraceValidationResult`](exports/upt/dimensional/TensorTraceValidationResult.md) (interface) — Result of validating a `TensorTraceNode`. The trace collapses all free indices — the result is a scalar.
+- [`TIME`](exports/upt/dimensional/TIME.md) (const) — Time, second.
+- [`TimeSymmetryPredicateNode`](exports/upt/dimensional/TimeSymmetryPredicateNode.md) (interface) — AST predicate node for the Wheeler-Feynman time-symmetry condition.
+- [`TimeSymmetryPredicateValidationResult`](exports/upt/dimensional/TimeSymmetryPredicateValidationResult.md) (interface) — Result of validating a `TimeSymmetryPredicateNode`.
+- [`TracableTensorNode`](exports/upt/dimensional/TracableTensorNode.md) (interface) — Minimal interface for rank-2 tensors that can be traced via `TensorTraceNode`. Any rank-2 lower-lower node satisfies this: `TensorSymbolNode` (with `.dim` aliased to `componentDim` by callers), `StressEnergyTensorNode`, or custom rank-2 nodes.
+- [`TranscendentalFn`](exports/upt/dimensional/TranscendentalFn.md) (type) — Elementwise transcendental functions usable in a `transcendental` node. All take a DIMENSIONLESS argument and return a DIMENSIONLESS result. (`sqrt`/`cbrt` are excluded — they produce fractional dimensions.)
+- [`UnitError`](exports/upt/dimensional/UnitError.md) (class) — The base of every error the unit readers throw: `parseUnit` for text that is not a unit expression (for example a number with a unit), `convertValue` for text that is not a number with a unit, for an affine target, and for a dimension mismatch. The subclasses name an unknown, refused or ambiguous unit.
+- [`UnitMode`](exports/upt/dimensional/UnitMode.md) (type) — Which constants may be set to 1.
+- [`UnitRefusedError`](exports/upt/dimensional/UnitRefusedError.md) (class) — A unit the reader recognizes and refuses: a logarithmic or ratio unit, an ambiguous name such as `ton`, or an invalid temperature spelling.
+- [`UnknownUnitError`](exports/upt/dimensional/UnknownUnitError.md) (class) — A symbol no table row and no prefix spells.
+- [`UpperIndex`](exports/upt/dimensional/UpperIndex.md) (interface) — A strictly-upper tensor index.
+- [`UPTError`](exports/upt/dimensional/UPTError.md) (class) — Base class for all UPT-source errors.
+- [`validate`](exports/upt/dimensional/validate.md) (function) — Validate a single scalar/tensor `ExprNode`: infer its dimension and collect any consistency violations. `ok` is true iff a dimension was inferred and no error-severity violations were raised. The hot path for the whole suite.
+- [`validateBetaFunction`](exports/upt/dimensional/validateBetaFunction.md) (function) — Validate a `BetaFunctionNode`.
+- [`validateEinsteinFieldEquation`](exports/upt/dimensional/validateEinsteinFieldEquation.md) (function) — Validate an `einstein-equation` node.
+- [`validateEquation`](exports/upt/dimensional/validateEquation.md) (function) — Validate an equation `lhs = rhs`: both sides must infer a dimension, the two dimensions must match, and free-index valence must agree (so a tensor = scalar is caught even when units match). Returns the combined `ValidationResult`.
+- [`validateFriedmannEquation`](exports/upt/dimensional/validateFriedmannEquation.md) (function) — Validate a `friedmann-equation` node.
+- [`validateGaugeField`](exports/upt/dimensional/validateGaugeField.md) (function) — Validate a `GaugeFieldNode`.
+- [`validateInverseMetricPair`](exports/upt/dimensional/validateInverseMetricPair.md) (function) — Opt-in symbolic InverseMetricInconsistencyWarning check. Given a lower/upper metric pair, returns a deduplicated (at most one) warning- severity Violation set. Call separately from validate() when both metrics are available.
+- [`validateKleinGordonEquation`](exports/upt/dimensional/validateKleinGordonEquation.md) (function) — Validate a `klein-gordon-equation` node.
+- [`validateKretschmannScalar`](exports/upt/dimensional/validateKretschmannScalar.md) (function) — Validate a `kretschmann-scalar` node.
+- [`validateRGCoupling`](exports/upt/dimensional/validateRGCoupling.md) (function) — Validate an `RGCouplingNode`.
+- [`validateTensorTrace`](exports/upt/dimensional/validateTensorTrace.md) (function) — Validate a `tensor-trace` node.
+- [`validateTimeSymmetryPredicate`](exports/upt/dimensional/validateTimeSymmetryPredicate.md) (function) — Validate a `TimeSymmetryPredicateNode`.
+- [`ValidationResult`](exports/upt/dimensional/ValidationResult.md) (interface) — The result of validating one expression: its verdict, dimension, free indices and violations.
+- [`Variance`](exports/upt/dimensional/Variance.md) (type) — The position of a tensor index: upper (contravariant) or lower (covariant).
+- [`VELOCITY`](exports/upt/dimensional/VELOCITY.md) (const) — Velocity, metre per second.
+- [`Violation`](exports/upt/dimensional/Violation.md) (interface) — One dimensional violation that validation found in an expression.
+- [`WeylTensorNode`](exports/upt/dimensional/WeylTensorNode.md) (type) — The Weyl curvature tensor, the trace-free part of the Riemann tensor.
+
+## numerical
+
+- [`bianchiResidual`](exports/upt/numerical/bianchiResidual.md) (function) — Build the second-Bianchi-identity residual `B_{λμνρσ}` as a composite object with both an AST representation and evaluator closures.
+- [`checkKillingEquation`](exports/upt/numerical/checkKillingEquation.md) (function) — Check the Killing equation ∇_μ ξ_ν + ∇_ν ξ_μ = 0 at `x` against a tolerance.
+- [`ChristoffelAccess`](exports/upt/numerical/ChristoffelAccess.md) (type) — Layout-agnostic Christoffel accessor.
+- [`ChristoffelAtFn`](exports/upt/numerical/ChristoffelAtFn.md) (type) — A Christoffel producer: the {@link ChristoffelAccess} at a 4-position.
+- [`computeKretschmann`](exports/upt/numerical/computeKretschmann.md) (function) — Kretschmann invariant K = R_{ρσμν} R^{ρσμν}.
+- [`CovariantEikonalInputs`](exports/upt/numerical/CovariantEikonalInputs.md) (interface) — Input parameters for the covariant-eikonal method, used by catalog relation be-37.
+- [`CovariantEikonalResult`](exports/upt/numerical/CovariantEikonalResult.md) (interface) — Result of `evaluateCovariantEikonalNumerical`.
+- [`EinsteinEquationResidualInput`](exports/upt/numerical/EinsteinEquationResidualInput.md) (interface) — Input bag for `evaluateEinsteinEquationResidual`.
+- [`EinsumContraction`](exports/upt/numerical/EinsumContraction.md) (interface) — One contracted index: the two (operand, axis) coordinates that the Einstein summation pairs and sums over. Named by the public {@link EinsumSpec}, so it is public too.
+- [`EinsumFreeAxis`](exports/upt/numerical/EinsumFreeAxis.md) (interface) — One surviving (free) index in the einsum output, in output-axis order: the operand and the axis of that operand it comes from. Exported because the public {@link EinsumSpec} names it (the surface is closed under type references).
+- [`EinsumSpec`](exports/upt/numerical/EinsumSpec.md) (interface) — The engine-agnostic einsum plan produced by lowering.ts.
+- [`EngineCapabilityError`](exports/upt/numerical/EngineCapabilityError.md) (class) — Thrown when a TensorEngine method required for an operation is not implemented by the active engine. Call `hasAutogradSupport(engine)` before invoking AD methods to avoid this error.
+- [`EngineTensor`](exports/upt/numerical/EngineTensor.md) (interface) — Opaque rank-N tensor handle. Each engine backs it with its own storage (Float64Array, a MathTS Tensor, a future WASM offset); consumers see only the shape.
+- [`evaluateConservedCharge`](exports/upt/numerical/evaluateConservedCharge.md) (function) — Evaluate the conserved charge Q = ξ^μ p_μ at point x along a geodesic.
+- [`evaluateCovariantEikonalNumerical`](exports/upt/numerical/evaluateCovariantEikonalNumerical.md) (function) — Covariant-eikonal method, used by catalog relation be-37.
+- [`evaluateEinsteinEquationResidual`](exports/upt/numerical/evaluateEinsteinEquationResidual.md) (function) — Evaluate the Einstein-equation scale-normalized residual at the given point.
+- [`evaluateKGDispersionResidual`](exports/upt/numerical/evaluateKGDispersionResidual.md) (function) — Evaluate the dimensionless free-field Klein-Gordon dispersion residual
+- [`evaluateMetricInverse`](exports/upt/numerical/evaluateMetricInverse.md) (function) — Compute ‖g⁻¹g − I‖_∞ and, if it exceeds tolerance, return a warning.
+- [`evaluateNumerical`](exports/upt/numerical/evaluateNumerical.md) (function) — Evaluate a validated AST to plain JS.
+- [`evaluateNumericalRaw`](exports/upt/numerical/evaluateNumericalRaw.md) (function) — Evaluate to a live EngineTensor for chaining workloads.
+- [`EvaluateOptions`](exports/upt/numerical/EvaluateOptions.md) (interface) — Per-call options for the `evaluateNumerical*` entry points.
+- [`findPerihelion`](exports/upt/numerical/findPerihelion.md) (function) — Find the perihelion (inner radial turning point) on a snapshot stream.
+- [`FindPerihelionOptions`](exports/upt/numerical/FindPerihelionOptions.md) (interface) — Options for {@link findPerihelion}.
+- [`FormulaDimensionError`](exports/upt/numerical/FormulaDimensionError.md) (class) — A formula cannot be dimensionally analyzed (undeclared symbol, variable exponent, transcendental of a dimensional argument, unsupported node).
+- [`ForwardGradResult`](exports/upt/numerical/ForwardGradResult.md) (interface) — Result of a forward-mode automatic differentiation pass. `value` is f(x); `jacobian` is the Jacobian of f at x (Jvp with tangent 1).
+- [`fromGeometrized`](exports/upt/numerical/fromGeometrized.md) (function) — Geometrized (G = c = 1) → SI.
+- [`GeodesicIntegratorInputs`](exports/upt/numerical/GeodesicIntegratorInputs.md) (interface) — Input bundle for `integrateGeodesic`.
+- [`GeodesicIntegratorResult`](exports/upt/numerical/GeodesicIntegratorResult.md) (interface) — Result of `integrateGeodesic`.
+- [`geometrizedFactor`](exports/upt/numerical/geometrizedFactor.md) (function) — The single SI→geometrized conversion factor for `dim`: `G^M · c^(T − 2M)` (only the mass and time exponents enter). Shared by `toGeometrized` / `fromGeometrized` so the round-trip is a clean inverse. A nonzero I/Θ/N/J exponent throws `NonGeometrizableDimensionError` BEFORE any factor is computed.
+- [`getActiveEngine`](exports/upt/numerical/getActiveEngine.md) (function) — The TensorEngine used by the `evaluateNumerical*` entry points when no per-call `EvaluateOptions.engine` is supplied. Always a `MathTSEngine` unless {@link setActiveEngine} replaced it.
+- [`GL4Options`](exports/upt/numerical/GL4Options.md) (interface) — Options for `integrateGeodesicGL4`.
+- [`GL4Snapshot`](exports/upt/numerical/GL4Snapshot.md) (interface) — Per-step snapshot recorded by the integrator. `v` (the contravariant 4-velocity v^μ = g^{μν} p_ν) is declared optional and is never emitted: no option asks for it, and nothing in `src/` reads it. It stays so a caller's own snapshot type can carry one.
+- [`GL4State`](exports/upt/numerical/GL4State.md) (interface) — Canonical (x, p) phase-space state for the geodesic flow on T*M.
+- [`GridField`](exports/upt/numerical/GridField.md) (interface) — A sampled field on a regular grid — part of the public `NumericalInputs` contract (`NumericalInputs.grids`), consumed by the 'grid' numericalForm finite-difference path. Defined here in the leaf types module (it only needs `NestedArray`); re-exported from `./grid-field.js` for backward compatibility, which keeps this module a dependency leaf (no `types ↔ grid-field` cycle).
+- [`hasAutogradSupport`](exports/upt/numerical/hasAutogradSupport.md) (function) — Returns `true` iff the engine implements both `forwardGrad` and `reverseGrad`. Use this before invoking AD methods so callers get a clear capability signal rather than a runtime TypeError.
+- [`integrateGeodesic`](exports/upt/numerical/integrateGeodesic.md) (function) — Numerically integrate the geodesic equation for a timelike (or null) worldline in an arbitrary curved spacetime using a fixed-step classical fourth-order Runge-Kutta scheme.
+- [`integrateGeodesicGL4`](exports/upt/numerical/integrateGeodesicGL4.md) (function) — GL4 symplectic integrator on the canonical (x, p) geodesic Hamiltonian.
+- [`KGDispersionResidualInput`](exports/upt/numerical/KGDispersionResidualInput.md) (interface) — Input bag for {@link evaluateKGDispersionResidual}.
+- [`KGPlaneWaveVerifyInput`](exports/upt/numerical/KGPlaneWaveVerifyInput.md) (interface) — Input bag for {@link verifyKleinGordonPlaneWave}.
+- [`KGPlaneWaveVerifyResult`](exports/upt/numerical/KGPlaneWaveVerifyResult.md) (interface) — Result of {@link verifyKleinGordonPlaneWave}.
+- [`KillingEquationCheck`](exports/upt/numerical/KillingEquationCheck.md) (interface) — Result of {@link checkKillingEquation}.
+- [`KillingEquationOptions`](exports/upt/numerical/KillingEquationOptions.md) (interface) — Options for {@link verifyKillingEquation}.
+- [`KillingFn`](exports/upt/numerical/KillingFn.md) (type) — A Killing-field factory: returns the field ξ^μ(x) as a function of the 4-position.
+- [`KillingMetricFn`](exports/upt/numerical/KillingMetricFn.md) (type) — A covariant metric closure for the Killing checks: `g(x)[μ][ν] = g_{μν}(x)`, nested.
+- [`MetricClosure`](exports/upt/numerical/MetricClosure.md) (type) — Coordinate-dependent metric closure: maps a coordinate 4-vector to a 4×4 covariant or contravariant metric matrix.
+- [`NestedArray`](exports/upt/numerical/NestedArray.md) (type) — A scalar, arbitrarily nested arrays of scalars, or a flat `Float64Array` of components in row-major order.
+- [`NonGeometrizableDimensionError`](exports/upt/numerical/NonGeometrizableDimensionError.md) (class) — A dimension carries a non-c/G base (I/Θ/N/J ≠ 0) and cannot be geometrized by c and G alone (k_B / ε₀ extensions are out of scope for this increment).
+- [`NumericalBackendError`](exports/upt/numerical/NumericalBackendError.md) (class) — Error type thrown by the numerical-contraction backend. Subclass of `UPTError` so consumers can discriminate UPT-source errors with `instanceof`.
+- [`NumericalInputs`](exports/upt/numerical/NumericalInputs.md) (interface) — Concrete inputs for a numerical evaluation. See v0.3.5-Design.md §5.
+- [`NumericalRawResult`](exports/upt/numerical/NumericalRawResult.md) (interface) — Result of `evaluateNumericalRaw` — carries a live `EngineTensor` for chaining workloads; the caller must `dispose()` it.
+- [`NumericalResult`](exports/upt/numerical/NumericalResult.md) (interface) — Plain-JS result of `evaluateNumerical`.
+- [`ParsedPhysics`](exports/upt/numerical/ParsedPhysics.md) (interface) — A parsed physics expression: its dimensional `ExprNode` + inferred dimension.
+- [`parsePhysics`](exports/upt/numerical/parsePhysics.md) (function) — Parse physics text to a dimensional `ExprNode` + its inferred dimension. The single public string→`ExprNode` entry point.
+- [`PerihelionResult`](exports/upt/numerical/PerihelionResult.md) (interface) — Result of `findPerihelion`: the τ at the radial turning point, the interpolated 4-coordinate, and the orbital phase `phi = x[3]`.
+- [`ReverseGradResult`](exports/upt/numerical/ReverseGradResult.md) (interface) — Result of a reverse-mode automatic differentiation pass. `value` is f(x); `gradient` is ∂L/∂x for cotangent dL/df (ones-like by default).
+- [`setActiveEngine`](exports/upt/numerical/setActiveEngine.md) (function) — Set the process-wide active TensorEngine. Wraps the engine in a resolved Promise to match the async getActiveEngine contract.
+- [`TensorEngine`](exports/upt/numerical/TensorEngine.md) (interface) — The compute contract. MathTSEngine implements it.
+- [`toGeometrized`](exports/upt/numerical/toGeometrized.md) (function) — SI → geometrized (G = c = 1).
+- [`Vec4`](exports/upt/numerical/Vec4.md) (type) — 4-component coordinate vector [t, r, θ, φ].
+- [`verifyKillingEquation`](exports/upt/numerical/verifyKillingEquation.md) (function) — Compute `||∇_μ ξ_ν + ∇_ν ξ_μ||_∞` at point `x`, returning the maximum absolute symmetrized residual over all 16 (μ, ν) pairs.
+- [`verifyKleinGordonPlaneWave`](exports/upt/numerical/verifyKleinGordonPlaneWave.md) (function) — Closure check for the free Klein-Gordon plane-wave sector (the algebraic analogue of `verifyKillingEquation`'s residual-plus-tolerance pattern): construct the exact positive dispersion root
+
+## relations
+
+- [`Conventions`](exports/upt/relations/Conventions.md) (interface) — Sign and unit choices a record depends on. Every field is optional, and a field is only meaningful when the record actually depends on that choice.
+- [`RelationContract`](exports/upt/relations/RelationContract.md) (type) — The relation a record asserts, as a DISCRIMINATED UNION over `RelationType`.
+
+<!-- END GENERATED -->
