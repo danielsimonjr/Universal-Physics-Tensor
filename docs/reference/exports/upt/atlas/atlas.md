@@ -25,7 +25,41 @@ import { atlas } from 'universal-physics-tensor';
 ## TypeScript Signatures
 
 ```ts
-const atlas: typeof import("...")
+namespace atlas {
+  type ApproximationBound;
+  const ATLAS_FAMILIES: readonly AtlasFamily[];
+  const ATLAS_RECORD_SCHEMA_VERSION: "0";
+  interface AtlasBridge;
+  interface AtlasFamily;
+  interface AtlasModel;
+  interface AtlasRejection;
+  interface BoundPair;
+  function composeBoundPath(bounds: readonly (BoundPair | null)[]): ComposedPath;
+  function composeBounds(outer: BoundPair, inner: BoundPair): BoundPair;
+  interface ComposedPath;
+  function composeRelation(first: RelationType, second: RelationType): CompositionResult;
+  const COMPOSITION_TABLE: Readonly<Record<RelationType, Readonly<Record<RelationType, CompositionResult>>>>;
+  type CompositionResult;
+  type Counterexample;
+  type EvidenceTag;
+  type FormalFidelity;
+  interface FormalRef;
+  type FormalRefKind;
+  const IDENTITY_BOUND: BoundPair;
+  type LimitCharacter;
+  class MissingDeltaAtError;
+  class MissingHorizonError;
+  class MissingLipschitzError;
+  const NO_COMPOSITE_CLAIM: "no-composite-claim";
+  type NoCompositeClaim;
+  interface NormTransport;
+  type Regime;
+  type RegimeCheck;
+  function regimeHolds(regime: Regime, groupValues: Readonly<Record<string, number>>): RegimeCheck;
+  type RegimeInequality;
+  type RelationType;
+  interface Witness;
+}
 ```
 
 ## Public Members

@@ -267,8 +267,64 @@ function renderLanding(md, mdRel, outRel, siteName) {
   return indexShell({ title: title, toRoot: './', body: hero + '\n' + parts.join('\n'), siteName, script: SEARCH_SCRIPT });
 }
 
+/** Anchor of the category that holds the page mdRel (exports/<entry>/<category>/...). */
+function categoryAnchorFor(mdRel, name) {
+  const seg = mdRel.split('/');
+  if (seg[0] === 'exports' && seg.length >= 4) {
+    const id = anchors().byKey.get(slug(seg[1]) + '-' + slug(seg[2]));
+    if (id) return id;
+  }
+  return 'cat-' + slug(name);
+}
+
+/**
+ * Category anchors on the API index. A category name alone is not unique: two
+ * package entries can both have a category with the same name (UPT has two
+ * "numerical" categories). Each anchor is cat-<entry>-<category directory>,
+ * taken from the exports/<entry>/<category>/ links in that section, so it is
+ * unique and stable. A section with no such link falls back to cat-<name>,
+ * made unique with a numeric suffix in document order.
+ */
+function categoryAnchors(md) {
+  const sections = [];
+  let current = null;
+  for (const line of md.split(/\r?\n/)) {
+    const h = line.match(/^## (.+?)\s*$/);
+    if (h) { current = { name: h[1], key: null }; sections.push(current); continue; }
+    if (!current || current.key) continue;
+    const m = line.match(/\]\(exports\/([^/)#]+)\/([^/)#]+)\//);
+    if (m) current.key = slug(m[1]) + '-' + slug(m[2]);
+  }
+  const used = new Set();
+  const byName = new Map();
+  for (const s of sections) {
+    if (s.name === 'Install') continue;
+    let id = 'cat-' + (s.key ?? slug(s.name));
+    if (used.has(id)) {
+      let n = 2;
+      while (used.has(id + '-' + n)) n++;
+      id = id + '-' + n;
+    }
+    used.add(id);
+    s.id = id;
+    if (!byName.has(s.name)) byName.set(s.name, []);
+    byName.get(s.name).push(id);
+  }
+  const byKey = new Map();
+  for (const s of sections) if (s.key && !byKey.has(s.key)) byKey.set(s.key, s.id);
+  return { sections: sections.filter((s) => s.name !== 'Install'), byKey };
+}
+
+let ANCHORS = null;
+function anchors() {
+  if (!ANCHORS) ANCHORS = categoryAnchors(readFileSync(join(REF_DIR, 'API.md'), 'utf8'));
+  return ANCHORS;
+}
+
 /** API index: install, search, one section per category listing every export. */
 function renderApiIndex(md, mdRel, outRel, siteName, toRoot) {
+  const catIds = anchors().sections.map((s) => s.id);
+  let catSeen = 0;
   const resolveLink = linkResolver(mdRel, outRel);
   const { title, rest } = splitTitle(blocks(md));
   const parts = ['<section class="hero"><h1>' + escapeHtml(title) + '</h1></section>'];
@@ -284,7 +340,7 @@ function renderApiIndex(md, mdRel, outRel, siteName, toRoot) {
         parts.push('<label for="ref-search">Search the API reference</label><input id="ref-search" class="search-box" type="search" placeholder="Search exports by name, kind or description..."><p id="ref-status" class="status" role="status"></p>');
         firstCat = false;
       }
-      parts.push('<section data-group><h2 id="cat-' + slug(t.text) + '">' + escapeHtml(t.text) + '</h2>');
+      parts.push('<section data-group><h2 id="' + (catIds[catSeen++] ?? ('cat-' + slug(t.text))) + '">' + escapeHtml(t.text) + '</h2>');
       openGroup = true;
       continue;
     }
@@ -336,7 +392,7 @@ function renderSymbol(md, mdRel, outRel, siteName) {
       if (!m) return '<span>' + escapeHtml(p) + '</span>';
       if (i === 1) {
         const apiHref = posix.relative(posix.dirname(outRel), 'api/index.html');
-        return '<a href="' + escapeHtml(apiHref + '#cat-' + slug(m[1])) + '">' + escapeHtml(m[1]) + '</a>';
+        return '<a href="' + escapeHtml(apiHref + '#' + categoryAnchorFor(mdRel, m[1])) + '">' + escapeHtml(m[1]) + '</a>';
       }
       return '<a href="' + escapeHtml(resolveLink(m[2])) + '">' + escapeHtml(m[1]) + '</a>';
     }).join(' / ');
