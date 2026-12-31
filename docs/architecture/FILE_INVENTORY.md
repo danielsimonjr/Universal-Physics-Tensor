@@ -57,7 +57,7 @@ Run `repo-tools check . --docs=docs/architecture` to verify the claims.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1312 | `dependency-graph.json` `statistics.totalSourceFiles` |
+| totalSourceFiles | 1315 | `dependency-graph.json` `statistics.totalSourceFiles` |
 
 The claim counts every tracked source file, tests and tools included. The `dependency-graph.json` in the Source column is the output of `repo-tools map`. The committed `docs/architecture/dependency-graph.json` is a different file, which `bun run docs:deps` writes for `src/`.
 

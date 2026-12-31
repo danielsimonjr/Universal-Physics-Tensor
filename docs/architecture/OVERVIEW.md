@@ -102,8 +102,8 @@ Run `repo-tools check . --docs=docs/architecture` to verify the claims.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1312 | `dependency-graph.json` `statistics.totalSourceFiles` |
-| totalExports | 4026 | `dependency-graph.json` `statistics.totalExports` |
+| totalSourceFiles | 1315 | `dependency-graph.json` `statistics.totalSourceFiles` |
+| totalExports | 4031 | `dependency-graph.json` `statistics.totalExports` |
 | runtimeCircularDeps | 0 | `dependency-graph.json` `statistics.runtimeCircularDeps` |
 | typeOnlyCircularDeps | 0 | `dependency-graph.json` `statistics.typeOnlyCircularDeps` |
 
