@@ -47,7 +47,14 @@ type RelationContract =
       readonly bound: ApproximationBound;
     }
   | {
-      readonly typ...
+      readonly type: 'coarse-graining';
+      readonly transformation: string;
+      /** Optional: errors accumulate through `composeBounds` when present. */
+      readonly bound?: ApproximationBound;
+    }
+  | { readonly type: 'analytic-continuation'; readonly transformation: string }
+  | { readonly type: 'structural-analogy'; readonly transformation: string }
+  | { readonly type: 'deformation-quantization'; readonly transformation: string };
 ```
 
 ## See Also

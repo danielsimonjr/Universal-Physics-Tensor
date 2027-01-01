@@ -34,7 +34,28 @@ type ExprNode =
   // Dirac-δ correlator: ∫δ(x)dx=1 ⟹ [δ(x)]=[x]⁻¹.
   | { kind: 'dirac-delta'; arg: ExprNode }
   // Functional derivative δF/δφ "over" the measure dμ: [δF/δφ]=[F]/([φ]·[μ]).
-  | { kind: 'variational-derivative'; functional...
+  | { kind: 'variational-derivative'; functional: ExprNode; field: ExprNode; over: ExprNode }
+  // Elementwise transcendental of a DIMENSIONLESS arg → DIMENSIONLESS result.
+  | { kind: 'transcendental'; fn: TranscendentalFn; arg: ExprNode }
+  // Absolute value |x| — dimension-PRESERVING (unlike the transcendentals).
+  | { kind: 'abs'; arg: ExprNode }
+  | TensorSymbolNode
+  | TensorProductNode
+  | MetricTensorNode
+  | KroneckerDeltaNode
+  | TensorPartialDerivativeNode
+  | CovariantDerivativeNode
+  | RiemannTensorNode
+  | RicciTensorNode
+  | EinsteinTensorNode
+  | BianchiResidualNode
+  | KillingVectorNode
+  | ConservedChargeNode
+  | StressEnergyTensorNode
+  | CosmologicalConstantNode
+  | EinsteinFieldEquationNode
+  | WeylTensorNode
+  | KretschmannScalarNode;
 ```
 
 ## See Also

@@ -158,7 +158,7 @@ function renderTable(rows, resolveLink) {
 }
 
 function markSearchable(html) {
-  return html.replace(/<tr>([\s\S]*?)<\/tr>/g, (row) => '<tr data-search="' + escapeHtml(row.replace(/<[^>]+>/g, ' ').toLowerCase()) + '">' + row.slice(4));
+  return html.replace(/<tr>(?=<td>)([\s\S]*?)<\/tr>/g, (row) => '<tr data-search="' + escapeHtml(row.replace(/<[^>]+>/g, ' ').toLowerCase()) + '">' + row.slice(4));
 }
 
 /** Generic block rendering for index, category and API pages. */

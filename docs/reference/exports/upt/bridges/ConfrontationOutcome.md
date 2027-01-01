@@ -39,7 +39,77 @@ type ConfrontationOutcome = ConfrontationDataHandling & (
        * Present when `observed` is DERIVED from a different measured quantity
        * rather than measured itself. BE-51's "observed" deflection is the
        * prediction times (1 + γ)/2: VLBI measured γ, not a solar-limb
-       * de...
+       * deflection to 16 digits. The report shows this measurement, and labels
+       * `observed` as derived by `derivation`.
+       */
+      readonly measured?: {
+        readonly quantity: string;
+        readonly value: number;
+        readonly sigma: number;
+        readonly source: string;
+        readonly derivation: string;
+      };
+    }
+  | {
+      readonly kind: 'upper-bound';
+      readonly predicted: number;
+      /** The observed upper limit. */
+      readonly bound: number;
+      readonly satisfied: boolean;
+      /**
+       * What `predicted` is. `'point'` (the default when absent): a predicted
+       * value, satisfied when it lies at or below the observed limit.
+       * `'encoded-bound'`: the bridge's own claim is a range `|x| ≤ predicted`,
+       * satisfied when the observed limit lies inside it (BE-36). The two are
+       * different comparisons and are displayed as such.
+       */
+      readonly predictedIs?: 'point' | 'encoded-bound';
+      /**
+       * Optional honesty caveat surfaced in the confront summary line — e.g. a
+       * one-sided pass where only part of an asymmetric observed interval was
+       * tested against a symmetric encoded bound (BE-36).
+       */
+      readonly caveat?: string;
+      readonly units: string;
+      readonly provenance: ObservationProvenance;
+    }
+  | {
+      readonly kind: 'consistency';
+      readonly predicted: number;
+      readonly approaches: number;
+      /** Holds what `fractionalGapIs` says; the name predates that split. */
+      readonly fractionalGap: number;
+      /**
+       * `'agreement-bound'`: `fractionalGap` is the record's stated tolerance
+       * on |observed − predicted|/|predicted|, NOT a measured difference.
+       * `'observed-difference'`: it is the difference itself, and the outcome
+       * carries no agreement bound. `consistencyComparison` computes the
+       * difference either way.
+       */
+      readonly fractionalGapIs: 'agreement-bound' | 'observed-difference';
+      /**
+       * What `predicted` is. `'reference'` (the default when absent): a reference value the
+       * observation is compared with. `'lower-limit'`: the bridge claims the range
+       * `x ≥ predicted` (BE-21's KSS bound η/s ≥ 1/(4π)), decided by observed ≥ predicted. A lower
+       * limit carries no agreement bound, so it requires `fractionalGapIs: 'observed-difference'`.
+       */
+      readonly predictedIs?: 'reference' | 'lower-limit';
+      readonly units: string;
+      readonly provenance: ObservationProvenance;
+    }
+  | {
+      readonly kind: 'table';
+      readonly rows: ReadonlyArray<{
+        readonly label: string;
+        readonly predicted: number;
+        readonly observed: number;
+        readonly sigma: number;
+        readonly residualInSigma: number;
+      }>;
+      readonly units: string;
+      readonly provenance: ObservationProvenance;
+    }
+);
 ```
 
 ## See Also
