@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:218`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L218)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:218`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L218)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import { attachRegimesToCell } from 'universal-physics-tensor';
 
 - Idempotent (same id + same regime set is a no-op).
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function attachRegimesToCell(cellId: string, regimes: ReadonlyArray<RegimeValueBase>): void
@@ -41,6 +41,6 @@ function attachRegimesToCell(cellId: string, regimes: ReadonlyArray<RegimeValueB
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/regime-registry.ts#L218`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L218)
+- Source [`src/core/regime-registry.ts#L218`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L218)
 
 <!-- END GENERATED -->

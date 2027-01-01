@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/core/flux-rules.ts:42`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/flux-rules.ts#L42)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/core/flux-rules.ts:42`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/flux-rules.ts#L42)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A single rule-evaluation outcome surfaced to consumers via `fluxDiagnostics()` o
 import type { FluxDiagnostic } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface FluxDiagnostic
@@ -31,7 +33,7 @@ interface FluxDiagnostic
 ## Public Members
 
 <a id="member-severity"></a>
-- `readonly severity: "info" | "warning" | "error"` — *Unverified: no doc comment*
+- `readonly severity: "error" | "info" | "warning"` — *Unverified: no doc comment*
 <a id="member-rulename"></a>
 - `readonly ruleName: FluxRuleKind` — *Unverified: no doc comment*
 <a id="member-cellid"></a>
@@ -41,13 +43,13 @@ interface FluxDiagnostic
 
 ## See Also
 
-[`FluxReport`](FluxReport.md) · [`FluxRuleKind`](FluxRuleKind.md) · [`FluxViolationError`](FluxViolationError.md) · [`ALPHA`](ALPHA.md) · [`attachRegimesToCell`](attachRegimesToCell.md) · [`Axes`](Axes.md)
+[`FluxReport`](FluxReport.md) · [`FluxViolationError`](FluxViolationError.md) · [`ALPHA`](ALPHA.md) · [`attachRegimesToCell`](attachRegimesToCell.md) · [`Axes`](Axes.md) · [`AxesRegistry`](AxesRegistry.md)
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/flux-rules.ts#L42`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/flux-rules.ts#L42)
+- Source [`src/core/flux-rules.ts#L42`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/flux-rules.ts#L42)
 
 <!-- END GENERATED -->

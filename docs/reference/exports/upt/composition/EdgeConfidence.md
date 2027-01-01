@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/composition/edge.ts:76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/edge.ts#L76)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/composition/edge.ts:76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/edge.ts#L76)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 type EdgeConfidence
 ```
 
-Confidence grade — mirrors the catalog's status taxonomy. Composition demotes via {@link minConfidence }; it never promotes.
+Confidence grade — mirrors the catalog's status taxonomy. Composition demotes via minConfidence; it never promotes.
 
 ## Import
 
@@ -22,7 +22,9 @@ Confidence grade — mirrors the catalog's status taxonomy. Composition demotes 
 import type { EdgeConfidence } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type EdgeConfidence =
@@ -40,6 +42,6 @@ type EdgeConfidence =
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/edge.ts#L76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/edge.ts#L76)
+- Source [`src/composition/edge.ts#L76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/edge.ts#L76)
 
 <!-- END GENERATED -->

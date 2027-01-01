@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/observations/types.ts:67`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/observations/types.ts#L67)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/observations/types.ts:67`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/observations/types.ts#L67)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Whether the prediction is independent of the measurement it is compared with. Se
 import type { ConfrontationIndependence } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type ConfrontationIndependence =
@@ -45,6 +47,6 @@ type ConfrontationIndependence =
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/observations/types.ts#L67`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/observations/types.ts#L67)
+- Source [`src/bridges/observations/types.ts#L67`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/observations/types.ts#L67)
 
 <!-- END GENERATED -->

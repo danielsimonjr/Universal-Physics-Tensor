@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/tensor-trace.ts:82`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/tensor-trace.ts#L82)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/tensor-trace.ts:82`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/tensor-trace.ts#L82)
 
 **Usage**
 
@@ -24,10 +24,12 @@ import type { TensorTraceNode } from 'universal-physics-tensor';
 
 ## Details
 
-- Fields:   - `tensor`  — The rank-2 lower-lower tensor being traced (e.g., `T_μν`).   - `metric`  — The inverse metric `g^μν` (rank-2 upper-upper,                 dimensionless) used for the contraction.
+- Fields:
+- `tensor`  — The rank-2 lower-lower tensor being traced (e.g., `T_μν`).
+- `metric`  — The inverse metric `g^μν` (rank-2 upper-upper, dimensionless) used for the contraction.
 - The resulting scalar has `dim = tensor.componentDim` (the inverse metric is dimensionless, so the trace carries the tensor's component dimension unchanged).
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface TensorTraceNode
@@ -51,6 +53,6 @@ interface TensorTraceNode
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/tensor-trace.ts#L82`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/tensor-trace.ts#L82)
+- Source [`src/dimensional/tensor-trace.ts#L82`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/tensor-trace.ts#L82)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/canonical/normal-form.ts:113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/normal-form.ts#L113)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/canonical/normal-form.ts:113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/normal-form.ts#L113)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The normalized structural form of `node`. Equal strings ⇒ same relation up to 
 import { normalForm } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function normalForm(node: ExprNode): string
@@ -37,6 +39,6 @@ function normalForm(node: ExprNode): string
 - [Public API index](../../../API.md)
 - [canonical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/canonical/normal-form.ts#L113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/normal-form.ts#L113)
+- Source [`src/canonical/normal-form.ts#L113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/normal-form.ts#L113)
 
 <!-- END GENERATED -->

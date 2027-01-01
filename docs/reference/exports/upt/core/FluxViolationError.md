@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** class · **Entry:** `.` · **Source:** [`src/core/flux-rules.ts:73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/flux-rules.ts#L73)
+**Kind:** class · **Entry:** `.` · **Source:** [`src/core/flux-rules.ts:73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/flux-rules.ts#L73)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import { FluxViolationError } from 'universal-physics-tensor';
 
 - The causality rule rejects bridges from coarser to finer scales unless the reviewed `causalityWhitelist` permits the direction (2026-06-11 decision).
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 class FluxViolationError
@@ -39,24 +39,16 @@ new FluxViolationError(ruleName: FluxRuleKind, cellId: string, message: string):
 - `readonly ruleName: FluxRuleKind` — *Unverified: no doc comment*
 <a id="member-cellid"></a>
 - `readonly cellId: string` — *Unverified: no doc comment*
-<a id="member-name"></a>
-- `name: string` — *Unverified: no doc comment*
-<a id="member-message"></a>
-- `message: string` — *Unverified: no doc comment*
-<a id="member-stack"></a>
-- `stack?: string` — *Unverified: no doc comment*
-<a id="member-cause"></a>
-- `cause?: unknown` — *Unverified: no doc comment*
 
 ## See Also
 
-[`FluxDiagnostic`](FluxDiagnostic.md) · [`FluxReport`](FluxReport.md) · [`FluxRuleKind`](FluxRuleKind.md) · [`ALPHA`](ALPHA.md) · [`attachRegimesToCell`](attachRegimesToCell.md) · [`Axes`](Axes.md)
+[`FluxDiagnostic`](FluxDiagnostic.md) · [`FluxReport`](FluxReport.md) · [`ALPHA`](ALPHA.md) · [`attachRegimesToCell`](attachRegimesToCell.md) · [`Axes`](Axes.md) · [`AxesRegistry`](AxesRegistry.md)
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/flux-rules.ts#L73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/flux-rules.ts#L73)
+- Source [`src/core/flux-rules.ts#L73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/flux-rules.ts#L73)
 
 <!-- END GENERATED -->

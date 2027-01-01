@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/units.ts:614`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/units.ts#L614)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/units.ts:614`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/units.ts#L614)
 
 **Usage**
 
@@ -22,7 +22,9 @@ How a temperature value is read: as a point on the scale, or as a difference.
 import type { TemperatureReading } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type TemperatureReading = 'absolute' | 'difference';
@@ -37,6 +39,6 @@ type TemperatureReading = 'absolute' | 'difference';
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/units.ts#L614`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/units.ts#L614)
+- Source [`src/dimensional/units.ts#L614`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/units.ts#L614)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:231`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L231)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:231`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L231)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Get the regimes attached to a cell by its `id`. Returns `undefined` if no regime
 import { getCellRegimes } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function getCellRegimes(cellId: string): ReadonlyArray<RegimeValueBase> | undefined
@@ -37,6 +39,6 @@ function getCellRegimes(cellId: string): ReadonlyArray<RegimeValueBase> | undefi
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/regime-registry.ts#L231`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L231)
+- Source [`src/core/regime-registry.ts#L231`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L231)
 
 <!-- END GENERATED -->

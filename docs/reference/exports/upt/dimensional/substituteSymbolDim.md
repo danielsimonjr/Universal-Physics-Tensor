@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/dimension-inference.ts:34`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/dimension-inference.ts#L34)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/dimension-inference.ts:34`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/dimension-inference.ts#L34)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Rebuild `node`, replacing the dimension of every `symbol` named `name` with `dim
 import { substituteSymbolDim } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function substituteSymbolDim(node: ExprNode, name: string, dim: Dimension): ExprNode
@@ -37,6 +39,6 @@ function substituteSymbolDim(node: ExprNode, name: string, dim: Dimension): Expr
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/dimension-inference.ts#L34`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/dimension-inference.ts#L34)
+- Source [`src/dimensional/dimension-inference.ts#L34`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/dimension-inference.ts#L34)
 
 <!-- END GENERATED -->

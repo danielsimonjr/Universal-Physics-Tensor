@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/gl4-integrator.ts:49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/gl4-integrator.ts#L49)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/gl4-integrator.ts:49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/gl4-integrator.ts#L49)
 
 **Usage**
 
@@ -24,10 +24,10 @@ import type { GL4State } from 'universal-physics-tensor';
 
 ## Details
 
-- x^μ        — coordinate 4-vector   p_μ        — covariant momentum, p_μ = g_μν dx^ν/dτ
+- x^μ        — coordinate 4-vector p_μ        — covariant momentum, p_μ = g_μν dx^ν/dτ
 - Use covariant momentum p to express the canonical symplectic form ω = dp_μ ∧ dx^μ preserved by the GL4 flow.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface GL4State
@@ -49,6 +49,6 @@ interface GL4State
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/gl4-integrator.ts#L49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/gl4-integrator.ts#L49)
+- Source [`src/numerical/gl4-integrator.ts#L49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/gl4-integrator.ts#L49)
 
 <!-- END GENERATED -->

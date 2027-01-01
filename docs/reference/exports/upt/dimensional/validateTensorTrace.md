@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/tensor-trace.ts:153`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/tensor-trace.ts#L153)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/tensor-trace.ts:153`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/tensor-trace.ts#L153)
 
 **Usage**
 
 ```ts
-validateTensorTrace(node, options)
+validateTensorTrace(node, options?)
 ```
 
 Validate a `tensor-trace` node.
@@ -25,11 +25,11 @@ import { validateTensorTrace } from 'universal-physics-tensor';
 ## Details
 
 - Three structural predicates (using the field-equation-helpers pattern):
-- 1. **Index variance** — `tensor.indices` must be exactly 2, each      `variance === 'lower'` (rank-2 lower-lower). Error keyword: `"index"`.   2. **Metric variance** — `metric.indices` must be exactly 2, each      `variance === 'upper'` (rank-2 upper-upper inverse form). The metric      must be dimensionless; error keyword: `"dimension"`.   3. **Tensor symmetry** — `tensor.symmetry` must equal the expected      symmetry (default `'symmetric'`). Error keyword: `"symmetry"`.
+- 1. **Index variance** — `tensor.indices` must be exactly 2, each `variance === 'lower'` (rank-2 lower-lower). Error keyword: `"index"`. 2. **Metric variance** — `metric.indices` must be exactly 2, each `variance === 'upper'` (rank-2 upper-upper inverse form). The metric must be dimensionless; error keyword: `"dimension"`. 3. **Tensor symmetry** — `tensor.symmetry` must equal the expected symmetry (default `'symmetric'`). Error keyword: `"symmetry"`.
 - Returns the scalar result dimension (`tensor.componentDim`) with an empty `freeIndices` map.
 - Errors carry the keywords `"index"`, `"dimension"`, or `"symmetry"` per the field-equation-helpers error-vocabulary convention, so consumer pattern-matching on those strings stays consistent across equation nodes.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function validateTensorTrace(node: TensorTraceNode, options?: TensorTraceOptions): TensorTraceValidationResult
@@ -44,6 +44,6 @@ function validateTensorTrace(node: TensorTraceNode, options?: TensorTraceOptions
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/tensor-trace.ts#L153`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/tensor-trace.ts#L153)
+- Source [`src/dimensional/tensor-trace.ts#L153`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/tensor-trace.ts#L153)
 
 <!-- END GENERATED -->

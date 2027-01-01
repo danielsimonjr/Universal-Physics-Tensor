@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/gauge-field.ts:62`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/gauge-field.ts#L62)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/gauge-field.ts:62`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/gauge-field.ts#L62)
 
 **Usage**
 
@@ -24,9 +24,11 @@ import type { ArrowOfTime } from 'universal-physics-tensor';
 
 ## Details
 
-- `'retarded'`  — propagator uses the retarded Green's function   (∝ Liénard-Wiechert advanced solution); causal, future-directed. - `'advanced'`  — propagator uses the advanced Green's function   (∝ Liénard-Wiechert retarded solution); anti-causal, past-directed. - `'symmetric'` — half-retarded + half-advanced combination   (Wheeler-Feynman's A_μ = (1/2)[A_μ^ret + A_μ^adv]).
+- `'retarded'`  — propagator uses the retarded Green's function (∝ Liénard-Wiechert advanced solution); causal, future-directed.
+- `'advanced'`  — propagator uses the advanced Green's function (∝ Liénard-Wiechert retarded solution); anti-causal, past-directed.
+- `'symmetric'` — half-retarded + half-advanced combination (Wheeler-Feynman's A_μ = (1/2)[A_μ^ret + A_μ^adv]).
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 type ArrowOfTime = 'retarded' | 'advanced' | 'symmetric';
@@ -41,6 +43,6 @@ type ArrowOfTime = 'retarded' | 'advanced' | 'symmetric';
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/gauge-field.ts#L62`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/gauge-field.ts#L62)
+- Source [`src/dimensional/gauge-field.ts#L62`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/gauge-field.ts#L62)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/explain.ts:53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/explain.ts#L53)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/explain.ts:53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/explain.ts#L53)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One structural derivation of the target, with the recovered value when ground-tr
 import type { DerivationExplanation } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface DerivationExplanation
@@ -33,7 +35,7 @@ interface DerivationExplanation
 <a id="member-edge"></a>
 - `readonly edge: string` — *Unverified: no doc comment*
 <a id="member-beid"></a>
-- `readonly beId: number` — The catalog bridge the last edge encodes (`BridgeEdge.beId`), `null` for a law or an uncatalogued edge. Two routes with the same `beId` are one bridge restated, so their agreement is algebra, not a check.
+- `readonly beId: number | null` — The catalog bridge the last edge encodes (`BridgeEdge.beId`), `null` for a law or an uncatalogued edge. Two routes with the same `beId` are one bridge restated, so their agreement is algebra, not a check.
 <a id="member-label"></a>
 - `readonly label: string` — *Unverified: no doc comment*
 <a id="member-sources"></a>
@@ -60,6 +62,6 @@ interface DerivationExplanation
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/explain.ts#L53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/explain.ts#L53)
+- Source [`src/composition/explain.ts#L53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/explain.ts#L53)
 
 <!-- END GENERATED -->

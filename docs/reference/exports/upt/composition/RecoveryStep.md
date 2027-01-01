@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/composition/retrodiction.ts:71`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/retrodiction.ts#L71)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/composition/retrodiction.ts:71`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/retrodiction.ts#L71)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One operation that supplied a recovered value, in dependency order.
 import type { RecoveryStep } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type RecoveryStep =
@@ -39,6 +41,6 @@ type RecoveryStep =
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/retrodiction.ts#L71`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/retrodiction.ts#L71)
+- Source [`src/composition/retrodiction.ts#L71`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/retrodiction.ts#L71)
 
 <!-- END GENERATED -->

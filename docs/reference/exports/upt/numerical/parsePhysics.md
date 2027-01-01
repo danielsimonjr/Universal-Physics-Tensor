@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/formula-registry.ts:54`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/formula-registry.ts#L54)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/formula-registry.ts:54`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/formula-registry.ts#L54)
 
 **Usage**
 
@@ -22,7 +22,11 @@ Parse physics text to a dimensional `ExprNode` + its inferred dimension. The sin
 import { parsePhysics } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+- **Throws:** FormulaDimensionError on a parse error or non-homogeneity.
+
+### TypeScript signatures
 
 ```ts
 function parsePhysics(text: string, dims: Readonly<Record<string, Dimension>>): Promise<ParsedPhysics>
@@ -37,6 +41,6 @@ function parsePhysics(text: string, dims: Readonly<Record<string, Dimension>>): 
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/formula-registry.ts#L54`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/formula-registry.ts#L54)
+- Source [`src/numerical/formula-registry.ts#L54`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/formula-registry.ts#L54)
 
 <!-- END GENERATED -->

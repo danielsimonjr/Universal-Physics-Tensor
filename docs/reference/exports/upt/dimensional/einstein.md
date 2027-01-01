@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/curvature.ts:312`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/curvature.ts#L312)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/curvature.ts:312`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/curvature.ts#L312)
 
 **Usage**
 
@@ -25,10 +25,13 @@ import { einstein } from 'universal-physics-tensor';
 ## Details
 
 - **Convention.** The Einstein tensor adds the scalar-trace subtraction term `½ R g_μν` to Ricci — it does NOT introduce a new contraction convention. The inner Ricci `R_μν` inherits Carroll Eq. 3.91 from `ricci(R)` (contraction on `lowerIndices[1]`, the middle/μ slot in R^ρ_σμν; see RicciTensorNode JSDoc for the index-map diagram). The scalar trace is `R = g^μν R_μν`. The result `G_μν` shares free indices {μ_out, ν_out} with `ricci(R)`.
-- **Algebra (sanity check).**   - de Sitter (n=4): `R_μν = Λ g_μν`, `R = 4Λ` ⇒     `G_μν = Λ g_μν − ½·4Λ·g_μν = −Λ g_μν`. Vacuum Einstein equation     `G_μν + Λ g_μν = 0` holds.   - Schwarzschild (vacuum): `R_μν ≡ 0`, `R = 0` ⇒ `G_μν ≡ 0`.   - Trace identity (any metric, n=4): `g^μν G_μν = R − ½·R·4 = −R`.
+- **Algebra (sanity check).**
+- de Sitter (n=4): `R_μν = Λ g_μν`, `R = 4Λ` ⇒ `G_μν = Λ g_μν − ½·4Λ·g_μν = −Λ g_μν`. Vacuum Einstein equation `G_μν + Λ g_μν = 0` holds.
+- Schwarzschild (vacuum): `R_μν ≡ 0`, `R = 0` ⇒ `G_μν ≡ 0`.
+- Trace identity (any metric, n=4): `g^μν G_μν = R − ½·R·4 = −R`.
 - **AST shape.** Single `einstein-tensor` node wrapping `R`, `gLower`, `gInverse`. Validator and numerical lowering each have a dedicated arm; no AST rewrite into `ricci(R) − ½ R g_μν` happens (the subtraction term would require tensor-valued scalar multiplication). For the equation with a stress-energy source use `EinsteinFieldEquationNode` and `evaluateEinsteinEquationResidual`.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function einstein(R: RiemannTensorNode, g: MetricTensorNode, gInverse: MetricTensorNode): ExprNode
@@ -43,6 +46,6 @@ function einstein(R: RiemannTensorNode, g: MetricTensorNode, gInverse: MetricTen
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/curvature.ts#L312`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/curvature.ts#L312)
+- Source [`src/dimensional/curvature.ts#L312`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/curvature.ts#L312)
 
 <!-- END GENERATED -->

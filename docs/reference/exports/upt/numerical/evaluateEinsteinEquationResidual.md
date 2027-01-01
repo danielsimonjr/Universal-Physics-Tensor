@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/einstein-equation.ts:170`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/einstein-equation.ts#L170)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/einstein-equation.ts:170`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/einstein-equation.ts#L170)
 
 **Usage**
 
@@ -29,7 +29,7 @@ import { evaluateEinsteinEquationResidual } from 'universal-physics-tensor';
 - For Schwarzschild vacuum (T=0, Λ=0) the normalized residual should be near machine precision (typically < 1e-8 at all 13 sample points).
 - The function is **synchronous** because `lowerNode` is synchronous — the async wrapper in `evaluateNumerical` is only for the engine-registry lookup and dimensional validation, both bypassed here by using the Float64 engine directly and passing a structurally-known-valid AST.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function evaluateEinsteinEquationResidual(input: EinsteinEquationResidualInput): number
@@ -70,6 +70,6 @@ const residual = evaluateEinsteinEquationResidual({
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/einstein-equation.ts#L170`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/einstein-equation.ts#L170)
+- Source [`src/numerical/einstein-equation.ts#L170`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/einstein-equation.ts#L170)
 
 <!-- END GENERATED -->

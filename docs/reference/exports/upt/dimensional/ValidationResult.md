@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/validator.ts:125`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/validator.ts#L125)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/validator.ts:125`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/validator.ts#L125)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The result of validating one expression: its verdict, dimension, free indices an
 import type { ValidationResult } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface ValidationResult
@@ -33,7 +35,7 @@ interface ValidationResult
 <a id="member-ok"></a>
 - `ok: boolean` — *Unverified: no doc comment*
 <a id="member-inferreddimension"></a>
-- `inferredDimension: Dimension` — *Unverified: no doc comment*
+- `inferredDimension: Dimension | null` — *Unverified: no doc comment*
 <a id="member-freeindices"></a>
 - `freeIndices: Map<string, { upper: number; lower: number; }>` — Map of free (uncontracted) index labels to their upper/lower counts. Empty for scalar expressions. Populated by tensor-symbol / tensor-product validation (Tasks 5 and 6).
 <a id="member-violations"></a>
@@ -48,6 +50,6 @@ interface ValidationResult
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/validator.ts#L125`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/validator.ts#L125)
+- Source [`src/dimensional/validator.ts#L125`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/validator.ts#L125)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/core/constants.ts:149`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/constants.ts#L149)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/core/constants.ts:149`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/constants.ts#L149)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Lane-Emden n=3 dimensionless radius used by the white-dwarf mass.
 import { LANE_EMDEN_OMEGA3 } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const LANE_EMDEN_OMEGA3: 2.01824
@@ -37,6 +39,6 @@ const LANE_EMDEN_OMEGA3: 2.01824
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/constants.ts#L149`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/constants.ts#L149)
+- Source [`src/core/constants.ts#L149`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/constants.ts#L149)
 
 <!-- END GENERATED -->

@@ -6,15 +6,15 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/graph-viz.ts:533`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/graph-viz.ts#L533)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/graph-viz.ts:533`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/graph-viz.ts#L533)
 
 **Usage**
 
 ```ts
-buildVizModel(edges, opts)
+buildVizModel(edges, opts?)
 ```
 
-Build the bipartite, clustered render model from a graph (+ optional overlay). Quantity names are canonicalized via `QUANTITY_IDENTIFICATIONS` so the clustering matches the authoritative {@link linkageMap }.
+Build the bipartite, clustered render model from a graph (+ optional overlay). Quantity names are canonicalized via `QUANTITY_IDENTIFICATIONS` so the clustering matches the authoritative linkageMap.
 
 ## Import
 
@@ -22,7 +22,9 @@ Build the bipartite, clustered render model from a graph (+ optional overlay). Q
 import { buildVizModel } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function buildVizModel(edges: readonly BridgeEdge[], opts?: VizOptions): VizModel
@@ -37,6 +39,6 @@ function buildVizModel(edges: readonly BridgeEdge[], opts?: VizOptions): VizMode
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/graph-viz.ts#L533`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/graph-viz.ts#L533)
+- Source [`src/composition/graph-viz.ts#L533`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/graph-viz.ts#L533)
 
 <!-- END GENERATED -->

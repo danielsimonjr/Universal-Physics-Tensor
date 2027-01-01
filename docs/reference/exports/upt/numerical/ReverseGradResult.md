@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/tensor-engine.ts:99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/tensor-engine.ts#L99)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/tensor-engine.ts:99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/tensor-engine.ts#L99)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Result of a reverse-mode automatic differentiation pass. `value` is f(x); `gradi
 import type { ReverseGradResult } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface ReverseGradResult
@@ -44,6 +46,6 @@ interface ReverseGradResult
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/tensor-engine.ts#L99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/tensor-engine.ts#L99)
+- Source [`src/numerical/tensor-engine.ts#L99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/tensor-engine.ts#L99)
 
 <!-- END GENERATED -->

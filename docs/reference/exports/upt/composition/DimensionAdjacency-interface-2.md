@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/dimension-adjacency.ts:23`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/dimension-adjacency.ts#L23)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/dimension-adjacency.ts:23`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/dimension-adjacency.ts#L23)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A name-divergent quantity and the reference quantities it dimension-matches.
 import type { DimensionAdjacency } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface DimensionAdjacency
@@ -39,13 +41,13 @@ interface DimensionAdjacency
 
 ## See Also
 
-[`dimensionAdjacency`](dimensionAdjacency.md) · [`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`AnalyzeUserEquationOptions`](AnalyzeUserEquationOptions.md)
+[`dimensionAdjacency`](dimensionAdjacency.md) · [`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`annotateAdjudications`](annotateAdjudications.md)
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/dimension-adjacency.ts#L23`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/dimension-adjacency.ts#L23)
+- Source [`src/composition/dimension-adjacency.ts#L23`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/dimension-adjacency.ts#L23)
 
 <!-- END GENERATED -->

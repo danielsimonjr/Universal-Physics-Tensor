@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/composition/consequence.ts:26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/consequence.ts#L26)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/composition/consequence.ts:26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/consequence.ts#L26)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The consequence signal of a promising candidate: entailed, novel-consequence or 
 import type { ConsequenceSignal } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type ConsequenceSignal = 'entailed' | 'novel-consequence' | 'inconclusive';
@@ -37,6 +39,6 @@ type ConsequenceSignal = 'entailed' | 'novel-consequence' | 'inconclusive';
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/consequence.ts#L26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/consequence.ts#L26)
+- Source [`src/composition/consequence.ts#L26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/consequence.ts#L26)
 
 <!-- END GENERATED -->

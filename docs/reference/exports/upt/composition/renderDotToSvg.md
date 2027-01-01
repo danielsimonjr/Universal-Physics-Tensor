@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/graph-viz-svg.ts:49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/graph-viz-svg.ts#L49)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/graph-viz-svg.ts:49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/graph-viz-svg.ts#L49)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 renderDotToSvg(dot)
 ```
 
-Render Graphviz DOT source (e.g. {@link buildVizModel }'s `toDot()`) to an SVG document string. Lazy-loads the optional `@viz-js/viz` peer.
+Render Graphviz DOT source (e.g. buildVizModel's `toDot()`) to an SVG document string. Lazy-loads the optional `@viz-js/viz` peer.
 
 ## Import
 
@@ -22,7 +22,11 @@ Render Graphviz DOT source (e.g. {@link buildVizModel }'s `toDot()`) to an SVG d
 import { renderDotToSvg } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+- **Throws:** SvgRendererUnavailableError if the peer is not installed.
+
+### TypeScript signatures
 
 ```ts
 function renderDotToSvg(dot: string): Promise<string>
@@ -30,13 +34,13 @@ function renderDotToSvg(dot: string): Promise<string>
 
 ## See Also
 
-[`SvgRendererUnavailableError`](SvgRendererUnavailableError.md) · [`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`AnalyzeUserEquationOptions`](AnalyzeUserEquationOptions.md)
+[`SvgRendererUnavailableError`](SvgRendererUnavailableError.md) · [`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`annotateAdjudications`](annotateAdjudications.md)
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/graph-viz-svg.ts#L49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/graph-viz-svg.ts#L49)
+- Source [`src/composition/graph-viz-svg.ts#L49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/graph-viz-svg.ts#L49)
 
 <!-- END GENERATED -->

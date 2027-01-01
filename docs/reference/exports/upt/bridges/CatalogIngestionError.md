@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** class · **Entry:** `.` · **Source:** [`src/bridges/catalog-adapter.ts:99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/catalog-adapter.ts#L99)
+**Kind:** class · **Entry:** `.` · **Source:** [`src/bridges/catalog-adapter.ts:99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/catalog-adapter.ts#L99)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Thrown by `ingestCatalog` when Rule 1 reports any errors. The caller can inspect
 import { CatalogIngestionError } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 class CatalogIngestionError
@@ -33,14 +35,6 @@ new CatalogIngestionError(report: CatalogIngestionReport): CatalogIngestionError
 
 <a id="member-report"></a>
 - `readonly report: CatalogIngestionReport` — *Unverified: no doc comment*
-<a id="member-name"></a>
-- `name: string` — *Unverified: no doc comment*
-<a id="member-message"></a>
-- `message: string` — *Unverified: no doc comment*
-<a id="member-stack"></a>
-- `stack?: string` — *Unverified: no doc comment*
-<a id="member-cause"></a>
-- `cause?: unknown` — *Unverified: no doc comment*
 
 ## See Also
 
@@ -51,6 +45,6 @@ new CatalogIngestionError(report: CatalogIngestionReport): CatalogIngestionError
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/catalog-adapter.ts#L99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/catalog-adapter.ts#L99)
+- Source [`src/bridges/catalog-adapter.ts#L99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/catalog-adapter.ts#L99)
 
 <!-- END GENERATED -->

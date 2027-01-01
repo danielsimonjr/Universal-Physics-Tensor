@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/quantity.ts:115`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/quantity.ts#L115)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/quantity.ts:115`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/quantity.ts#L115)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import { regimesDiffer } from 'universal-physics-tensor';
 
 - A bridge is an edge whose endpoint quantities differ; a law is an edge whose endpoints share all mutually-stated attributes.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function regimesDiffer(a: RegimeAttributes, b: RegimeAttributes): boolean
@@ -41,6 +41,6 @@ function regimesDiffer(a: RegimeAttributes, b: RegimeAttributes): boolean
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/quantity.ts#L115`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/quantity.ts#L115)
+- Source [`src/composition/quantity.ts#L115`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/quantity.ts#L115)
 
 <!-- END GENERATED -->

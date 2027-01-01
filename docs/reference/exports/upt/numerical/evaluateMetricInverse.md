@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/metric-inverse.ts:23`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/metric-inverse.ts#L23)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/metric-inverse.ts:23`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/metric-inverse.ts#L23)
 
 **Usage**
 
 ```ts
-evaluateMetricInverse(gInverse, g, inputs, tolerance, options)
+evaluateMetricInverse(gInverse, g, inputs, tolerance?, options?)
 ```
 
 Compute ‖g⁻¹g − I‖_∞ and, if it exceeds tolerance, return a warning.
@@ -22,7 +22,9 @@ Compute ‖g⁻¹g − I‖_∞ and, if it exceeds tolerance, return a warning.
 import { evaluateMetricInverse } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function evaluateMetricInverse(gInverse: MetricTensorNode, g: MetricTensorNode, inputs: NumericalInputs, tolerance?: number, options?: { engine?: TensorEngine; }): Promise<{ residualNorm: number; warning?: Violation; }>
@@ -37,6 +39,6 @@ function evaluateMetricInverse(gInverse: MetricTensorNode, g: MetricTensorNode, 
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/metric-inverse.ts#L23`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/metric-inverse.ts#L23)
+- Source [`src/numerical/metric-inverse.ts#L23`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/metric-inverse.ts#L23)
 
 <!-- END GENERATED -->

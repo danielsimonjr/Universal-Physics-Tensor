@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/canonical/seed-l-layer.ts:21`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/seed-l-layer.ts#L21)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/canonical/seed-l-layer.ts:21`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/seed-l-layer.ts#L21)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A `TensorConfig` whose axes cover every regime the canonical registry uses, so `
 import { CANONICAL_TENSOR_CONFIG } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const CANONICAL_TENSOR_CONFIG: TensorConfig
@@ -37,6 +39,6 @@ const CANONICAL_TENSOR_CONFIG: TensorConfig
 - [Public API index](../../../API.md)
 - [canonical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/canonical/seed-l-layer.ts#L21`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/seed-l-layer.ts#L21)
+- Source [`src/canonical/seed-l-layer.ts#L21`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/seed-l-layer.ts#L21)
 
 <!-- END GENERATED -->

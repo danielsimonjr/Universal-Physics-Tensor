@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/canonical/canonical-equation.ts:57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/canonical-equation.ts#L57)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/canonical/canonical-equation.ts:57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/canonical-equation.ts#L57)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Disambiguators for forms that share a dimensional signature (finding F3).
 import type { CanonicalForms } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface CanonicalForms
@@ -31,11 +33,11 @@ interface CanonicalForms
 ## Public Members
 
 <a id="member-areaorradius"></a>
-- `readonly areaOrRadius?: "radius" | "area"` — Bekenstein–Hawking depends on horizon AREA, not radius.
+- `readonly areaOrRadius?: "area" | "radius"` — Bekenstein–Hawking depends on horizon AREA, not radius.
 <a id="member-logbase"></a>
-- `readonly logBase?: "e" | "2" | "10"` — Landauer uses the NATURAL log.
+- `readonly logBase?: "10" | "2" | "e"` — Landauer uses the NATURAL log.
 <a id="member-quantitykind"></a>
-- `readonly quantityKind?: "flux" | "power" | "energy"` — Stefan–Boltzmann `j=σT⁴` is a FLUX; luminosity `L=σAT⁴` changes σ.
+- `readonly quantityKind?: "energy" | "flux" | "power"` — Stefan–Boltzmann `j=σT⁴` is a FLUX; luminosity `L=σAT⁴` changes σ.
 
 ## See Also
 
@@ -46,6 +48,6 @@ interface CanonicalForms
 - [Public API index](../../../API.md)
 - [canonical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/canonical/canonical-equation.ts#L57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/canonical-equation.ts#L57)
+- Source [`src/canonical/canonical-equation.ts#L57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/canonical-equation.ts#L57)
 
 <!-- END GENERATED -->

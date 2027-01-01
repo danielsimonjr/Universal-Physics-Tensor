@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/candidate-substitution.ts:18`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/candidate-substitution.ts#L18)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/candidate-substitution.ts:18`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/candidate-substitution.ts#L18)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One coherent, sourced operating point for a relation. Values are in SI.
 import type { SubstitutionScenario } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface SubstitutionScenario
@@ -37,13 +39,13 @@ interface SubstitutionScenario
 
 ## See Also
 
-[`CandidateSubstitution`](CandidateSubstitution.md) · [`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`AnalyzeUserEquationOptions`](AnalyzeUserEquationOptions.md)
+[`CandidateSubstitution`](CandidateSubstitution.md) · [`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`annotateAdjudications`](annotateAdjudications.md)
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/candidate-substitution.ts#L18`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/candidate-substitution.ts#L18)
+- Source [`src/composition/candidate-substitution.ts#L18`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/candidate-substitution.ts#L18)
 
 <!-- END GENERATED -->

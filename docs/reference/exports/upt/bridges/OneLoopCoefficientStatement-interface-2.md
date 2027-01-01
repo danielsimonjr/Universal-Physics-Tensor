@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/coefficient-statement.ts:20`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/coefficient-statement.ts#L20)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/coefficient-statement.ts:20`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/coefficient-statement.ts#L20)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Whether b₀ is positive, zero, or negative for a stated color number and flavor
 import type { OneLoopCoefficientStatement } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface OneLoopCoefficientStatement
@@ -46,6 +48,6 @@ interface OneLoopCoefficientStatement
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/coefficient-statement.ts#L20`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/coefficient-statement.ts#L20)
+- Source [`src/bridges/coefficient-statement.ts#L20`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/coefficient-statement.ts#L20)
 
 <!-- END GENERATED -->

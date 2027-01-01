@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/catalog-types.ts:221`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/catalog-types.ts#L221)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/catalog-types.ts:221`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/catalog-types.ts#L221)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One record of the adjudication ledger in `data/bridge-catalog.json`.
 import type { CatalogAdjudication } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface CatalogAdjudication
@@ -50,6 +52,6 @@ interface CatalogAdjudication
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/catalog-types.ts#L221`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/catalog-types.ts#L221)
+- Source [`src/bridges/catalog-types.ts#L221`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/catalog-types.ts#L221)
 
 <!-- END GENERATED -->

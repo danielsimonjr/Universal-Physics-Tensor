@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/numerical/types.ts:11`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/types.ts#L11)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/numerical/types.ts:11`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/types.ts#L11)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A scalar, arbitrarily nested arrays of scalars, or a flat `Float64Array` of comp
 import type { NestedArray } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type NestedArray = number | NestedArray[] | Float64Array;
@@ -37,6 +39,6 @@ type NestedArray = number | NestedArray[] | Float64Array;
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/types.ts#L11`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/types.ts#L11)
+- Source [`src/numerical/types.ts#L11`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/types.ts#L11)
 
 <!-- END GENERATED -->

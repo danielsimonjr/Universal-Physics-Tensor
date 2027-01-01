@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/friedmann-equation.ts:144`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/friedmann-equation.ts#L144)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/friedmann-equation.ts:144`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/friedmann-equation.ts#L144)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Result of validating a `FriedmannEquationNode`. Mirrors `KleinGordonEquationVali
 import type { FriedmannEquationValidationResult } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface FriedmannEquationValidationResult
@@ -46,6 +48,6 @@ interface FriedmannEquationValidationResult
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/friedmann-equation.ts#L144`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/friedmann-equation.ts#L144)
+- Source [`src/dimensional/friedmann-equation.ts#L144`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/friedmann-equation.ts#L144)
 
 <!-- END GENERATED -->

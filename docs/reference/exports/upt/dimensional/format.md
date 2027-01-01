@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/algebra.ts:134`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/algebra.ts#L134)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/algebra.ts:134`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/algebra.ts#L134)
 
 **Usage**
 
@@ -24,9 +24,9 @@ import { format } from 'universal-physics-tensor';
 
 ## Details
 
-- Strategy:   1. If `d` matches a named SI dimension exactly, return e.g. "[energy]".      "dimensionless" is rendered as "[1]" for compactness.   2. Otherwise emit the bracketed product form, e.g. "[M L^2 T^-2]".      Bases with exponent 0 are omitted; exponent 1 is written without "^1".
+- Strategy: 1. If `d` matches a named SI dimension exactly, return e.g. "[energy]". "dimensionless" is rendered as "[1]" for compactness. 2. Otherwise emit the bracketed product form, e.g. "[M L^2 T^-2]". Bases with exponent 0 are omitted; exponent 1 is written without "^1".
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function format(d: Dimension): string
@@ -41,6 +41,6 @@ function format(d: Dimension): string
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/algebra.ts#L134`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/algebra.ts#L134)
+- Source [`src/dimensional/algebra.ts#L134`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/algebra.ts#L134)
 
 <!-- END GENERATED -->

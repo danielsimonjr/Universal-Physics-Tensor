@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/diff/bridge-specs.ts:92`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-specs.ts#L92)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/diff/bridge-specs.ts:92`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-specs.ts#L92)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Perihelion advance in radians per orbit.
 import { PERIHELION_ADVANCE_DIFF } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const PERIHELION_ADVANCE_DIFF: BridgeDiffSpec<PerihelionInput>
@@ -37,6 +39,6 @@ const PERIHELION_ADVANCE_DIFF: BridgeDiffSpec<PerihelionInput>
 - [Public API index](../../../API.md)
 - [diff category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/diff/bridge-specs.ts#L92`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-specs.ts#L92)
+- Source [`src/diff/bridge-specs.ts#L92`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-specs.ts#L92)
 
 <!-- END GENERATED -->

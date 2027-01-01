@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/diff/bridge-specs.ts:63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-specs.ts#L63)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/diff/bridge-specs.ts:63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-specs.ts#L63)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 interface HawkingInput
 ```
 
-Inputs of {@link HAWKING_TEMPERATURE_DIFF}: the mass.
+Inputs of HAWKING_TEMPERATURE_DIFF: the mass.
 
 ## Import
 
@@ -22,7 +22,9 @@ Inputs of {@link HAWKING_TEMPERATURE_DIFF}: the mass.
 import type { HawkingInput } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface HawkingInput
@@ -42,6 +44,6 @@ interface HawkingInput
 - [Public API index](../../../API.md)
 - [diff category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/diff/bridge-specs.ts#L63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-specs.ts#L63)
+- Source [`src/diff/bridge-specs.ts#L63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-specs.ts#L63)
 
 <!-- END GENERATED -->

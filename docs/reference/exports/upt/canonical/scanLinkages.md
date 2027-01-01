@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/canonical/linkage.ts:211`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/linkage.ts#L211)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/canonical/linkage.ts:211`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/linkage.ts#L211)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import { scanLinkages } from 'universal-physics-tensor';
 
 - Each bridge's shape comes from the process-wide `bridgeShapes` table (validated and normal-formed once), and each canonical's normal-form is computed once per outer iteration (bridge-invariant); the inner loop then only compares pre-computed strings and dimensions.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function scanLinkages(): LinkageResult[]
@@ -41,6 +41,6 @@ function scanLinkages(): LinkageResult[]
 - [Public API index](../../../API.md)
 - [canonical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/canonical/linkage.ts#L211`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/linkage.ts#L211)
+- Source [`src/canonical/linkage.ts#L211`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/linkage.ts#L211)
 
 <!-- END GENERATED -->

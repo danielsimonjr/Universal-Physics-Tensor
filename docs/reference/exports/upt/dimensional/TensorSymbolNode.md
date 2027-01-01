@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/ast-types.ts:70`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/ast-types.ts#L70)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/ast-types.ts:70`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/ast-types.ts#L70)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A named tensor, with its indices, dimension and optional role.
 import type { TensorSymbolNode } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface TensorSymbolNode
@@ -41,7 +43,7 @@ interface TensorSymbolNode
 <a id="member-role"></a>
 - `readonly role?: Role` — Semantic classification (default 'field'). Structural metadata only.
 <a id="member-numericalform"></a>
-- `readonly numericalForm?: "symbolic" | "numerical-fn" | "grid"` — v0.3.5 numerical pderiv strategy when this is a partial-derivative `of` operand (default 'symbolic').
+- `readonly numericalForm?: "grid" | "numerical-fn" | "symbolic"` — v0.3.5 numerical pderiv strategy when this is a partial-derivative `of` operand (default 'symbolic').
 
 ## See Also
 
@@ -52,6 +54,6 @@ interface TensorSymbolNode
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/ast-types.ts#L70`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/ast-types.ts#L70)
+- Source [`src/dimensional/ast-types.ts#L70`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/ast-types.ts#L70)
 
 <!-- END GENERATED -->

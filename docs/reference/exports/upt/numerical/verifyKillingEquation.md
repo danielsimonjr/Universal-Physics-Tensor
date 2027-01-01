@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/killing.ts:140`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/killing.ts#L140)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/killing.ts:140`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/killing.ts#L140)
 
 **Usage**
 
 ```ts
-verifyKillingEquation(killingFn, metricFn, christoffelAt, x, opts)
+verifyKillingEquation(killingFn, metricFn, christoffelAt, x, opts?)
 ```
 
 Compute `||∇_μ ξ_ν + ∇_ν ξ_μ||_∞` at point `x`, returning the maximum absolute symmetrized residual over all 16 (μ, ν) pairs.
@@ -24,15 +24,15 @@ import { verifyKillingEquation } from 'universal-physics-tensor';
 
 ## Details
 
-- For constant Killing fields (constantKilling=true, the default):   Uses metric compatibility to derive ∇_μ ξ_α = Γ^λ_{μβ} g_{αλ} ξ^β   algebraically — no FD at all. The residual is ABSOLUTE (metric units);   for SI Schwarzschild it is at machine precision relative to |g_tt| ≈ c².   `opts.tolerance` is not read here; use {@link checkKillingEquation} for a verdict.
+- For constant Killing fields (constantKilling=true, the default): Uses metric compatibility to derive ∇_μ ξ_α = Γ^λ_{μβ} g_{αλ} ξ^β algebraically — no FD at all. The residual is ABSOLUTE (metric units); for SI Schwarzschild it is at machine precision relative to |g_tt| ≈ c². `opts.tolerance` is not read here; use checkKillingEquation for a verdict.
 - **Param:** killingFn - Factory returning ξ^μ(x) (upper index).
 - **Param:** metricFn - Covariant metric g_{μν}(x).
 - **Param:** christoffelAt - Christoffel accessor factory (layout-agnostic).
 - **Param:** x - Evaluation point [t, r, θ, φ].
-- **Param:** opts - Optional overrides (see {@link KillingEquationOptions}).
+- **Param:** opts - Optional overrides (see `KillingEquationOptions`).
 - **Returns:** Maximum absolute residual of the symmetrized Killing equation.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function verifyKillingEquation(killingFn: KillingFn, metricFn: KillingMetricFn, christoffelAt: ChristoffelAtFn, x: Vec4, opts?: KillingEquationOptions): number
@@ -81,6 +81,6 @@ const residual = verifyKillingEquation(
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/killing.ts#L140`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/killing.ts#L140)
+- Source [`src/numerical/killing.ts#L140`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/killing.ts#L140)
 
 <!-- END GENERATED -->

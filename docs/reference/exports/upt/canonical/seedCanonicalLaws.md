@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/canonical/seed-l-layer.ts:50`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/seed-l-layer.ts#L50)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/canonical/seed-l-layer.ts:50`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/seed-l-layer.ts#L50)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Seed every canonical equation into `t`'s L-layer. Returns the count added.
 import { seedCanonicalLaws } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function seedCanonicalLaws(t: UniversalTensor): number
@@ -37,6 +39,6 @@ function seedCanonicalLaws(t: UniversalTensor): number
 - [Public API index](../../../API.md)
 - [canonical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/canonical/seed-l-layer.ts#L50`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/seed-l-layer.ts#L50)
+- Source [`src/canonical/seed-l-layer.ts#L50`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/seed-l-layer.ts#L50)
 
 <!-- END GENERATED -->

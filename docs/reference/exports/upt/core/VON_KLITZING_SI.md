@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/core/constants.ts:134`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/constants.ts#L134)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/core/constants.ts:134`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/constants.ts#L134)
 
 **Usage**
 
@@ -22,7 +22,9 @@ von Klitzing constant R_K = h/e² (ohm).
 import { VON_KLITZING_SI } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const VON_KLITZING_SI: number
@@ -37,6 +39,6 @@ const VON_KLITZING_SI: number
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/constants.ts#L134`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/constants.ts#L134)
+- Source [`src/core/constants.ts#L134`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/constants.ts#L134)
 
 <!-- END GENERATED -->

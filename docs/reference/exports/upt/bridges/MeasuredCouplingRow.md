@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/caller-table.ts:12`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/caller-table.ts#L12)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/caller-table.ts:12`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/caller-table.ts#L12)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One row of a caller-supplied measured table.
 import type { MeasuredCouplingRow } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface MeasuredCouplingRow
@@ -48,6 +50,6 @@ interface MeasuredCouplingRow
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/caller-table.ts#L12`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/caller-table.ts#L12)
+- Source [`src/bridges/caller-table.ts#L12`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/caller-table.ts#L12)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/edge.ts:90`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/edge.ts#L90)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/edge.ts:90`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/edge.ts#L90)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import type { BridgeEdge } from 'universal-physics-tensor';
 
 - `evaluate` is keyed by source-quantity `name`s. For catalog-backed edges, `beId` cross-references `BRIDGE_EQUATIONS`; diagonal-law edges have `beId: null` (BE-1–10 are not individually catalogued).
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface BridgeEdge
@@ -37,9 +37,9 @@ interface BridgeEdge
 <a id="member-id"></a>
 - `readonly id: string` — Graph id, e.g. 'be-42', 'law-schwarzschild-radius'.
 <a id="member-beid"></a>
-- `readonly beId: number` — Catalog cross-reference; null for diagonal laws.
+- `readonly beId: number | null` — Catalog cross-reference; null for diagonal laws.
 <a id="member-kind"></a>
-- `readonly kind: "law" | "bridge"` — Bridge (endpoints differ in regime) vs law (endpoints share regime).
+- `readonly kind: "bridge" | "law"` — Bridge (endpoints differ in regime) vs law (endpoints share regime).
 <a id="member-label"></a>
 - `readonly label: string` — Human-readable label.
 <a id="member-sources"></a>
@@ -67,11 +67,11 @@ interface BridgeEdge
 <a id="member-identificationused"></a>
 - `readonly identificationUsed?: { readonly from: string; readonly to: string; readonly rationale: string; readonly confidence?: EdgeConfidence; readonly citation?: string; }` — Provenance: the quantity identification the junction used, when a composed edge was formed via `QUANTITY_IDENTIFICATIONS` rather than a name match. Absent on primitive edges and name-matched compositions. (v0.8.0 punch-list: surfaced from the previously unused `findJunction` return.)
 <a id="member-aliasdispositionsused"></a>
-- `readonly aliasDispositionsUsed?: readonly { readonly name: string; readonly treatAs: "shared" | { readonly renameSecond: string; }; readonly rationale: string; readonly citation?: string; }[]` — Provenance: alias dispositions consumed at composition (v0.11 Option D) — which duplicate-name collisions were resolved, and how.
+- `readonly aliasDispositionsUsed?: readonly { readonly name: string; readonly treatAs: 'shared' | { readonly renameSecond: string; }; readonly rationale: string; readonly citation?: string; }[]` — Provenance: alias dispositions consumed at composition (v0.11 Option D) — which duplicate-name collisions were resolved, and how.
 <a id="member-relation"></a>
 - `readonly relation?: RelationContract` — The typed relation this edge asserts, when one has been recorded.
 <a id="member-regime"></a>
-- `readonly regime?: Regime` — Where in π-group space this edge is claimed to apply, when a regime has been recorded (Atlas Phase 2).  ADDITIVE, and it does NOT replace `domain`. The two are different claims: `domain.predicate` is an opaque closure over RAW inputs that may encode conditions no π-group captures — positivity, integer-ness, a branch cut — while a `Regime` is declarative inequalities over DIMENSIONLESS groups, traceable back to the dimension matrix. Replacing the predicate with a regime would discard those conditions invisibly, because the result still type-checks and still answers (design note §1).  When both are present the validity domain is satisfied IFF `predicate(rawInputs) === true` AND `regimeHolds(piGroups).ok === true`. Logical AND, no precedence: neither side wins, and a `'unknown'` from `regimeHolds` is a failure to confirm validity, never validity.  A regime is stated over π-groups, so the CALLER supplies the group values. Nothing in this library infers them from raw inputs — that would be a silent, lossy guess at the mapping. An edge without this field behaves exactly as it did before Phase 2.
+- `readonly regime?: Regime` — Where in π-group space this edge is claimed to apply, when a regime has been recorded (Atlas Phase 2). ADDITIVE, and it does NOT replace `domain`. The two are different claims: `domain.predicate` is an opaque closure over RAW inputs that may encode conditions no π-group captures — positivity, integer-ness, a branch cut — while a `Regime` is declarative inequalities over DIMENSIONLESS groups, traceable back to the dimension matrix. Replacing the predicate with a regime would discard those conditions invisibly, because the result still type-checks and still answers (design note §1). When both are present the validity domain is satisfied IFF `predicate(rawInputs) === true` AND `regimeHolds(piGroups).ok === true`. Logical AND, no precedence: neither side wins, and a `'unknown'` from `regimeHolds` is a failure to confirm validity, never validity. A regime is stated over π-groups, so the CALLER supplies the group values. Nothing in this library infers them from raw inputs — that would be a silent, lossy guess at the mapping. An edge without this field behaves exactly as it did before Phase 2.
 <a id="member-conventions"></a>
 - `readonly conventions?: Conventions` — Sign/unit choices the edge depends on.
 <a id="member-counterexamples"></a>
@@ -88,6 +88,6 @@ interface BridgeEdge
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/edge.ts#L90`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/edge.ts#L90)
+- Source [`src/composition/edge.ts#L90`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/edge.ts#L90)
 
 <!-- END GENERATED -->

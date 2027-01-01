@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/canonical/linkage.ts:41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/linkage.ts#L41)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/canonical/linkage.ts:41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/linkage.ts#L41)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One bridge↔canonical comparison.
 import type { LinkageResult } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface LinkageResult
@@ -39,9 +41,9 @@ interface LinkageResult
 <a id="member-structuralmatch"></a>
 - `readonly structuralMatch: boolean` — Same relation up to dimensionless factors (`normalForm`).
 <a id="member-recovery"></a>
-- `readonly recovery: RecoveryOutcome` — *Unverified: no doc comment*
+- `readonly recovery: RecoveryOutcome | null` — *Unverified: no doc comment*
 <a id="member-classification"></a>
-- `readonly classification: "restates-canonical" | "recovers" | "dimensional-only" | "unrelated"` — *Unverified: no doc comment*
+- `readonly classification: "dimensional-only" | "recovers" | "restates-canonical" | "unrelated"` — *Unverified: no doc comment*
 
 ## See Also
 
@@ -52,6 +54,6 @@ interface LinkageResult
 - [Public API index](../../../API.md)
 - [canonical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/canonical/linkage.ts#L41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/linkage.ts#L41)
+- Source [`src/canonical/linkage.ts#L41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/linkage.ts#L41)
 
 <!-- END GENERATED -->

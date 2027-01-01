@@ -1243,7 +1243,7 @@ Run `repo-tools check . --docs=docs/architecture` to verify the claims.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalExports | 4031 | `dependency-graph.json` `statistics.totalExports` |
+| totalExports | 4026 | `dependency-graph.json` `statistics.totalExports` |
 | unusedExportsCount | 194 | `dependency-graph.json` `statistics.unusedExportsCount` |
 
 The repository graph includes tests, tools and the workbench.

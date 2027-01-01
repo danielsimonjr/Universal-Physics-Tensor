@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/retrodiction.ts:297`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/retrodiction.ts#L297)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/retrodiction.ts:297`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/retrodiction.ts#L297)
 
 **Usage**
 
 ```ts
-retrodictNode(edges, groundTruth, target, opts)
+retrodictNode(edges, groundTruth, target, opts?)
 ```
 
 Retrodict one node: mask it (source values from the target-removed graph), recover it via each incoming edge, and score the spread.
@@ -22,7 +22,9 @@ Retrodict one node: mask it (source values from the target-removed graph), recov
 import { retrodictNode } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function retrodictNode(edges: readonly BridgeEdge[], groundTruth: Readonly<Record<string, number>>, target: string, opts?: RetrodictionOptions): RetrodictionResult
@@ -37,6 +39,6 @@ function retrodictNode(edges: readonly BridgeEdge[], groundTruth: Readonly<Recor
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/retrodiction.ts#L297`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/retrodiction.ts#L297)
+- Source [`src/composition/retrodiction.ts#L297`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/retrodiction.ts#L297)
 
 <!-- END GENERATED -->

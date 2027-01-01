@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/klein-gordon-equation.ts:84`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/klein-gordon-equation.ts#L84)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/klein-gordon-equation.ts:84`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/klein-gordon-equation.ts#L84)
 
 **Usage**
 
@@ -24,10 +24,14 @@ import type { KleinGordonEquationNode } from 'universal-physics-tensor';
 
 ## Details
 
-- Fields:   - `field`       — φ (ScalarFieldNode). The free field whose                     dynamics this equation pins.   - `mass`        — m² (scalar with dim [L^-2]). Required.   - `source`      — J (ScalarFieldNode | null). Null for the                     homogeneous Klein-Gordon (free-field) form.   - `coupling`    — tag 'klein-gordon' (no inline numeric).
+- Fields:
+- `field`       — φ (ScalarFieldNode). The free field whose dynamics this equation pins.
+- `mass`        — m² (scalar with dim [L^-2]). Required.
+- `source`      — J (ScalarFieldNode | null). Null for the homogeneous Klein-Gordon (free-field) form.
+- `coupling`    — tag 'klein-gordon' (no inline numeric).
 - Per-component dim of every term: `[field.dim · L^-2]` (the wave operator + mass term + source all share this composite dimension).
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface KleinGordonEquationNode
@@ -42,7 +46,7 @@ interface KleinGordonEquationNode
 <a id="member-mass"></a>
 - `readonly mass: ScalarFieldNode` — *Unverified: no doc comment*
 <a id="member-source"></a>
-- `readonly source: ScalarFieldNode` — *Unverified: no doc comment*
+- `readonly source: ScalarFieldNode | null` — *Unverified: no doc comment*
 <a id="member-coupling"></a>
 - `readonly coupling: "klein-gordon"` — *Unverified: no doc comment*
 
@@ -55,6 +59,6 @@ interface KleinGordonEquationNode
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/klein-gordon-equation.ts#L84`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/klein-gordon-equation.ts#L84)
+- Source [`src/dimensional/klein-gordon-equation.ts#L84`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/klein-gordon-equation.ts#L84)
 
 <!-- END GENERATED -->

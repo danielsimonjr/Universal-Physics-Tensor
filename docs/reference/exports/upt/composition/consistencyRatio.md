@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/consistency.ts:26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/consistency.ts#L26)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/consistency.ts:26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/consistency.ts#L26)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 consistencyRatio(a, b, inputs)
 ```
 
-Domain-checked quotient `a(inputs) / b(inputs)` of two edges sharing source quantities. Throws {@link DomainViolationError } if either edge's validity domain rejects the inputs.
+Domain-checked quotient `a(inputs) / b(inputs)` of two edges sharing source quantities. Throws DomainViolationError if either edge's validity domain rejects the inputs.
 
 ## Import
 
@@ -22,7 +22,9 @@ Domain-checked quotient `a(inputs) / b(inputs)` of two edges sharing source quan
 import { consistencyRatio } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function consistencyRatio(a: BridgeEdge, b: BridgeEdge, inputs: Record<string, number>): number
@@ -30,13 +32,13 @@ function consistencyRatio(a: BridgeEdge, b: BridgeEdge, inputs: Record<string, n
 
 ## See Also
 
-[`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`AnalyzeUserEquationOptions`](AnalyzeUserEquationOptions.md) · [`annotateAdjudications`](annotateAdjudications.md)
+[`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`annotateAdjudications`](annotateAdjudications.md) · [`annotateConsequences`](annotateConsequences.md)
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/consistency.ts#L26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/consistency.ts#L26)
+- Source [`src/composition/consistency.ts#L26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/consistency.ts#L26)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/coefficient-statement.ts:32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/coefficient-statement.ts#L32)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/coefficient-statement.ts:32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/coefficient-statement.ts#L32)
 
 **Usage**
 
@@ -22,7 +22,9 @@ State the sign of b₀ for the catalog row whose statement is the one-loop coeff
 import { oneLoopCoefficientStatement } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function oneLoopCoefficientStatement(colorNumber: number, flavorNumber: number): OneLoopCoefficientStatement
@@ -37,6 +39,6 @@ function oneLoopCoefficientStatement(colorNumber: number, flavorNumber: number):
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/coefficient-statement.ts#L32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/coefficient-statement.ts#L32)
+- Source [`src/bridges/coefficient-statement.ts#L32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/coefficient-statement.ts#L32)
 
 <!-- END GENERATED -->

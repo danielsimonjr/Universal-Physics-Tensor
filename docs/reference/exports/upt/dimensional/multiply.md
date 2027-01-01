@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/algebra.ts:44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/algebra.ts#L44)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/algebra.ts:44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/algebra.ts#L44)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Product of two dimensions: exponents add per base.
 import { multiply } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function multiply(a: Dimension, b: Dimension): Dimension
@@ -37,6 +39,6 @@ function multiply(a: Dimension, b: Dimension): Dimension
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/algebra.ts#L44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/algebra.ts#L44)
+- Source [`src/dimensional/algebra.ts#L44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/algebra.ts#L44)
 
 <!-- END GENERATED -->

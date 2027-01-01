@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/rg-flow.ts:99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/rg-flow.ts#L99)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/rg-flow.ts:99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/rg-flow.ts#L99)
 
 **Usage**
 
@@ -24,10 +24,10 @@ import { validateRGCoupling } from 'universal-physics-tensor';
 
 ## Details
 
-- Predicates:   1. `name` is a non-empty string (dimension validators reject empty      labels because they make error messages unintelligible).   2. `dim` is `DIMENSIONLESS` (RG-discipline invariant; physical      dimension is absorbed into the running scale `k`).
+- Predicates: 1. `name` is a non-empty string (dimension validators reject empty labels because they make error messages unintelligible). 2. `dim` is `DIMENSIONLESS` (RG-discipline invariant; physical dimension is absorbed into the running scale `k`).
 - Throws an `Error` with `"name"` / `"dimension"` in the message on failure.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function validateRGCoupling(node: RGCouplingNode): void
@@ -42,6 +42,6 @@ function validateRGCoupling(node: RGCouplingNode): void
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/rg-flow.ts#L99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/rg-flow.ts#L99)
+- Source [`src/dimensional/rg-flow.ts#L99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/rg-flow.ts#L99)
 
 <!-- END GENERATED -->

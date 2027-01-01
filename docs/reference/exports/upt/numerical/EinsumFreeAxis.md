@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/tensor-engine.ts:72`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/tensor-engine.ts#L72)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/tensor-engine.ts:72`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/tensor-engine.ts#L72)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 interface EinsumFreeAxis
 ```
 
-One surviving (free) index in the einsum output, in output-axis order: the operand and the axis of that operand it comes from. Exported because the public {@link EinsumSpec} names it (the surface is closed under type references).
+One surviving (free) index in the einsum output, in output-axis order: the operand and the axis of that operand it comes from. Exported because the public EinsumSpec names it (the surface is closed under type references).
 
 ## Import
 
@@ -22,7 +22,9 @@ One surviving (free) index in the einsum output, in output-axis order: the opera
 import type { EinsumFreeAxis } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface EinsumFreeAxis
@@ -44,6 +46,6 @@ interface EinsumFreeAxis
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/tensor-engine.ts#L72`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/tensor-engine.ts#L72)
+- Source [`src/numerical/tensor-engine.ts#L72`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/tensor-engine.ts#L72)
 
 <!-- END GENERATED -->

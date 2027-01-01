@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/buckingham.ts:194`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/buckingham.ts#L194)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/buckingham.ts:194`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/buckingham.ts#L194)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Enumerate the Buckingham-π groups of a dimensional variable set. Returns the ra
 import { buckinghamPi } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function buckinghamPi(variables: readonly DimensionalVariable[]): BuckinghamResult
@@ -37,6 +39,6 @@ function buckinghamPi(variables: readonly DimensionalVariable[]): BuckinghamResu
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/buckingham.ts#L194`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/buckingham.ts#L194)
+- Source [`src/dimensional/buckingham.ts#L194`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/buckingham.ts#L194)
 
 <!-- END GENERATED -->

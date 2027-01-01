@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/dimension-adjacency.ts:40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/dimension-adjacency.ts#L40)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/dimension-adjacency.ts:40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/dimension-adjacency.ts#L40)
 
 **Usage**
 
@@ -22,7 +22,9 @@ For every distinct quantity whose `name` is absent from `referenceDims` but whos
 import { dimensionAdjacency } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function dimensionAdjacency(quantities: Iterable<{ readonly name: string; readonly dim: Dimension; }>, referenceDims: ReadonlyMap<string, Dimension>): DimensionAdjacency[]
@@ -30,13 +32,13 @@ function dimensionAdjacency(quantities: Iterable<{ readonly name: string; readon
 
 ## See Also
 
-[`DimensionAdjacency`](DimensionAdjacency-interface-2.md) · [`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`AnalyzeUserEquationOptions`](AnalyzeUserEquationOptions.md)
+[`DimensionAdjacency`](DimensionAdjacency-interface-2.md) · [`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`annotateAdjudications`](annotateAdjudications.md)
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/dimension-adjacency.ts#L40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/dimension-adjacency.ts#L40)
+- Source [`src/composition/dimension-adjacency.ts#L40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/dimension-adjacency.ts#L40)
 
 <!-- END GENERATED -->

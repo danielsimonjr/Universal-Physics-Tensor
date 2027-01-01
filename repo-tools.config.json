@@ -2,5 +2,35 @@
   "map": {
     "out": ".repo-tools-map-out",
     "regenerateCommand": "bun run tools:deps"
+  },
+  "api": {
+    "name": "Universal Physics Tensor",
+    "htmlOut": "site/reference",
+    "entries": [
+      {
+        "id": "upt",
+        "entryFile": "src/index.ts"
+      },
+      {
+        "id": "mathts-engine",
+        "entryFile": "src/numerical/mathts-engine.ts",
+        "subpath": "./numerical/mathts-engine"
+      },
+      {
+        "id": "probe",
+        "entryFile": "src/composition/probe/index.ts",
+        "subpath": "./probe"
+      },
+      {
+        "id": "atlas",
+        "entryFile": "src/atlas/index.ts",
+        "subpath": "./atlas"
+      },
+      {
+        "id": "notation",
+        "entryFile": "src/visualization/notation.ts",
+        "subpath": "./visualization/notation"
+      }
+    ]
   }
 }

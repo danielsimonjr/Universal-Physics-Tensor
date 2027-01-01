@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/retrodiction.ts:414`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/retrodiction.ts#L414)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/retrodiction.ts:414`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/retrodiction.ts#L414)
 
 **Usage**
 
 ```ts
-retrodict(edges, groundTruth, opts)
+retrodict(edges, groundTruth, opts?)
 ```
 
 Sweep the graph: retrodict every over-determined node (the classifier is the feeder), plus any node with a supplied reference value. Returns the per-node results and the headline `allConsistent` gate.
@@ -22,7 +22,9 @@ Sweep the graph: retrodict every over-determined node (the classifier is the fee
 import { retrodict } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function retrodict(edges: readonly BridgeEdge[], groundTruth: Readonly<Record<string, number>>, opts?: RetrodictionOptions): RetrodictionReport
@@ -37,6 +39,6 @@ function retrodict(edges: readonly BridgeEdge[], groundTruth: Readonly<Record<st
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/retrodiction.ts#L414`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/retrodiction.ts#L414)
+- Source [`src/composition/retrodiction.ts#L414`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/retrodiction.ts#L414)
 
 <!-- END GENERATED -->

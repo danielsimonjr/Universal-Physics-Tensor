@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/canonical-graph.ts:528`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/canonical-graph.ts#L528)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/canonical-graph.ts:528`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/canonical-graph.ts#L528)
 
 **Usage**
 
 ```ts
-canonicalToEdges(equations)
+canonicalToEdges(equations?)
 ```
 
 Project canonical equations into composition-graph edges (defaults to the full registry). See the module docstring for the modelling decisions.
@@ -22,7 +22,9 @@ Project canonical equations into composition-graph edges (defaults to the full r
 import { canonicalToEdges } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function canonicalToEdges(equations?: readonly CanonicalEquation[]): BridgeEdge[]
@@ -37,6 +39,6 @@ function canonicalToEdges(equations?: readonly CanonicalEquation[]): BridgeEdge[
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/canonical-graph.ts#L528`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/canonical-graph.ts#L528)
+- Source [`src/composition/canonical-graph.ts#L528`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/canonical-graph.ts#L528)
 
 <!-- END GENERATED -->

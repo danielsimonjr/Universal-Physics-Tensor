@@ -6,15 +6,15 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/compose-symbolic.ts:159`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/compose-symbolic.ts#L159)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/compose-symbolic.ts:159`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/compose-symbolic.ts#L159)
 
 **Usage**
 
 ```ts
-composeSymbolic(first, second, opts)
+composeSymbolic(first, second, opts?)
 ```
 
-Compose two bridges SYMBOLICALLY: substitute `first`'s `symbolic` form into the junction leaf of `second`'s, validate the composed AST's dimension, and return an {@link Observable}. Both operands must carry a `symbolic` form (else throws — fall back to `composeEdges` for numeric-only composition).
+Compose two bridges SYMBOLICALLY: substitute `first`'s `symbolic` form into the junction leaf of `second`'s, validate the composed AST's dimension, and return an Observable. Both operands must carry a `symbolic` form (else throws — fall back to `composeEdges` for numeric-only composition).
 
 ## Import
 
@@ -22,7 +22,9 @@ Compose two bridges SYMBOLICALLY: substitute `first`'s `symbolic` form into the 
 import { composeSymbolic } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function composeSymbolic(first: BridgeEdge, second: BridgeEdge, opts?: ComposeSymbolicOptions): Observable
@@ -37,6 +39,6 @@ function composeSymbolic(first: BridgeEdge, second: BridgeEdge, opts?: ComposeSy
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/compose-symbolic.ts#L159`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/compose-symbolic.ts#L159)
+- Source [`src/composition/compose-symbolic.ts#L159`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/compose-symbolic.ts#L159)
 
 <!-- END GENERATED -->

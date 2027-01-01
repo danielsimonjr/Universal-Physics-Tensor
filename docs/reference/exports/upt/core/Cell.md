@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/core/cell.ts:142`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/cell.ts#L142)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/core/cell.ts:142`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/cell.ts#L142)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The disjoint union of all `Cell` variants. Consumers narrow via `switch (cell.ki
 import type { Cell } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type Cell = LawCell | BridgeCell | EmergenceCell;
@@ -37,6 +39,6 @@ type Cell = LawCell | BridgeCell | EmergenceCell;
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/cell.ts#L142`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/cell.ts#L142)
+- Source [`src/core/cell.ts#L142`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/cell.ts#L142)
 
 <!-- END GENERATED -->

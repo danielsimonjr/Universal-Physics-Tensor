@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/bridges/rejected.ts:40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/rejected.ts#L40)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/bridges/rejected.ts:40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/rejected.ts#L40)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The rejected ids as a Set, for overlay lookups.
 import { REJECTED_BRIDGE_IDS } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const REJECTED_BRIDGE_IDS: ReadonlySet<number>
@@ -37,6 +39,6 @@ const REJECTED_BRIDGE_IDS: ReadonlySet<number>
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/rejected.ts#L40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/rejected.ts#L40)
+- Source [`src/bridges/rejected.ts#L40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/rejected.ts#L40)
 
 <!-- END GENERATED -->

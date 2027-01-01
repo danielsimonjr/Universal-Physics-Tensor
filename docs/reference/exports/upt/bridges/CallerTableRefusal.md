@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/caller-table.ts:44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/caller-table.ts#L44)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/caller-table.ts:44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/caller-table.ts#L44)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Refusal: the named inputs are missing, and no residual was computed.
 import type { CallerTableRefusal } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface CallerTableRefusal
@@ -44,6 +46,6 @@ interface CallerTableRefusal
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/caller-table.ts#L44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/caller-table.ts#L44)
+- Source [`src/bridges/caller-table.ts#L44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/caller-table.ts#L44)
 
 <!-- END GENERATED -->

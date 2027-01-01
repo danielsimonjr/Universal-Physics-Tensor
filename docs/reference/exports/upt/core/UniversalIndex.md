@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/core/universal-index.ts:66`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/universal-index.ts#L66)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/core/universal-index.ts:66`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/universal-index.ts#L66)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import type { UniversalIndex } from 'universal-physics-tensor';
 
 - `axis` discriminates the namespace; `name` is the human-readable label (matching the `AxisName` union member, e.g. `'quantum'` for the `'scale'` namespace). `tags`, `limits`, `notes` are optional metadata from the §2.2 sketch — they do NOT affect contraction matching.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface UniversalIndex<Axis extends AxisName = AxisName>
@@ -56,6 +56,6 @@ interface UniversalIndex<Axis extends AxisName = AxisName>
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/universal-index.ts#L66`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/universal-index.ts#L66)
+- Source [`src/core/universal-index.ts#L66`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/universal-index.ts#L66)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/canonical/canonical-equation.ts:76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/canonical-equation.ts#L76)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/canonical/canonical-equation.ts:76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/canonical-equation.ts#L76)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A sourced prefactor that is `coefficient · group^exponent` of a dimensionless g
 import type { SourcedGroupPrefactor } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface SourcedGroupPrefactor
@@ -50,6 +52,6 @@ interface SourcedGroupPrefactor
 - [Public API index](../../../API.md)
 - [canonical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/canonical/canonical-equation.ts#L76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/canonical-equation.ts#L76)
+- Source [`src/canonical/canonical-equation.ts#L76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/canonical-equation.ts#L76)
 
 <!-- END GENERATED -->

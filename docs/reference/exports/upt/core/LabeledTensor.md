@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** class · **Entry:** `.` · **Source:** [`src/core/labeled-tensor.ts:280`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/labeled-tensor.ts#L280)
+**Kind:** class · **Entry:** `.` · **Source:** [`src/core/labeled-tensor.ts:280`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/labeled-tensor.ts#L280)
 
 **Usage**
 
 ```ts
-new LabeledTensor(tensor, engine, labels, axisOrder)
+new LabeledTensor(tensor, engine, labels, axisOrder?)
 ```
 
 Wraps an engine tensor together with its TensorEngine and a record of UniversalIndex labels, one label per tensor axis, so contractions and transpositions can follow physics-axis identity.
@@ -29,10 +29,10 @@ import { LabeledTensor } from 'universal-physics-tensor';
 - `axisOf(key)` returns the engine-axis position of a label key and throws a UPTError if the key is not a label.
 - `transpose(newKeyOrder)` returns a new LabeledTensor whose axes follow the requested key order.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
-class LabeledTensor
+class LabeledTensor<L extends Record<string, UniversalIndex<AxisName>> = Record<string, UniversalIndex<AxisName>>>
 new LabeledTensor<L extends Record<string, UniversalIndex<AxisName>> = Record<string, UniversalIndex<AxisName>>>(tensor: EngineTensor, engine: TensorEngine, labels: L, axisOrder?: readonly string[]): LabeledTensor<L>
 ```
 
@@ -45,19 +45,19 @@ new LabeledTensor<L extends Record<string, UniversalIndex<AxisName>> = Record<st
 <a id="member-labels"></a>
 - `readonly labels: L` — *Unverified: no doc comment*
 <a id="member-axisorder"></a>
-- `readonly axisOrder: readonly string[]` — The label keys in ENGINE-AXIS order: `axisOrder[i]` is the key of engine axis `i`. This is the AUTHORITATIVE label↔axis mapping — consumers must use it (or {@link axisOf}) rather than re-deriving position by sorting keys, because `transpose` / `contract` can leave the engine axes in a non-sorted order. Defaults to `canonicalLabelOrder(labels)` (sorted) when not supplied.
+- `readonly axisOrder: readonly string[]` — The label keys in ENGINE-AXIS order: `axisOrder[i]` is the key of engine axis `i`. This is the AUTHORITATIVE label↔axis mapping — consumers must use it (or axisOf) rather than re-deriving position by sorting keys, because `transpose` / `contract` can leave the engine axes in a non-sorted order. Defaults to `canonicalLabelOrder(labels)` (sorted) when not supplied.
 <a id="member-axisof"></a>
-- `axisOf(key: string): number` — Engine-axis position of a label key (the inverse of {@link axisOrder}). Throws if the key is not a label.
+- `axisOf(key: string): number` — Engine-axis position of a label key (the inverse of axisOrder). Throws if the key is not a label.
 <a id="member-contract"></a>
-- `contract<R extends Record<string, UniversalIndex<AxisName>>>(other: LabeledTensor<R>): LabeledTensor` — Identity-aware contraction (Decision #3): match labels by `UniversalIndexId` equality only. Returns a new `LabeledTensor` whose free labels are the union of both operands' free labels minus the contracted ids, evaluated in `this`-first, `other`-second canonical order.  Throws:   - `IndexNameMismatchError` if both operands use one `name` and     the ids differ. The message names both ids.   - `AxisMismatchError` if a shared id disagrees on axis.   - `IdentityConflictError` if a non-shared id appears free on     both operands.
+- `contract<R extends Record<string, UniversalIndex<AxisName>>>(other: LabeledTensor<R>): LabeledTensor` — Identity-aware contraction (Decision #3): match labels by `UniversalIndexId` equality only. Returns a new `LabeledTensor` whose free labels are the union of both operands' free labels minus the contracted ids, evaluated in `this`-first, `other`-second canonical order. Throws: - `IndexNameMismatchError` if both operands use one `name` and the ids differ. The message names both ids. - `AxisMismatchError` if a shared id disagrees on axis. - `IdentityConflictError` if a non-shared id appears free on both operands.
 <a id="member-transpose"></a>
 - `transpose(newKeyOrder: ReadonlyArray<keyof L & string>): LabeledTensor<L>` — Reorder axes per the given permutation of label keys. The new label record reflects the new axis order; the engine handles the storage-level permutation via `engine.transpose`.
 <a id="member-reshape"></a>
-- `reshape(shape: ReadonlyArray<number>): LabeledTensor<L>` — Per-axis size change. Rank must be preserved (Decision #5); rank-changing reshape throws `RankPreservationError`. v0.8.0+ may add `mergeAxes` / `splitAxis` for rank-changing operations.  Labels survive unchanged (axis identity is preserved across a size-only reshape).
+- `reshape(shape: ReadonlyArray<number>): LabeledTensor<L>` — Per-axis size change. Rank must be preserved (Decision #5); rank-changing reshape throws `RankPreservationError`. v0.8.0+ may add `mergeAxes` / `splitAxis` for rank-changing operations. Labels survive unchanged (axis identity is preserved across a size-only reshape).
 <a id="member-mergeaxes"></a>
-- `mergeAxes(keys: readonly string[], merged: { key: string; index: UniversalIndex<AxisName>; }): LabeledTensor` — Fuse a CONTIGUOUS run of engine axes (named by `keys`) into ONE axis carrying the caller-supplied `merged` label. Rank R → R − (keys.length − 1).  The keys must occupy a gapless consecutive run of engine-axis positions (`engine.reshape` fuses STORAGE-adjacent axes only) — `transpose` them adjacent first otherwise. The fused axis spans the merged axes in ENGINE order; the order `keys` are listed does not matter (the merged axis is opaque). The caller owns the merged axis's identity — no composite-id is synthesized.
+- `mergeAxes(keys: readonly string[], merged: { key: string; index: UniversalIndex<AxisName>; }): LabeledTensor` — Fuse a CONTIGUOUS run of engine axes (named by `keys`) into ONE axis carrying the caller-supplied `merged` label. Rank R → R − (keys.length − 1). The keys must occupy a gapless consecutive run of engine-axis positions (`engine.reshape` fuses STORAGE-adjacent axes only) — `transpose` them adjacent first otherwise. The fused axis spans the merged axes in ENGINE order; the order `keys` are listed does not matter (the merged axis is opaque). The caller owns the merged axis's identity — no composite-id is synthesized.
 <a id="member-splitaxis"></a>
-- `splitAxis(key: string, parts: readonly { key: string; index: UniversalIndex<AxisName>; size: number; }[]): LabeledTensor` — Split ONE engine axis (named `key`) into several, each carrying a caller-supplied sub-label whose sizes multiply to the original axis size. Rank R → R + (parts.length − 1). The parts occupy the split axis's position in `parts` order. Inverse of {@link mergeAxes}.
+- `splitAxis(key: string, parts: readonly { key: string; index: UniversalIndex<AxisName>; size: number; }[]): LabeledTensor` — Split ONE engine axis (named `key`) into several, each carrying a caller-supplied sub-label whose sizes multiply to the original axis size. Rank R → R + (parts.length − 1). The parts occupy the split axis's position in `parts` order. Inverse of mergeAxes.
 
 ## Examples
 
@@ -115,6 +115,6 @@ LabeledTensorConstructionError: LabeledTensor: labels record has 1 entries but t
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/labeled-tensor.ts#L280`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/labeled-tensor.ts#L280)
+- Source [`src/core/labeled-tensor.ts#L280`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/labeled-tensor.ts#L280)
 
 <!-- END GENERATED -->

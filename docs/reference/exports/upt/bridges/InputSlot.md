@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/input-contract.ts:40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/input-contract.ts#L40)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/input-contract.ts:40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/input-contract.ts#L40)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One declared input: the key the evaluation reads, and every spelling that binds 
 import type { InputSlot } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface InputSlot
@@ -39,7 +41,7 @@ interface InputSlot
 <a id="member-optional"></a>
 - `readonly optional: boolean` — *Unverified: no doc comment*
 <a id="member-readby"></a>
-- `readonly readBy: "value" | "outputs"` — `'value'` when the relation's value reads this slot; `'outputs'` when only an extra output does.
+- `readonly readBy: "outputs" | "value"` — `'value'` when the relation's value reads this slot; `'outputs'` when only an extra output does.
 <a id="member-listed"></a>
 - `readonly listed: boolean` — Listed in a message as one of "the inputs". A constant a caller may override is not.
 
@@ -52,6 +54,6 @@ interface InputSlot
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/input-contract.ts#L40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/input-contract.ts#L40)
+- Source [`src/bridges/input-contract.ts#L40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/input-contract.ts#L40)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** class · **Entry:** `./numerical/mathts-engine` · **Source:** [`src/numerical/mathts-engine.ts:70`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/mathts-engine.ts#L70)
+**Kind:** class · **Entry:** `./numerical/mathts-engine` · **Source:** [`src/numerical/mathts-engine.ts:70`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/mathts-engine.ts#L70)
 
 **Usage**
 
@@ -22,7 +22,9 @@ new MathTSEngine()
 import { MathTSEngine } from 'universal-physics-tensor/numerical/mathts-engine';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 class MathTSEngine
@@ -58,15 +60,15 @@ new MathTSEngine(): MathTSEngine
 <a id="member-norminf"></a>
 - `normInf(t: EngineTensor): number` — *Unverified: no doc comment*
 <a id="member-forwardgrad"></a>
-- `forwardGrad(fn: (x: EngineTensor) => EngineTensor, x: EngineTensor): Promise<ForwardGradResult>` — Forward-mode automatic differentiation via a lazy-imported `@danielsimonjr/mathts-autograd`. Throws `EngineCapabilityError` if that import fails.  S1 fix: `fn` is passed UNCHANGED to `autograd.forwardGrad`. The autograd package wraps `x` as a DualTensor internally; MathTSEngine's arithmetic methods (mul/add/sub/scale) must dispatch DualTensor inputs through to mathts-autograd's dual arithmetic — there must be no fn-wrapping at the boundary, which would strip DualTensor instrumentation and silence the AD trace.
+- `forwardGrad(fn: (x: EngineTensor) => EngineTensor, x: EngineTensor): Promise<ForwardGradResult>` — Forward-mode automatic differentiation via a lazy-imported `@danielsimonjr/mathts-autograd`. Throws `EngineCapabilityError` if that import fails. S1 fix: `fn` is passed UNCHANGED to `autograd.forwardGrad`. The autograd package wraps `x` as a DualTensor internally; MathTSEngine's arithmetic methods (mul/add/sub/scale) must dispatch DualTensor inputs through to mathts-autograd's dual arithmetic — there must be no fn-wrapping at the boundary, which would strip DualTensor instrumentation and silence the AD trace.
 <a id="member-reversegrad"></a>
-- `reverseGrad(fn: (x: EngineTensor) => EngineTensor, x: EngineTensor, cotangent?: EngineTensor): Promise<ReverseGradResult>` — Reverse-mode automatic differentiation via a lazy-imported `@danielsimonjr/mathts-autograd`. Throws `EngineCapabilityError` if that import fails.  S1 fix: `fn` is passed UNCHANGED (see forwardGrad note above). The autograd package wraps `x` as a TapedTensor; MathTSEngine's op methods must dispatch TapedTensor inputs to mathts-autograd's tape arithmetic via `'tape' in arg` branching.
+- `reverseGrad(fn: (x: EngineTensor) => EngineTensor, x: EngineTensor, cotangent?: EngineTensor): Promise<ReverseGradResult>` — Reverse-mode automatic differentiation via a lazy-imported `@danielsimonjr/mathts-autograd`. Throws `EngineCapabilityError` if that import fails. S1 fix: `fn` is passed UNCHANGED (see forwardGrad note above). The autograd package wraps `x` as a TapedTensor; MathTSEngine's op methods must dispatch TapedTensor inputs to mathts-autograd's tape arithmetic via `'tape' in arg` branching.
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/mathts-engine.ts#L70`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/mathts-engine.ts#L70)
+- Source [`src/numerical/mathts-engine.ts#L70`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/mathts-engine.ts#L70)
 
 <!-- END GENERATED -->

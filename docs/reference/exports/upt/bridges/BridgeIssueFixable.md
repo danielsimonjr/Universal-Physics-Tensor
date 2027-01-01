@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/types.ts:27`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/types.ts#L27)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/types.ts:27`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/types.ts#L27)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Whether a catalogued defect can be repaired, and at what cost.
 import type { BridgeIssueFixable } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type BridgeIssueFixable =
@@ -41,6 +43,6 @@ type BridgeIssueFixable =
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/types.ts#L27`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/types.ts#L27)
+- Source [`src/bridges/types.ts#L27`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/types.ts#L27)
 
 <!-- END GENERATED -->

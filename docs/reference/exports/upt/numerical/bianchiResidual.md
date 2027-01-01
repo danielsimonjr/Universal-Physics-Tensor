@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/bianchi-residual.ts:59`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/bianchi-residual.ts#L59)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/bianchi-residual.ts:59`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/bianchi-residual.ts#L59)
 
 **Usage**
 
@@ -30,7 +30,7 @@ import { bianchiResidual } from 'universal-physics-tensor';
 - **Implementation (Approach 1 — full ∇, not raw ∂).** Lowering computes each `∇_λ R_{μνρσ}` term with full Christoffel corrections (one per lower index of R), then sums cyclically. The lowered Riemann itself is computed by lowering the upper-ρ of R^ρ_{σμν} on the JS side after the Riemann lowering pipeline. This avoids a `lower()` AST round trip at each sample.
 - **Numerical-noise discussion.** The cyclic sum involves one extra coordinate-derivative on R_{μνρσ}, which itself sits on a ∂g→Γ→∂Γ→R FD stack. Schwarzschild + de Sitter empirical residuals are reported in `tests/dimensional/bianchi-residual.test.ts`; expected per-component noise floor is ~1e-7 to 1e-8 — much looser than the Task 6 Riemann floor (~8e-10) because of the extra FD layer.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function bianchiResidual(R: RiemannTensorNode): { residual: ExprNode; evaluate: LazyEvaluator; evaluateMax: (engine: TensorEngine, inputs: NumericalInputs) => Promise<number>; }
@@ -45,6 +45,6 @@ function bianchiResidual(R: RiemannTensorNode): { residual: ExprNode; evaluate: 
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/bianchi-residual.ts#L59`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/bianchi-residual.ts#L59)
+- Source [`src/numerical/bianchi-residual.ts#L59`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/bianchi-residual.ts#L59)
 
 <!-- END GENERATED -->

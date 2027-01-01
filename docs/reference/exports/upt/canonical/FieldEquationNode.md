@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/canonical/canonical-equation.ts:54`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/canonical-equation.ts#L54)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/canonical/canonical-equation.ts:54`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/canonical-equation.ts#L54)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A field-equation predicate node (L2). Concrete node kinds live in the dimensiona
 import type { FieldEquationNode } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type FieldEquationNode = EinsteinFieldEquationNode;
@@ -37,6 +39,6 @@ type FieldEquationNode = EinsteinFieldEquationNode;
 - [Public API index](../../../API.md)
 - [canonical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/canonical/canonical-equation.ts#L54`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/canonical-equation.ts#L54)
+- Source [`src/canonical/canonical-equation.ts#L54`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/canonical-equation.ts#L54)
 
 <!-- END GENERATED -->

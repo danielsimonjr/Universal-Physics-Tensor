@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/core/tensor.ts:896`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/tensor.ts#L896)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/core/tensor.ts:896`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/tensor.ts#L896)
 
 **Usage**
 
@@ -28,7 +28,7 @@ import { compose } from 'universal-physics-tensor';
 - The config is required: the cell arrays alone do not determine the rank, scales and forces of the tensor.
 - Cells are stored by the same rules as `UniversalTensor.addCell`, so a later cell with an id that is already present replaces the earlier one.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function compose(laws: ReadonlyArray<LawCell>, bridges: ReadonlyArray<BridgeCell>, emergences: ReadonlyArray<EmergenceCell>, config: TensorConfig): UniversalTensor
@@ -85,6 +85,6 @@ t.populatedCells().map((c) => [c.kind, c.id]);
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/tensor.ts#L896`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/tensor.ts#L896)
+- Source [`src/core/tensor.ts#L896`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/tensor.ts#L896)
 
 <!-- END GENERATED -->

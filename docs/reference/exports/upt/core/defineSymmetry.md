@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:268`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L268)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:268`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L268)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Register a regime on the `'symmetry'` axis.
 import { defineSymmetry } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function defineSymmetry(spec: Omit<RegimeSpec<"symmetry">, "axis">): RegimeValueBase
@@ -37,6 +39,6 @@ function defineSymmetry(spec: Omit<RegimeSpec<"symmetry">, "axis">): RegimeValue
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/regime-registry.ts#L268`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L268)
+- Source [`src/core/regime-registry.ts#L268`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L268)
 
 <!-- END GENERATED -->

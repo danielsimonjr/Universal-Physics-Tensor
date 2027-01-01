@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/gauge-field.ts:80`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/gauge-field.ts#L80)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/gauge-field.ts:80`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/gauge-field.ts#L80)
 
 **Usage**
 
@@ -25,9 +25,9 @@ import type { GaugeFieldNode } from 'universal-physics-tensor';
 ## Details
 
 - The `dim` field carries the SI dimension of the gauge field. For the Wheeler-Feynman time-symmetry ratio, the dimension of the numerator and denominator cancel, yielding a dimensionless result — but the `dim` field is required so the validator can confirm that both the retarded and advanced fields in a `TimeSymmetryPredicateNode` share the same dimension (the ratio is well-defined only if they do).
-- Canonical SI dim of the magnetic vector potential A_μ:   [A] = V·s/m = kg·m/(A·s²) = { L: 1, M: 1, T: -2, I: -1 }
+- Canonical SI dim of the magnetic vector potential A_μ: [A] = V·s/m = kg·m/(A·s²) = { L: 1, M: 1, T: -2, I: -1 }
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface GaugeFieldNode
@@ -53,6 +53,6 @@ interface GaugeFieldNode
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/gauge-field.ts#L80`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/gauge-field.ts#L80)
+- Source [`src/dimensional/gauge-field.ts#L80`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/gauge-field.ts#L80)
 
 <!-- END GENERATED -->

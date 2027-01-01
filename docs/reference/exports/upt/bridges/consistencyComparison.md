@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/observations/types.ts:206`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/observations/types.ts#L206)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/observations/types.ts:206`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/observations/types.ts#L206)
 
 **Usage**
 
@@ -22,10 +22,12 @@ The actual difference of a consistency outcome, computed from its own predicted 
 import { consistencyComparison } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
-function consistencyComparison(o: Extract<ConfrontationOutcome, { kind: "consistency"; }>): ConsistencyComparison
+function consistencyComparison(o: Extract<ConfrontationOutcome, { kind: 'consistency'; }>): ConsistencyComparison
 ```
 
 ## See Also
@@ -37,6 +39,6 @@ function consistencyComparison(o: Extract<ConfrontationOutcome, { kind: "consist
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/observations/types.ts#L206`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/observations/types.ts#L206)
+- Source [`src/bridges/observations/types.ts#L206`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/observations/types.ts#L206)
 
 <!-- END GENERATED -->

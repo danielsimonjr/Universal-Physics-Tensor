@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/numerical/killing.ts:72`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/killing.ts#L72)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/numerical/killing.ts:72`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/killing.ts#L72)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A Killing-field factory: returns the field ξ^μ(x) as a function of the 4-posit
 import type { KillingFn } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type KillingFn = () => (x: Vec4) => Vec4;
@@ -37,6 +39,6 @@ type KillingFn = () => (x: Vec4) => Vec4;
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/killing.ts#L72`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/killing.ts#L72)
+- Source [`src/numerical/killing.ts#L72`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/killing.ts#L72)
 
 <!-- END GENERATED -->

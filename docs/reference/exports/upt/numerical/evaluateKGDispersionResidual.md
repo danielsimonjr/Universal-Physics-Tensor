@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/klein-gordon.ts:117`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/klein-gordon.ts#L117)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/klein-gordon.ts:117`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/klein-gordon.ts#L117)
 
 **Usage**
 
@@ -30,7 +30,7 @@ import { evaluateKGDispersionResidual } from 'universal-physics-tensor';
 - **Param:** input - ω (rad/s, > 0), |k| (m⁻¹, ≥ 0), m (kg, ≥ 0).
 - **Returns:** Dimensionless residual r ∈ (−1, 1); 0 on the mass shell.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function evaluateKGDispersionResidual(input: KGDispersionResidualInput): number
@@ -63,6 +63,6 @@ const r = evaluateKGDispersionResidual({
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/klein-gordon.ts#L117`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/klein-gordon.ts#L117)
+- Source [`src/numerical/klein-gordon.ts#L117`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/klein-gordon.ts#L117)
 
 <!-- END GENERATED -->

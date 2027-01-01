@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/adjudication.ts:112`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/adjudication.ts#L112)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/adjudication.ts:112`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/adjudication.ts#L112)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import { annotateAdjudications } from 'universal-physics-tensor';
 
 - The discovery funnel's candidate pool is NOT guaranteed to be kebab-case slugs (`candidates` command sources plain quantity names like `A` or `impact_parameter` straight off `BridgeEdge`/canonical governing sets) — `candidateId` intentionally THROWS on those (the `~`-collision guard, see its docstring). A non-slug name can never be a ledger key (every `ADJUDICATIONS` entry is a valid slug), so such candidates are pre-filtered out of lookup rather than routed through the throwing path.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function annotateAdjudications(candidates: readonly VettedCandidate[]): readonly AnnotatedCandidate[]
@@ -41,6 +41,6 @@ function annotateAdjudications(candidates: readonly VettedCandidate[]): readonly
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/adjudication.ts#L112`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/adjudication.ts#L112)
+- Source [`src/composition/adjudication.ts#L112`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/adjudication.ts#L112)
 
 <!-- END GENERATED -->

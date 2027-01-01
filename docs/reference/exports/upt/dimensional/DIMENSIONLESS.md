@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/dimensional/types.ts:37`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/types.ts#L37)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/dimensional/types.ts:37`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/types.ts#L37)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Every base exponent zero: the dimension of a pure number or a dimensionless grou
 import { DIMENSIONLESS } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const DIMENSIONLESS: Dimension
@@ -30,13 +32,13 @@ const DIMENSIONLESS: Dimension
 
 ## See Also
 
-[`ACCELERATION`](ACCELERATION.md) · [`ACTION`](ACTION.md) · [`AREA`](AREA.md) · [`CHARGE`](CHARGE.md) · [`Dimension`](Dimension.md) · [`ENERGY`](ENERGY.md)
+[`CAPACITANCE`](../../atlas/dimensional/CAPACITANCE.md) · [`INDUCTANCE`](../../atlas/dimensional/INDUCTANCE.md) · [`RESISTANCE`](../../atlas/dimensional/RESISTANCE.md) · [`SPRING_CONSTANT`](../../atlas/dimensional/SPRING_CONSTANT.md) · [`ACCELERATION`](ACCELERATION.md) · [`ACTION`](ACTION.md)
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/types.ts#L37`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/types.ts#L37)
+- Source [`src/dimensional/types.ts#L37`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/types.ts#L37)
 
 <!-- END GENERATED -->

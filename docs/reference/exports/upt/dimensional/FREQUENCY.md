@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/dimensional/types.ts:57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/types.ts#L57)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/dimensional/types.ts:57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/types.ts#L57)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Frequency, per second (hertz).
 import { FREQUENCY } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const FREQUENCY: Dimension
@@ -30,13 +32,13 @@ const FREQUENCY: Dimension
 
 ## See Also
 
-[`ACCELERATION`](ACCELERATION.md) · [`ACTION`](ACTION.md) · [`AREA`](AREA.md) · [`CHARGE`](CHARGE.md) · [`Dimension`](Dimension.md) · [`DIMENSIONLESS`](DIMENSIONLESS.md)
+[`CAPACITANCE`](../../atlas/dimensional/CAPACITANCE.md) · [`INDUCTANCE`](../../atlas/dimensional/INDUCTANCE.md) · [`RESISTANCE`](../../atlas/dimensional/RESISTANCE.md) · [`SPRING_CONSTANT`](../../atlas/dimensional/SPRING_CONSTANT.md) · [`ACCELERATION`](ACCELERATION.md) · [`ACTION`](ACTION.md)
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/types.ts#L57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/types.ts#L57)
+- Source [`src/dimensional/types.ts#L57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/types.ts#L57)
 
 <!-- END GENERATED -->

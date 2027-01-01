@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/gauge-field.ts:161`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/gauge-field.ts#L161)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/gauge-field.ts:161`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/gauge-field.ts#L161)
 
 **Usage**
 
@@ -24,10 +24,10 @@ import { validateGaugeField } from 'universal-physics-tensor';
 
 ## Details
 
-- Three predicates:   1. `name` must be a non-empty string.   2. `arrowOfTime` must be one of `'retarded'`, `'advanced'`, `'symmetric'`.   3. `dim` must be a valid `Dimension` object (all 7 SI exponents present      as finite numbers).
+- Three predicates: 1. `name` must be a non-empty string. 2. `arrowOfTime` must be one of `'retarded'`, `'advanced'`, `'symmetric'`. 3. `dim` must be a valid `Dimension` object (all 7 SI exponents present as finite numbers).
 - Throws `Error` with `'gauge-field'` in the message on any failure.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function validateGaugeField(node: GaugeFieldNode): void
@@ -42,6 +42,6 @@ function validateGaugeField(node: GaugeFieldNode): void
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/gauge-field.ts#L161`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/gauge-field.ts#L161)
+- Source [`src/dimensional/gauge-field.ts#L161`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/gauge-field.ts#L161)
 
 <!-- END GENERATED -->

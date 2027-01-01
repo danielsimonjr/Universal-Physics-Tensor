@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/user-equation.ts:414`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/user-equation.ts#L414)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/user-equation.ts:414`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/user-equation.ts#L414)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import type { EquationAnalysis } from 'universal-physics-tensor';
 
 - Physics constants (`hbar`, `c`, `k_B`, …) are supplied to the parser with their real dimensions (from `CONSTANTS`) so the dimensional check is correct.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface EquationAnalysis
@@ -39,13 +39,13 @@ interface EquationAnalysis
 <a id="member-graphjunction"></a>
 - `readonly graphJunction: VizJunction` — The junction as the graph reads it. A name that did not bind is keyed `<name> (unbound)`, so it never joins a catalog node that has the same spelling.
 <a id="member-parseerror"></a>
-- `readonly parseError: string` — Set when the RHS is not dimensionally well-formed (then dims are null).
+- `readonly parseError: string | null` — Set when the RHS is not dimensionally well-formed (then dims are null).
 <a id="member-rhsdimension"></a>
-- `readonly rhsDimension: Dimension` — *Unverified: no doc comment*
+- `readonly rhsDimension: Dimension | null` — *Unverified: no doc comment*
 <a id="member-targetdimension"></a>
-- `readonly targetDimension: Dimension` — *Unverified: no doc comment*
+- `readonly targetDimension: Dimension | null` — *Unverified: no doc comment*
 <a id="member-consistent"></a>
-- `readonly consistent: boolean` — rhsDimension === targetDimension; null when unknowable or parse failed.
+- `readonly consistent: boolean | null` — rhsDimension === targetDimension; null when unknowable or parse failed.
 <a id="member-hints"></a>
 - `readonly hints: readonly EquationHint[]` — *Unverified: no doc comment*
 <a id="member-shortbindings"></a>
@@ -57,13 +57,13 @@ interface EquationAnalysis
 
 ## See Also
 
-[`analyzeUserEquation`](analyzeUserEquation.md) · [`AnalyzeUserEquationOptions`](AnalyzeUserEquationOptions.md) · [`EquationHint`](EquationHint.md) · [`equationLanding`](equationLanding.md) · [`EquationLanding`](EquationLanding-interface-2.md) · [`parseUserEquation`](parseUserEquation.md)
+[`analyzeUserEquation`](analyzeUserEquation.md) · [`EquationHint`](EquationHint.md) · [`equationLanding`](equationLanding.md) · [`EquationLanding`](EquationLanding-interface-2.md) · [`parseUserEquation`](parseUserEquation.md) · [`ShortBinding`](ShortBinding.md)
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/user-equation.ts#L414`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/user-equation.ts#L414)
+- Source [`src/composition/user-equation.ts#L414`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/user-equation.ts#L414)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/curvature-invariants.ts:67`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/curvature-invariants.ts#L67)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/curvature-invariants.ts:67`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/curvature-invariants.ts#L67)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Result of validating a KretschmannScalarNode.
 import type { KretschmannScalarValidationResult } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface KretschmannScalarValidationResult
@@ -44,6 +46,6 @@ interface KretschmannScalarValidationResult
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/curvature-invariants.ts#L67`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/curvature-invariants.ts#L67)
+- Source [`src/dimensional/curvature-invariants.ts#L67`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/curvature-invariants.ts#L67)
 
 <!-- END GENERATED -->

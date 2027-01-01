@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/diff/bridge-specs.ts:68`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-specs.ts#L68)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/diff/bridge-specs.ts:68`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-specs.ts#L68)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 interface DecoherenceInput
 ```
 
-Inputs of {@link DECOHERENCE_RATE_DIFF}: the rate and the two couplings.
+Inputs of DECOHERENCE_RATE_DIFF: the rate and the two couplings.
 
 ## Import
 
@@ -22,7 +22,9 @@ Inputs of {@link DECOHERENCE_RATE_DIFF}: the rate and the two couplings.
 import type { DecoherenceInput } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface DecoherenceInput
@@ -46,6 +48,6 @@ interface DecoherenceInput
 - [Public API index](../../../API.md)
 - [diff category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/diff/bridge-specs.ts#L68`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-specs.ts#L68)
+- Source [`src/diff/bridge-specs.ts#L68`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-specs.ts#L68)
 
 <!-- END GENERATED -->

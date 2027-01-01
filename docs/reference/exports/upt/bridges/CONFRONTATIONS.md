@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/bridges/confrontations.ts:42`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/confrontations.ts#L42)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/bridges/confrontations.ts:42`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/confrontations.ts#L42)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Catalog id → confrontation. One per id: the loader refuses a second.
 import { CONFRONTATIONS } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const CONFRONTATIONS: ReadonlyMap<number, ConfrontationEntry>
@@ -37,6 +39,6 @@ const CONFRONTATIONS: ReadonlyMap<number, ConfrontationEntry>
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/confrontations.ts#L42`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/confrontations.ts#L42)
+- Source [`src/bridges/confrontations.ts#L42`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/confrontations.ts#L42)
 
 <!-- END GENERATED -->

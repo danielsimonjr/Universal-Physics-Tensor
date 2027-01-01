@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** class · **Entry:** `.` · **Source:** [`src/core/tensor.ts:152`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/tensor.ts#L152)
+**Kind:** class · **Entry:** `.` · **Source:** [`src/core/tensor.ts:152`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/tensor.ts#L152)
 
 **Usage**
 
@@ -29,7 +29,7 @@ import { UniversalTensor } from 'universal-physics-tensor';
 - `addLaw`, `addBridge`, `addEmergence` and `addCell` return true when the id is new and false when an entry with the same id was replaced.
 - `populatedCount()` counts distinct occupied coordinates, while `populatedCells()` returns the distinct stored cells.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 class UniversalTensor
@@ -45,13 +45,13 @@ new UniversalTensor(config: TensorConfig): UniversalTensor
 <a id="member-addemergence"></a>
 - `addEmergence(phenomenon: EmergentPhenomenon): boolean` — Add an emergent phenomenon. Returns true if newly added, false if it replaced an existing phenomenon.
 <a id="member-addcell"></a>
-- `addCell(cell: Cell): boolean` — Add a typed `Cell` (LawCell, BridgeCell, or EmergenceCell) to the tensor. Dispatches by the cell's `kind` discriminator to the existing `addLaw` / `addBridge` / `addEmergence` paths via internal adapters that translate the string-vocabulary `confidence` to the legacy numeric range.  Returns the same boolean the dispatched method returns: `true` if newly added, `false` if it replaced an existing entry with the same id.  v0.7 Proposal 3 Phase 2 Task 2.1. Internal callers that want type-safe ingestion through the discriminated union use `addCell`; callers that want the old typed methods continue to use `addLaw` / `addBridge` / `addEmergence` directly.
+- `addCell(cell: Cell): boolean` — Add a typed `Cell` (LawCell, BridgeCell, or EmergenceCell) to the tensor. Dispatches by the cell's `kind` discriminator to the existing `addLaw` / `addBridge` / `addEmergence` paths via internal adapters that translate the string-vocabulary `confidence` to the legacy numeric range. Returns the same boolean the dispatched method returns: `true` if newly added, `false` if it replaced an existing entry with the same id. v0.7 Proposal 3 Phase 2 Task 2.1. Internal callers that want type-safe ingestion through the discriminated union use `addCell`; callers that want the old typed methods continue to use `addLaw` / `addBridge` / `addEmergence` directly.
 <a id="member-populatedcount"></a>
-- `populatedCount(): number` — Number of distinct (key, value) pairs in the underlying sparse storage. Counts UNIQUE coordinates that hold at least one entry.  Note: a single multi-scale `LawCell` (e.g. `scales: ['quantum', 'classical']`, `forces: ['gravitational']`) fans out to 2 coordinates, so `populatedCount()` returns 2. Use `populatedCells()` for the deduped count of distinct `Cell` objects.
+- `populatedCount(): number` — Number of distinct (key, value) pairs in the underlying sparse storage. Counts UNIQUE coordinates that hold at least one entry. Note: a single multi-scale `LawCell` (e.g. `scales: ['quantum', 'classical']`, `forces: ['gravitational']`) fans out to 2 coordinates, so `populatedCount()` returns 2. Use `populatedCells()` for the deduped count of distinct `Cell` objects.
 <a id="member-populatedcells"></a>
-- `populatedCells(): ReadonlyArray<Cell>` — All cells currently in the tensor, deduplicated by `id`. Each underlying entry (law, bridge, emergence) is converted back to its `Cell` representation via the inverse adapters in `cell.ts`.  Per Eve-R15 semantics: `populatedCells().length` is the count of distinct `Cell` objects (one per `id`). `populatedCount()` counts unique TENSOR COORDINATES (one per fan-out per Decision #6), which may be larger.
+- `populatedCells(): ReadonlyArray<Cell>` — All cells currently in the tensor, deduplicated by `id`. Each underlying entry (law, bridge, emergence) is converted back to its `Cell` representation via the inverse adapters in `cell.ts`. Per Eve-R15 semantics: `populatedCells().length` is the count of distinct `Cell` objects (one per `id`). `populatedCount()` counts unique TENSOR COORDINATES (one per fan-out per Decision #6), which may be larger.
 <a id="member-unpopulatedneighborhoods"></a>
-- `unpopulatedNeighborhoods(): ReadonlyArray<TensorIndices>` — For each populated coordinate, enumerate the single-axis-flip neighbors that are NOT currently populated. Each "neighbor" is a `TensorIndices` value that differs from a populated coordinate in exactly one axis, where the differing axis value is drawn from the config-declared set for that axis (Decision #10).  Integer axes (`dimension`, `topology`) are NOT enumerable from `TensorConfig` (no declared range exists) and are treated as wildcards — single-axis flips along those axes are NOT generated.  Returns a deduplicated `ReadonlyArray<TensorIndices>` (no two elements serialize to the same key under `serializeIndices`).
+- `unpopulatedNeighborhoods(): ReadonlyArray<TensorIndices>` — For each populated coordinate, enumerate the single-axis-flip neighbors that are NOT currently populated. Each "neighbor" is a `TensorIndices` value that differs from a populated coordinate in exactly one axis, where the differing axis value is drawn from the config-declared set for that axis (Decision #10). Integer axes (`dimension`, `topology`) are NOT enumerable from `TensorConfig` (no declared range exists) and are treated as wildcards — single-axis flips along those axes are NOT generated. Returns a deduplicated `ReadonlyArray<TensorIndices>` (no two elements serialize to the same key under `serializeIndices`).
 <a id="member-fluxdiagnostics"></a>
 - `fluxDiagnostics(): FluxReport` — Run the registered flux rules across every populated cell and return an aggregated `FluxReport`. Re-runs on every call (no cached `pendingDiagnostics` field — Eve-R8 resolution).
 <a id="member-getcellcontents"></a>
@@ -131,6 +131,6 @@ RangeError: TensorConfig.rank must be 3, 4, 5, or 6; got 2
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/tensor.ts#L152`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/tensor.ts#L152)
+- Source [`src/core/tensor.ts#L152`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/tensor.ts#L152)
 
 <!-- END GENERATED -->

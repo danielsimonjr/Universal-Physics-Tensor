@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/connection.ts:41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/connection.ts#L41)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/connection.ts:41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/connection.ts#L41)
 
 **Usage**
 
@@ -34,7 +34,7 @@ import { christoffel } from 'universal-physics-tensor';
 - **Param:** lowerB Second free lower index label ν.
 - **Param:** xCoord Coordinate tensor x^α — used as the wrt argument for pderiv.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function christoffel(gLower: MetricTensorNode, gInverse: MetricTensorNode, upper: string, lowerA: string, lowerB: string, xCoord: TensorSymbolNode): ExprNode
@@ -49,6 +49,6 @@ function christoffel(gLower: MetricTensorNode, gInverse: MetricTensorNode, upper
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/connection.ts#L41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/connection.ts#L41)
+- Source [`src/dimensional/connection.ts#L41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/connection.ts#L41)
 
 <!-- END GENERATED -->

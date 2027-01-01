@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/evaluate-relation.ts:32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/evaluate-relation.ts#L32)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/evaluate-relation.ts:32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/evaluate-relation.ts#L32)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A further number an evaluator returns beside its value (be-52's `precession_arcs
 import type { ExtraOutput } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface ExtraOutput
@@ -48,6 +50,6 @@ interface ExtraOutput
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/evaluate-relation.ts#L32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/evaluate-relation.ts#L32)
+- Source [`src/composition/evaluate-relation.ts#L32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/evaluate-relation.ts#L32)
 
 <!-- END GENERATED -->

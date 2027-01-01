@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/graph-viz.ts:73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/graph-viz.ts#L73)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/graph-viz.ts:73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/graph-viz.ts#L73)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A normalized equation junction: n source quantities → 1 target. The render mod
 import type { VizJunction } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface VizJunction
@@ -41,9 +43,9 @@ interface VizJunction
 <a id="member-target"></a>
 - `readonly target: string` — Target quantity name.
 <a id="member-relation"></a>
-- `readonly relation?: RelationType` — The Atlas Phase 1 relation TYPE this junction's edge records, when one was recorded. Absent means "nobody has audited this edge", which is a different statement from "this edge is not an approximation" — the filtering in {@link buildVizModel} keeps the two apart and counts them separately.
+- `readonly relation?: RelationType` — The Atlas Phase 1 relation TYPE this junction's edge records, when one was recorded. Absent means "nobody has audited this edge", which is a different statement from "this edge is not an approximation" — the filtering in buildVizModel keeps the two apart and counts them separately.
 <a id="member-beid"></a>
-- `readonly beId?: number` — The catalog id this junction's edge cross-references, when it has one. Carried so evidence can be DERIVED at read time; no evidence tag is ever stored on a junction.
+- `readonly beId?: number | null` — The catalog id this junction's edge cross-references, when it has one. Carried so evidence can be DERIVED at read time; no evidence tag is ever stored on a junction.
 
 ## See Also
 
@@ -54,6 +56,6 @@ interface VizJunction
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/graph-viz.ts#L73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/graph-viz.ts#L73)
+- Source [`src/composition/graph-viz.ts#L73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/graph-viz.ts#L73)
 
 <!-- END GENERATED -->

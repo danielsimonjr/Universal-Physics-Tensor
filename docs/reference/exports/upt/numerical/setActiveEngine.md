@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/engine-registry.ts:43`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/engine-registry.ts#L43)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/engine-registry.ts:43`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/engine-registry.ts#L43)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Set the process-wide active TensorEngine. Wraps the engine in a resolved Promise
 import { setActiveEngine } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function setActiveEngine(engine: TensorEngine): void
@@ -37,6 +39,6 @@ function setActiveEngine(engine: TensorEngine): void
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/engine-registry.ts#L43`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/engine-registry.ts#L43)
+- Source [`src/numerical/engine-registry.ts#L43`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/engine-registry.ts#L43)
 
 <!-- END GENERATED -->

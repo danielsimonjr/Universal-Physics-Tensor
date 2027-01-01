@@ -1,6 +1,8 @@
 # Hand-Written Reference Overlays
 
-Optional overlay files in this directory customize generated API reference pages under `docs/reference/exports/` and `site/reference/exports/`. Overlays survive every regeneration by [`api-docs-gen`](https://github.com/danielsimonjr/api-docs-gen).
+Optional overlay files in this directory customize generated API reference pages under `docs/reference/exports/` and `site/reference/exports/`. Overlays survive each run of [`repo-tools api`](https://github.com/danielsimonjr/repo-tools).
+
+After a change of an overlay, run `bun run docs:reference` and commit the pages. The settings are in the `api` section of `repo-tools.config.json`.
 
 Place a JSON (or Markdown) file at:
 

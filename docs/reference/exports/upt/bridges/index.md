@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | [`adjudicateBridgeEntry`](adjudicateBridgeEntry.md) | function | Apply the membership criterion to one catalog entry (tuple proxy + rejected-registry overlay). |
 | [`adjudicateCatalog`](adjudicateCatalog.md) | function | Adjudicate every entry of a catalog under the membership criterion. |
-| [`AdjudicationVerdict`](AdjudicationVerdict.md) | type | A recorded human verdict on an identification hypothesis `a ≟ b`. - `genuine`  — real physics AND a new link (nothing recorded qualifies yet |
+| [`AdjudicationVerdict`](AdjudicationVerdict.md) | type | A recorded human verdict on an identification hypothesis `a ≟ b`. |
 | [`BRIDGE_EQUATIONS`](BRIDGE_EQUATIONS.md) | const | Catalog rows in id order. |
 | [`BridgeEquationEntry`](BridgeEquationEntry.md) | interface | One bridge equation as the catalog records it. |
 | [`BridgeEquationStatus`](BridgeEquationStatus.md) | type | Lifecycle status of a bridge equation in the catalog. |

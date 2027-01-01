@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/enumerate.ts:50`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/enumerate.ts#L50)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/enumerate.ts:50`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/enumerate.ts#L50)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A pair that is junction- and dimension-compatible but whose composed sources wou
 import type { DispositionRequired } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface DispositionRequired
@@ -48,6 +50,6 @@ interface DispositionRequired
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/enumerate.ts#L50`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/enumerate.ts#L50)
+- Source [`src/composition/enumerate.ts#L50`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/enumerate.ts#L50)
 
 <!-- END GENERATED -->

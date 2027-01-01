@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/rg-flow.ts:81`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/rg-flow.ts#L81)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/rg-flow.ts:81`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/rg-flow.ts#L81)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Construct an `RGCouplingNode` with the dimensionless invariant pre-applied. Conv
 import { rgCoupling } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function rgCoupling(name: string): RGCouplingNode
@@ -37,6 +39,6 @@ function rgCoupling(name: string): RGCouplingNode
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/rg-flow.ts#L81`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/rg-flow.ts#L81)
+- Source [`src/dimensional/rg-flow.ts#L81`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/rg-flow.ts#L81)
 
 <!-- END GENERATED -->

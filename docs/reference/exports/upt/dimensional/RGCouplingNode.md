@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/rg-flow.ts:66`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/rg-flow.ts#L66)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/rg-flow.ts:66`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/rg-flow.ts#L66)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import type { RGCouplingNode } from 'universal-physics-tensor';
 
 - By RG-discipline every coupling appearing in a β-function expression is dimensionless: physical dimensionful couplings `G_n` are made dimensionless via the RG scale `k` (e.g. `g = G·k²`, `λ = Λ/k²`). The `dim` field is therefore hardcoded to `DIMENSIONLESS`; it is exposed for type-system symmetry with `{ kind: 'symbol' }` so a future ExprNode-union integration is mechanical.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface RGCouplingNode
@@ -50,6 +50,6 @@ interface RGCouplingNode
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/rg-flow.ts#L66`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/rg-flow.ts#L66)
+- Source [`src/dimensional/rg-flow.ts#L66`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/rg-flow.ts#L66)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/gl4-integrator.ts:64`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/gl4-integrator.ts#L64)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/gl4-integrator.ts:64`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/gl4-integrator.ts#L64)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Per-step snapshot recorded by the integrator. `v` (the contravariant 4-velocity 
 import type { GL4Snapshot } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface GL4Snapshot
@@ -48,6 +50,6 @@ interface GL4Snapshot
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/gl4-integrator.ts#L64`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/gl4-integrator.ts#L64)
+- Source [`src/numerical/gl4-integrator.ts#L64`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/gl4-integrator.ts#L64)
 
 <!-- END GENERATED -->

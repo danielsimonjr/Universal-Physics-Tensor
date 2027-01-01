@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/geodesic-integrator.ts:192`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/geodesic-integrator.ts#L192)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/geodesic-integrator.ts:192`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/geodesic-integrator.ts#L192)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Numerically integrate the geodesic equation for a timelike (or null) worldline i
 import { integrateGeodesic } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function integrateGeodesic(inputs: GeodesicIntegratorInputs): GeodesicIntegratorResult
@@ -37,6 +39,6 @@ function integrateGeodesic(inputs: GeodesicIntegratorInputs): GeodesicIntegrator
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/geodesic-integrator.ts#L192`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/geodesic-integrator.ts#L192)
+- Source [`src/numerical/geodesic-integrator.ts#L192`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/geodesic-integrator.ts#L192)
 
 <!-- END GENERATED -->

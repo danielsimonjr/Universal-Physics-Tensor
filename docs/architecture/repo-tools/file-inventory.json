@@ -8710,7 +8710,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 31
+      "loc": 33
     },
     {
       "file": "tests/tensor.test.ts",
@@ -8864,7 +8864,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 114
+      "loc": 116
     },
     {
       "file": "tests/tools/layer-order.test.ts",
@@ -8962,7 +8962,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 38
+      "loc": 52
     },
     {
       "file": "tests/tools/test-coverage-columns.test.ts",

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/validator.ts:113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/validator.ts#L113)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/validator.ts:113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/validator.ts#L113)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One dimensional violation that validation found in an expression.
 import type { Violation } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface Violation
@@ -39,7 +41,7 @@ interface Violation
 <a id="member-note"></a>
 - `note: string` — *Unverified: no doc comment*
 <a id="member-severity"></a>
-- `severity?: "warning" | "error"` — v0.3.5: absent ⇒ 'error'. 'warning'-severity violations do not fail validation (ValidationResult.ok stays true) but are still reported.
+- `severity?: "error" | "warning"` — v0.3.5: absent ⇒ 'error'. 'warning'-severity violations do not fail validation (ValidationResult.ok stays true) but are still reported.
 
 ## See Also
 
@@ -50,6 +52,6 @@ interface Violation
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/validator.ts#L113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/validator.ts#L113)
+- Source [`src/dimensional/validator.ts#L113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/validator.ts#L113)
 
 <!-- END GENERATED -->

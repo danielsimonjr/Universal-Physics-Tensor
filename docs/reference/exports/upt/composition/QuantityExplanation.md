@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/explain.ts:110`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/explain.ts#L110)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/explain.ts:110`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/explain.ts#L110)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The unified explanation of one quantity.
 import type { QuantityExplanation } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface QuantityExplanation
@@ -47,7 +49,7 @@ interface QuantityExplanation
 <a id="member-confidence"></a>
 - `readonly confidence?: EdgeConfidence` — Weakest confidence among the routes contributing to the recovered value.
 <a id="member-coefficient"></a>
-- `readonly coefficient?: "sourced" | "group" | "unset"` — Where the numeric factor came from. `unset` is not the same as a missing `recoveredValue`: the inputs were read and the factor has no source. `group` means a bound dimensionless group supplied it.
+- `readonly coefficient?: "group" | "sourced" | "unset"` — Where the numeric factor came from. `unset` is not the same as a missing `recoveredValue`: the inputs were read and the factor has no source. `group` means a bound dimensionless group supplied it.
 <a id="member-dimensional"></a>
 - `readonly dimensional?: DimensionalDeterminationResult` — Whether the KNOWN set dimensionally fixes the target (Buckingham-π); absent when the target has no resolvable dimension.
 <a id="member-refusals"></a>
@@ -66,6 +68,6 @@ interface QuantityExplanation
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/explain.ts#L110`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/explain.ts#L110)
+- Source [`src/composition/explain.ts#L110`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/explain.ts#L110)
 
 <!-- END GENERATED -->
