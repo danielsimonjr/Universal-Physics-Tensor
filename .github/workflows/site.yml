@@ -64,8 +64,9 @@ jobs:
         shell: bash
         run: |
           cd site
-          # No symlinks or special files anywhere in the artifact.
-          [[ -z $(find . -mindepth 1 ! -type f ! -type d -print -quit) ]]
+          # Check the whole tree, including dot-prefixed directories.
+          invalid=$(find . -mindepth 1 \( -name '.*' -o \( ! -type f ! -type d \) \) -print -quit)
+          [[ -z "$invalid" ]]
           # Top level: the two landing pages plus the reference folder.
           shopt -s dotglob nullglob
           files=(*)
@@ -76,7 +77,8 @@ jobs:
             [[ -f $page && -s $page ]]
           done
           # The reference holds only HTML pages, within a sane size.
-          [[ -z $(find reference -type f ! -name '*.html' -print -quit) ]]
+          invalid=$(find reference -type f ! -name '*.html' -print -quit)
+          [[ -z "$invalid" ]]
           count=$(find reference -type f | wc -l)
           (( count > 0 && count < 20000 ))
           (( $(du -sm reference | cut -f1) < 500 ))
