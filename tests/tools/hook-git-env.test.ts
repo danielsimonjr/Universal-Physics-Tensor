@@ -88,9 +88,11 @@ describe('pre-push from a linked worktree — child git stays out of the reposit
     expect(readFileSync(out, 'utf-8').trim()).toBe('wtb');
   });
 
-  it('the test-process scrub list is exactly git\'s own list of repository-local variables', () => {
+  it('the scrub list covers Git repository variables across supported versions', () => {
     const fromGit = git(root, 'rev-parse', '--local-env-vars').split(/\r?\n/).filter(Boolean);
-    expect([...GIT_LOCAL_ENV_VARS].sort()).toEqual(fromGit.sort());
+    // Some Git versions omit this submodule variable. Still clear it when inherited.
+    const expected = new Set([...fromGit, 'GIT_INTERNAL_SUPER_PREFIX']);
+    expect([...GIT_LOCAL_ENV_VARS].sort()).toEqual([...expected].sort());
   });
 
   it('the test process carries none of those variables', () => {
