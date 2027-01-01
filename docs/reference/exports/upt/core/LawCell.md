@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/core/cell.ts:88`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/cell.ts#L88)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/core/cell.ts:88`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/cell.ts#L88)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Cell variant representing a known physical law. 1:1 field-shape correspondence w
 import type { LawCell } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface LawCell
@@ -64,6 +66,6 @@ interface LawCell
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/cell.ts#L88`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/cell.ts#L88)
+- Source [`src/core/cell.ts#L88`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/cell.ts#L88)
 
 <!-- END GENERATED -->

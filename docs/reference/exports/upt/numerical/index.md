@@ -11,12 +11,12 @@
 | [`bianchiResidual`](bianchiResidual.md) | function | Build the second-Bianchi-identity residual `B_{λμνρσ}` as a composite object with both an AST representation and evaluator closures. |
 | [`checkKillingEquation`](checkKillingEquation.md) | function | Check the Killing equation ∇_μ ξ_ν + ∇_ν ξ_μ = 0 at `x` against a tolerance. |
 | [`ChristoffelAccess`](ChristoffelAccess.md) | type | Layout-agnostic Christoffel accessor. |
-| [`ChristoffelAtFn`](ChristoffelAtFn.md) | type | A Christoffel producer: the {@link ChristoffelAccess} at a 4-position. |
+| [`ChristoffelAtFn`](ChristoffelAtFn.md) | type | A Christoffel producer: the ChristoffelAccess at a 4-position. |
 | [`computeKretschmann`](computeKretschmann.md) | function | Kretschmann invariant K = R_{ρσμν} R^{ρσμν}. |
 | [`CovariantEikonalInputs`](CovariantEikonalInputs.md) | interface | Input parameters for the covariant-eikonal method, used by catalog relation be-37. |
 | [`CovariantEikonalResult`](CovariantEikonalResult.md) | interface | Result of `evaluateCovariantEikonalNumerical`. |
 | [`EinsteinEquationResidualInput`](EinsteinEquationResidualInput.md) | interface | Input bag for `evaluateEinsteinEquationResidual`. |
-| [`EinsumContraction`](EinsumContraction.md) | interface | One contracted index: the two (operand, axis) coordinates that the Einstein summation pairs and sums over. Named by the public {@link Einsum |
+| [`EinsumContraction`](EinsumContraction.md) | interface | One contracted index: the two (operand, axis) coordinates that the Einstein summation pairs and sums over. Named by the public EinsumSpec, s |
 | [`EinsumFreeAxis`](EinsumFreeAxis.md) | interface | One surviving (free) index in the einsum output, in output-axis order: the operand and the axis of that operand it comes from. Exported beca |
 | [`EinsumSpec`](EinsumSpec.md) | interface | The engine-agnostic einsum plan produced by lowering.ts. |
 | [`EngineCapabilityError`](EngineCapabilityError.md) | class | Thrown when a TensorEngine method required for an operation is not implemented by the active engine. Call `hasAutogradSupport(engine)` befor |
@@ -30,7 +30,7 @@
 | [`evaluateNumericalRaw`](evaluateNumericalRaw.md) | function | Evaluate to a live EngineTensor for chaining workloads. |
 | [`EvaluateOptions`](EvaluateOptions.md) | interface | Per-call options for the `evaluateNumerical*` entry points. |
 | [`findPerihelion`](findPerihelion.md) | function | Find the perihelion (inner radial turning point) on a snapshot stream. |
-| [`FindPerihelionOptions`](FindPerihelionOptions.md) | interface | Options for {@link findPerihelion}. |
+| [`FindPerihelionOptions`](FindPerihelionOptions.md) | interface | Options for findPerihelion. |
 | [`FormulaDimensionError`](FormulaDimensionError.md) | class | A formula cannot be dimensionally analyzed (undeclared symbol, variable exponent, transcendental of a dimensional argument, unsupported node |
 | [`ForwardGradResult`](ForwardGradResult.md) | interface | Result of a forward-mode automatic differentiation pass. `value` is f(x); `jacobian` is the Jacobian of f at x (Jvp with tangent 1). |
 | [`fromGeometrized`](fromGeometrized.md) | function | Geometrized (G = c = 1) → SI. |
@@ -45,11 +45,11 @@
 | [`hasAutogradSupport`](hasAutogradSupport.md) | function | Returns `true` iff the engine implements both `forwardGrad` and `reverseGrad`. Use this before invoking AD methods so callers get a clear ca |
 | [`integrateGeodesic`](integrateGeodesic.md) | function | Numerically integrate the geodesic equation for a timelike (or null) worldline in an arbitrary curved spacetime using a fixed-step classical |
 | [`integrateGeodesicGL4`](integrateGeodesicGL4.md) | function | GL4 symplectic integrator on the canonical (x, p) geodesic Hamiltonian. |
-| [`KGDispersionResidualInput`](KGDispersionResidualInput.md) | interface | Input bag for {@link evaluateKGDispersionResidual}. |
-| [`KGPlaneWaveVerifyInput`](KGPlaneWaveVerifyInput.md) | interface | Input bag for {@link verifyKleinGordonPlaneWave}. |
-| [`KGPlaneWaveVerifyResult`](KGPlaneWaveVerifyResult.md) | interface | Result of {@link verifyKleinGordonPlaneWave}. |
-| [`KillingEquationCheck`](KillingEquationCheck.md) | interface | Result of {@link checkKillingEquation}. |
-| [`KillingEquationOptions`](KillingEquationOptions.md) | interface | Options for {@link verifyKillingEquation}. |
+| [`KGDispersionResidualInput`](KGDispersionResidualInput.md) | interface | Input bag for evaluateKGDispersionResidual. |
+| [`KGPlaneWaveVerifyInput`](KGPlaneWaveVerifyInput.md) | interface | Input bag for verifyKleinGordonPlaneWave. |
+| [`KGPlaneWaveVerifyResult`](KGPlaneWaveVerifyResult.md) | interface | Result of verifyKleinGordonPlaneWave. |
+| [`KillingEquationCheck`](KillingEquationCheck.md) | interface | Result of checkKillingEquation. |
+| [`KillingEquationOptions`](KillingEquationOptions.md) | interface | Options for verifyKillingEquation. |
 | [`KillingFn`](KillingFn.md) | type | A Killing-field factory: returns the field ξ^μ(x) as a function of the 4-position. |
 | [`KillingMetricFn`](KillingMetricFn.md) | type | A covariant metric closure for the Killing checks: `g(x)[μ][ν] = g_{μν}(x)`, nested. |
 | [`MetricClosure`](MetricClosure.md) | type | Coordinate-dependent metric closure: maps a coordinate 4-vector to a 4×4 covariant or contravariant metric matrix. |

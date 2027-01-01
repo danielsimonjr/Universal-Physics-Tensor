@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/diff/bridge-specs.ts:113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-specs.ts#L113)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/diff/bridge-specs.ts:113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-specs.ts#L113)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Decoherence rate. Differentiable in the rate and the two couplings.
 import { DECOHERENCE_RATE_DIFF } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const DECOHERENCE_RATE_DIFF: BridgeDiffSpec<DecoherenceInput>
@@ -37,6 +39,6 @@ const DECOHERENCE_RATE_DIFF: BridgeDiffSpec<DecoherenceInput>
 - [Public API index](../../../API.md)
 - [diff category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/diff/bridge-specs.ts#L113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-specs.ts#L113)
+- Source [`src/diff/bridge-specs.ts#L113`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-specs.ts#L113)
 
 <!-- END GENERATED -->

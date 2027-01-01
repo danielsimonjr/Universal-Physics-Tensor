@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/bridges/index.ts:44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/index.ts#L44)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/bridges/index.ts:44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/index.ts#L44)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Catalog rows in id order.
 import { BRIDGE_EQUATIONS } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const BRIDGE_EQUATIONS: readonly BridgeEquationEntry[]
@@ -37,6 +39,6 @@ const BRIDGE_EQUATIONS: readonly BridgeEquationEntry[]
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/index.ts#L44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/index.ts#L44)
+- Source [`src/bridges/index.ts#L44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/index.ts#L44)
 
 <!-- END GENERATED -->

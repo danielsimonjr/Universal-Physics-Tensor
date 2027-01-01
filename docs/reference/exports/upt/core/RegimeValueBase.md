@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L53)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L53)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import type { RegimeValueBase } from 'universal-physics-tensor';
 
 - Per P5 Decision #2 (locked field set): `axis`, `tag`, `displayName`, `tags?`, `limits?`, `provenance`.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface RegimeValueBase
@@ -56,6 +56,6 @@ interface RegimeValueBase
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/regime-registry.ts#L53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L53)
+- Source [`src/core/regime-registry.ts#L53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L53)
 
 <!-- END GENERATED -->

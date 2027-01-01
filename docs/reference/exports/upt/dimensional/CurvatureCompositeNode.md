@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/curvature-composite.ts:140`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/curvature-composite.ts#L140)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/curvature-composite.ts:140`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/curvature-composite.ts#L140)
 
 **Usage**
 
@@ -25,10 +25,10 @@ import type { CurvatureCompositeNode } from 'universal-physics-tensor';
 ## Details
 
 - The intersection `{ kind: K } & S` retains the discriminant and the fields specific to each node kind.
-- Usage (type alias): ```typescript type RicciTensorNode = CurvatureCompositeNode<'ricci-tensor', {   readonly riemann: RiemannTensorNode; }>; ```
+- Usage (type alias): ```typescript type RicciTensorNode = CurvatureCompositeNode<'ricci-tensor', { readonly riemann: RiemannTensorNode; }>; ```
 - The intersection produces: ```typescript { readonly kind: 'ricci-tensor' } & { readonly riemann: RiemannTensorNode } // ≡ { readonly kind: 'ricci-tensor'; readonly riemann: RiemannTensorNode } ```
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 type CurvatureCompositeNode<K extends CurvatureKind, S extends object> = {
@@ -45,6 +45,6 @@ type CurvatureCompositeNode<K extends CurvatureKind, S extends object> = {
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/curvature-composite.ts#L140`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/curvature-composite.ts#L140)
+- Source [`src/dimensional/curvature-composite.ts#L140`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/curvature-composite.ts#L140)
 
 <!-- END GENERATED -->

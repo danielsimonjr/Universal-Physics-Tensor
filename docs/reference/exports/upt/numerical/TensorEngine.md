@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/tensor-engine.ts:106`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/tensor-engine.ts#L106)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/tensor-engine.ts:106`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/tensor-engine.ts#L106)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The compute contract. MathTSEngine implements it.
 import type { TensorEngine } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface TensorEngine
@@ -57,11 +59,11 @@ interface TensorEngine
 <a id="member-norminf"></a>
 - `normInf(t: EngineTensor): number` — *Unverified: no doc comment*
 <a id="member-dispose"></a>
-- `dispose(t: EngineTensor): void` — Optional — no-op for pure-JS engines; a future native engine implements real disposal. evaluateNumerical() never relies on it.
+- `dispose?(t: EngineTensor): void` — Optional — no-op for pure-JS engines; a future native engine implements real disposal. evaluateNumerical() never relies on it.
 <a id="member-forwardgrad"></a>
-- `forwardGrad(fn: (x: EngineTensor) => EngineTensor, x: EngineTensor): Promise<ForwardGradResult>` — Forward-mode AD (Jacobian-vector product). Always Promise-returning for uniform consumer semantics (S6 reconciliation fix — no T | Promise<T> union). Engines without AD support omit this method; call `hasAutogradSupport(engine)` before invoking.
+- `forwardGrad?(fn: (x: EngineTensor) => EngineTensor, x: EngineTensor): Promise<ForwardGradResult>` — Forward-mode AD (Jacobian-vector product). Always Promise-returning for uniform consumer semantics (S6 reconciliation fix — no T | Promise<T> union). Engines without AD support omit this method; call `hasAutogradSupport(engine)` before invoking.
 <a id="member-reversegrad"></a>
-- `reverseGrad(fn: (x: EngineTensor) => EngineTensor, x: EngineTensor, cotangent?: EngineTensor): Promise<ReverseGradResult>` — Reverse-mode AD (vector-Jacobian product). `cotangent` defaults to ones-like(value) when omitted. Always Promise-returning (S6). Engines without AD support omit this method; call `hasAutogradSupport(engine)` before invoking.
+- `reverseGrad?(fn: (x: EngineTensor) => EngineTensor, x: EngineTensor, cotangent?: EngineTensor): Promise<ReverseGradResult>` — Reverse-mode AD (vector-Jacobian product). `cotangent` defaults to ones-like(value) when omitted. Always Promise-returning (S6). Engines without AD support omit this method; call `hasAutogradSupport(engine)` before invoking.
 
 ## See Also
 
@@ -72,6 +74,6 @@ interface TensorEngine
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/tensor-engine.ts#L106`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/tensor-engine.ts#L106)
+- Source [`src/numerical/tensor-engine.ts#L106`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/tensor-engine.ts#L106)
 
 <!-- END GENERATED -->

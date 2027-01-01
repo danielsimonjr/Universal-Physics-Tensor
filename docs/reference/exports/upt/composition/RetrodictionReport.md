@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/retrodiction.ts:157`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/retrodiction.ts#L157)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/retrodiction.ts:157`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/retrodiction.ts#L157)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Aggregate report across the swept nodes.
 import type { RetrodictionReport } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface RetrodictionReport
@@ -50,6 +52,6 @@ interface RetrodictionReport
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/retrodiction.ts#L157`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/retrodiction.ts#L157)
+- Source [`src/composition/retrodiction.ts#L157`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/retrodiction.ts#L157)
 
 <!-- END GENERATED -->

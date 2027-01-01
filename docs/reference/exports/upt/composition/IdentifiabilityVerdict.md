@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/composition/identifiability.ts:56`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/identifiability.ts#L56)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/composition/identifiability.ts:56`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/identifiability.ts#L56)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The four-way structural-identifiability verdict.
 import type { IdentifiabilityVerdict } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type IdentifiabilityVerdict =
@@ -41,6 +43,6 @@ type IdentifiabilityVerdict =
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/identifiability.ts#L56`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/identifiability.ts#L56)
+- Source [`src/composition/identifiability.ts#L56`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/identifiability.ts#L56)
 
 <!-- END GENERATED -->

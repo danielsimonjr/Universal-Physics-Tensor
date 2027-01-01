@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/index.ts:75`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/index.ts#L75)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/index.ts:75`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/index.ts#L75)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Result of `evaluateNumericalRaw` — carries a live `EngineTensor` for chaining 
 import type { NumericalRawResult } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface NumericalRawResult
@@ -50,6 +52,6 @@ interface NumericalRawResult
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/index.ts#L75`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/index.ts#L75)
+- Source [`src/numerical/index.ts#L75`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/index.ts#L75)
 
 <!-- END GENERATED -->

@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/index.ts:126`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/index.ts#L126)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/index.ts:126`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/index.ts#L126)
 
 **Usage**
 
 ```ts
-evaluateNumerical(node, inputs, options)
+evaluateNumerical(node, inputs, options?)
 ```
 
 Evaluate a validated AST to plain JS.
@@ -22,7 +22,9 @@ Evaluate a validated AST to plain JS.
 import { evaluateNumerical } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function evaluateNumerical(node: ExprNode, inputs: NumericalInputs, options?: EvaluateOptions): Promise<NumericalResult>
@@ -37,6 +39,6 @@ function evaluateNumerical(node: ExprNode, inputs: NumericalInputs, options?: Ev
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/index.ts#L126`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/index.ts#L126)
+- Source [`src/numerical/index.ts#L126`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/index.ts#L126)
 
 <!-- END GENERATED -->

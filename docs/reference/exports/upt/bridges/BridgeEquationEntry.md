@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/types.ts:45`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/types.ts#L45)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/types.ts:45`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/types.ts#L45)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One bridge equation as the catalog records it.
 import type { BridgeEquationEntry } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface BridgeEquationEntry
@@ -47,7 +49,7 @@ interface BridgeEquationEntry
 <a id="member-context"></a>
 - `context: string` — *Unverified: no doc comment*
 <a id="member-formula-latex"></a>
-- `formula_latex: string` — *Unverified: no doc comment*
+- `formula_latex: string | null` — *Unverified: no doc comment*
 <a id="member-source-part"></a>
 - `source_part: "I" | "II" | "III" | "IV" | "V" | "VI"` — *Unverified: no doc comment*
 <a id="member-source-section"></a>
@@ -59,7 +61,7 @@ interface BridgeEquationEntry
 <a id="member-dependencies"></a>
 - `dependencies: number[]` — *Unverified: no doc comment*
 <a id="member-dimensional-signature"></a>
-- `dimensional_signature: string` — *Unverified: no doc comment*
+- `dimensional_signature: string | null` — *Unverified: no doc comment*
 <a id="member-notes"></a>
 - `notes: string` — *Unverified: no doc comment*
 <a id="member-relation"></a>
@@ -80,6 +82,6 @@ interface BridgeEquationEntry
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/types.ts#L45`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/types.ts#L45)
+- Source [`src/bridges/types.ts#L45`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/types.ts#L45)
 
 <!-- END GENERATED -->

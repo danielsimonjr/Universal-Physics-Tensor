@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** class · **Entry:** `.` · **Source:** [`src/bridges/evaluation-errors.ts:13`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/evaluation-errors.ts#L13)
+**Kind:** class · **Entry:** `.` · **Source:** [`src/bridges/evaluation-errors.ts:13`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/evaluation-errors.ts#L13)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A required input is absent. It is not a physically bad value.
 import { MissingInputError } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 class MissingInputError
@@ -37,14 +39,6 @@ new MissingInputError(id: string, missing: readonly string[], inputs: readonly s
 - `readonly missing: readonly string[]` — *Unverified: no doc comment*
 <a id="member-inputs"></a>
 - `readonly inputs: readonly string[]` — *Unverified: no doc comment*
-<a id="member-name"></a>
-- `name: string` — *Unverified: no doc comment*
-<a id="member-message"></a>
-- `message: string` — *Unverified: no doc comment*
-<a id="member-stack"></a>
-- `stack?: string` — *Unverified: no doc comment*
-<a id="member-cause"></a>
-- `cause?: unknown` — *Unverified: no doc comment*
 
 ## See Also
 
@@ -55,6 +49,6 @@ new MissingInputError(id: string, missing: readonly string[], inputs: readonly s
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/evaluation-errors.ts#L13`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/evaluation-errors.ts#L13)
+- Source [`src/bridges/evaluation-errors.ts#L13`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/evaluation-errors.ts#L13)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/core/axes-registry.ts:44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/axes-registry.ts#L44)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/core/axes-registry.ts:44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/axes-registry.ts#L44)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 type SymmetryAxes
 ```
 
-The symmetry namespace of {@link AxesRegistry}: one index per `Symmetry`.
+The symmetry namespace of AxesRegistry: one index per `Symmetry`.
 
 ## Import
 
@@ -22,7 +22,9 @@ The symmetry namespace of {@link AxesRegistry}: one index per `Symmetry`.
 import type { SymmetryAxes } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type SymmetryAxes = { readonly [K in Symmetry]: UniversalIndex<'symmetry'> };
@@ -37,6 +39,6 @@ type SymmetryAxes = { readonly [K in Symmetry]: UniversalIndex<'symmetry'> };
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/axes-registry.ts#L44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/axes-registry.ts#L44)
+- Source [`src/core/axes-registry.ts#L44`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/axes-registry.ts#L44)
 
 <!-- END GENERATED -->

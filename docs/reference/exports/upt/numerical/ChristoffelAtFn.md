@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/numerical/killing.ts:88`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/killing.ts#L88)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/numerical/killing.ts:88`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/killing.ts#L88)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 type ChristoffelAtFn
 ```
 
-A Christoffel producer: the {@link ChristoffelAccess} at a 4-position.
+A Christoffel producer: the ChristoffelAccess at a 4-position.
 
 ## Import
 
@@ -22,7 +22,9 @@ A Christoffel producer: the {@link ChristoffelAccess} at a 4-position.
 import type { ChristoffelAtFn } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type ChristoffelAtFn = (x: Vec4) => ChristoffelAccess;
@@ -37,6 +39,6 @@ type ChristoffelAtFn = (x: Vec4) => ChristoffelAccess;
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/killing.ts#L88`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/killing.ts#L88)
+- Source [`src/numerical/killing.ts#L88`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/killing.ts#L88)
 
 <!-- END GENERATED -->

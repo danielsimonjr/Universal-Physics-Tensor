@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/core/universal-index.ts:84`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/universal-index.ts#L84)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/core/universal-index.ts:84`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/universal-index.ts#L84)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Options accepted by `makeIndex` beyond the required `axis` + `name` arguments. A
 import type { MakeIndexOptions } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface MakeIndexOptions
@@ -46,6 +48,6 @@ interface MakeIndexOptions
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/universal-index.ts#L84`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/universal-index.ts#L84)
+- Source [`src/core/universal-index.ts#L84`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/universal-index.ts#L84)
 
 <!-- END GENERATED -->

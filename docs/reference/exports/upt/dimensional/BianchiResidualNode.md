@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/ast-types.ts:170`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/ast-types.ts#L170)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/ast-types.ts:170`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/ast-types.ts#L170)
 
 **Usage**
 
@@ -22,7 +22,9 @@ AST node for the cyclic second-Bianchi-identity residual, built by `bianchiResid
 import type { BianchiResidualNode } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type BianchiResidualNode = CurvatureCompositeNode<'bianchi-residual', {
@@ -40,6 +42,6 @@ type BianchiResidualNode = CurvatureCompositeNode<'bianchi-residual', {
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/ast-types.ts#L170`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/ast-types.ts#L170)
+- Source [`src/dimensional/ast-types.ts#L170`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/ast-types.ts#L170)
 
 <!-- END GENERATED -->

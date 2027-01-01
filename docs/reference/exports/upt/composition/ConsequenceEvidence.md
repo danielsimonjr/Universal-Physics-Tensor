@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/consequence.ts:32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/consequence.ts#L32)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/consequence.ts:32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/consequence.ts#L32)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The evidence behind one consequence signal: the derived claim and any canonical 
 import type { ConsequenceEvidence } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface ConsequenceEvidence
@@ -37,7 +39,7 @@ interface ConsequenceEvidence
 <a id="member-derivednormalform"></a>
 - `readonly derivedNormalForm: string` — *Unverified: no doc comment*
 <a id="member-canonicalmatch"></a>
-- `readonly canonicalMatch: string` — The id of the canonical equation whose normalForm matched, or null.
+- `readonly canonicalMatch: string | null` — The id of the canonical equation whose normalForm matched, or null.
 <a id="member-sourceequationids"></a>
 - `readonly sourceEquationIds: readonly [string, string]` — *Unverified: no doc comment*
 
@@ -50,6 +52,6 @@ interface ConsequenceEvidence
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/consequence.ts#L32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/consequence.ts#L32)
+- Source [`src/composition/consequence.ts#L32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/consequence.ts#L32)
 
 <!-- END GENERATED -->

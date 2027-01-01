@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/core/universal-index.ts:49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/universal-index.ts#L49)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/core/universal-index.ts:49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/universal-index.ts#L49)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Branded UUID type for `UniversalIndex.id`. Carries a nominal-type brand so that 
 import type { UniversalIndexId } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type UniversalIndexId = string & {
@@ -39,6 +41,6 @@ type UniversalIndexId = string & {
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/universal-index.ts#L49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/universal-index.ts#L49)
+- Source [`src/core/universal-index.ts#L49`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/universal-index.ts#L49)
 
 <!-- END GENERATED -->

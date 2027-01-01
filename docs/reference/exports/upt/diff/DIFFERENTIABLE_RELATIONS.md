@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/diff/bridge-specs.ts:122`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-specs.ts#L122)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/diff/bridge-specs.ts:122`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-specs.ts#L122)
 
 **Usage**
 
@@ -22,10 +22,12 @@ Catalog relations this module differentiates.
 import { DIFFERENTIABLE_RELATIONS } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
-const DIFFERENTIABLE_RELATIONS: readonly [BridgeDiffSpec<ShapiroInput>, BridgeDiffSpec<PerihelionInput>, BridgeDiffSpec<HawkingInput>, BridgeDiffSpec<...>]
+const DIFFERENTIABLE_RELATIONS: readonly [BridgeDiffSpec<ShapiroInput>, BridgeDiffSpec<PerihelionInput>, BridgeDiffSpec<HawkingInput>, BridgeDiffSpec<DecoherenceInput>]
 ```
 
 ## See Also
@@ -37,6 +39,6 @@ const DIFFERENTIABLE_RELATIONS: readonly [BridgeDiffSpec<ShapiroInput>, BridgeDi
 - [Public API index](../../../API.md)
 - [diff category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/diff/bridge-specs.ts#L122`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-specs.ts#L122)
+- Source [`src/diff/bridge-specs.ts#L122`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-specs.ts#L122)
 
 <!-- END GENERATED -->

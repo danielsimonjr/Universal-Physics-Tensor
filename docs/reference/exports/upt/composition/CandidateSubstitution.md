@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/candidate-substitution.ts:24`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/candidate-substitution.ts#L24)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/candidate-substitution.ts:24`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/candidate-substitution.ts#L24)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One directional substitution into a consuming relation.
 import type { CandidateSubstitution } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface CandidateSubstitution
@@ -39,7 +41,7 @@ interface CandidateSubstitution
 <a id="member-to"></a>
 - `readonly to: string` — *Unverified: no doc comment*
 <a id="member-status"></a>
-- `readonly status: "refused" | "evaluated" | "abstained"` — Outcome at the specified operating point.
+- `readonly status: "abstained" | "evaluated" | "refused"` — Outcome at the specified operating point.
 <a id="member-scenario"></a>
 - `readonly scenario?: string` — *Unverified: no doc comment*
 <a id="member-inputs"></a>
@@ -55,13 +57,13 @@ interface CandidateSubstitution
 
 ## See Also
 
-[`SubstitutionScenario`](SubstitutionScenario.md) · [`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`AnalyzeUserEquationOptions`](AnalyzeUserEquationOptions.md)
+[`SubstitutionScenario`](SubstitutionScenario.md) · [`adjudicationFor`](adjudicationFor.md) · [`ADJUDICATIONS`](ADJUDICATIONS.md) · [`AliasDisposition`](AliasDisposition.md) · [`analyzeUserEquation`](analyzeUserEquation.md) · [`annotateAdjudications`](annotateAdjudications.md)
 
 ## Reference
 
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/candidate-substitution.ts#L24`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/candidate-substitution.ts#L24)
+- Source [`src/composition/candidate-substitution.ts#L24`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/candidate-substitution.ts#L24)
 
 <!-- END GENERATED -->

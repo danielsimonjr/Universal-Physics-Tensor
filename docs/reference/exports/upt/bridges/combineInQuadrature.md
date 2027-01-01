@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/observations/types.ts:234`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/observations/types.ts#L234)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/observations/types.ts:234`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/observations/types.ts#L234)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Combined 1σ from named components (root-sum-square).
 import { combineInQuadrature } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function combineInQuadrature(components: readonly SigmaComponent[]): number
@@ -37,6 +39,6 @@ function combineInQuadrature(components: readonly SigmaComponent[]): number
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/observations/types.ts#L234`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/observations/types.ts#L234)
+- Source [`src/bridges/observations/types.ts#L234`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/observations/types.ts#L234)
 
 <!-- END GENERATED -->

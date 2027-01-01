@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/observations/types.ts:186`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/observations/types.ts#L186)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/observations/types.ts:186`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/observations/types.ts#L186)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A consistency outcome's actual difference, kept apart from its agreement bound.
 import type { ConsistencyComparison } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface ConsistencyComparison
@@ -35,11 +37,11 @@ interface ConsistencyComparison
 <a id="member-definition"></a>
 - `readonly definition: "(observed − predicted) / predicted"` — *Unverified: no doc comment*
 <a id="member-agreementbound"></a>
-- `readonly agreementBound: number` — The record's stated tolerance on |relativeDifference|; null when the outcome carries none.
+- `readonly agreementBound: number | null` — The record's stated tolerance on |relativeDifference|; null when the outcome carries none.
 <a id="member-rule"></a>
-- `readonly rule: "|difference| ≤ agreement bound" | "observed ≥ predicted lower limit"` — The rule the decision applies; null when the outcome states none.
+- `readonly rule: "observed ≥ predicted lower limit" | "|difference| ≤ agreement bound" | null` — The rule the decision applies; null when the outcome states none.
 <a id="member-withinbound"></a>
-- `readonly withinBound: boolean` — The decision under `rule`: compatible (true) or not (false); null when there is no rule.
+- `readonly withinBound: boolean | null` — The decision under `rule`: compatible (true) or not (false); null when there is no rule.
 
 ## See Also
 
@@ -50,6 +52,6 @@ interface ConsistencyComparison
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/observations/types.ts#L186`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/observations/types.ts#L186)
+- Source [`src/bridges/observations/types.ts#L186`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/observations/types.ts#L186)
 
 <!-- END GENERATED -->

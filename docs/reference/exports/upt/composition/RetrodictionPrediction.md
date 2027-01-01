@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/retrodiction.ts:98`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/retrodiction.ts#L98)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/retrodiction.ts:98`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/retrodiction.ts#L98)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One derivation's recovered value for a masked node.
 import type { RetrodictionPrediction } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface RetrodictionPrediction
@@ -46,6 +48,6 @@ interface RetrodictionPrediction
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/retrodiction.ts#L98`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/retrodiction.ts#L98)
+- Source [`src/composition/retrodiction.ts#L98`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/retrodiction.ts#L98)
 
 <!-- END GENERATED -->

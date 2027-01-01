@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/tensor-engine.ts:63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/tensor-engine.ts#L63)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/tensor-engine.ts:63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/tensor-engine.ts#L63)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 interface EinsumContraction
 ```
 
-One contracted index: the two (operand, axis) coordinates that the Einstein summation pairs and sums over. Named by the public {@link EinsumSpec}, so it is public too.
+One contracted index: the two (operand, axis) coordinates that the Einstein summation pairs and sums over. Named by the public EinsumSpec, so it is public too.
 
 ## Import
 
@@ -22,7 +22,9 @@ One contracted index: the two (operand, axis) coordinates that the Einstein summ
 import type { EinsumContraction } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface EinsumContraction
@@ -42,6 +44,6 @@ interface EinsumContraction
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/tensor-engine.ts#L63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/tensor-engine.ts#L63)
+- Source [`src/numerical/tensor-engine.ts#L63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/tensor-engine.ts#L63)
 
 <!-- END GENERATED -->

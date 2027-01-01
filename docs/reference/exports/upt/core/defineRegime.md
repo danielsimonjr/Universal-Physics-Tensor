@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:138`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L138)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:138`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L138)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import { defineRegime } from 'universal-physics-tensor';
 
 - Returns the canonicalized `RegimeValueBase` (with `provenance.registeredAt` filled in if omitted).
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function defineRegime<Axis extends AxisName>(spec: RegimeSpec<Axis>): RegimeValueBase
@@ -41,6 +41,6 @@ function defineRegime<Axis extends AxisName>(spec: RegimeSpec<Axis>): RegimeValu
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/regime-registry.ts#L138`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L138)
+- Source [`src/core/regime-registry.ts#L138`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L138)
 
 <!-- END GENERATED -->

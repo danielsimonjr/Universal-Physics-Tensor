@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/catalog-types.ts:218`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/catalog-types.ts#L218)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/catalog-types.ts:218`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/catalog-types.ts#L218)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 type AdjudicationVerdict
 ```
 
-A recorded human verdict on an identification hypothesis `a ≟ b`. - `genuine`  — real physics AND a new link (nothing recorded qualifies yet). - `entailed` — real physics already carried by the L-layer; not a new link. - `decoy`    — dimensional coincidence / no mechanism, including trivial and definitional identifications. - `deferred` — reviewed and consciously parked (not the same as absent, which means never reviewed).
+A recorded human verdict on an identification hypothesis `a ≟ b`.
 
 ## Import
 
@@ -22,7 +22,14 @@ A recorded human verdict on an identification hypothesis `a ≟ b`. - `genuine` 
 import type { AdjudicationVerdict } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+- `genuine`  — real physics AND a new link (nothing recorded qualifies yet).
+- `entailed` — real physics already carried by the L-layer; not a new link.
+- `decoy`    — dimensional coincidence / no mechanism, including trivial and definitional identifications.
+- `deferred` — reviewed and consciously parked (not the same as absent, which means never reviewed).
+
+### TypeScript signatures
 
 ```ts
 type AdjudicationVerdict = 'genuine' | 'decoy' | 'entailed' | 'deferred';
@@ -37,6 +44,6 @@ type AdjudicationVerdict = 'genuine' | 'decoy' | 'entailed' | 'deferred';
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/catalog-types.ts#L218`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/catalog-types.ts#L218)
+- Source [`src/bridges/catalog-types.ts#L218`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/catalog-types.ts#L218)
 
 <!-- END GENERATED -->

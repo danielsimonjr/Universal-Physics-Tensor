@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/diff/bridge-gradient.ts:35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-gradient.ts#L35)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/diff/bridge-gradient.ts:35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-gradient.ts#L35)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import type { BridgeDiffSpec } from 'universal-physics-tensor';
 
 - `paramNames` is the report order. For a Shapiro-delay spec with `paramNames: ['M_kg', 'R_far_m', 'R_near_m']`, the gradient returned by `bridgeGradientNumerical` has keys in that insertion order.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface BridgeDiffSpec<Input>
@@ -56,6 +56,6 @@ interface BridgeDiffSpec<Input>
 - [Public API index](../../../API.md)
 - [diff category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/diff/bridge-gradient.ts#L35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-gradient.ts#L35)
+- Source [`src/diff/bridge-gradient.ts#L35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-gradient.ts#L35)
 
 <!-- END GENERATED -->

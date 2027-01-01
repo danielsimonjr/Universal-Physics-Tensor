@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/ast-types.ts:102`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/ast-types.ts#L102)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/ast-types.ts:102`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/ast-types.ts#L102)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The Kronecker delta, with its tensor indices and dimension.
 import type { KroneckerDeltaNode } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface KroneckerDeltaNode
@@ -46,6 +48,6 @@ interface KroneckerDeltaNode
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/ast-types.ts#L102`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/ast-types.ts#L102)
+- Source [`src/dimensional/ast-types.ts#L102`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/ast-types.ts#L102)
 
 <!-- END GENERATED -->

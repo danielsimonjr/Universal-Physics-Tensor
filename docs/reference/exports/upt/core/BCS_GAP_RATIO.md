@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/core/constants.ts:146`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/constants.ts#L146)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/core/constants.ts:146`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/constants.ts#L146)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Weak-coupling BCS gap ratio 2Δ(0)/(k_B T_c) = 2π e^{−γ}.
 import { BCS_GAP_RATIO } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const BCS_GAP_RATIO: number
@@ -37,6 +39,6 @@ const BCS_GAP_RATIO: number
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/constants.ts#L146`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/constants.ts#L146)
+- Source [`src/core/constants.ts#L146`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/constants.ts#L146)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/algebra.ts:89`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/algebra.ts#L89)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/algebra.ts:89`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/algebra.ts#L89)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import { equals } from 'universal-physics-tensor';
 
 - Unrolled over the 7 bases (no iterator / dynamic-key access) and short-circuiting — `equals` is on the hot path (every `add`/`subtract`, and `format`'s named-dimension scan calls it per entry). Stays distinct from `linkage.ts`'s exact `dimEqual` to tolerate round-off in fractional powers.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function equals(a: Dimension, b: Dimension): boolean
@@ -41,6 +41,6 @@ function equals(a: Dimension, b: Dimension): boolean
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/algebra.ts#L89`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/algebra.ts#L89)
+- Source [`src/dimensional/algebra.ts#L89`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/algebra.ts#L89)
 
 <!-- END GENERATED -->

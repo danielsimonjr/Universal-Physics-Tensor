@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/core/constants.ts:164`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/constants.ts#L164)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/core/constants.ts:164`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/constants.ts#L164)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import { GM_SUN_SI } from 'universal-physics-tensor';
 
 - The product GM☉ is known to about 10 significant digits, while G alone is known to about 5, so a confrontation that needs GM☉ takes this value rather than `G_SI × M_SUN_SI`: that product is 3.0e-4 too high, five times the VLBI 1σ on the solar-limb deflection. A mass that some evaluator requires in kg is `GM_SUN_SI / G_SI`, which reproduces G·M = GM☉ exactly.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 const GM_SUN_SI: 132712440000000000000
@@ -41,6 +41,6 @@ const GM_SUN_SI: 132712440000000000000
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/constants.ts#L164`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/constants.ts#L164)
+- Source [`src/core/constants.ts#L164`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/constants.ts#L164)
 
 <!-- END GENERATED -->

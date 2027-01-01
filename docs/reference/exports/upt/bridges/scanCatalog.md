@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/catalog-adapter.ts:299`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/catalog-adapter.ts#L299)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/catalog-adapter.ts:299`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/catalog-adapter.ts#L299)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Best-effort catalog scan: builds candidates, runs Rule 1 per entry, returns a `C
 import { scanCatalog } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function scanCatalog(entries: ReadonlyArray<BridgeEquationEntry>): CatalogIngestionReport
@@ -37,6 +39,6 @@ function scanCatalog(entries: ReadonlyArray<BridgeEquationEntry>): CatalogIngest
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/catalog-adapter.ts#L299`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/catalog-adapter.ts#L299)
+- Source [`src/bridges/catalog-adapter.ts#L299`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/catalog-adapter.ts#L299)
 
 <!-- END GENERATED -->

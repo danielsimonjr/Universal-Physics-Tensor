@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/formula-names.ts:231`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/formula-names.ts#L231)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/formula-names.ts:231`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/formula-names.ts#L231)
 
 **Usage**
 
 ```ts
-resolveQuantityName(name, catalogNames, edgeAliases)
+resolveQuantityName(name, catalogNames, edgeAliases?)
 ```
 
 The catalog or parameter name `name` means.
@@ -24,9 +24,9 @@ import { resolveQuantityName } from 'universal-physics-tensor';
 
 ## Details
 
-- A literal name wins, then an `_`/`-` swap, then an edge alias whose target is in `catalogNames`, then the member of {@link SYNONYM_GROUPS} that the catalog holds. `null` when none of those is in the catalog. `T` is temperature when that name is in the catalog; the pendulum period is named `period`, not `T`.
+- A literal name wins, then an `_`/`-` swap, then an edge alias whose target is in `catalogNames`, then the member of SYNONYM_GROUPS that the catalog holds. `null` when none of those is in the catalog. `T` is temperature when that name is in the catalog; the pendulum period is named `period`, not `T`.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function resolveQuantityName(name: string, catalogNames: ReadonlySet<string>, edgeAliases?: ReadonlyMap<string, string>): string | null
@@ -41,6 +41,6 @@ function resolveQuantityName(name: string, catalogNames: ReadonlySet<string>, ed
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/formula-names.ts#L231`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/formula-names.ts#L231)
+- Source [`src/dimensional/formula-names.ts#L231`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/formula-names.ts#L231)
 
 <!-- END GENERATED -->

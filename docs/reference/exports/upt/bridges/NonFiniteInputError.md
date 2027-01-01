@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** class · **Entry:** `.` · **Source:** [`src/bridges/evaluation-errors.ts:63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/evaluation-errors.ts#L63)
+**Kind:** class · **Entry:** `.` · **Source:** [`src/bridges/evaluation-errors.ts:63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/evaluation-errors.ts#L63)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A binding's value is a number that is not finite (`NaN`, `Infinity`, `-Infinity`
 import { NonFiniteInputError } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 class NonFiniteInputError
@@ -37,14 +39,6 @@ new NonFiniteInputError(id: string, key: string, value: number): NonFiniteInputE
 - `readonly key: string` — *Unverified: no doc comment*
 <a id="member-value"></a>
 - `readonly value: number` — *Unverified: no doc comment*
-<a id="member-name"></a>
-- `name: string` — *Unverified: no doc comment*
-<a id="member-message"></a>
-- `message: string` — *Unverified: no doc comment*
-<a id="member-stack"></a>
-- `stack?: string` — *Unverified: no doc comment*
-<a id="member-cause"></a>
-- `cause?: unknown` — *Unverified: no doc comment*
 
 ## See Also
 
@@ -55,6 +49,6 @@ new NonFiniteInputError(id: string, key: string, value: number): NonFiniteInputE
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/evaluation-errors.ts#L63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/evaluation-errors.ts#L63)
+- Source [`src/bridges/evaluation-errors.ts#L63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/evaluation-errors.ts#L63)
 
 <!-- END GENERATED -->

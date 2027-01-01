@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/engine-registry.ts:32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/engine-registry.ts#L32)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/engine-registry.ts:32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/engine-registry.ts#L32)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 getActiveEngine()
 ```
 
-The TensorEngine used by the `evaluateNumerical*` entry points when no per-call `EvaluateOptions.engine` is supplied. Always a `MathTSEngine` unless {@link setActiveEngine} replaced it.
+The TensorEngine used by the `evaluateNumerical*` entry points when no per-call `EvaluateOptions.engine` is supplied. Always a `MathTSEngine` unless setActiveEngine replaced it.
 
 ## Import
 
@@ -22,7 +22,9 @@ The TensorEngine used by the `evaluateNumerical*` entry points when no per-call 
 import { getActiveEngine } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function getActiveEngine(): Promise<TensorEngine>
@@ -37,6 +39,6 @@ function getActiveEngine(): Promise<TensorEngine>
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/engine-registry.ts#L32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/engine-registry.ts#L32)
+- Source [`src/numerical/engine-registry.ts#L32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/engine-registry.ts#L32)
 
 <!-- END GENERATED -->

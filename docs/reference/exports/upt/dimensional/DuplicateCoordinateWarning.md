@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** class · **Entry:** `.` · **Source:** [`src/dimensional/errors.ts:268`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/errors.ts#L268)
+**Kind:** class · **Entry:** `.` · **Source:** [`src/dimensional/errors.ts:268`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/errors.ts#L268)
 
 **Usage**
 
@@ -27,23 +27,12 @@ import { DuplicateCoordinateWarning } from 'universal-physics-tensor';
 - The dimensional layer owns this warning to avoid a dependency cycle. The numerical entry point re-exports it.
 - A plain `class extends Error` under the ES2022 target: `instanceof` holds without a prototype reset.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 class DuplicateCoordinateWarning
 new DuplicateCoordinateWarning(coord: string, conflictingIndex: string): DuplicateCoordinateWarning
 ```
-
-## Public Members
-
-<a id="member-name"></a>
-- `name: string` — *Unverified: no doc comment*
-<a id="member-message"></a>
-- `message: string` — *Unverified: no doc comment*
-<a id="member-stack"></a>
-- `stack?: string` — *Unverified: no doc comment*
-<a id="member-cause"></a>
-- `cause?: unknown` — *Unverified: no doc comment*
 
 ## See Also
 
@@ -54,6 +43,6 @@ new DuplicateCoordinateWarning(coord: string, conflictingIndex: string): Duplica
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/errors.ts#L268`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/errors.ts#L268)
+- Source [`src/dimensional/errors.ts#L268`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/errors.ts#L268)
 
 <!-- END GENERATED -->

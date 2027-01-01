@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/ast-types.ts:91`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/ast-types.ts#L91)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/ast-types.ts:91`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/ast-types.ts#L91)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A metric tensor, with its name, indices, signature and dimension.
 import type { MetricTensorNode } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface MetricTensorNode
@@ -41,7 +43,7 @@ interface MetricTensorNode
 <a id="member-dim"></a>
 - `readonly dim: Dimension` — *Unverified: no doc comment*
 <a id="member-derivativestrategy"></a>
-- `readonly derivativeStrategy?: "zero" | "computed" | "supplied"` — v0.4.0 numerical-lowering hint for ∂g (default 'computed').
+- `readonly derivativeStrategy?: "computed" | "supplied" | "zero"` — v0.4.0 numerical-lowering hint for ∂g (default 'computed').
 
 ## See Also
 
@@ -52,6 +54,6 @@ interface MetricTensorNode
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/ast-types.ts#L91`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/ast-types.ts#L91)
+- Source [`src/dimensional/ast-types.ts#L91`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/ast-types.ts#L91)
 
 <!-- END GENERATED -->

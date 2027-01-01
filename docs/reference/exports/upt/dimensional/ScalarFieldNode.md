@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/klein-gordon-equation.ts:57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/klein-gordon-equation.ts#L57)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/klein-gordon-equation.ts:57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/klein-gordon-equation.ts#L57)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Scalar field node — a typed wrapper around a rank-0 (scalar) AST value with ex
 import type { ScalarFieldNode } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface ScalarFieldNode
@@ -48,6 +50,6 @@ interface ScalarFieldNode
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/klein-gordon-equation.ts#L57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/klein-gordon-equation.ts#L57)
+- Source [`src/dimensional/klein-gordon-equation.ts#L57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/klein-gordon-equation.ts#L57)
 
 <!-- END GENERATED -->

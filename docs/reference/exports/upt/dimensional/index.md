@@ -4,7 +4,7 @@
 
 <!-- BEGIN GENERATED (api-docs-gen) -->
 
-112 public exports in category **dimensional**.
+111 public exports in category **dimensional**.
 
 | Export | Kind | Description |
 | --- | --- | --- |
@@ -19,7 +19,7 @@
 | [`BetaFunctionValidationResult`](BetaFunctionValidationResult.md) | interface | Result of validating a `BetaFunctionNode`. |
 | [`BianchiResidualNode`](BianchiResidualNode.md) | type | AST node for the cyclic second-Bianchi-identity residual, built by `bianchiResidual`. |
 | [`buckinghamPi`](buckinghamPi.md) | function | Enumerate the Buckingham-π groups of a dimensional variable set. Returns the rank, the count n − r, and a null-space basis of dimensionless  |
-| [`BuckinghamResult`](BuckinghamResult.md) | interface | Result of {@link buckinghamPi}. |
+| [`BuckinghamResult`](BuckinghamResult.md) | interface | Result of buckinghamPi. |
 | [`BuckinghamVerdict`](BuckinghamVerdict.md) | type | The dimensional closure of a variable set. |
 | [`CHARGE`](CHARGE.md) | const | Electric charge, coulomb (ampere second). |
 | [`christoffel`](christoffel.md) | function | Christoffel symbol Γ^λ_μν = (1/2) g^λρ (∂_μ g_ρν + ∂_ν g_ρμ − ∂_ρ g_μν). |
@@ -32,7 +32,7 @@
 | [`CurvatureCompositeNode`](CurvatureCompositeNode.md) | type | Generic factory type for all curvature-composite AST nodes. |
 | [`CurvatureKind`](CurvatureKind.md) | type | Discriminants for curvature-composite AST nodes. |
 | [`Dimension`](Dimension.md) | interface | SI dimensional types. |
-| [`DimensionalDeterminationResult`](DimensionalDeterminationResult.md) | interface | Result of {@link dimensionallyDetermines}. |
+| [`DimensionalDeterminationResult`](DimensionalDeterminationResult.md) | interface | Result of dimensionallyDetermines. |
 | [`dimensionallyDetermines`](dimensionallyDetermines.md) | function | Does the governing set fix the target UP TO A DIMENSIONLESS CONSTANT? |
 | [`DimensionalVariable`](DimensionalVariable.md) | interface | A named physical quantity with a dimension — the enumerator's input. Structurally satisfied by a composition `Quantity`. |
 | [`DIMENSIONLESS`](DIMENSIONLESS.md) | const | Every base exponent zero: the dimension of a pure number or a dimensionless group. |
@@ -98,7 +98,6 @@
 | [`TracableTensorNode`](TracableTensorNode.md) | interface | Minimal interface for rank-2 tensors that can be traced via `TensorTraceNode`. Any rank-2 lower-lower node satisfies this: `TensorSymbolNode |
 | [`TranscendentalFn`](TranscendentalFn.md) | type | Elementwise transcendental functions usable in a `transcendental` node. All take a DIMENSIONLESS argument and return a DIMENSIONLESS result. |
 | [`UnitError`](UnitError.md) | class | The base of every error the unit readers throw: `parseUnit` for text that is not a unit expression (for example a number with a unit), `conv |
-| [`UnitMode`](UnitMode.md) | type | Which constants may be set to 1. |
 | [`UnitRefusedError`](UnitRefusedError.md) | class | A unit the reader recognizes and refuses: a logarithmic or ratio unit, an ambiguous name such as `ton`, or an invalid temperature spelling. |
 | [`UnknownUnitError`](UnknownUnitError.md) | class | A symbol no table row and no prefix spells. |
 | [`UpperIndex`](UpperIndex.md) | interface | A strictly-upper tensor index. |

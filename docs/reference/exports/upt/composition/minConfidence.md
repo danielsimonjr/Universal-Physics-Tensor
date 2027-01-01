@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/compose.ts:253`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/compose.ts#L253)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/compose.ts:253`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/compose.ts#L253)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Confidence demotion: the min of the two grades on the ordering established > spe
 import { minConfidence } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function minConfidence(a: EdgeConfidence, b: EdgeConfidence): EdgeConfidence
@@ -37,6 +39,6 @@ function minConfidence(a: EdgeConfidence, b: EdgeConfidence): EdgeConfidence
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/compose.ts#L253`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/compose.ts#L253)
+- Source [`src/composition/compose.ts#L253`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/compose.ts#L253)
 
 <!-- END GENERATED -->

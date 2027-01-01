@@ -19,7 +19,7 @@
 | [`CanonicalForms`](CanonicalForms.md) | interface | Disambiguators for forms that share a dimensional signature (finding F3). |
 | [`canonicalToLaw`](canonicalToLaw.md) | function | Map a canonical entry onto the `PhysicalLaw` shape the L-layer consumes. Canonical laws are ground truth → `confidence: 1`. Regime axes map  |
 | [`classifyLinkage`](classifyLinkage.md) | function | Compare one canonical entry against one bridge. |
-| [`EpistemicStatus`](EpistemicStatus.md) | type | The strongest claim an entry supports:   - `dimensional`          — only the dimensional signature (L0).   - `scalar-up-to-constant`— the al |
+| [`EpistemicStatus`](EpistemicStatus.md) | type | The strongest claim an entry supports: |
 | [`FieldEquationNode`](FieldEquationNode.md) | type | A field-equation predicate node (L2). Concrete node kinds live in the dimensional layer; widen this union as Maxwell/Klein–Gordon nodes land |
 | [`LinkageResult`](LinkageResult.md) | interface | One bridge↔canonical comparison. |
 | [`normalForm`](normalForm.md) | function | The normalized structural form of `node`. Equal strings ⇒ same relation up to dimensionless multiplicative factors. |

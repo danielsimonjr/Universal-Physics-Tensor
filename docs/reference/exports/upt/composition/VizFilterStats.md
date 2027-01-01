@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/graph-viz.ts:109`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/graph-viz.ts#L109)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/graph-viz.ts:109`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/graph-viz.ts#L109)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import type { VizFilterStats } from 'universal-physics-tensor';
 
 - The two dropped counts are SEPARATE on purpose. An edge dropped for not matching the filter answered the question; an edge dropped for carrying no overlay never got asked. Folding them together would let an unaudited graph render as a complete answer to a question nobody could put to it.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface VizFilterStats
@@ -56,6 +56,6 @@ interface VizFilterStats
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/graph-viz.ts#L109`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/graph-viz.ts#L109)
+- Source [`src/composition/graph-viz.ts#L109`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/graph-viz.ts#L109)
 
 <!-- END GENERATED -->

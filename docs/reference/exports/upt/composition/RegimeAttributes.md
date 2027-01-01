@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/quantity.ts:40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/quantity.ts#L40)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/quantity.ts:40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/quantity.ts#L40)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Sparse regime attributes — the classification axes demoted from container dime
 import type { RegimeAttributes } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface RegimeAttributes
@@ -52,6 +54,6 @@ interface RegimeAttributes
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/quantity.ts#L40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/quantity.ts#L40)
+- Source [`src/composition/quantity.ts#L40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/quantity.ts#L40)
 
 <!-- END GENERATED -->

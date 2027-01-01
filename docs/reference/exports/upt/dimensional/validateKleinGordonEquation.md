@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/klein-gordon-equation.ts:142`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/klein-gordon-equation.ts#L142)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/klein-gordon-equation.ts:142`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/klein-gordon-equation.ts#L142)
 
 **Usage**
 
@@ -25,10 +25,10 @@ import { validateKleinGordonEquation } from 'universal-physics-tensor';
 ## Details
 
 - Three predicates (mirroring the field-equation-helpers pattern):
-- 1. **Free-index agreement** — trivially passes (both sides are      rank-0; `validateFreeIndexLabelMatch` with empty arrays).   2. **Per-component dim equality** — m² and source J must      match the wave-operator's contribution.   3. **Symmetry agreement** — all participants are 'scalar'.
+- 1. **Free-index agreement** — trivially passes (both sides are rank-0; `validateFreeIndexLabelMatch` with empty arrays). 2. **Per-component dim equality** — m² and source J must match the wave-operator's contribution. 3. **Symmetry agreement** — all participants are 'scalar'.
 - Errors carry the keywords 'index label', 'dimension', 'symmetry' (consumers pattern-matching on the EFE error vocabulary stay green).
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function validateKleinGordonEquation(node: KleinGordonEquationNode): KleinGordonEquationValidationResult
@@ -43,6 +43,6 @@ function validateKleinGordonEquation(node: KleinGordonEquationNode): KleinGordon
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/klein-gordon-equation.ts#L142`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/klein-gordon-equation.ts#L142)
+- Source [`src/dimensional/klein-gordon-equation.ts#L142`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/klein-gordon-equation.ts#L142)
 
 <!-- END GENERATED -->

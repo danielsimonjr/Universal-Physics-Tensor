@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/edge.ts:397`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/edge.ts#L397)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/edge.ts:397`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/edge.ts#L397)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 evaluateEdge(edge, inputs)
 ```
 
-Domain-checked evaluation: throws {@link DomainViolationError} when `inputs` violate `edge.domain`, otherwise returns `edge.evaluate`. An alias is copied onto its source name first. An unset coefficient throws {@link CoefficientUnsetError} instead of a monomial times 1.
+Domain-checked evaluation: throws DomainViolationError when `inputs` violate `edge.domain`, otherwise returns `edge.evaluate`. An alias is copied onto its source name first. An unset coefficient throws CoefficientUnsetError instead of a monomial times 1.
 
 ## Import
 
@@ -22,7 +22,9 @@ Domain-checked evaluation: throws {@link DomainViolationError} when `inputs` vio
 import { evaluateEdge } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function evaluateEdge(edge: BridgeEdge, inputs: Record<string, number>): number
@@ -37,6 +39,6 @@ function evaluateEdge(edge: BridgeEdge, inputs: Record<string, number>): number
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/edge.ts#L397`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/edge.ts#L397)
+- Source [`src/composition/edge.ts#L397`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/edge.ts#L397)
 
 <!-- END GENERATED -->

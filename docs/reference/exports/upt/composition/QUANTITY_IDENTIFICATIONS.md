@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/composition/compose.ts:118`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/compose.ts#L118)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/composition/compose.ts:118`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/compose.ts#L118)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Registered quantity identifications. Each entry is a physics judgment intended f
 import { QUANTITY_IDENTIFICATIONS } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const QUANTITY_IDENTIFICATIONS: readonly QuantityIdentification[]
@@ -37,6 +39,6 @@ const QUANTITY_IDENTIFICATIONS: readonly QuantityIdentification[]
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/compose.ts#L118`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/compose.ts#L118)
+- Source [`src/composition/compose.ts#L118`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/compose.ts#L118)
 
 <!-- END GENERATED -->

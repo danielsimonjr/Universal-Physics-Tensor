@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/core/constants.ts:128`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/constants.ts#L128)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/core/constants.ts:128`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/constants.ts#L128)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Solar mass (kg). IAU 2015 nominal value rounded to the repo-conventional literal
 import { M_SUN_SI } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const M_SUN_SI: 1.989e+30
@@ -37,6 +39,6 @@ const M_SUN_SI: 1.989e+30
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/constants.ts#L128`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/constants.ts#L128)
+- Source [`src/core/constants.ts#L128`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/constants.ts#L128)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/caller-table.ts:56`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/caller-table.ts#L56)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/caller-table.ts:56`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/caller-table.ts#L56)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A caller-table confrontation either refuses or reports a value outcome.
 import type { CallerTableResult } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type CallerTableResult = CallerTableRefusal | CallerTableHit;
@@ -37,6 +39,6 @@ type CallerTableResult = CallerTableRefusal | CallerTableHit;
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/caller-table.ts#L56`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/caller-table.ts#L56)
+- Source [`src/bridges/caller-table.ts#L56`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/caller-table.ts#L56)
 
 <!-- END GENERATED -->

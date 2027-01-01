@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/membership.ts:26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/membership.ts#L26)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/membership.ts:26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/membership.ts#L26)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Adjudication verdict for a catalog entry.
 import type { BridgeVerdict } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type BridgeVerdict = 'bridge' | 'not-a-bridge' | 'unadjudicated';
@@ -37,6 +39,6 @@ type BridgeVerdict = 'bridge' | 'not-a-bridge' | 'unadjudicated';
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/membership.ts#L26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/membership.ts#L26)
+- Source [`src/bridges/membership.ts#L26`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/membership.ts#L26)
 
 <!-- END GENERATED -->

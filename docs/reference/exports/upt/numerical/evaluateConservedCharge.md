@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/killing.ts:362`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/killing.ts#L362)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/killing.ts:362`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/killing.ts#L362)
 
 **Usage**
 
@@ -30,7 +30,7 @@ import { evaluateConservedCharge } from 'universal-physics-tensor';
 - **Param:** x - Geodesic coordinate [t, r, θ, φ].
 - **Returns:** Q = ξ^μ p_μ (dimensioned as energy if p is 4-momentum).
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function evaluateConservedCharge(killingFn: KillingFn, momentumLower: Vec4, x: Vec4): number
@@ -62,6 +62,6 @@ const Q = evaluateConservedCharge(schwarzschildKillingT, pLower, x);
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/killing.ts#L362`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/killing.ts#L362)
+- Source [`src/numerical/killing.ts#L362`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/killing.ts#L362)
 
 <!-- END GENERATED -->

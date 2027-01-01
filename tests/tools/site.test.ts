@@ -37,20 +37,16 @@ it('builds repeatable project pages from the README and the public TypeScript mo
   }
 });
 
-it('searches category exports without counting the header and renders complete type aliases', () => {
-  const output = mkdtempSync(join(tmpdir(), 'upt-reference-'));
-  try {
-    execFileSync('node', ['tools/api-docs/render.mjs', '--out=' + output]);
-    const relations = readFileSync(join(output, 'exports/upt/relations/index.html'), 'utf8');
-    expect(relations).toContain('<thead><tr><th>Export</th>');
-    expect(relations.match(/<tr data-search=/g)).toHaveLength(2);
-    for (const name of ['relations/RelationContract', 'dimensional/ExprNode', 'bridges/ConfrontationOutcome']) {
-      const markdown = readFileSync('docs/reference/exports/upt/' + name + '.md', 'utf8');
-      const signature = markdown.split('## TypeScript Signatures')[1]?.split('```')[1];
-      expect(signature).toContain('type ');
-      expect(signature).not.toMatch(/\.\.\.\s*$/);
-    }
-  } finally {
-    rmSync(output, { recursive: true, force: true });
+it('has reference pages with complete type aliases and a page for each published entry point', () => {
+  const root = 'docs/reference/exports/';
+  for (const name of ['dimensional/ExprNode', 'bridges/ConfrontationOutcome']) {
+    const markdown = readFileSync(root + 'upt/' + name + '.md', 'utf8');
+    const signature = markdown.split('### TypeScript signatures')[1]?.split('```')[1];
+    expect(signature).toContain('type ');
+    expect(signature).not.toMatch(/\.\.\.\s*$/);
+  }
+  const index = readFileSync(root + 'index.md', 'utf8');
+  for (const entry of ['upt', 'atlas', 'probe', 'mathts-engine', 'notation']) {
+    expect(index).toContain('](' + entry + '/');
   }
 });

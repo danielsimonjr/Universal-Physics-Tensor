@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/gauge-field.ts:122`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/gauge-field.ts#L122)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/gauge-field.ts:122`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/gauge-field.ts#L122)
 
 **Usage**
 
@@ -29,7 +29,7 @@ import type { TimeSymmetryPredicateNode } from 'universal-physics-tensor';
 - is bounded by `epsilon`. Under the absorber boundary condition (Wheeler & Feynman 1945), this residual is identically 0 on physical states. A non-zero `epsilon` documents the allowable deviation (e.g., a Cramer 1986 experimental bound of 10⁻²).
 - This is a PREDICATE node (like `EinsteinFieldEquationNode`) — not a value-producing expression. Numerical evaluation of the residual for specific field amplitudes is out of scope; the catalog relation be-50 that consumes this node has no numerical evaluator.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface TimeSymmetryPredicateNode
@@ -55,6 +55,6 @@ interface TimeSymmetryPredicateNode
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/gauge-field.ts#L122`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/gauge-field.ts#L122)
+- Source [`src/dimensional/gauge-field.ts#L122`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/gauge-field.ts#L122)
 
 <!-- END GENERATED -->

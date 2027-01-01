@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/confrontations.ts:35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/confrontations.ts#L35)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/confrontations.ts:35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/confrontations.ts#L35)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Count of confrontations by rigor tier.
 import { rigorDistribution } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function rigorDistribution(): Record<RigorTier, number>
@@ -37,6 +39,6 @@ function rigorDistribution(): Record<RigorTier, number>
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/confrontations.ts#L35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/confrontations.ts#L35)
+- Source [`src/bridges/confrontations.ts#L35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/confrontations.ts#L35)
 
 <!-- END GENERATED -->

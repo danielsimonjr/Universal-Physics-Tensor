@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/formula-dimension.ts:348`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/formula-dimension.ts#L348)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/formula-dimension.ts:348`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/formula-dimension.ts#L348)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A parsed physics expression: its dimensional `ExprNode` + inferred dimension.
 import type { ParsedPhysics } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface ParsedPhysics
@@ -44,6 +46,6 @@ interface ParsedPhysics
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/formula-dimension.ts#L348`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/formula-dimension.ts#L348)
+- Source [`src/numerical/formula-dimension.ts#L348`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/formula-dimension.ts#L348)
 
 <!-- END GENERATED -->

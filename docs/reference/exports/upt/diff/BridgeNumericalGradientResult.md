@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/diff/bridge-gradient.ts:69`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-gradient.ts#L69)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/diff/bridge-gradient.ts:69`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-gradient.ts#L69)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 interface BridgeNumericalGradientResult
 ```
 
-Result of {@link bridgeGradientNumerical}: the bridge's scalar `value` at the supplied point, plus the `gradient` of partial derivatives keyed by `paramName` (insertion follows `spec.paramNames` order).
+Result of bridgeGradientNumerical: the bridge's scalar `value` at the supplied point, plus the `gradient` of partial derivatives keyed by `paramName` (insertion follows `spec.paramNames` order).
 
 ## Import
 
@@ -22,7 +22,9 @@ Result of {@link bridgeGradientNumerical}: the bridge's scalar `value` at the su
 import type { BridgeNumericalGradientResult } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface BridgeNumericalGradientResult
@@ -44,6 +46,6 @@ interface BridgeNumericalGradientResult
 - [Public API index](../../../API.md)
 - [diff category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/diff/bridge-gradient.ts#L69`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-gradient.ts#L69)
+- Source [`src/diff/bridge-gradient.ts#L69`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-gradient.ts#L69)
 
 <!-- END GENERATED -->

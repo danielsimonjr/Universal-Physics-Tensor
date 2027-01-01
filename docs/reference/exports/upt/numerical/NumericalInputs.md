@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/types.ts:34`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/types.ts#L34)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/types.ts:34`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/types.ts#L34)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Concrete inputs for a numerical evaluation. See v0.3.5-Design.md §5.
 import type { NumericalInputs } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface NumericalInputs
@@ -54,6 +56,6 @@ interface NumericalInputs
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/types.ts#L34`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/types.ts#L34)
+- Source [`src/numerical/types.ts#L34`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/types.ts#L34)
 
 <!-- END GENERATED -->

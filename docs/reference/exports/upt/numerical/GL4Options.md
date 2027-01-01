@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/gl4-integrator.ts:76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/gl4-integrator.ts#L76)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/gl4-integrator.ts:76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/gl4-integrator.ts#L76)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Options for `integrateGeodesicGL4`.
 import type { GL4Options } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface GL4Options
@@ -47,7 +49,7 @@ interface GL4Options
 <a id="member-domainminradius"></a>
 - `readonly domainMinRadius?: number` — Minimum radial coordinate (or domain analog) — abort integration if the trajectory crosses inside this radius (e.g., the Schwarzschild event horizon at r = r_s).
 <a id="member-onstep"></a>
-- `readonly onStep?: (event: { step: number; iterations: number; halvings: number; }) => void` — v0.5.1 PD-4: opt-in per-step diagnostics callback. Fires once per successful step with the Picard iteration count consumed and whether adaptive step-halving had to subdivide (an "exhaustion" event from the caller's perspective: the original h failed Picard and was halved).  Used by the gated `GL4_LONG=1` Mercury 100-orbit Picard-convergence test to measure the failure fraction across millions of steps without polluting the integrator's return shape for normal callers.  - `iterations`: Picard iteration count actually consumed at the   successful step size (always 1..picardMaxIter). - `halvings`: number of step-halvings the step required before   succeeding (0 = first try; ≥1 means original h hit picardMaxIter).
+- `readonly onStep?: ((event: { step: number; iterations: number; halvings: number; }) => void)` — v0.5.1 PD-4: opt-in per-step diagnostics callback. Fires once per successful step with the Picard iteration count consumed and whether adaptive step-halving had to subdivide (an "exhaustion" event from the caller's perspective: the original h failed Picard and was halved). Used by the gated `GL4_LONG=1` Mercury 100-orbit Picard-convergence test to measure the failure fraction across millions of steps without polluting the integrator's return shape for normal callers. - `iterations`: Picard iteration count actually consumed at the successful step size (always 1..picardMaxIter). - `halvings`: number of step-halvings the step required before succeeding (0 = first try; ≥1 means original h hit picardMaxIter).
 
 ## See Also
 
@@ -58,6 +60,6 @@ interface GL4Options
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/gl4-integrator.ts#L76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/gl4-integrator.ts#L76)
+- Source [`src/numerical/gl4-integrator.ts#L76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/gl4-integrator.ts#L76)
 
 <!-- END GENERATED -->

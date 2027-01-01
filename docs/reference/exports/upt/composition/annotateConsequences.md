@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/consequence.ts:185`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/consequence.ts#L185)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/consequence.ts:185`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/consequence.ts#L185)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Annotate ranked candidates with their consequence signal. Order-preserving, 1:1 
 import { annotateConsequences } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function annotateConsequences<T extends VettedCandidate>(candidates: readonly T[]): readonly (T & { readonly consequence?: { readonly signal: ConsequenceSignal; readonly evidence: readonly ConsequenceEvidence[]; }; })[]
@@ -37,6 +39,6 @@ function annotateConsequences<T extends VettedCandidate>(candidates: readonly T[
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/consequence.ts#L185`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/consequence.ts#L185)
+- Source [`src/composition/consequence.ts#L185`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/consequence.ts#L185)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/units.ts:80`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/units.ts#L80)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/units.ts:80`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/units.ts#L80)
 
 **Usage**
 
@@ -22,7 +22,9 @@ An affine temperature scale: a lone `degC` or `degF`.
 import type { AffineTemperature } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type AffineTemperature = 'celsius' | 'fahrenheit';
@@ -37,6 +39,6 @@ type AffineTemperature = 'celsius' | 'fahrenheit';
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/units.ts#L80`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/units.ts#L80)
+- Source [`src/dimensional/units.ts#L80`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/units.ts#L80)
 
 <!-- END GENERATED -->

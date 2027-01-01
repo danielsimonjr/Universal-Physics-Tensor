@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/einstein-equation.ts:73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/einstein-equation.ts#L73)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/einstein-equation.ts:73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/einstein-equation.ts#L73)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import type { EinsteinFieldEquationValidationResult } from 'universal-physics-te
 
 - The equation as a whole is a rank-2 lower-lower tensor identity, so `freeIndices` carries the same {μ: lower, ν: lower} pair as G_μν and T_μν. `dim` is [L⁻²] — the common per-component dimension of every term.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface EinsteinFieldEquationValidationResult
@@ -48,6 +48,6 @@ interface EinsteinFieldEquationValidationResult
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/einstein-equation.ts#L73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/einstein-equation.ts#L73)
+- Source [`src/dimensional/einstein-equation.ts#L73`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/einstein-equation.ts#L73)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/composition/canonical-graph.ts:99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/canonical-graph.ts#L99)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/composition/canonical-graph.ts:99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/canonical-graph.ts#L99)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The universal constants a canonical `governing` list may name, under every regis
 import { CANONICAL_CONSTANTS } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const CANONICAL_CONSTANTS: Readonly<Record<string, ConstantDef>>
@@ -37,6 +39,6 @@ const CANONICAL_CONSTANTS: Readonly<Record<string, ConstantDef>>
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/canonical-graph.ts#L99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/canonical-graph.ts#L99)
+- Source [`src/composition/canonical-graph.ts#L99`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/canonical-graph.ts#L99)
 
 <!-- END GENERATED -->

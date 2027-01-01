@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/caller-table.ts:32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/caller-table.ts#L32)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/caller-table.ts:32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/caller-table.ts#L32)
 
 **Usage**
 
@@ -22,7 +22,9 @@ What a caller may pass. Absent fields are missing inputs, not defaults.
 import type { CallerTableRequest } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface CallerTableRequest
@@ -31,9 +33,9 @@ interface CallerTableRequest
 ## Public Members
 
 <a id="member-table"></a>
-- `readonly table?: readonly MeasuredCouplingRow[]` — *Unverified: no doc comment*
+- `readonly table?: readonly MeasuredCouplingRow[] | null` — *Unverified: no doc comment*
 <a id="member-procedure"></a>
-- `readonly procedure?: { readonly record?: Partial<RunningProcedureRecord> | null; readonly at?: (scale: number) => number; } | ((scale: number) => number)` — *Unverified: no doc comment*
+- `readonly procedure?: { readonly record?: Partial<RunningProcedureRecord> | null; readonly at?: (scale: number) => number; } | ((scale: number) => number) | null` — *Unverified: no doc comment*
 
 ## See Also
 
@@ -44,6 +46,6 @@ interface CallerTableRequest
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/caller-table.ts#L32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/caller-table.ts#L32)
+- Source [`src/bridges/caller-table.ts#L32`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/caller-table.ts#L32)
 
 <!-- END GENERATED -->

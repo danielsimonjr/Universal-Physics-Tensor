@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/composition/evaluate-relation.ts:51`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/evaluate-relation.ts#L51)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/composition/evaluate-relation.ts:51`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/evaluate-relation.ts#L51)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import type { Evaluation } from 'universal-physics-tensor';
 
 - A value carries what it is: `name` is the quantity the relation computes (its target), `unit` that quantity's SI unit written from `dimension` (the form `parseUnit` reads back), `meaning` the relation as its record states it (a sign convention included), and `extras` every further output whose inputs were given. `upt evaluate` prints and serializes this object; it computes no label of its own. `formula` is the edge label.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 type Evaluation =
@@ -51,6 +51,6 @@ type Evaluation =
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/evaluate-relation.ts#L51`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/evaluate-relation.ts#L51)
+- Source [`src/composition/evaluate-relation.ts#L51`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/evaluate-relation.ts#L51)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/explain.ts:97`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/explain.ts#L97)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/explain.ts:97`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/explain.ts#L97)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 interface ExplainOptions
 ```
 
-Options for {@link explainQuantity}.
+Options for explainQuantity.
 
 ## Import
 
@@ -22,7 +22,9 @@ Options for {@link explainQuantity}.
 import type { ExplainOptions } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface ExplainOptions
@@ -46,6 +48,6 @@ interface ExplainOptions
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/explain.ts#L97`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/explain.ts#L97)
+- Source [`src/composition/explain.ts#L97`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/explain.ts#L97)
 
 <!-- END GENERATED -->

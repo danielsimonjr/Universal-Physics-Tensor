@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/buckingham.ts:76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/buckingham.ts#L76)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/buckingham.ts:76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/buckingham.ts#L76)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 interface DimensionalDeterminationResult
 ```
 
-Result of {@link dimensionallyDetermines}.
+Result of dimensionallyDetermines.
 
 ## Import
 
@@ -22,7 +22,9 @@ Result of {@link dimensionallyDetermines}.
 import type { DimensionalDeterminationResult } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface DimensionalDeterminationResult
@@ -54,6 +56,6 @@ interface DimensionalDeterminationResult
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/buckingham.ts#L76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/buckingham.ts#L76)
+- Source [`src/dimensional/buckingham.ts#L76`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/buckingham.ts#L76)
 
 <!-- END GENERATED -->

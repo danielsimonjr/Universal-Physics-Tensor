@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/geometrized.ts:53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/geometrized.ts#L53)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/geometrized.ts:53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/geometrized.ts#L53)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The single SI→geometrized conversion factor for `dim`: `G^M · c^(T − 2M)` (
 import { geometrizedFactor } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function geometrizedFactor(dim: Dimension): number
@@ -37,6 +39,6 @@ function geometrizedFactor(dim: Dimension): number
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/geometrized.ts#L53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/geometrized.ts#L53)
+- Source [`src/numerical/geometrized.ts#L53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/geometrized.ts#L53)
 
 <!-- END GENERATED -->

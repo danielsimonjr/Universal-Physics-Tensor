@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/canonical/canonical-equation.ts:47`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/canonical-equation.ts#L47)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/canonical/canonical-equation.ts:47`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/canonical-equation.ts#L47)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 type EpistemicStatus
 ```
 
-The strongest claim an entry supports:   - `dimensional`          — only the dimensional signature (L0).   - `scalar-up-to-constant`— the algebraic form, leading constant aside (L1).   - `fully-quantitative`   — the complete relation incl. the constant.
+The strongest claim an entry supports:
 
 ## Import
 
@@ -22,7 +22,13 @@ The strongest claim an entry supports:   - `dimensional`          — only the d
 import type { EpistemicStatus } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+- `dimensional`          — only the dimensional signature (L0).
+- `scalar-up-to-constant`— the algebraic form, leading constant aside (L1).
+- `fully-quantitative`   — the complete relation incl. the constant.
+
+### TypeScript signatures
 
 ```ts
 type EpistemicStatus =
@@ -40,6 +46,6 @@ type EpistemicStatus =
 - [Public API index](../../../API.md)
 - [canonical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/canonical/canonical-equation.ts#L47`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/canonical-equation.ts#L47)
+- Source [`src/canonical/canonical-equation.ts#L47`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/canonical-equation.ts#L47)
 
 <!-- END GENERATED -->

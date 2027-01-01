@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** class · **Entry:** `.` · **Source:** [`src/bridges/evaluation-errors.ts:92`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/evaluation-errors.ts#L92)
+**Kind:** class · **Entry:** `.` · **Source:** [`src/bridges/evaluation-errors.ts:92`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/evaluation-errors.ts#L92)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One input is given twice, under two of its spellings (its key, an alias, or an a
 import { DuplicateInputError } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 class DuplicateInputError
@@ -32,19 +34,11 @@ new DuplicateInputError(id: string | undefined, key: string, spellings: readonly
 ## Public Members
 
 <a id="member-id"></a>
-- `readonly id: string` — *Unverified: no doc comment*
+- `readonly id: string | undefined` — *Unverified: no doc comment*
 <a id="member-key"></a>
 - `readonly key: string` — *Unverified: no doc comment*
 <a id="member-spellings"></a>
 - `readonly spellings: readonly [string, string]` — *Unverified: no doc comment*
-<a id="member-name"></a>
-- `name: string` — *Unverified: no doc comment*
-<a id="member-message"></a>
-- `message: string` — *Unverified: no doc comment*
-<a id="member-stack"></a>
-- `stack?: string` — *Unverified: no doc comment*
-<a id="member-cause"></a>
-- `cause?: unknown` — *Unverified: no doc comment*
 
 ## See Also
 
@@ -55,6 +49,6 @@ new DuplicateInputError(id: string | undefined, key: string, spellings: readonly
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/evaluation-errors.ts#L92`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/evaluation-errors.ts#L92)
+- Source [`src/bridges/evaluation-errors.ts#L92`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/evaluation-errors.ts#L92)
 
 <!-- END GENERATED -->

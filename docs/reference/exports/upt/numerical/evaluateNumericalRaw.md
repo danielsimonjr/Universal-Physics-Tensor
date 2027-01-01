@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/index.ts:146`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/index.ts#L146)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/index.ts:146`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/index.ts#L146)
 
 **Usage**
 
 ```ts
-evaluateNumericalRaw(node, inputs, options)
+evaluateNumericalRaw(node, inputs, options?)
 ```
 
 Evaluate to a live EngineTensor for chaining workloads.
@@ -22,7 +22,9 @@ Evaluate to a live EngineTensor for chaining workloads.
 import { evaluateNumericalRaw } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function evaluateNumericalRaw(node: ExprNode, inputs: NumericalInputs, options?: EvaluateOptions): Promise<NumericalRawResult>
@@ -37,6 +39,6 @@ function evaluateNumericalRaw(node: ExprNode, inputs: NumericalInputs, options?:
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/index.ts#L146`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/index.ts#L146)
+- Source [`src/numerical/index.ts#L146`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/index.ts#L146)
 
 <!-- END GENERATED -->

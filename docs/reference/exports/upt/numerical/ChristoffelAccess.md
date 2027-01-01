@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/numerical/killing.ts:85`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/killing.ts#L85)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/numerical/killing.ts:85`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/killing.ts#L85)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import type { ChristoffelAccess } from 'universal-physics-tensor';
 
 - Nested and flat arrays can both implement this accessor. Use `christoffelAt(x)(λ, μ, ν)` to read a component independently of the underlying storage layout.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 type ChristoffelAccess = (lambda: number, mu: number, nu: number) => number;
@@ -41,6 +41,6 @@ type ChristoffelAccess = (lambda: number, mu: number, nu: number) => number;
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/killing.ts#L85`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/killing.ts#L85)
+- Source [`src/numerical/killing.ts#L85`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/killing.ts#L85)
 
 <!-- END GENERATED -->

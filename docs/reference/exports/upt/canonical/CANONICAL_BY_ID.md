@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** const · **Entry:** `.` · **Source:** [`src/canonical/registry.ts:41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/registry.ts#L41)
+**Kind:** const · **Entry:** `.` · **Source:** [`src/canonical/registry.ts:41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/registry.ts#L41)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Id → entry.
 import { CANONICAL_BY_ID } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 const CANONICAL_BY_ID: Readonly<Record<string, CanonicalEquation>>
@@ -37,6 +39,6 @@ const CANONICAL_BY_ID: Readonly<Record<string, CanonicalEquation>>
 - [Public API index](../../../API.md)
 - [canonical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/canonical/registry.ts#L41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/canonical/registry.ts#L41)
+- Source [`src/canonical/registry.ts#L41`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/canonical/registry.ts#L41)
 
 <!-- END GENERATED -->

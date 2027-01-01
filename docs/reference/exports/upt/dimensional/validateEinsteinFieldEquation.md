@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/einstein-equation.ts:155`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/einstein-equation.ts#L155)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/dimensional/einstein-equation.ts:155`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/einstein-equation.ts#L155)
 
 **Usage**
 
@@ -25,12 +25,12 @@ import { validateEinsteinFieldEquation } from 'universal-physics-tensor';
 ## Details
 
 - Checks three predicates (Decision #3):
-- 1. **Free-index agreement** — G_μν (lhs) and T_μν (rhs) must share the    same two lower index labels (extracted from EinsteinTensorNode's embedded    Riemann, following the Carroll Eq. 3.91 contraction convention).    Throws an Error with "index label" in the message on mismatch.
-- 2. **Per-component dim equality** — T_μν.componentDim must equal    [M·L⁻¹·T⁻²] so that (8πG/c⁴)·T_μν ~ [L⁻²]. Throws an Error with    "dimension" in the message on mismatch.
-- 3. **Symmetry agreement** — T_μν must have `symmetry: 'symmetric'`. Throws    an Error with "symmetry" in the message if not.
+- 1. **Free-index agreement** — G_μν (lhs) and T_μν (rhs) must share the same two lower index labels (extracted from EinsteinTensorNode's embedded Riemann, following the Carroll Eq. 3.91 contraction convention). Throws an Error with "index label" in the message on mismatch.
+- 2. **Per-component dim equality** — T_μν.componentDim must equal [M·L⁻¹·T⁻²] so that (8πG/c⁴)·T_μν ~ [L⁻²]. Throws an Error with "dimension" in the message on mismatch.
+- 3. **Symmetry agreement** — T_μν must have `symmetry: 'symmetric'`. Throws an Error with "symmetry" in the message if not.
 - Note: `lhs.riemann` structural validation is intentionally deferred to the `einstein-tensor` case arm in `validator.ts::infer()` — this function is a pure predicate-level check, not a full recursive walk.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function validateEinsteinFieldEquation(node: EinsteinFieldEquationNode): EinsteinFieldEquationValidationResult
@@ -81,6 +81,6 @@ const result = validateEinsteinFieldEquation(efeNode);
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/einstein-equation.ts#L155`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/einstein-equation.ts#L155)
+- Source [`src/dimensional/einstein-equation.ts#L155`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/einstein-equation.ts#L155)
 
 <!-- END GENERATED -->

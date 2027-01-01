@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/sensitivity.ts:57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/sensitivity.ts#L57)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/sensitivity.ts:57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/sensitivity.ts#L57)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Elasticity ranking for a value-kind confrontation that stores a prediction point
 import { decidingMeasurement } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function decidingMeasurement(catalogId: number): Elasticity[]
@@ -37,6 +39,6 @@ function decidingMeasurement(catalogId: number): Elasticity[]
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/sensitivity.ts#L57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/sensitivity.ts#L57)
+- Source [`src/bridges/sensitivity.ts#L57`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/sensitivity.ts#L57)
 
 <!-- END GENERATED -->

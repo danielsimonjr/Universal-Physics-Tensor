@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/core/axes-registry.ts:46`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/axes-registry.ts#L46)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/core/axes-registry.ts:46`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/axes-registry.ts#L46)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 type InformationAxes
 ```
 
-The information namespace of {@link AxesRegistry}: one index per `InformationMeasure`.
+The information namespace of AxesRegistry: one index per `InformationMeasure`.
 
 ## Import
 
@@ -22,7 +22,9 @@ The information namespace of {@link AxesRegistry}: one index per `InformationMea
 import type { InformationAxes } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type InformationAxes = {
@@ -39,6 +41,6 @@ type InformationAxes = {
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/axes-registry.ts#L46`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/axes-registry.ts#L46)
+- Source [`src/core/axes-registry.ts#L46`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/axes-registry.ts#L46)
 
 <!-- END GENERATED -->

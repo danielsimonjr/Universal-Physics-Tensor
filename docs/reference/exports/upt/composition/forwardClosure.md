@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/identifiability.ts:152`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/identifiability.ts#L152)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/composition/identifiability.ts:152`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/identifiability.ts#L152)
 
 **Usage**
 
 ```ts
-forwardClosure(edges, knownNames, identifications)
+forwardClosure(edges, knownNames, identifications?)
 ```
 
 The monotone forward closure: the least set ⊇ `knownNames` closed under "all of an edge's sources determinable ⟹ its target determinable", with identifications expanding it as directed name-equivalences.
@@ -26,7 +26,7 @@ import { forwardClosure } from 'universal-physics-tensor';
 
 - A parameter-free edge (empty `sources`) fires unconditionally — its target is in every closure (a constant is always determinable).
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function forwardClosure(edges: readonly BridgeEdge[], knownNames: readonly string[], identifications?: readonly QuantityIdentification[]): Set<string>
@@ -41,6 +41,6 @@ function forwardClosure(edges: readonly BridgeEdge[], knownNames: readonly strin
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/identifiability.ts#L152`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/identifiability.ts#L152)
+- Source [`src/composition/identifiability.ts#L152`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/identifiability.ts#L152)
 
 <!-- END GENERATED -->

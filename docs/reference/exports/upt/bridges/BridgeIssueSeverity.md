@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/types.ts:17`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/types.ts#L17)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/types.ts:17`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/types.ts#L17)
 
 **Usage**
 
@@ -22,7 +22,9 @@ How badly a catalogued defect undermines a bridge equation.
 import type { BridgeIssueSeverity } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type BridgeIssueSeverity =
@@ -44,6 +46,6 @@ type BridgeIssueSeverity =
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/types.ts#L17`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/types.ts#L17)
+- Source [`src/bridges/types.ts#L17`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/types.ts#L17)
 
 <!-- END GENERATED -->

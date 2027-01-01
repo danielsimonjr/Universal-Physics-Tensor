@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/tensor-trace.ts:117`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/tensor-trace.ts#L117)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/tensor-trace.ts:117`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/tensor-trace.ts#L117)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Options for `validateTensorTrace`.
 import type { TensorTraceOptions } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface TensorTraceOptions
@@ -42,6 +44,6 @@ interface TensorTraceOptions
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/tensor-trace.ts#L117`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/tensor-trace.ts#L117)
+- Source [`src/dimensional/tensor-trace.ts#L117`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/tensor-trace.ts#L117)
 
 <!-- END GENERATED -->

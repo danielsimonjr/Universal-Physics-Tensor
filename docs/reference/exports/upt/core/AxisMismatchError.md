@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** class · **Entry:** `.` · **Source:** [`src/core/labeled-tensor.ts:71`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/labeled-tensor.ts#L71)
+**Kind:** class · **Entry:** `.` · **Source:** [`src/core/labeled-tensor.ts:71`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/labeled-tensor.ts#L71)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Thrown by `contract` when two `UniversalIndex` values share an `id` but disagree
 import { AxisMismatchError } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 class AxisMismatchError
@@ -37,14 +39,6 @@ new AxisMismatchError(indexId: UniversalIndexId, leftAxis: AxisName, rightAxis: 
 - `readonly leftAxis: AxisName` — *Unverified: no doc comment*
 <a id="member-rightaxis"></a>
 - `readonly rightAxis: AxisName` — *Unverified: no doc comment*
-<a id="member-name"></a>
-- `name: string` — *Unverified: no doc comment*
-<a id="member-message"></a>
-- `message: string` — *Unverified: no doc comment*
-<a id="member-stack"></a>
-- `stack?: string` — *Unverified: no doc comment*
-<a id="member-cause"></a>
-- `cause?: unknown` — *Unverified: no doc comment*
 
 ## See Also
 
@@ -55,6 +49,6 @@ new AxisMismatchError(indexId: UniversalIndexId, leftAxis: AxisName, rightAxis: 
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/labeled-tensor.ts#L71`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/labeled-tensor.ts#L71)
+- Source [`src/core/labeled-tensor.ts#L71`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/labeled-tensor.ts#L71)
 
 <!-- END GENERATED -->

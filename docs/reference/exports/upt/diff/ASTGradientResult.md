@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/diff/bridge-ast-gradient.ts:40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-ast-gradient.ts#L40)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/diff/bridge-ast-gradient.ts:40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-ast-gradient.ts#L40)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 interface ASTGradientResult
 ```
 
-Result of {@link bridgeGradientAST}: the bridge's scalar `value` at the supplied point and the exact `gradient` d(value)/d(varName).
+Result of bridgeGradientAST: the bridge's scalar `value` at the supplied point and the exact `gradient` d(value)/d(varName).
 
 ## Import
 
@@ -22,7 +22,9 @@ Result of {@link bridgeGradientAST}: the bridge's scalar `value` at the supplied
 import type { ASTGradientResult } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface ASTGradientResult
@@ -44,6 +46,6 @@ interface ASTGradientResult
 - [Public API index](../../../API.md)
 - [diff category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/diff/bridge-ast-gradient.ts#L40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-ast-gradient.ts#L40)
+- Source [`src/diff/bridge-ast-gradient.ts#L40`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-ast-gradient.ts#L40)
 
 <!-- END GENERATED -->

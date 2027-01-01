@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/rg-flow.ts:162`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/rg-flow.ts#L162)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/dimensional/rg-flow.ts:162`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/rg-flow.ts#L162)
 
 **Usage**
 
@@ -26,7 +26,7 @@ import type { BetaFunctionValidationResult } from 'universal-physics-tensor';
 
 - `dim` is always `DIMENSIONLESS` (a β-function of dimensionless couplings is itself dimensionless: `β = k ∂_k g` with both `g` and `k ∂_k log(k)` dimensionless). `targetName` is the validated target coupling label, useful for downstream RG-flow assembly.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 interface BetaFunctionValidationResult
@@ -48,6 +48,6 @@ interface BetaFunctionValidationResult
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/rg-flow.ts#L162`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/rg-flow.ts#L162)
+- Source [`src/dimensional/rg-flow.ts#L162`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/rg-flow.ts#L162)
 
 <!-- END GENERATED -->

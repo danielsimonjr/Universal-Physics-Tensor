@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/curvature-composite.ts:37`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/curvature-composite.ts#L37)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/dimensional/curvature-composite.ts:37`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/curvature-composite.ts#L37)
 
 **Usage**
 
@@ -24,9 +24,15 @@ import type { CurvatureKind } from 'universal-physics-tensor';
 
 ## Details
 
-- Six curvature primitives:   - `riemann-tensor`     — R^ρ_{σμν}   (rank-4, 1-up 3-down, [L⁻²])   - `ricci-tensor`       — R_{μν}       (rank-2 lower-lower,  [L⁻²])   - `einstein-tensor`    — G_{μν}       (rank-2 lower-lower,  [L⁻²])   - `bianchi-residual`   — B_{λμνρσ}   (rank-5 lower,        [L⁻³])   - `weyl-tensor`        — C^ρ_{σμν}   (rank-4, 1-up 3-down, [L⁻²])   - `kretschmann-scalar` — K            (scalar,              [L⁻⁴])
+- Six curvature primitives:
+- `riemann-tensor`     — R^ρ_{σμν}   (rank-4, 1-up 3-down, [L⁻²])
+- `ricci-tensor`       — R_{μν}       (rank-2 lower-lower,  [L⁻²])
+- `einstein-tensor`    — G_{μν}       (rank-2 lower-lower,  [L⁻²])
+- `bianchi-residual`   — B_{λμνρσ}   (rank-5 lower,        [L⁻³])
+- `weyl-tensor`        — C^ρ_{σμν}   (rank-4, 1-up 3-down, [L⁻²])
+- `kretschmann-scalar` — K            (scalar,              [L⁻⁴])
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 type CurvatureKind =
@@ -47,6 +53,6 @@ type CurvatureKind =
 - [Public API index](../../../API.md)
 - [dimensional category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/dimensional/curvature-composite.ts#L37`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/dimensional/curvature-composite.ts#L37)
+- Source [`src/dimensional/curvature-composite.ts#L37`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/dimensional/curvature-composite.ts#L37)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/identifiability.ts:63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/identifiability.ts#L63)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/identifiability.ts:63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/identifiability.ts#L63)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Options for the classifier.
 import type { IdentifiabilityOptions } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface IdentifiabilityOptions
@@ -31,7 +33,7 @@ interface IdentifiabilityOptions
 ## Public Members
 
 <a id="member-identifications"></a>
-- `readonly identifications?: readonly QuantityIdentification[]` — Quantity identifications honored when expanding determinability (directed name-equivalences: `from` determinable ⟹ `to` determinable). Defaults to the registered {@link QUANTITY_IDENTIFICATIONS}, mirroring how `composeEdges` connects the graph. Pass `[]` for the pure physical-edge graph.
+- `readonly identifications?: readonly QuantityIdentification[]` — Quantity identifications honored when expanding determinability (directed name-equivalences: `from` determinable ⟹ `to` determinable). Defaults to the registered QUANTITY_IDENTIFICATIONS, mirroring how `composeEdges` connects the graph. Pass `[]` for the pure physical-edge graph.
 
 ## See Also
 
@@ -42,6 +44,6 @@ interface IdentifiabilityOptions
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/identifiability.ts#L63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/identifiability.ts#L63)
+- Source [`src/composition/identifiability.ts#L63`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/identifiability.ts#L63)
 
 <!-- END GENERATED -->

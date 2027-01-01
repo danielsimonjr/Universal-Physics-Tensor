@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/canonical-graph.ts:85`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/canonical-graph.ts#L85)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/composition/canonical-graph.ts:85`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/canonical-graph.ts#L85)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A universal constant a canonical `governing` list may name: SI value + dim. Name
 import type { ConstantDef } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface ConstantDef
@@ -44,6 +46,6 @@ interface ConstantDef
 - [Public API index](../../../API.md)
 - [composition category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/composition/canonical-graph.ts#L85`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/composition/canonical-graph.ts#L85)
+- Source [`src/composition/canonical-graph.ts#L85`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/composition/canonical-graph.ts#L85)
 
 <!-- END GENERATED -->

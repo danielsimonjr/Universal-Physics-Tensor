@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/einstein-equation.ts:52`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/einstein-equation.ts#L52)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/einstein-equation.ts:52`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/einstein-equation.ts#L52)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Input bag for `evaluateEinsteinEquationResidual`.
 import type { EinsteinEquationResidualInput } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface EinsteinEquationResidualInput
@@ -50,6 +52,6 @@ interface EinsteinEquationResidualInput
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/einstein-equation.ts#L52`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/einstein-equation.ts#L52)
+- Source [`src/numerical/einstein-equation.ts#L52`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/einstein-equation.ts#L52)
 
 <!-- END GENERATED -->

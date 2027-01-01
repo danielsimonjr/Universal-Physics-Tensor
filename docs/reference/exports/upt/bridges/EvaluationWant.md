@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/input-contract.ts:53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/input-contract.ts#L53)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/bridges/input-contract.ts:53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/input-contract.ts#L53)
 
 **Usage**
 
@@ -22,7 +22,9 @@ What the caller wants back: the relation's value alone, or the value and every e
 import type { EvaluationWant } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type EvaluationWant = 'value' | 'all';
@@ -37,6 +39,6 @@ type EvaluationWant = 'value' | 'all';
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/input-contract.ts#L53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/input-contract.ts#L53)
+- Source [`src/bridges/input-contract.ts#L53`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/input-contract.ts#L53)
 
 <!-- END GENERATED -->

@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** type · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:255`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L255)
+**Kind:** type · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:255`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L255)
 
 **Usage**
 
@@ -14,7 +14,7 @@
 type AxisConvenience
 ```
 
-The shape of the per-axis `define*` helpers: a {@link RegimeSpec} with the axis already fixed, returning the registered value.
+The shape of the per-axis `define*` helpers: a RegimeSpec with the axis already fixed, returning the registered value.
 
 ## Import
 
@@ -22,7 +22,9 @@ The shape of the per-axis `define*` helpers: a {@link RegimeSpec} with the axis 
 import type { AxisConvenience } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 type AxisConvenience<Axis extends AxisName> = (
@@ -39,6 +41,6 @@ type AxisConvenience<Axis extends AxisName> = (
 - [Public API index](../../../API.md)
 - [core category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/core/regime-registry.ts#L255`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L255)
+- Source [`src/core/regime-registry.ts#L255`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/core/regime-registry.ts#L255)
 
 <!-- END GENERATED -->

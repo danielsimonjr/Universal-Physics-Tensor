@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/evaluators.ts:35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/evaluators.ts#L35)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/evaluators.ts:35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/evaluators.ts#L35)
 
 **Usage**
 
@@ -22,7 +22,9 @@ One named input of an evaluator.
 import type { EvaluatorParameter } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface EvaluatorParameter
@@ -47,7 +49,7 @@ interface EvaluatorParameter
 <a id="member-temperature"></a>
 - `readonly temperature?: "absolute"` — *Unverified: no doc comment*
 <a id="member-sign"></a>
-- `readonly sign?: "positive" | "nonnegative" | "any"` — The sign this input must have; the catalog loader turns it into a validity clause.
+- `readonly sign?: "any" | "nonnegative" | "positive"` — The sign this input must have; the catalog loader turns it into a validity clause.
 <a id="member-angular"></a>
 - `readonly angular?: true` — An angular frequency in rad/s. A cycle unit (Hz, rpm) given to it is multiplied by 2π.
 <a id="member-alternates"></a>
@@ -64,6 +66,6 @@ interface EvaluatorParameter
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/evaluators.ts#L35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/evaluators.ts#L35)
+- Source [`src/bridges/evaluators.ts#L35`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/evaluators.ts#L35)
 
 <!-- END GENERATED -->

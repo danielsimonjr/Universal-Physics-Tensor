@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/klein-gordon.ts:174`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/klein-gordon.ts#L174)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/numerical/klein-gordon.ts:174`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/klein-gordon.ts#L174)
 
 **Usage**
 
@@ -25,12 +25,12 @@ import { verifyKleinGordonPlaneWave } from 'universal-physics-tensor';
 ## Details
 
 - ω = √(c²k² + (m c²/ℏ)²)
-- (Peskin & Schroeder 1995 §2.1) and feed it back through {@link evaluateKGDispersionResidual}, verifying the residual closes to ~0. Round-trip error is pure IEEE-754 rounding (one sqrt + one squaring over identical intermediates), so |residual| lands at the few-ULP level.
+- (Peskin & Schroeder 1995 §2.1) and feed it back through evaluateKGDispersionResidual, verifying the residual closes to ~0. Round-trip error is pure IEEE-754 rounding (one sqrt + one squaring over identical intermediates), so |residual| lands at the few-ULP level.
 - Degenerate-domain guard: `mass_kg` and `k_per_m` must not both be zero (ω = 0 is outside the evaluator's ω > 0 domain — there is no zero-frequency plane wave).
 - **Param:** input - m (kg, ≥ 0), |k| (m⁻¹, ≥ 0), optional tolerance (default 1e-12).
 - **Returns:** `{ omega_per_s, residual, withinTolerance }`.
 
-## TypeScript Signatures
+### TypeScript signatures
 
 ```ts
 function verifyKleinGordonPlaneWave(input: KGPlaneWaveVerifyInput): KGPlaneWaveVerifyResult
@@ -60,6 +60,6 @@ const { omega_per_s, residual, withinTolerance } = verifyKleinGordonPlaneWave({
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/klein-gordon.ts#L174`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/klein-gordon.ts#L174)
+- Source [`src/numerical/klein-gordon.ts#L174`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/klein-gordon.ts#L174)
 
 <!-- END GENERATED -->

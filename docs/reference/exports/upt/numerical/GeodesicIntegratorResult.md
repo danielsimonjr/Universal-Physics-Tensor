@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/geodesic-integrator.ts:86`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/geodesic-integrator.ts#L86)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/numerical/geodesic-integrator.ts:86`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/geodesic-integrator.ts#L86)
 
 **Usage**
 
@@ -22,7 +22,9 @@ Result of `integrateGeodesic`.
 import type { GeodesicIntegratorResult } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface GeodesicIntegratorResult
@@ -46,6 +48,6 @@ interface GeodesicIntegratorResult
 - [Public API index](../../../API.md)
 - [numerical category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/numerical/geodesic-integrator.ts#L86`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/numerical/geodesic-integrator.ts#L86)
+- Source [`src/numerical/geodesic-integrator.ts#L86`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/numerical/geodesic-integrator.ts#L86)
 
 <!-- END GENERATED -->

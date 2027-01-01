@@ -6,12 +6,12 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/caller-table.ts:107`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/caller-table.ts#L107)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/caller-table.ts:107`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/caller-table.ts#L107)
 
 **Usage**
 
 ```ts
-requestCallerTableConfrontation(request)
+requestCallerTableConfrontation(request?)
 ```
 
 Confront a caller-supplied table. Otherwise refuse. The refusal does not read or write the catalog. Several rows collapse to the row with the largest absolute residual in units of its uncertainty.
@@ -22,7 +22,9 @@ Confront a caller-supplied table. Otherwise refuse. The refusal does not read or
 import { requestCallerTableConfrontation } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function requestCallerTableConfrontation(request?: CallerTableRequest): CallerTableResult
@@ -37,6 +39,6 @@ function requestCallerTableConfrontation(request?: CallerTableRequest): CallerTa
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/caller-table.ts#L107`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/caller-table.ts#L107)
+- Source [`src/bridges/caller-table.ts#L107`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/caller-table.ts#L107)
 
 <!-- END GENERATED -->

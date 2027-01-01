@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/diff/bridge-ast-gradient.ts:225`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-ast-gradient.ts#L225)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/diff/bridge-ast-gradient.ts:225`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-ast-gradient.ts#L225)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The catalog bridge ids whose encoded RHS lies entirely in the differentiable sca
 import { astDifferentiableBridgeIds } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function astDifferentiableBridgeIds(): number[]
@@ -37,6 +39,6 @@ function astDifferentiableBridgeIds(): number[]
 - [Public API index](../../../API.md)
 - [diff category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/diff/bridge-ast-gradient.ts#L225`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/diff/bridge-ast-gradient.ts#L225)
+- Source [`src/diff/bridge-ast-gradient.ts#L225`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/diff/bridge-ast-gradient.ts#L225)
 
 <!-- END GENERATED -->

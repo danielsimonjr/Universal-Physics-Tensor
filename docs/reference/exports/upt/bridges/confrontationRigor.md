@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/confrontations.ts:30`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/confrontations.ts#L30)
+**Kind:** function · **Entry:** `.` · **Source:** [`src/bridges/confrontations.ts:30`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/confrontations.ts#L30)
 
 **Usage**
 
@@ -22,7 +22,9 @@ The rigor tier of a confronted catalog id (`loose` when none is recorded).
 import { confrontationRigor } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 function confrontationRigor(bridgeId: number): RigorTier
@@ -37,6 +39,6 @@ function confrontationRigor(bridgeId: number): RigorTier
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/confrontations.ts#L30`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/confrontations.ts#L30)
+- Source [`src/bridges/confrontations.ts#L30`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/confrontations.ts#L30)
 
 <!-- END GENERATED -->

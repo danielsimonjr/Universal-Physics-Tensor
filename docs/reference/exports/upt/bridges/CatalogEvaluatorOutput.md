@@ -6,7 +6,7 @@
 
 **Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
 
-**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/catalog-types.ts:126`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/catalog-types.ts#L126)
+**Kind:** interface · **Entry:** `.` · **Source:** [`src/bridges/catalog-types.ts:126`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/catalog-types.ts#L126)
 
 **Usage**
 
@@ -22,7 +22,9 @@ A second number the same record returns beside its `value`. The expression reads
 import type { CatalogEvaluatorOutput } from 'universal-physics-tensor';
 ```
 
-## TypeScript Signatures
+## Details
+
+### TypeScript signatures
 
 ```ts
 interface CatalogEvaluatorOutput
@@ -48,6 +50,6 @@ interface CatalogEvaluatorOutput
 - [Public API index](../../../API.md)
 - [bridges category index](index.md)
 - [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
-- Source [`src/bridges/catalog-types.ts#L126`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/bridges/catalog-types.ts#L126)
+- Source [`src/bridges/catalog-types.ts#L126`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/021e1792f5d1fbd8a8644459c67be48bf19bff64/src/bridges/catalog-types.ts#L126)
 
 <!-- END GENERATED -->

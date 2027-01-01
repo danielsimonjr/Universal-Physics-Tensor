@@ -8,6 +8,10 @@ from v0.1.0 onward.
 
 ## [Unreleased]
 
+### API reference
+
+- Build the API reference with `repo-tools api`, in the style of the MathTS reference. The reference now includes the `./atlas` and `./probe` entry points. It leaves out the exports with an `@internal` tag. The renderer in `tools/api-docs` is removed.
+
 ### Physical verification
 
 - Derive the dephasing rate in a collision limit, the trace-adjusted torsion equation, thermal emission weights and the open-circuit Lorenz limit under explicit model assumptions. Include the assumptions, review and limits in the verification queue and audit receipt.
