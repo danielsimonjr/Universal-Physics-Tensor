@@ -1,0 +1,42 @@
+[Universal Physics Tensor Reference](../../index.md) / [core](index.md) / defineInformation
+
+# defineInformation
+
+<!-- BEGIN GENERATED (api-docs-gen) -->
+
+**Package:** [`universal-physics-tensor`](https://www.npmjs.com/package/universal-physics-tensor)
+
+**Kind:** function · **Entry:** `.` · **Source:** [`src/core/regime-registry.ts:272`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L272)
+
+**Usage**
+
+```ts
+defineInformation(spec)
+```
+
+Register a regime on the `'information'` axis.
+
+## Import
+
+```ts
+import { defineInformation } from 'universal-physics-tensor';
+```
+
+## TypeScript Signatures
+
+```ts
+function defineInformation(spec: Omit<RegimeSpec<"information">, "axis">): RegimeValueBase
+```
+
+## See Also
+
+[`attachRegimesToCell`](attachRegimesToCell.md) · [`AxisConvenience`](AxisConvenience.md) · [`defineDimension`](defineDimension.md) · [`defineForce`](defineForce.md) · [`defineRegime`](defineRegime.md) · [`defineScale`](defineScale.md)
+
+## Reference
+
+- [Public API index](../../../API.md)
+- [core category index](index.md)
+- [`universal-physics-tensor` on npm](https://www.npmjs.com/package/universal-physics-tensor)
+- Source [`src/core/regime-registry.ts#L272`](https://github.com/danielsimonjr/Universal-Physics-Tensor/blob/3087a6071758fcfbf709b73b6df413af5b20abcc/src/core/regime-registry.ts#L272)
+
+<!-- END GENERATED -->
