@@ -22,12 +22,12 @@ which reads the `src/` directory.
 |---|---|---|
 | `tests` | 839 | The vitest suite under `tests/` |
 | `src` | 406 | The library, the CLI and the physics catalog code, plus the workbench, `bin/upt.mjs` and `test-example.js` |
-| `tools` | 50 | Repository tooling under `tools/` and `scripts/` |
+| `tools` | 47 | Repository tooling under `tools/` and `scripts/` |
 | `benchmarks` | 17 | `bench/*.bench.ts` and their fixture, run by `npm run bench` |
 | `examples` | 1 | `examples/basic-usage.ts` |
 | `docs` | 1 | One script under `docs/persona-sessions/` |
 | `config` | 1 | `vitest.config.ts` |
-| **Total** | **1315** | |
+| **Total** | **1312** | |
 
 ## The two orphans in the root package and two in the workbench
 
@@ -57,7 +57,7 @@ Run `repo-tools check . --docs=docs/architecture` to verify the claims.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalSourceFiles | 1315 | `dependency-graph.json` `statistics.totalSourceFiles` |
+| totalSourceFiles | 1312 | `dependency-graph.json` `statistics.totalSourceFiles` |
 
 The claim counts every tracked source file, tests and tools included. The `dependency-graph.json` in the Source column is the output of `repo-tools map`. The committed `docs/architecture/dependency-graph.json` is a different file, which `bun run docs:deps` writes for `src/`.
 

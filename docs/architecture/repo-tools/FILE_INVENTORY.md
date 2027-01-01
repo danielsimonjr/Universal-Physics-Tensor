@@ -1288,7 +1288,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/review/round2-bridges-atlas.test.ts` | (root) | tests | test | 98 |
 | `tests/review/round2-numerical-dimensional.test.ts` | (root) | tests | test | 99 |
 | `tests/review/round3-owner-decisions.test.ts` | (root) | tests | test | 100 |
-| `tests/setup/scrub-git-env.ts` | (root) | tests | test | 31 |
+| `tests/setup/scrub-git-env.ts` | (root) | tests | test | 33 |
 | `tests/tensor.test.ts` | (root) | tests | test | 361 |
 | `tests/tools/api-docs-deps-exports.test.ts` | (root) | tests | test | 66 |
 | `tests/tools/api-reference.test.ts` | (root) | tests | test | 356 |
@@ -1310,7 +1310,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/tools/export-star-as-deps.test.ts` | (root) | tests | test | 68 |
 | `tests/tools/file-inventory-zones.test.ts` | (root) | tests | test | 167 |
 | `tests/tools/formalref-axiom-gate.test.ts` | (root) | tests | test | 212 |
-| `tests/tools/hook-git-env.test.ts` | (root) | tests | test | 114 |
+| `tests/tools/hook-git-env.test.ts` | (root) | tests | test | 116 |
 | `tests/tools/layer-order.test.ts` | (root) | tests | test | 322 |
 | `tests/tools/model-names.test.ts` | (root) | tests | test | 291 |
 | `tests/tools/package-deps.test.ts` | (root) | tests | test | 88 |
@@ -1324,7 +1324,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/tools/readme-examples.test.ts` | (root) | tests | test | 219 |
 | `tests/tools/readme-links.test.ts` | (root) | tests | test | 45 |
 | `tests/tools/readme-status.test.ts` | (root) | tests | test | 96 |
-| `tests/tools/site.test.ts` | (root) | tests | test | 38 |
+| `tests/tools/site.test.ts` | (root) | tests | test | 52 |
 | `tests/tools/test-coverage-columns.test.ts` | (root) | tests | test | 155 |
 | `tests/tools/untracked-gate-inputs.test.ts` | (root) | tests | test | 146 |
 | `tests/tools/unused-export-consumers.test.ts` | (root) | tests | test | 94 |

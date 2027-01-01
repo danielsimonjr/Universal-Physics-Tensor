@@ -37,7 +37,7 @@ jobs:
       - run: bunx vitest run tests/tools/site.test.ts
       - run: bun run docs:site
       - name: Install repo-tools (pinned)
-        run: npm install --global --ignore-scripts --no-audit --no-fund @danielsimonjr/repo-tools@2.18.1
+        run: npm install --global --ignore-scripts --no-audit --no-fund @danielsimonjr/repo-tools@2.18.2
       - name: Build the API reference
         run: repo-tools api . --source-ref="$GITHUB_SHA"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
