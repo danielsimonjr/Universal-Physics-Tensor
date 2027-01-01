@@ -6,7 +6,8 @@
  * on the repository that launched the suite. The pre-push hook drops these variables itself
  * (`.githooks/scrub-git-env.sh`); this covers every other launcher.
  *
- * The list is git's own (`git rev-parse --local-env-vars`); tests/tools/hook-git-env.test.ts
+ * The list covers Git's repository-local variables (`git rev-parse --local-env-vars`) across versions.
+ * tests/tools/hook-git-env.test.ts
  * fails if it drifts.
  */
 
@@ -24,6 +25,7 @@ export const GIT_LOCAL_ENV_VARS = [
   'GIT_NO_REPLACE_OBJECTS',
   'GIT_REPLACE_REF_BASE',
   'GIT_PREFIX',
+  'GIT_INTERNAL_SUPER_PREFIX',
   'GIT_SHALLOW_FILE',
   'GIT_COMMON_DIR',
 ] as const;
